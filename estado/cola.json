@@ -32,7 +32,13 @@
    "serie": "Turno de noche",
    "parte": 1,
    "publicar": "2026-11-30 21:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "17961483639329672",
+   "publicado_a": "2026-11-30 21:00",
+   "comentarios": {
+    "A": "18062542421646104",
+    "B": "18606861688071958"
+   }
   },
   {
    "slug": "somosdos_p1",
