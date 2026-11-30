@@ -1,0 +1,47 @@
+{
+ "_nota": "Vídeos ya hechos esperando su hora (hora de Canarias). La tarea programada publica el primero cuya hora haya llegado y no esté publicado.",
+ "items": [
+  {
+   "slug": "llamada_p1",
+   "serie": "La última llamada",
+   "parte": 1,
+   "publicar": "2026-11-30 15:00",
+   "estado": "pendiente"
+  },
+  {
+   "slug": "vecino_p1",
+   "serie": "El vecino de enfrente",
+   "parte": 1,
+   "publicar": "2026-11-30 18:00",
+   "estado": "pendiente"
+  },
+  {
+   "slug": "turno_p1",
+   "serie": "Turno de noche",
+   "parte": 1,
+   "publicar": "2026-11-30 21:00",
+   "estado": "pendiente"
+  },
+  {
+   "slug": "somosdos_p1",
+   "serie": "Somos dos",
+   "parte": 1,
+   "publicar": "2026-12-01 00:00",
+   "estado": "pendiente"
+  },
+  {
+   "slug": "refugio_p4",
+   "serie": "El último refugio",
+   "parte": 4,
+   "publicar": "2026-12-01 15:00",
+   "estado": "pendiente"
+  },
+  {
+   "slug": "piso13_p2",
+   "serie": "Piso 13",
+   "parte": 2,
+   "publicar": "2026-12-01 18:00",
+   "estado": "pendiente"
+  }
+ ]
+}

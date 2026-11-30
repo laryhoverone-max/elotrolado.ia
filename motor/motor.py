@@ -41,6 +41,45 @@ GPAL = ((140, 210, 150), (95, 160, 110), (40, 70, 50), (30, 60, 40), (70, 120, 8
 PILLC = {"verde": (120, 220, 170), "naranja": (245, 175, 70), "azul": (130, 190, 240), "rojo": (235, 80, 80)}
 A_COL, B_COL = (245, 175, 70), (140, 190, 240)
 
+# ---------- estilos: cada serie tiene su paleta y su protagonista ----------
+PALETAS = {
+    "noche":     {"bg": ((16, 24, 36), (6, 8, 13)),  "estrella": (120, 140, 170), "pantalla": "verde"},
+    "ambar":     {"bg": ((38, 26, 14), (10, 7, 4)),  "estrella": (200, 160, 110), "pantalla": "ambar"},
+    "carmesi":   {"bg": ((40, 12, 20), (10, 4, 7)),  "estrella": (200, 120, 140), "pantalla": "cian"},
+    "esmeralda": {"bg": ((10, 34, 32), (3, 10, 10)), "estrella": (120, 200, 180), "pantalla": "ambar"},
+    "violeta":   {"bg": ((30, 16, 44), (8, 5, 14)),  "estrella": (170, 140, 220), "pantalla": "cian"},
+    "hielo":     {"bg": ((26, 34, 44), (8, 11, 15)), "estrella": (190, 210, 230), "pantalla": "blanco"},
+    "oxido":     {"bg": ((34, 20, 16), (9, 5, 4)),   "estrella": (190, 130, 100), "pantalla": "verde"},
+}
+PANTALLAS = {  # (arriba, abajo, texto)
+    "verde": ((26, 52, 34), (8, 18, 12), (150, 225, 170)),
+    "ambar": ((60, 40, 10), (18, 12, 4), (255, 200, 110)),
+    "cian": ((10, 46, 56), (3, 14, 18), (140, 220, 240)),
+    "blanco": ((48, 52, 56), (14, 15, 17), (225, 230, 235)),
+    "rojo": ((60, 14, 16), (18, 4, 5), (255, 140, 140)),
+}
+PIELES = {"clara": ((242, 196, 155), (214, 158, 118)), "media": ((214, 160, 118), (180, 124, 88)),
+          "oscura": ((150, 100, 70), (118, 76, 52)), "palida": ((236, 214, 200), (204, 178, 164))}
+BG0, BG1, STAR = (16, 24, 36), (6, 8, 13), (120, 140, 170)
+SCR_TOP, SCR_BOT = (26, 52, 34), (8, 18, 12)
+PEINADO, CASCOS = "rizos", True
+
+def aplicar_estilo(g):
+    """Pone los colores de la serie (g["paleta"], g["protagonista"]) en las variables globales."""
+    global BG0, BG1, STAR, SCR_TOP, SCR_BOT, GREEN_TXT, GPAL, SKIN, SKIN_D, HAIR, NAVY, ORANGE, PHONE, IRIS, PEINADO, CASCOS
+    pa = PALETAS.get(g.get("paleta", "noche"), PALETAS["noche"])
+    BG0, BG1 = pa["bg"]; STAR = pa["estrella"]
+    SCR_TOP, SCR_BOT, GREEN_TXT = PANTALLAS[g.get("pantalla", pa["pantalla"])]
+    tc = GREEN_TXT; k = lambda a: mix(tc, (0, 0, 0), a)
+    GPAL = (k(0.07), k(0.3), k(0.7), k(0.75), k(0.47), k(0.85), k(0.6))
+    pr = g.get("protagonista", {})
+    SKIN, SKIN_D = PIELES.get(pr.get("piel", "clara"), PIELES["clara"])
+    HAIR = tuple(pr.get("pelo", (58, 44, 76))); NAVY = tuple(pr.get("jersey", (44, 50, 82)))
+    ORANGE = tuple(pr.get("franja", (204, 136, 48))); IRIS = tuple(pr.get("ojos", (64, 140, 140)))
+    PHONE = tuple(pr.get("cascos_color", (22, 26, 38)))
+    PEINADO = pr.get("peinado", "rizos"); CASCOS = pr.get("cascos", True)
+    _cache.clear()
+
 random.seed(4)
 STARS = [(random.random()*W, random.random()*H, random.random()) for _ in range(70)]
 
@@ -51,7 +90,7 @@ def _grad(tint):
     d = ImageDraw.Draw(img)
     for y in range(0, P(H), 4):
         k = y/P(H)
-        c = mix((16, 24, 36), (6, 8, 13), k)
+        c = mix(BG0, BG1, k)
         if tint: c = mix(c, (90, 8, 16), 0.55*(0.4+0.6*k))
         d.rectangle([0, y, P(W), y+4], fill=c)
     return img
@@ -72,7 +111,7 @@ def background(t, red=0.0):
     d = ImageDraw.Draw(img)
     for x, y, b in STARS:
         a = 0.25+0.35*(0.5+0.5*math.sin(t*1.5+b*20))
-        c = mix((16, 24, 36), (120, 140, 170), a*b)
+        c = mix(BG0, STAR, a*b)
         r = P(1.2)
         d.ellipse([P(x)-r, P(y)-r, P(x)+r, P(y)+r], fill=c)
     return img
@@ -128,7 +167,14 @@ def man_back(d, cx, by, sc=1.0):
     d.rectangle([P(cx)-p(14), P(by)-p(100), P(cx)+p(14), P(by)-p(62)], fill=SKIN_D)
     d.ellipse([P(cx)-p(62), P(by)-p(160), P(cx)-p(40), P(by)-p(128)], fill=SKIN_D)
     d.ellipse([P(cx)+p(40), P(by)-p(160), P(cx)+p(62), P(by)-p(128)], fill=SKIN_D)
-    d.ellipse([P(cx)-p(52), P(by)-p(210), P(cx)+p(52), P(by)-p(92)], fill=(34, 28, 44))
+    hb = mix(HAIR, (0, 0, 0), 0.4)
+    if PEINADO == "largo":
+        d.rounded_rectangle([P(cx)-p(58), P(by)-p(190), P(cx)+p(58), P(by)-p(40)], radius=p(40), fill=hb)
+    d.ellipse([P(cx)-p(52), P(by)-p(210), P(cx)+p(52), P(by)-p(92)], fill=hb)
+    if CASCOS:
+        d.arc([P(cx)-p(60), P(by)-p(222), P(cx)+p(60), P(by)-p(100)], 200, 340, fill=PHONE, width=p(10))
+        for sgn in (-1, 1):
+            d.ellipse([P(cx)+sgn*p(56)-p(16), P(by)-p(165), P(cx)+sgn*p(56)+p(16), P(by)-p(120)], fill=PHONE)
 
 def light_cone(img, cx, top, bot, a):
     lay = Image.new("RGBA", (P(W)//2, P(H)//2), (0, 0, 0, 0))
@@ -155,14 +201,27 @@ def face(img, cx, cy, sc, t, talk=False, mood="preocupado", pal=None, scan=False
     d.rounded_rectangle([X-p(260), Y+p(170), X+p(260), Y+p(900)], radius=p(160), fill=navy)
     d.rectangle([X-p(260), Y+p(430), X+p(260), Y+p(470)], fill=orange)
     d.rectangle([X-p(45), Y+p(110), X+p(45), Y+p(200)], fill=skin_d)
-    d.arc([X-p(205), Y-p(250), X+p(205), Y+p(150)], 190, 350, fill=phone, width=p(26))
+    peinado, cascos = PEINADO, CASCOS
+    if peinado == "largo":
+        d.rounded_rectangle([X-p(200), Y-p(160), X+p(200), Y+p(250)], radius=p(100), fill=mix(hair, (0, 0, 0), 0.15))
+    if cascos:
+        d.arc([X-p(205), Y-p(250), X+p(205), Y+p(150)], 190, 350, fill=phone, width=p(26))
+    else:
+        for s in (-1, 1):
+            d.ellipse([X+s*p(165)-p(24), Y-p(20), X+s*p(165)+p(24), Y+p(50)], fill=skin_d)
     d.ellipse([X-p(170), Y-p(185), X+p(170), Y+p(190)], fill=skin_d)
     d.ellipse([X-p(165), Y-p(185), X+p(165), Y+p(165)], fill=skin)
-    d.chord([X-p(172), Y-p(200), X+p(172), Y+p(40)], 180, 360, fill=hair)
-    for hx in (-60, -10, 40):
-        d.ellipse([X+p(hx-28), Y-p(225), X+p(hx+28), Y-p(170)], fill=hair)
+    if peinado == "corto":
+        d.chord([X-p(168), Y-p(195), X+p(168), Y+p(10)], 180, 360, fill=hair)
+    else:
+        d.chord([X-p(172), Y-p(200), X+p(172), Y+p(40)], 180, 360, fill=hair)
+    if peinado == "rizos":
+        for hx in (-60, -10, 40):
+            d.ellipse([X+p(hx-28), Y-p(225), X+p(hx+28), Y-p(170)], fill=hair)
+    elif peinado in ("flequillo", "largo"):
+        d.polygon([(X-p(150), Y-p(110)), (X+p(40), Y-p(150)), (X+p(150), Y-p(80)), (X+p(120), Y-p(60)), (X-p(20), Y-p(85)), (X-p(140), Y-p(50))], fill=hair)
     d.arc([X-p(120), Y-p(175), X+p(120), Y-p(40)], 205, 335, fill=mix(hair, (255, 255, 255), 0.18), width=p(8))
-    for s in (-1, 1):
+    for s in (-1, 1) if cascos else ():
         d.ellipse([X+s*p(170)-p(48), Y-p(55), X+s*p(170)+p(48), Y+p(95)], fill=phone)
         d.ellipse([X+s*p(170)-p(30), Y-p(35), X+s*p(170)+p(30), Y+p(75)], fill=mix(phone, (255, 255, 255), 0.06))
     for s in (-1, 1):
@@ -211,7 +270,7 @@ def monitor_begin(w, h):
     sd = ImageDraw.Draw(scr)
     for yy in range(0, P(h), 4):
         k = abs(yy/P(h)-0.45)
-        sd.rectangle([0, yy, P(w), yy+4], fill=mix((26, 52, 34), (8, 18, 12), k*1.6))
+        sd.rectangle([0, yy, P(w), yy+4], fill=mix(SCR_TOP, SCR_BOT, k*1.6))
     return scr
 
 def monitor_end(img, scr, label, stamp, t, noise=0.0, red=0.0, x=MX, y=MY, w=MW, h=MH):
@@ -224,11 +283,11 @@ def monitor_end(img, scr, label, stamp, t, noise=0.0, red=0.0, x=MX, y=MY, w=MW,
         for _ in range(int(900*noise)):
             px, py = rnd.random()*P(w), rnd.random()*P(h)
             g = rnd.randint(60, 200)
-            sd.rectangle([px, py, px+P(2), py+P(2)], fill=(g//3, g, g//2))
+            sd.rectangle([px, py, px+P(2), py+P(2)], fill=mix((0, 0, 0), GREEN_TXT, g/255))
     for yy in range(0, P(h), P(4)):
         sd.line([0, yy, P(w), yy], fill=(0, 0, 0), width=1)
     rb = int(t*25*S) % P(h)
-    sd.rectangle([0, rb, P(w), rb+P(18)], fill=(30, 60, 42))
+    sd.rectangle([0, rb, P(w), rb+P(18)], fill=mix(SCR_TOP, GREEN_TXT, 0.12))
     mask = Image.new("L", scr.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, P(w), P(h)], radius=P(16), fill=255)
     img.paste(scr, (P(x), P(y)), mask)
@@ -237,7 +296,7 @@ def monitor_end(img, scr, label, stamp, t, noise=0.0, red=0.0, x=MX, y=MY, w=MW,
     if int(t*2) % 2 == 0:
         d.text((P(x+w-40), P(y+24)), "REC", font=F(FB, 16), fill=(230, 70, 70), anchor="rm")
         d.ellipse([P(x+w-32), P(y+18), P(x+w-20), P(y+30)], fill=(230, 60, 60))
-    d.text((P(x+22), P(y+h-22)), stamp, font=F(FB, 14), fill=(110, 150, 120), anchor="lm")
+    d.text((P(x+22), P(y+h-22)), stamp, font=F(FB, 14), fill=mix(GREEN_TXT, (0, 0, 0), 0.3), anchor="lm")
 
 # ---------- escenas ----------
 def esc_espalda(sc, t, lt, dur):
@@ -275,8 +334,8 @@ def esc_monitor(sc, t, lt, dur, speaking):
         for i in range(n):
             fx = 115+185*i
             face(scr, fx, 360, 0.42, t+i*0.9, mood="preocupado", pal=GPAL, scan=True)
-        sd.rectangle([0, P(520), P(MW), P(560)], fill=(20, 44, 28))
-        sd.line([0, P(520), P(MW), P(520)], fill=(70, 130, 90), width=P(3))
+        sd.rectangle([0, P(520), P(MW), P(560)], fill=mix(SCR_BOT, SCR_TOP, 0.8))
+        sd.line([0, P(520), P(MW), P(520)], fill=mix(SCR_TOP, GREEN_TXT, 0.45), width=P(3))
         for i in range(n):
             fx = 115+185*i
             shadow_fig(scr, fx+90, 470, 0.0)
@@ -297,11 +356,12 @@ def esc_registro(sc, t, lt, dur):
         y0 = 70+i*112
         a = ease((lt-0.25-i*0.45)/0.3)
         if a <= 0: continue
-        sd.rounded_rectangle([P(30), P(y0), P(MW-30), P(y0+84)], radius=P(8), fill=(14, 30, 20), outline=mix((14, 30, 20), (60, 110, 75), a), width=P(2))
-        sd.text((P(56), P(y0+42)), lab, font=F(FB, 26), fill=mix((14, 30, 20), (120, 190, 140), a), anchor="lm")
-        vc = (240, 80, 80) if col == "rojo" else (150, 235, 170)
+        rf = mix(SCR_BOT, SCR_TOP, 0.6)
+        sd.rounded_rectangle([P(30), P(y0), P(MW-30), P(y0+84)], radius=P(8), fill=rf, outline=mix(rf, mix(SCR_TOP, GREEN_TXT, 0.4), a), width=P(2))
+        sd.text((P(56), P(y0+42)), lab, font=F(FB, 26), fill=mix(rf, mix(GREEN_TXT, (0, 0, 0), 0.2), a), anchor="lm")
+        vc = (240, 80, 80) if col == "rojo" else GREEN_TXT
         blinkv = col == "rojo" and int(t*3) % 2 == 0
-        sd.text((P(MW-56), P(y0+42)), val, font=F(FX, 34), fill=mix((14, 30, 20), vc if not blinkv else mix(vc, (255, 255, 255), 0.3), a), anchor="rm")
+        sd.text((P(MW-56), P(y0+42)), val, font=F(FX, 34), fill=mix(rf, vc if not blinkv else mix(vc, (255, 255, 255), 0.3), a), anchor="rm")
     monitor_end(img, scr, sc.get("etiqueta", "REGISTRO"), sc.get("sello", ""), t, 0.08, 0)
     return img, 1+0.04*ease(lt/dur)
 
@@ -311,17 +371,17 @@ def esc_pasillo(sc, t, lt, dur):
     d = ImageDraw.Draw(img)
     vx, vy = 360, 560
     bx0, bx1, by0, by1 = 280, 440, 450, 700
-    wallL, wallR = (26, 34, 52), (22, 29, 45)
+    wallL = tuple(min(255, int(c*1.55)) for c in BG0); wallR = tuple(min(255, int(c*1.3)) for c in BG0)
     if tens: wallL, wallR = mix(wallL, (90, 15, 20), 0.5), mix(wallR, (90, 15, 20), 0.5)
     d.polygon([(0, 0), (P(bx0), P(by0)), (P(bx0), P(by1)), (0, P(1280))], fill=wallL)
     d.polygon([(P(720), 0), (P(bx1), P(by0)), (P(bx1), P(by1)), (P(720), P(1280))], fill=wallR)
-    d.polygon([(0, P(1280)), (P(bx0), P(by1)), (P(bx1), P(by1)), (P(720), P(1280))], fill=(11, 14, 21))
-    d.polygon([(0, 0), (P(bx0), P(by0)), (P(bx1), P(by0)), (P(720), 0)], fill=(9, 12, 18))
-    d.rectangle([P(bx0), P(by0), P(bx1), P(by1)], fill=(16, 21, 33))
+    d.polygon([(0, P(1280)), (P(bx0), P(by1)), (P(bx1), P(by1)), (P(720), P(1280))], fill=mix(BG1, BG0, 0.5))
+    d.polygon([(0, 0), (P(bx0), P(by0)), (P(bx1), P(by0)), (P(720), 0)], fill=mix(BG1, BG0, 0.3))
+    d.rectangle([P(bx0), P(by0), P(bx1), P(by1)], fill=BG0)
     # puerta del fondo y cartel 13
     d.rectangle([P(330), P(560), P(390), P(700)], fill=(8, 10, 15), outline=(50, 60, 82), width=P(3))
     d.rounded_rectangle([P(330), P(495), P(390), P(540)], radius=P(6), fill=(12, 16, 22), outline=(120, 220, 170), width=P(2))
-    d.text((P(360), P(518)), "13", font=F(FX, 26), fill=(120, 220, 170) if int(t*4) % 9 else (40, 70, 55), anchor="mm")
+    d.text((P(360), P(518)), str(sc.get("numero", "13")), font=F(FX, 26 if len(str(sc.get("numero", "13"))) < 3 else 20), fill=(120, 220, 170) if int(t*4) % 9 else (40, 70, 55), anchor="mm")
     # puertas laterales con luz cálida
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     for side in (-1, 1):
@@ -377,11 +437,130 @@ def icon(d, kind, cx, cy, col, t):
         d.rectangle([P(cx+28), P(cy-70), P(cx+40), P(cy)], fill=(120, 90, 60))
         for x in (cx-36, cx+30):
             d.rectangle([P(x), P(cy+12), P(x+8), P(cy+60)], fill=(100, 74, 50))
+    elif kind == "ojo":
+        d.ellipse([P(cx-62), P(cy-32), P(cx+62), P(cy+32)], fill=(235, 235, 240), outline=(20, 24, 32), width=P(4))
+        lx = P(10)*math.sin(t*2)
+        d.ellipse([P(cx-24)+lx, P(cy-24), P(cx+24)+lx, P(cy+24)], fill=col)
+        d.ellipse([P(cx-10)+lx, P(cy-10), P(cx+10)+lx, P(cy+10)], fill=(10, 10, 14))
+    elif kind == "telefono":
+        d.rounded_rectangle([P(cx-36), P(cy-64), P(cx+36), P(cy+64)], radius=P(12), fill=(30, 34, 44), outline=(150, 160, 180), width=P(4))
+        d.rounded_rectangle([P(cx-26), P(cy-50), P(cx+26), P(cy+46)], radius=P(6), fill=mix((30, 34, 44), col, 0.5+0.5*abs(math.sin(t*4))))
+    elif kind == "bombilla":
+        on = 0.6+0.4*abs(math.sin(t*3))
+        d.ellipse([P(cx-40), P(cy-60), P(cx+40), P(cy+20)], fill=mix((60, 60, 50), (255, 230, 140), on))
+        d.rectangle([P(cx-20), P(cy+14), P(cx+20), P(cy+46)], fill=(150, 160, 180))
+    elif kind == "llave":
+        d.ellipse([P(cx-56), P(cy-26), P(cx-4), P(cy+26)], outline=(220, 190, 90), width=P(9))
+        d.rectangle([P(cx-6), P(cy-5), P(cx+60), P(cy+5)], fill=(220, 190, 90))
+        for x in (cx+34, cx+52): d.rectangle([P(x), P(cy+5), P(x+8), P(cy+24)], fill=(220, 190, 90))
     else:
         for i in range(16):
             a0 = i*22.5+t*20
             d.arc([P(cx-42), P(cy-42), P(cx+42), P(cy+42)], a0, a0+12, fill=col, width=P(3))
         d.text((P(cx), P(cy)), "?", font=F(FX, 40), fill=col, anchor="mm")
+
+
+def esc_movil(sc, t, lt, dur):
+    """Móvil en primer plano. modo "llamada" (contacto, subtitulo_llamada) o "chat" (contacto, mensajes=[[quien,texto],...])."""
+    tens = sc.get("tension")
+    img = background(t, 0.55*ease(lt/0.5) if tens else 0)
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(gl).rounded_rectangle([P(150), P(140), P(570), P(820)], radius=P(60), fill=GREEN_TXT+(60,))
+    gl = gl.filter(ImageFilter.GaussianBlur(P(30))); img.paste(gl, (0, 0), gl)
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = 170, 130, 550, 830
+    d.rounded_rectangle([P(x0), P(y0), P(x1), P(y1)], radius=P(48), fill=(10, 11, 14), outline=(60, 64, 74), width=P(4))
+    d.rounded_rectangle([P(x0+14), P(y0+14), P(x1-14), P(y1-14)], radius=P(38), fill=mix(BG0, (0, 0, 0), 0.3))
+    d.rounded_rectangle([P(318), P(y0+26), P(402), P(y0+46)], radius=P(10), fill=(0, 0, 0))
+    hora = sc.get("hora", "03:17")
+    d.text((P(x0+48), P(y0+36)), hora, font=F(FB, 18), fill=(220, 222, 230), anchor="lm")
+    cx = 360
+    if sc.get("modo", "chat") == "llamada":
+        d.text((P(cx), P(250)), sc.get("arriba", "LLAMADA ENTRANTE"), font=F(FB, 18), fill=(170, 175, 188), anchor="mm")
+        for i in range(3):
+            k = ((lt*0.8+i/3) % 1)
+            r = 70+90*k
+            d.ellipse([P(cx-r), P(400-r), P(cx+r), P(400+r)], outline=mix(mix(BG0, (0, 0, 0), 0.3), GREEN_TXT, 1-k), width=P(3))
+        d.ellipse([P(cx-70), P(330), P(cx+70), P(470)], fill=mix(GREEN_TXT, (0, 0, 0), 0.45))
+        name = sc.get("contacto", "DESCONOCIDO")
+        d.text((P(cx), P(400)), name[:1], font=F(FK, 64), fill=(245, 245, 250), anchor="mm")
+        d.text((P(cx), P(530)), name, font=F(FX, 40), fill=(245, 245, 250), anchor="mm")
+        d.text((P(cx), P(572)), sc.get("detalle", "móvil"), font=F(FB, 20), fill=(150, 155, 170), anchor="mm")
+        sh = P(4)*math.sin(t*30) if int(t*2) % 2 == 0 else 0
+        d.ellipse([P(230), P(680), P(300), P(750)], fill=(220, 60, 60))
+        d.ellipse([P(420)+sh, P(680), P(490)+sh, P(750)], fill=(60, 200, 110))
+        d.rounded_rectangle([P(250), P(712), P(280), P(720)], radius=P(4), fill=(255, 255, 255))
+        d.rounded_rectangle([P(440)+sh, P(700), P(470)+sh, P(730)], radius=P(8), outline=(255, 255, 255), width=P(4))
+    else:
+        d.text((P(cx), P(196)), sc.get("contacto", "DESCONOCIDO"), font=F(FX, 24), fill=(240, 240, 245), anchor="mm")
+        d.text((P(cx), P(222)), sc.get("detalle", "en línea"), font=F(FB, 15), fill=mix(GREEN_TXT, (255, 255, 255), 0.3), anchor="mm")
+        d.line([P(x0+14), P(244), P(x1-14), P(244)], fill=(40, 44, 54), width=P(2))
+        msgs = sc.get("mensajes", [])
+        n = len(msgs); step = max(0.4, (dur*0.8)/max(1, n))
+        f = F(FB, 21)
+        y = 270
+        for i, (quien, txt) in enumerate(msgs):
+            a = ease((lt-0.15-i*step)/0.25)
+            if a <= 0:
+                if i == int((lt-0.15)/step)+0 and quien != "yo":
+                    for j in range(3):
+                        bb = 4*abs(math.sin(t*6+j))
+                        d.ellipse([P(206+j*18), P(y+12-bb), P(218+j*18), P(y+24-bb)], fill=(150, 155, 168))
+                break
+            lines = _wrap(d, txt, f, P(250))
+            bw = max(d.textlength(l, font=f) for l in lines)+P(32); bh = P(30*len(lines)+20)
+            mine = quien == "yo"
+            bx = P(x1-34)-bw if mine else P(x0+34)
+            col = mix(GREEN_TXT, (0, 0, 0), 0.35) if mine else (44, 48, 58)
+            if quien == "rojo": col = (150, 30, 40)
+            col = mix(mix(BG0, (0, 0, 0), 0.3), col, a)
+            d.rounded_rectangle([bx, P(y), bx+bw, P(y)+bh], radius=P(16), fill=col)
+            for k, l in enumerate(lines):
+                d.text((bx+P(16), P(y+12+30*k)), l, font=f, fill=mix(col, (250, 250, 252), a), anchor="la")
+            y += bh/S+14
+    pills(d, sc, lt)
+    return img, 1+0.05*ease(lt/dur)
+
+def esc_casa(sc, t, lt, dur):
+    """Edificio de enfrente de noche visto desde la ventana. ventana=[col,fila] con figura; vacia=true la deja encendida sin nadie."""
+    tens = sc.get("tension")
+    img = background(t, 0.5*ease(lt/0.5) if tens else 0)
+    d = ImageDraw.Draw(img)
+    mx, my = 560, 200
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(gl).ellipse([P(mx-90), P(my-90), P(mx+90), P(my+90)], fill=STAR+(90,))
+    gl = gl.filter(ImageFilter.GaussianBlur(P(25))); img.paste(gl, (0, 0), gl); d = ImageDraw.Draw(img)
+    d.ellipse([P(mx-46), P(my-46), P(mx+46), P(my+46)], fill=mix(STAR, (255, 255, 255), 0.6))
+    fx0, fy0, fx1, fy1 = 130, 300, 590, 1000
+    d.rectangle([P(fx0), P(fy0), P(fx1), P(fy1)], fill=mix(BG0, (0, 0, 0), 0.35))
+    d.rectangle([P(fx0-10), P(fy0-14), P(fx1+10), P(fy0)], fill=mix(BG0, (0, 0, 0), 0.5))
+    cols, rows = 3, 4
+    lit = sc.get("encendidas", [])
+    tgt = sc.get("ventana")
+    for c in range(cols):
+        for r in range(rows):
+            wx0 = fx0+40+c*140; wy0 = fy0+40+r*160
+            box = [P(wx0), P(wy0), P(wx0+100), P(wy0+110)]
+            on = [c, r] in lit or [c, r] == tgt
+            if [c, r] == tgt and sc.get("parpadeo"): on = int(t*5) % 4 != 0
+            d.rectangle(box, fill=mix((255, 200, 120), GREEN_TXT, 0.25) if on else mix(BG0, (0, 0, 0), 0.1))
+            d.line([P(wx0+50), P(wy0), P(wx0+50), P(wy0+110)], fill=mix(BG0, (0, 0, 0), 0.5), width=P(3))
+            if [c, r] == tgt and on and not sc.get("vacia"):
+                a = ease((lt-0.3)/0.8)
+                sil = Image.new("RGBA", img.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sil)
+                fxc, fyc = wx0+50, wy0+70; al = int(255*a)
+                sd.ellipse([P(fxc-14), P(fyc-44), P(fxc+14), P(fyc-16)], fill=(8, 6, 6, al))
+                sd.rounded_rectangle([P(fxc-26), P(fyc-18), P(fxc+26), P(fyc+40)], radius=P(14), fill=(8, 6, 6, al))
+                img.paste(sil, (0, 0), sil); d = ImageDraw.Draw(img)
+                if a > 0.9 and (lt % 3) > 0.12:
+                    for sg in (-1, 1): d.ellipse([P(fxc+sg*6-3), P(fyc-34), P(fxc+sg*6+3), P(fyc-28)], fill=(240, 240, 235))
+    # marco de nuestra ventana y protagonista de espaldas
+    fr = mix(BG1, (0, 0, 0), 0.4)
+    d.rectangle([0, 0, P(720), P(60)], fill=fr); d.rectangle([0, P(1040), P(720), P(1280)], fill=fr)
+    d.rectangle([0, 0, P(50), P(1280)], fill=fr); d.rectangle([P(670), 0, P(720), P(1280)], fill=fr)
+    man_back(d, 360, 1250, 1.0)
+    pills(d, sc, lt)
+    return img, 1+0.06*ease(lt/dur)
 
 def esc_eleccion(sc, t, lt, dur):
     img = background(t)
@@ -514,6 +693,8 @@ def escena(sc, t, lt, dur, speaking=False):
     if tp == "pasillo": return esc_pasillo(sc, t, lt, dur)
     if tp == "eleccion": return esc_eleccion(sc, t, lt, dur)
     if tp == "continuara": return esc_continuara(sc, t, lt, dur)
+    if tp == "movil": return esc_movil(sc, t, lt, dur)
+    if tp == "casa": return esc_casa(sc, t, lt, dur)
     raise ValueError(tp)
 
 # ---------- miniatura (portada del Reel) ----------
@@ -527,6 +708,7 @@ def _wrap(d, text, f, maxw):
 
 def miniatura(g, out_jpg):
     """Portada 1080x1920. Todo el texto cae dentro del recorte 3:4 de la cuadrícula del perfil (y 160-1120)."""
+    aplicar_estilo(g)
     m = g.get("miniatura", {})
     sc = dict(g["escenas"][m.get("escena", 0)])
     sc["pills"] = []; sc["texto_pantalla"] = None
@@ -600,6 +782,7 @@ def frame(t):
 def _init(g, tm):
     global G, T
     G, T = g, tm
+    aplicar_estilo(g)
 
 # ---------- música ambiente ----------
 def musica(path, T_, end, sr=44100):

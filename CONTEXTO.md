@@ -70,9 +70,21 @@
 - **Publicar:** subir `videos/X.mp4` y `videos/X.jpg` al repositorio (push a main), esperar ~1 min a GitHub Pages y llamar a `create_video_post` con `video_url` y **`cover_url`** = `https://laryhoverone-max.github.io/elotrolado.ia/videos/X.jpg`.
 - La descarga de `elevenlabsusercontent.com` **ya funciona** (activado el 30-nov).
 
+## Reglas de variedad (pedidas por el dueño el 30-nov) — OBLIGATORIAS
+- **Cada historia nueva tiene que ser distinta**: otra ambientación, otra paleta de colores y otro protagonista. Nunca dos series seguidas con el mismo aspecto.
+- En el guion: `"paleta"` (noche, ambar, carmesi, esmeralda, violeta, hielo, oxido), opcional `"pantalla"` (verde, ambar, cian, blanco, rojo) y `"protagonista"`: `piel` (clara|media|oscura|palida), `pelo` [r,g,b], `peinado` (rizos|corto|flequillo|largo), `jersey`, `franja`, `ojos`, `cascos` true/false. Usar en las series nuevas paletas que no estén ya en `estado/series.json` (violeta y oxido están libres).
+- Tramas con **gancho en el primer segundo** (la frase más inquietante va primero), giro fuerte a mitad y final con dilema A/B de verdad (las dos opciones tentadoras).
+- Cambiar los tipos de escena y el orden entre vídeos. Tipos disponibles: `espalda`, `cara`, `monitor`, `registro`, `pasillo` (numero), `movil` (modo llamada|chat), `casa` (ventana, encendidas, vacia, parpadeo), `eleccion`, `continuara`. **Si una historia pide un sitio nuevo (bosque, coche, autobús, sótano…), añade un tipo de escena nuevo a `motor/motor.py`**, compruébalo con `--muestras` y súbelo.
+- Iconos de la elección: trampilla, radio, puerta, silla, ojo, telefono, bombilla, llave, pregunta.
+- Cada guion lleva también `caption`, `comentario_A` y `comentario_B` (ver `guiones/llamada_p1.json`).
+
+## Estado y cola (desde el 30-nov)
+- `estado/cola.json`: vídeos ya hechos con su hora de publicación. `estado/series.json`: series, última parte, media_ids, trama y opciones del último final. `estado/registro.md`: registro de publicaciones y análisis diario.
+- Publicaciones automáticas: una tarea programada a las 14:50, 17:50, 20:50 y 23:50 (Canarias) que publica a las 15:00, 18:00, 21:00 y 00:00.
+
 ## Plan pendiente (en este orden)
 1. ~~Comprobar ElevenLabs~~ ✅ hecho.
 2. ~~Motor reutilizable~~ ✅ hecho (`motor/motor.py`).
 3. ✅ Muestras hechas y enviadas. El dueño pidió (30-nov 01:21) cambiar la voz y añadir miniaturas con "Parte N" → rehechas con la voz nueva (38 s y 37 s) + miniaturas, reenviadas ~01:40. **Esperando aprobación.** Aún no se han publicado. Guiones en `guiones/`.
-4. Tras su aprobación, crear **4 tareas programadas diarias** (15:00, 18:00, 21:00, 00:00 Canarias). Cada una: clonar este repositorio, leer este archivo y `estado/`, analizar estadísticas y votos, escribir el siguiente episodio, generar la voz, renderizar el vídeo y la miniatura, subir ambos a `videos/`, publicar con `create_video_post` (con `cover_url`), publicar los comentarios "Opción A" y "Opción B" y actualizar el estado en el repositorio.
+4. ✅ Aprobado el 30-nov 01:28. El dueño pidió 4 historias NUEVAS para el 30-nov (hechas: llamada_p1, vecino_p1, turno_p1, somosdos_p1, en la cola) y que se publiquen a sus horas. Tarea programada creada. Detalle original: crear **4 tareas programadas diarias** (15:00, 18:00, 21:00, 00:00 Canarias). Cada una: clonar este repositorio, leer este archivo y `estado/`, analizar estadísticas y votos, escribir el siguiente episodio, generar la voz, renderizar el vídeo y la miniatura, subir ambos a `videos/`, publicar con `create_video_post` (con `cover_url`), publicar los comentarios "Opción A" y "Opción B" y actualizar el estado en el repositorio.
 5. Avisar al dueño de los créditos de ElevenLabs (plan gratuito insuficiente para 4 vídeos/día).

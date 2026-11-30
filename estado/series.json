@@ -1,0 +1,83 @@
+{
+ "_nota": "Una entrada por serie. media_ids = id de Instagram de cada parte publicada (para leer votos). 'votos_pendientes' = opciones del último final.",
+ "series": [
+  {
+   "serie": "La última llamada",
+   "slug": "llamada",
+   "paleta": "carmesi",
+   "ultima_parte": 1,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Su madre murió hace 2 años y le llama a las 3:17: 'no duermas en tu cuarto'. Mensajes: 'Está debajo de tu cama. Y sabe que lo sabes.' Algo araña la madera bajo la cama.",
+   "final_P1": {
+    "A": "Mirar debajo de la cama",
+    "B": "Devolverle la llamada a mamá"
+   }
+  },
+  {
+   "serie": "El vecino de enfrente",
+   "slug": "vecino",
+   "paleta": "hielo",
+   "ultima_parte": 1,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Chica (pelo largo castaño). Cada noche a las 3:17 el vecino del 2B de enfrente enciende la luz y la mira. El portero dice que ese piso lleva vacío 10 años. Esta noche la luz se enciende sin nadie… y en el reflejo del cristal él está detrás de ella.",
+   "final_P1": {
+    "A": "Girarse y mirarle a la cara",
+    "B": "Apagar la luz y no moverse"
+   }
+  },
+  {
+   "serie": "Turno de noche",
+   "slug": "turno",
+   "paleta": "esmeralda",
+   "ultima_parte": 1,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Vigilante nocturno en hospital abandonado. La habitación 9 está cerrada desde 1998; 3 avisos al timbre desde la 9. En cámara alguien sentado en la cama le mira. Por su radio una voz de niña: '¿Ya vienes, verdad?'",
+   "final_P1": {
+    "A": "Entrar en la habitación 9",
+    "B": "Huir y cerrar el hospital con llave"
+   }
+  },
+  {
+   "serie": "Somos dos",
+   "slug": "somosdos",
+   "paleta": "ambar",
+   "ultima_parte": 1,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Chico que vive solo; la app de la alarma dice 2 personas en casa, luego 3, dos en su dormitorio (donde está él a oscuras). Notificación: 'Distancia: 1 metro'.",
+   "final_P1": {
+    "A": "Encender la luz",
+    "B": "Correr hacia la puerta de la calle"
+   }
+  },
+  {
+   "serie": "El último refugio",
+   "slug": "refugio",
+   "paleta": "noche",
+   "ultima_parte": 4,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Ver CONTEXTO.md. P4 (opción B): la voz de la trampilla dice 'Soy tú, dentro de tres días', acierta lo del perro Lucas; la radio dice 'No le abras, el de la trampilla no soy yo'.",
+   "final_P4": {
+    "A": "Creer a la trampilla (abrir)",
+    "B": "Creer a la radio (no abrir)"
+   }
+  },
+  {
+   "serie": "Piso 13",
+   "slug": "piso13",
+   "paleta": "noche",
+   "ultima_parte": 2,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Ver CONTEXTO.md. P2 (opción A): en el piso 13 todos tienen su cara; uno lleva su ropa y su reloj: 'Llegas tarde. Hoy te toca a ti quedarte.' El ascensor se cierra.",
+   "final_P2": {
+    "A": "Correr al ascensor",
+    "B": "Sentarse a la mesa"
+   }
+  }
+ ]
+}
