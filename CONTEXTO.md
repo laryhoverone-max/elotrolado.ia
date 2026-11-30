@@ -59,9 +59,17 @@
 - **El último refugio:** un hombre lleva semanas en un búnker bajo tierra, con cascos y una radio. Por las cámaras ve sombras. Alguien llama a la trampilla imitando voces ("Papá… ábreme. Tengo frío"). La voz de la radio era la suya; 47 emisiones con un solo oyente: él. Final de P3: A = abrir la trampilla y salir / B = preguntarle quién es. **P4 (opción B):** pregunta "¿Quién eres?" y la voz responde "Soy tú. Dentro de tres días."; tiene que saber cosas que solo él sabe.
 - **Piso 13:** alguien entra en un piso que no existe y ve personas exactamente iguales a él. **P2 (opción A):** entra en el piso y todos los vecinos tienen su cara.
 
+## Motor de vídeo (hecho el 30-nov)
+- `motor/motor.py guiones/X.json voz.mp3 salida.mp4` → MP4 720×1280 30 fps con voz + música ambiente sintetizada (dron, golpe grave en cada corte, latido en escenas con `"tension": true`), volumen normalizado. Tarda ~1 min.
+- Opción `--muestras 1.0,5.5` → solo PNG de esos segundos, para revisar el aspecto.
+- Guion JSON: ver `guiones/refugio_p4.json` y `guiones/piso13_p2.json`. Tipos de escena: `espalda`, `cara` (animo preocupado|susto, habla), `monitor` (contenido silueta|cara_verde|caras|vacio, etiqueta, sello, texto_pantalla), `registro` (filas), `pasillo` (avance), `eleccion` (pregunta, A/B con titulo, detalle, icono trampilla|radio|puerta|silla|pregunta), `continuara` (siguiente, boton_A, boton_B). Todas aceptan `pills` y `tension`.
+- **Voz:** se genera UN solo audio por vídeo uniendo las `voz` de todas las escenas con `" [pause] "` (función `texto_voz()`), con `eleven_v4`, voz `wfwG5A1z7UhZfYQ68gAv`, `generations_count: 1`. Cuesta ≈ 1 crédito por carácter (≈ 565 por vídeo de 35 s). Los cortes de escena se calculan solos a partir de los silencios del audio.
+- La escena `eleccion` añade 1,5 s de pausa para leer las opciones.
+- La descarga de `elevenlabsusercontent.com` **ya funciona** (activado el 30-nov).
+
 ## Plan pendiente (en este orden)
-1. Comprobar que ElevenLabs es accesible (descargar un MP3 de prueba). Si no, decírselo al dueño.
-2. Convertir `motor/render_muestra.py` en un motor reutilizable: guion en JSON (escenas, textos, tiempos sacados del audio) → vídeo de 35–45 s con voz + música ambiente.
-3. Hacer las **2 muestras completas** (Refugio P4 y Piso 13 P2) y mandárselas al dueño para que las apruebe.
+1. ~~Comprobar ElevenLabs~~ ✅ hecho.
+2. ~~Motor reutilizable~~ ✅ hecho (`motor/motor.py`).
+3. ✅ Muestras hechas (Refugio P4 y Piso 13 P2, 35 s cada una) y enviadas al dueño el 30-nov a las ~01:15. **Esperando su aprobación o cambios.** Aún no se han publicado.
 4. Tras su aprobación, crear **4 tareas programadas diarias** (15:00, 18:00, 21:00, 00:00 Canarias). Cada una: clonar este repositorio, leer este archivo y `estado/`, analizar estadísticas y votos, escribir el siguiente episodio, generar la voz, renderizar, subir a `videos/`, publicar con `create_video_post`, publicar los comentarios "Opción A" y "Opción B" y actualizar el estado en el repositorio.
 5. Avisar al dueño de los créditos de ElevenLabs (plan gratuito insuficiente para 4 vídeos/día).
