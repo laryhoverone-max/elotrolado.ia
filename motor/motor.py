@@ -505,6 +505,78 @@ def tiempos(g, audio):
 
 # ---------- render ----------
 G = None; T = None
+def escena(sc, t, lt, dur, speaking=False):
+    tp = sc["tipo"]
+    if tp == "espalda": return esc_espalda(sc, t, lt, dur)
+    if tp == "cara": return esc_cara(sc, t, lt, dur, speaking)
+    if tp == "monitor": return esc_monitor(sc, t, lt, dur, speaking)
+    if tp == "registro": return esc_registro(sc, t, lt, dur)
+    if tp == "pasillo": return esc_pasillo(sc, t, lt, dur)
+    if tp == "eleccion": return esc_eleccion(sc, t, lt, dur)
+    if tp == "continuara": return esc_continuara(sc, t, lt, dur)
+    raise ValueError(tp)
+
+# ---------- miniatura (portada del Reel) ----------
+def _wrap(d, text, f, maxw):
+    lines, cur = [], []
+    for w in text.split():
+        if d.textlength(" ".join(cur+[w]), font=f) > maxw and cur: lines.append(cur); cur = [w]
+        else: cur.append(w)
+    lines.append(cur)
+    return [" ".join(l) for l in lines]
+
+def miniatura(g, out_jpg):
+    """Portada 1080x1920. Todo el texto cae dentro del recorte 3:4 de la cuadrícula del perfil (y 160-1120)."""
+    m = g.get("miniatura", {})
+    sc = dict(g["escenas"][m.get("escena", 0)])
+    sc["pills"] = []; sc["texto_pantalla"] = None
+    t = 1.0
+    base = background(t)
+    sc_img, _ = escena(sc, t, 3.0, 3.0, False)
+    dd = ImageDraw.Draw(base)
+    nl = len(_wrap(dd, g["serie"].upper(), F(FK, 66), P(640)))
+    sh = m.get("bajar", 250 if nl == 1 else 300)
+    mask = Image.new("L", sc_img.size, 255)
+    md = ImageDraw.Draw(mask)
+    for y in range(0, P(200)):
+        md.line([0, y, P(W), y], fill=int(255*y/P(200)))
+    base.paste(sc_img, (0, P(sh)), mask)
+    img = vignette(base)
+    # oscurecer arriba para el título
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    for y in range(0, P(560), 4):
+        ld.rectangle([0, y, P(W), y+4], fill=(4, 6, 10, int(235*(1-y/P(560))**1.2)))
+    img.paste(lay, (0, 0), lay)
+    d = ImageDraw.Draw(img)
+    acc = PILLC.get(g.get("color", "rojo"), (235, 80, 80))
+    # título de la serie
+    f = F(FK, 66)
+    lines = _wrap(d, g["serie"].upper(), f, P(640))
+    if len(lines) > 2: f = F(FK, 52); lines = _wrap(d, g["serie"].upper(), f, P(660))
+    lh = f.size/S*1.08
+    y = 215
+    for ln in lines:
+        d.text((P(360)+P(3), P(y)+P(4)), ln, font=f, fill=(0, 0, 0), anchor="mm")
+        d.text((P(360), P(y)), ln, font=f, fill=(255, 255, 255), anchor="mm")
+        y += lh
+    # PARTE N
+    fp = F(FK, 50)
+    txt = f"PARTE {g['parte']}"
+    tw = d.textlength(txt, font=fp)
+    y0 = y-lh/2+22
+    d.rounded_rectangle([P(360)-tw/2-P(34), P(y0), P(360)+tw/2+P(34), P(y0+76)], radius=P(38), fill=(245, 175, 70))
+    d.text((P(360), P(y0+38)), txt, font=fp, fill=(18, 18, 26), anchor="mm")
+    # franja inferior: TÚ ELIGES + A/B
+    yb = 1072
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle([P(150), P(yb-30), P(570), P(yb+30)], radius=P(30), fill=(8, 10, 16, 220))
+    img.paste(lay, (0, 0), lay); d = ImageDraw.Draw(img)
+    d.ellipse([P(162), P(yb-22), P(206), P(yb+22)], fill=A_COL); d.text((P(184), P(yb)), "A", font=F(FX, 26), fill=(20, 22, 30), anchor="mm")
+    d.ellipse([P(514), P(yb-22), P(558), P(yb+22)], fill=B_COL); d.text((P(536), P(yb)), "B", font=F(FX, 26), fill=(20, 22, 30), anchor="mm")
+    d.text((P(360), P(yb)), "TÚ ELIGES", font=F(FX, 28), fill=(235, 236, 242), anchor="mm")
+    d.text((P(360), P(1190)), "@elotrolado.ia", font=F(FB, 24), fill=(150, 158, 175), anchor="mm")
+    img.resize((1080, 1920), Image.LANCZOS).save(out_jpg, "JPEG", quality=92)
+
 def frame(t):
     for i, (t0, t1, s0, s1) in enumerate(T):
         if t0 <= t < t1: break
@@ -512,14 +584,7 @@ def frame(t):
     lt, dur = t-t0, t1-t0
     speaking = s0 <= t <= s1
     tp = sc["tipo"]
-    if tp == "espalda": img, z = esc_espalda(sc, t, lt, dur)
-    elif tp == "cara": img, z = esc_cara(sc, t, lt, dur, speaking)
-    elif tp == "monitor": img, z = esc_monitor(sc, t, lt, dur, speaking)
-    elif tp == "registro": img, z = esc_registro(sc, t, lt, dur)
-    elif tp == "pasillo": img, z = esc_pasillo(sc, t, lt, dur)
-    elif tp == "eleccion": img, z = esc_eleccion(sc, t, lt, dur)
-    elif tp == "continuara": img, z = esc_continuara(sc, t, lt, dur)
-    else: raise ValueError(tp)
+    img, z = escena(sc, t, lt, dur, speaking)
     sy = 880 if tp not in ("continuara",) else 830
     subtitle(img, sc.get("subtitulo", limpia(sc["voz"])), s0, s0+(s1-s0)*0.92, t, y=sy)
     img = vignette(img)
@@ -628,6 +693,8 @@ def render(gpath, audio, out, muestras=None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if a and a[0] == "--miniatura":
+        miniatura(json.load(open(a[1])), a[2]); print("  miniatura:", a[2]); sys.exit()
     m = None
     if "--muestras" in a:
         i = a.index("--muestras"); m = [float(x) for x in a[i+1].split(",")]; a = a[:i]+a[i+2:]

@@ -7,7 +7,8 @@
 - **4 vídeos al día**, publicados automáticamente, con al menos 2–3 horas entre uno y otro. Claude elige los horarios.
 - **Formato:** solo los vídeos **interactivos de "Opción A / Opción B"** (historias de terror/misterio por capítulos donde el público decide).
 - **Las animaciones las hace Claude**, programándolas (Python + PIL + ffmpeg), con **exactamente el mismo estilo** que el vídeo de referencia (`referencia/ultimo_refugio_parte3.mp4`). NO usar ElevenLabs para generar vídeo.
-- **Voz:** siempre la de Marcos en ElevenLabs. Usada en la muestra: **"MARCOS PROFESIONAL"**, voice_id `wfwG5A1z7UhZfYQ68gAv` (España, joven, masculina), modelo `eleven_v4`. El dueño aún no ha confirmado si es exactamente esa.
+- **Voz (elegida por el dueño el 30-nov):** voice_id **`eEyWolF7iBpMA65GbtAm`** (https://elevenlabs.io/voices/eEyWolF7iBpMA65GbtAm), modelo `eleven_v4`. Ya NO usar `wfwG5A1z7UhZfYQ68gAv`.
+- **Miniatura obligatoria en cada vídeo:** portada con el nombre de la historia + **"PARTE N"** (para que el perfil quede ordenado y la gente encuentre la parte donde se quedó). Se genera con el motor y se sube como `cover_url` al publicar.
 - **Votación:** tras publicar cada vídeo, Claude publica **dos comentarios**: "Opción A" y "Opción B". La gente vota dándoles "me gusta" (o comentando A/B). El siguiente capítulo sigue la opción ganadora.
 - **Si nadie vota:** Claude elige la opción que más enganche y sigue, **sin pedir permiso**. El texto puede decir "Habéis escogido la B" (como hacía la cuenta), pero sin inventar cifras de votos.
 - **Cada día, antes de los vídeos nuevos:** analizar las estadísticas del día anterior (gancho/saltos en 3 s, tiempo medio visto, comentarios, compartidos, guardados, votos) y mejorar.
@@ -63,13 +64,15 @@
 - `motor/motor.py guiones/X.json voz.mp3 salida.mp4` → MP4 720×1280 30 fps con voz + música ambiente sintetizada (dron, golpe grave en cada corte, latido en escenas con `"tension": true`), volumen normalizado. Tarda ~1 min.
 - Opción `--muestras 1.0,5.5` → solo PNG de esos segundos, para revisar el aspecto.
 - Guion JSON: ver `guiones/refugio_p4.json` y `guiones/piso13_p2.json`. Tipos de escena: `espalda`, `cara` (animo preocupado|susto, habla), `monitor` (contenido silueta|cara_verde|caras|vacio, etiqueta, sello, texto_pantalla), `registro` (filas), `pasillo` (avance), `eleccion` (pregunta, A/B con titulo, detalle, icono trampilla|radio|puerta|silla|pregunta), `continuara` (siguiente, boton_A, boton_B). Todas aceptan `pills` y `tension`.
-- **Voz:** se genera UN solo audio por vídeo uniendo las `voz` de todas las escenas con `" [pause] "` (función `texto_voz()`), con `eleven_v4`, voz `wfwG5A1z7UhZfYQ68gAv`, `generations_count: 1`. Cuesta ≈ 1 crédito por carácter (≈ 565 por vídeo de 35 s). Los cortes de escena se calculan solos a partir de los silencios del audio.
+- **Voz:** se genera UN solo audio por vídeo uniendo las `voz` de todas las escenas con `" [pause] "` (función `texto_voz()`), con `eleven_v4`, voz `eEyWolF7iBpMA65GbtAm`, `generations_count: 1`. Cuesta ≈ 1 crédito por carácter (≈ 565 por vídeo de 35 s). Los cortes de escena se calculan solos a partir de los silencios del audio.
 - La escena `eleccion` añade 1,5 s de pausa para leer las opciones.
+- **Miniatura:** `python3 motor/motor.py --miniatura guiones/X.json videos/X.jpg` → JPEG 1080×1920 con título de la serie, "PARTE N" y "TÚ ELIGES A/B"; el texto cae dentro del recorte 3:4 de la cuadrícula. Opcional en el guion: `"miniatura": {"escena": 0}` (qué escena se usa de fondo).
+- **Publicar:** subir `videos/X.mp4` y `videos/X.jpg` al repositorio (push a main), esperar ~1 min a GitHub Pages y llamar a `create_video_post` con `video_url` y **`cover_url`** = `https://laryhoverone-max.github.io/elotrolado.ia/videos/X.jpg`.
 - La descarga de `elevenlabsusercontent.com` **ya funciona** (activado el 30-nov).
 
 ## Plan pendiente (en este orden)
 1. ~~Comprobar ElevenLabs~~ ✅ hecho.
 2. ~~Motor reutilizable~~ ✅ hecho (`motor/motor.py`).
-3. ✅ Muestras hechas (Refugio P4 y Piso 13 P2, 35 s cada una) y enviadas al dueño el 30-nov a las ~01:15. **Esperando su aprobación o cambios.** Aún no se han publicado.
-4. Tras su aprobación, crear **4 tareas programadas diarias** (15:00, 18:00, 21:00, 00:00 Canarias). Cada una: clonar este repositorio, leer este archivo y `estado/`, analizar estadísticas y votos, escribir el siguiente episodio, generar la voz, renderizar, subir a `videos/`, publicar con `create_video_post`, publicar los comentarios "Opción A" y "Opción B" y actualizar el estado en el repositorio.
+3. ✅ Muestras hechas y enviadas. El dueño pidió (30-nov 01:21) cambiar la voz y añadir miniaturas con "Parte N" → rehechas con la voz nueva (38 s y 37 s) + miniaturas, reenviadas ~01:40. **Esperando aprobación.** Aún no se han publicado. Guiones en `guiones/`.
+4. Tras su aprobación, crear **4 tareas programadas diarias** (15:00, 18:00, 21:00, 00:00 Canarias). Cada una: clonar este repositorio, leer este archivo y `estado/`, analizar estadísticas y votos, escribir el siguiente episodio, generar la voz, renderizar el vídeo y la miniatura, subir ambos a `videos/`, publicar con `create_video_post` (con `cover_url`), publicar los comentarios "Opción A" y "Opción B" y actualizar el estado en el repositorio.
 5. Avisar al dueño de los créditos de ElevenLabs (plan gratuito insuficiente para 4 vídeos/día).
