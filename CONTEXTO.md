@@ -1,0 +1,67 @@
+# Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
+
+Última actualización: 30-nov-2026. Escrito por Claude para continuar el trabajo en un chat nuevo.
+
+## Qué quiere el dueño de la cuenta
+- Que Claude gestione el Instagram **@elotrolado.ia** (cuenta profesional, id Instagram `17841457928792014`).
+- **4 vídeos al día**, publicados automáticamente, con al menos 2–3 horas entre uno y otro. Claude elige los horarios.
+- **Formato:** solo los vídeos **interactivos de "Opción A / Opción B"** (historias de terror/misterio por capítulos donde el público decide).
+- **Las animaciones las hace Claude**, programándolas (Python + PIL + ffmpeg), con **exactamente el mismo estilo** que el vídeo de referencia (`referencia/ultimo_refugio_parte3.mp4`). NO usar ElevenLabs para generar vídeo.
+- **Voz:** siempre la de Marcos en ElevenLabs. Usada en la muestra: **"MARCOS PROFESIONAL"**, voice_id `wfwG5A1z7UhZfYQ68gAv` (España, joven, masculina), modelo `eleven_v4`. El dueño aún no ha confirmado si es exactamente esa.
+- **Votación:** tras publicar cada vídeo, Claude publica **dos comentarios**: "Opción A" y "Opción B". La gente vota dándoles "me gusta" (o comentando A/B). El siguiente capítulo sigue la opción ganadora.
+- **Si nadie vota:** Claude elige la opción que más enganche y sigue, **sin pedir permiso**. El texto puede decir "Habéis escogido la B" (como hacía la cuenta), pero sin inventar cifras de votos.
+- **Cada día, antes de los vídeos nuevos:** analizar las estadísticas del día anterior (gancho/saltos en 3 s, tiempo medio visto, comentarios, compartidos, guardados, votos) y mejorar.
+- **Prioridad:** historias con mucho gancho e intriga; cada vídeo mejor que el anterior.
+- **Antes de publicar en automático:** mandar al dueño **2 muestras completas** (animación + voz + texto) para que las apruebe.
+- El dueño escribe en español y quiere las respuestas **todo en español**, explicadas paso a paso y sencillas (usa el móvil).
+
+## Herramientas conectadas y cómo se usan
+- **Windsor.ai for Social Media** → leer estadísticas/comentarios (`get_data`, conector `instagram`) y publicar (`execute_action`, acción `create_video_post`, campo `video_url`). Comentarios de votación: acción `create_comment` con `media_id`.
+  - Prueba gratuita: solo deja leer los **últimos 30 días**.
+  - **No puede borrar** publicaciones (falta permiso `instagram_manage_contents`; habría que reconectar Instagram en Windsor "con Facebook").
+  - Instagram exige que el vídeo esté en una **URL pública directa**.
+- **GitHub** → repositorio público `laryhoverone-max/elotrolado.ia` con **GitHub Pages activado** (rama main). Claude puede hacer push.
+  - Los vídeos se suben a `videos/` y se publican desde `https://laryhoverone-max.github.io/elotrolado.ia/videos/NOMBRE.mp4`.
+  - **Probado el 30-nov: funciona** (se publicó un Reel de prueba desde esa URL; el dueño lo borrará a mano).
+- **ElevenLabs** → solo para la **voz** (`creative_generate_speech`). Cuenta **gratuita: 10.000 créditos/mes**; una frase de ~140 caracteres gastó 149 créditos (un vídeo de 40 s ≈ 600–800). Con 4 vídeos/día los créditos no llegan: habrá que avisar al dueño de que necesita un plan de pago.
+  - Para descargar el MP3 (`full_res_url` vía `creative_get_generations`) el espacio de trabajo necesita acceso de red a **`elevenlabsusercontent.com`**. En el chat anterior estaba bloqueado (error 403 del proxy). El dueño iba a activarlo en ajustes; **comprobarlo lo primero**.
+- Red del espacio de trabajo: GitHub y pypi funcionan; Instagram CDN, ElevenLabs, Dropbox y Cloudinary estaban bloqueados.
+
+## Estilo de animación (sacado del vídeo de referencia)
+- Vertical 720×1280, 30 fps, animación **2D plana** de estilo vectorial, fondo azul marino muy oscuro con degradado, estrellitas/partículas y viñeta.
+- **Protagonista "EL HOMBRE"**: primer plano de frente, pelo morado oscuro, auriculares grandes oscuros, ojos verde azulado, rubor, jersey azul marino con franja naranja. También plano de espaldas bajo un cono de luz cálido, con escalera y trampilla.
+- **Pantallas de cámara/interfono**: marco redondeado, pantalla verde tipo visión nocturna con líneas de barrido, etiqueta arriba ("CAM 03 · SUELO DEL DORMITORIO", "INTERFONO · TRAMPILLA"), "REC ●" rojo parpadeando y sello abajo ("DÍA 47 · 03:12:05"). Personajes dentro en verde y sombras negras con ojos blancos.
+- **Etiquetas en cápsula** arriba: "DÍA 47" (verde), "HABÉIS ESCOGIDO · B" (naranja), "EL HOMBRE" (azul), "SOLO CABE UNO" / "LA TRAMPILLA CEDE" (rojo).
+- **Subtítulos** grandes en Inter Bold, centrados en el tercio inferior, que se revelan palabra a palabra (las que faltan en gris). Diálogos entre «comillas».
+- Momentos de tensión: tinte rojo en el fondo y en el borde de la pantalla.
+- **Final**: pantalla partida "¿QUÉ HACES?" con **A** (círculo naranja) y **B** (círculo azul) y la descripción de cada opción → luego "CONTINUARÁ · PARTE N · TÚ ELIGES" con dos botones (A naranja, B azul) y "La parte N la decides tú".
+- El primer intento de réplica está en `motor/render_muestra.py` (escenas: espalda + cono de luz, cara de frente, interfono con silueta, cara verde en el monitor). Fotogramas de referencia en `referencia/`.
+
+## Análisis de la cuenta (datos al 28-nov-2026)
+- 65 seguidores, 13 Reels en 30 días. Bio: "Novelas creadas con IA". Antes mezclaba frutinovelas (vídeo 3D con IA), terror e interactivos.
+- Serie interactiva:
+  | Vídeo | Fecha (UTC) | Vistas | Media vista | Saltos 3 s |
+  |---|---|---|---|---|
+  | El último refugio P1 ("Qué haces en esta situación") | 24-nov 01:08 | 1.230 | 16 s | 50 % |
+  | El último refugio P2 ("Escogieron la opción B") | 25-nov 13:16 | 1.294 | 30 s | 31 % (mejor) |
+  | El último refugio P3 | 26-nov 12:27 | 315 | 19 s | 36 % |
+  | Piso 13 | 26-nov 20:26 | 1.280 | 34 s | 46 % |
+  | Habitación 6 | 27-nov 21:51 | 859 | 18 s | 47 % |
+  | Salida 0 | 27-nov 21:42 | 550 | 14 s | 39 % |
+- Conclusiones: vídeos demasiado largos (80–88 s y la gente ve 15–34 s → hacerlos de 35–45 s); el inicio es lento (gancho fuerte en el primer segundo); solo P2 tuvo los comentarios A/B y fue el que más votos recibió; no publicar dos vídeos con minutos de diferencia; poner siempre los comentarios de votación.
+- Votos pendientes: **El último refugio → B** (para la P4; nadie votó la P3, Claude eligió B). **Piso 13 → A** (1 voto razonado). Habitación 6 y Salida 0 → sin votos (elige Claude).
+- Menos de 100 seguidores → Instagram no da países. El público parece latinoamericano.
+
+## Horarios decididos (hora de Canarias, UTC+0 en invierno)
+**15:00, 18:00, 21:00 y 00:00.**
+
+## Trama de las series
+- **El último refugio:** un hombre lleva semanas en un búnker bajo tierra, con cascos y una radio. Por las cámaras ve sombras. Alguien llama a la trampilla imitando voces ("Papá… ábreme. Tengo frío"). La voz de la radio era la suya; 47 emisiones con un solo oyente: él. Final de P3: A = abrir la trampilla y salir / B = preguntarle quién es. **P4 (opción B):** pregunta "¿Quién eres?" y la voz responde "Soy tú. Dentro de tres días."; tiene que saber cosas que solo él sabe.
+- **Piso 13:** alguien entra en un piso que no existe y ve personas exactamente iguales a él. **P2 (opción A):** entra en el piso y todos los vecinos tienen su cara.
+
+## Plan pendiente (en este orden)
+1. Comprobar que ElevenLabs es accesible (descargar un MP3 de prueba). Si no, decírselo al dueño.
+2. Convertir `motor/render_muestra.py` en un motor reutilizable: guion en JSON (escenas, textos, tiempos sacados del audio) → vídeo de 35–45 s con voz + música ambiente.
+3. Hacer las **2 muestras completas** (Refugio P4 y Piso 13 P2) y mandárselas al dueño para que las apruebe.
+4. Tras su aprobación, crear **4 tareas programadas diarias** (15:00, 18:00, 21:00, 00:00 Canarias). Cada una: clonar este repositorio, leer este archivo y `estado/`, analizar estadísticas y votos, escribir el siguiente episodio, generar la voz, renderizar, subir a `videos/`, publicar con `create_video_post`, publicar los comentarios "Opción A" y "Opción B" y actualizar el estado en el repositorio.
+5. Avisar al dueño de los créditos de ElevenLabs (plan gratuito insuficiente para 4 vídeos/día).
