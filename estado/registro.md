@@ -1,3 +1,12 @@
 # Registro de publicaciones y análisis
 
 (La tarea programada añade aquí una línea por publicación: fecha, slug, media_id, y el análisis diario de estadísticas.)
+
+## Análisis 30-nov-2026 (14:50)
+- Ayer (29-nov) no se publicó nada: no hay datos nuevos. Datos acumulados (Windsor, últimos 7 días): Refugio P1 1.230 vistas/15,7 s/50 % saltos; P2 1.294/29,5 s/31 %; Piso 13 1.280/33,9 s/46 %; Refugio P3 315/19,4 s/36 %; Habitación 6 868/17,9 s/47 %; Salida 0 550/14,3 s/39 %.
+- 1) El gancho manda: los vídeos con >45 % de saltos en 3 s empiezan con título/escena lenta → seguimos abriendo con la frase más inquietante en el segundo 0.
+- 2) La mejor retención (P2, 31 % saltos) fue la que decía "Escogieron la opción B": la píldora "HABÉIS ESCOGIDO" al inicio engancha a quien ya votó → mantenerla en todas las partes 2+.
+- 3) Guardados y compartidos salen en historias con imagen inquietante clara (P1: 9 guardados; Habitación 6: 6) → miniatura con escena potente, no fondo vacío.
+- 4) Media vista 15-34 s → duración objetivo 35-40 s, no más.
+- 5) Los comentarios A/B solo se pusieron en P2 y fue la que más comentarios útiles tuvo → poner SIEMPRE los dos comentarios nada más publicar.
+- 2026-11-30 15:00 · llamada_p1 (La última llamada P1) · media_id 18136745242768905 · comentarios A/B publicados (A: mirar debajo de la cama / B: devolverle la llamada a mamá)
