@@ -10,3 +10,5 @@
 - 4) Media vista 15-34 s → duración objetivo 35-40 s, no más.
 - 5) Los comentarios A/B solo se pusieron en P2 y fue la que más comentarios útiles tuvo → poner SIEMPRE los dos comentarios nada más publicar.
 - 2026-11-30 15:00 · llamada_p1 (La última llamada P1) · media_id 18136745242768905 · comentarios A/B publicados (A: mirar debajo de la cama / B: devolverle la llamada a mamá)
+
+- 2026-11-30 18:00 · vecino_p1 (El vecino de enfrente P1) · media_id 18086245772351346 · comentarios A/B publicados (A: girarse y mirarle a la cara / B: no moverse y apagar la luz)
