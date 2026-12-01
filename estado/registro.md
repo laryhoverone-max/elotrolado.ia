@@ -29,3 +29,5 @@
 - 2026-12-01 15:00 · llamada_p2 (La última llamada P2) · media_id 18003435354105579 · comentarios A/B publicados (A: aguantar quieto hasta las 3:33 / B: soltarse y huir del cuarto)
 
 - 2026-12-01 18:00 · vecino_p2 (El vecino de enfrente P2) · media_id 18155945572531845 · comentarios A/B publicados (A: cruzar al 2B a buscarse / B: llamar al portero para que suba)
+
+- 2026-12-01 21:00 · turno_p2 (Turno de noche P2) · media_id 18140918641650403 · comentarios A/B publicados (A: quedarme y esperar a la niña / B: rebobinar la grabación de 1998)

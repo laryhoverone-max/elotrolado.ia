@@ -53,21 +53,26 @@
    "serie": "Turno de noche",
    "slug": "turno",
    "paleta": "esmeralda",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "17961483639329672"
+    "1": "17961483639329672",
+    "2": "18140918641650403"
    },
    "trama": "Vigilante nocturno en hospital abandonado. La habitación 9 está cerrada desde 1998; 3 avisos al timbre desde la 9. En cámara alguien sentado en la cama le mira. Por su radio una voz de niña: '¿Ya vienes, verdad?'",
    "final_P1": {
     "A": "Entrar en la habitación 9",
     "B": "Huir y cerrar el hospital con llave"
    },
-   "ultima_publicacion": "2026-11-30 21:00",
+   "ultima_publicacion": "2026-12-01 21:00",
    "voto_P1": "Entrar en la habitación 9 (sin votos, elegida por Claude)",
    "final_P2": {
-    "A": "Quedarse y esperar a la niña",
-    "B": "Rebobinar la cinta de 1998"
+    "A": "Quedarme y esperar a la niña",
+    "B": "Rebobinar la grabación de 1998"
+   },
+   "comentarios_P2": {
+    "A": "17889167772625216",
+    "B": "18658289614017750"
    }
   },
   {
