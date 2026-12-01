@@ -18,3 +18,12 @@
 - 2026-12-01 00:00 · somosdos_p1 (Somos dos P1) · media_id 18123129659050611 · comentarios A/B publicados (A: encender la luz / B: correr hacia la puerta de la calle)
 
 - 2026-12-01 12:40 · Por petición del dueño, hoy salen las Partes 2 de las 4 historias del 30-nov (15:00 llamada_p2, 18:00 vecino_p2, 21:00 turno_p2, 00:00 somosdos_p2). refugio_p4 y piso13_p2 pasan al 2-dic 15:00 y 18:00. Votos P1: llamada B (3-0), vecino A (4-3), turno sin votos → A, somosdos empate 1-1 → A.
+
+## Análisis 1-dic-2026 (14:50) — Reels del 30-nov
+- Datos (caché Windsor): llamada_p1 485 vistas / 12,8 s / 51,7 % saltos / 3 com. / 4 compartidos / 3 guardados / 28 ❤️; vecino_p1 856 / 11,7 s / 47,5 % / 5 com. / 0 / 4 / 74 ❤️; turno_p1 140 / 7,7 s / 54,5 % / 2 / 0 / 1 / 3 ❤️; somosdos_p1 150 / 11,4 s / 50 % / 3 / 0 / 0 / 7 ❤️.
+- 1) Saltos en 3 s siguen altos (47-55 %): la primera frase aún tarda en llegar al golpe → en los guiones nuevos la primera escena debe durar ≤3 s y nombrar el peligro concreto ("está debajo de tu cama") en las primeras 6-8 palabras.
+- 2) Tiempo medio 8-13 s sobre ~37 s: la gente se va antes del giro → meter un mini-giro o imagen fuerte hacia el segundo 8-10, no solo a mitad.
+- 3) El vecino (chica, reflejo en el cristal) es el más fuerte: 856 vistas, 74 ❤️ y el único con votos en los dos sentidos (A 4 ❤️; 2 comentarios "B") → imagen única y clara + protagonista distinto funciona; priorizar su continuidad.
+- 4) La última llamada es la más compartida (4) → los ganchos "familiar muerto/mensaje" se comparten; mantener frases citables en el caption.
+- 5) Turno de noche (21:00) y Somos dos (00:00) rinden mucho menos (140-150 vistas) → los horarios 21:00/00:00 tienen menos alcance; a esas horas usar las historias con gancho más visual. Los votos se dan sobre todo como ❤️ en nuestros comentarios: mantenerlos.
+- 2026-12-01 15:00 · llamada_p2 (La última llamada P2) · media_id 18003435354105579 · comentarios A/B publicados (A: aguantar quieto hasta las 3:33 / B: soltarse y huir del cuarto)

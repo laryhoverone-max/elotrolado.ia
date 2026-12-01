@@ -58,7 +58,13 @@
    "serie": "La última llamada",
    "parte": 2,
    "publicar": "2026-12-01 15:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "18003435354105579",
+   "publicado_a": "2026-12-01 15:00",
+   "comentarios": {
+    "A": "18110465195192779",
+    "B": "17920349373537457"
+   }
   },
   {
    "slug": "vecino_p2",
