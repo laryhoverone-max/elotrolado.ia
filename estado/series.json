@@ -27,21 +27,26 @@
    "serie": "El vecino de enfrente",
    "slug": "vecino",
    "paleta": "hielo",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18086245772351346"
+    "1": "18086245772351346",
+    "2": "18155945572531845"
    },
    "trama": "Chica (pelo largo castaño). Cada noche a las 3:17 el vecino del 2B de enfrente enciende la luz y la mira. El portero dice que ese piso lleva vacío 10 años. Esta noche la luz se enciende sin nadie… y en el reflejo del cristal él está detrás de ella.",
    "final_P1": {
     "A": "Girarse y mirarle a la cara",
     "B": "No moverse y apagar la luz"
    },
-   "ultima_publicacion": "2026-11-30 18:00",
+   "ultima_publicacion": "2026-12-01 18:00",
    "voto_P1": "Girarse y mirarle (A 4 me gusta; B 1 me gusta + 2 comentarios)",
    "final_P2": {
     "A": "Cruzar al 2B a buscarse",
     "B": "Llamar al portero para que suba"
+   },
+   "comentarios_P2": {
+    "A": "18124584335605676",
+    "B": "18154866640553200"
    }
   },
   {

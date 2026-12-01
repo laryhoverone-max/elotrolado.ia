@@ -71,7 +71,13 @@
    "serie": "El vecino de enfrente",
    "parte": 2,
    "publicar": "2026-12-01 18:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "18155945572531845",
+   "publicado_a": "2026-12-01 18:00",
+   "comentarios": {
+    "A": "18124584335605676",
+    "B": "18154866640553200"
+   }
   },
   {
    "slug": "turno_p2",

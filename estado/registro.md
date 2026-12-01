@@ -27,3 +27,5 @@
 - 4) La última llamada es la más compartida (4) → los ganchos "familiar muerto/mensaje" se comparten; mantener frases citables en el caption.
 - 5) Turno de noche (21:00) y Somos dos (00:00) rinden mucho menos (140-150 vistas) → los horarios 21:00/00:00 tienen menos alcance; a esas horas usar las historias con gancho más visual. Los votos se dan sobre todo como ❤️ en nuestros comentarios: mantenerlos.
 - 2026-12-01 15:00 · llamada_p2 (La última llamada P2) · media_id 18003435354105579 · comentarios A/B publicados (A: aguantar quieto hasta las 3:33 / B: soltarse y huir del cuarto)
+
+- 2026-12-01 18:00 · vecino_p2 (El vecino de enfrente P2) · media_id 18155945572531845 · comentarios A/B publicados (A: cruzar al 2B a buscarse / B: llamar al portero para que suba)
