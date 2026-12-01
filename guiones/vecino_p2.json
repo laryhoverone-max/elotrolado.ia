@@ -1,0 +1,155 @@
+{
+ "serie": "El vecino de enfrente",
+ "paleta": "hielo",
+ "protagonista": {
+  "piel": "clara",
+  "pelo": [
+   96,
+   56,
+   34
+  ],
+  "peinado": "largo",
+  "jersey": [
+   42,
+   74,
+   64
+  ],
+  "franja": [
+   232,
+   222,
+   190
+  ],
+  "ojos": [
+   70,
+   130,
+   80
+  ],
+  "cascos": false
+ },
+ "color": "azul",
+ "parte": 2,
+ "salida": "vecino_p2",
+ "caption": "EL VECINO DE ENFRENTE · Parte 2 🪟\nMe giré. No había nadie. Pero en el cristal… seguía detrás de mí.\n\n¿Qué hago? Vota en los comentarios: dale ❤️ a la Opción A o a la Opción B. La parte 3 la decides tú.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ Opción A · Cruzar al 2B a buscarme (dale ❤️ para votar)",
+ "comentario_B": "🅱️ Opción B · Llamar al portero para que suba (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "cara",
+   "animo": "susto",
+   "tension": true,
+   "pills": [
+    [
+     "03:17",
+     "azul"
+    ]
+   ],
+   "voz": "[whispers] Me giré. No había nadie. Pero en el cristal… seguía detrás de mí.",
+   "subtitulo": "Me giré. No había nadie. Pero en el cristal… seguía detrás de mí."
+  },
+  {
+   "tipo": "casa",
+   "ventana": [
+    1,
+    1
+   ],
+   "encendidas": [
+    [
+     2,
+     3
+    ]
+   ],
+   "vacia": true,
+   "parpadeo": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[nervous] Habéis escogido la A. Volví a mirar enfrente. El dos be tenía la luz encendida.",
+   "subtitulo": "Habéis escogido la A. Volví a mirar enfrente. El 2B tenía la luz encendida."
+  },
+  {
+   "tipo": "casa",
+   "ventana": [
+    1,
+    1
+   ],
+   "encendidas": [
+    [
+     2,
+     3
+    ]
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "2B",
+     "rojo"
+    ]
+   ],
+   "voz": "Y esta vez sí había alguien. Llevaba mi pijama. Tenía mi cara.",
+   "subtitulo": "Y esta vez sí había alguien. Llevaba mi pijama. Tenía mi cara."
+  },
+  {
+   "tipo": "movil",
+   "modo": "chat",
+   "contacto": "Julián · Portero",
+   "detalle": "en línea",
+   "hora": "03:19",
+   "mensajes": [
+    [
+     "el",
+     "¿Estás bien?"
+    ],
+    [
+     "el",
+     "Te he visto entrar en el 2B hace una hora"
+    ],
+    [
+     "rojo",
+     "Y no has salido"
+    ]
+   ],
+   "voz": "Entonces me escribió el portero.",
+   "subtitulo": "Entonces me escribió el portero."
+  },
+  {
+   "tipo": "cara",
+   "animo": "susto",
+   "tension": true,
+   "pills": [
+    [
+     "NO ESTÁS SOLA",
+     "rojo"
+    ]
+   ],
+   "voz": "[trembling voice] Y detrás de mí, una voz susurró: [whispers] Ya te has dado cuenta. Esta no es tu casa.",
+   "subtitulo": "Detrás de mí, una voz susurró: «Ya te has dado cuenta. Esta no es tu casa.»"
+  },
+  {
+   "tipo": "eleccion",
+   "pregunta": "¿QUÉ HACES?",
+   "A": {
+    "titulo": "CRUZAR",
+    "detalle": "al 2B a buscarte",
+    "icono": "puerta"
+   },
+   "B": {
+    "titulo": "LLAMAR",
+    "detalle": "al portero para que suba",
+    "icono": "telefono"
+   },
+   "voz": "[dramatically] ¿Cruzo al dos be a buscarme… o llamo al portero para que suba?",
+   "subtitulo": "¿Cruzo al 2B a buscarme… o llamo al portero para que suba?"
+  },
+  {
+   "tipo": "continuara",
+   "siguiente": 3,
+   "boton_A": "A · Cruzar al 2B",
+   "boton_B": "B · Llamar al portero",
+   "voz": "La parte tres la decides tú.",
+   "subtitulo": "La parte tres la decides tú."
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "serie": "Turno de noche",
+ "paleta": "esmeralda",
+ "protagonista": {
+  "piel": "oscura",
+  "pelo": [
+   40,
+   36,
+   36
+  ],
+  "peinado": "corto",
+  "jersey": [
+   30,
+   46,
+   84
+  ],
+  "franja": [
+   232,
+   192,
+   64
+  ],
+  "ojos": [
+   90,
+   60,
+   40
+  ],
+  "cascos": true,
+  "cascos_color": [
+   18,
+   20,
+   26
+  ]
+ },
+ "color": "verde",
+ "parte": 2,
+ "salida": "turno_p2",
+ "caption": "TURNO DE NOCHE · Parte 2 🏥\nEntré en la habitación 9. En la almohada había una pulsera de hospital… con mi nombre.\n\n¿Qué hago? Vota en los comentarios: dale ❤️ a la Opción A o a la Opción B. La parte 3 la decides tú.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ Opción A · Quedarme y esperar a la niña (dale ❤️ para votar)",
+ "comentario_B": "🅱️ Opción B · Rebobinar la grabación de 1998 (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "pasillo",
+   "numero": "9",
+   "avance": true,
+   "tension": true,
+   "pills": [
+    [
+     "04:09",
+     "verde"
+    ]
+   ],
+   "voz": "[whispers] Entré en la habitación nueve. La cama estaba hecha… y todavía caliente.",
+   "subtitulo": "Entré en la habitación 9. La cama estaba hecha… y todavía caliente."
+  },
+  {
+   "tipo": "cara",
+   "animo": "preocupado",
+   "habla": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[nervous] Habéis escogido la A. Ni rastro de la niña. Solo una pulsera de hospital en la almohada.",
+   "subtitulo": "Habéis escogido la A. Ni rastro de la niña. Solo una pulsera de hospital en la almohada."
+  },
+  {
+   "tipo": "registro",
+   "etiqueta": "PULSERA · HAB. 9",
+   "sello": "HOSPITAL · 04:10:02",
+   "filas": [
+    [
+     "PACIENTE",
+     "DANIEL R.",
+     "verde"
+    ],
+    [
+     "EDAD",
+     "7 AÑOS",
+     "verde"
+    ],
+    [
+     "INGRESO",
+     "1998",
+     "verde"
+    ],
+    [
+     "ALTA",
+     "NUNCA",
+     "rojo"
+    ]
+   ],
+   "voz": "Paciente: Daniel erre. Siete años. Ingreso: noventa y ocho. Alta: nunca.",
+   "subtitulo": "Paciente: Daniel R. Siete años. Ingreso: 1998. Alta: nunca."
+  },
+  {
+   "tipo": "cara",
+   "animo": "susto",
+   "tension": true,
+   "pills": [
+    [
+     "DANIEL R.",
+     "rojo"
+    ]
+   ],
+   "voz": "[trembling voice] Me llamo Daniel. En el noventa y ocho tenía siete años. Y no recuerdo nada de ese año.",
+   "subtitulo": "Me llamo Daniel. En 1998 tenía siete años. Y no recuerdo nada de ese año."
+  },
+  {
+   "tipo": "monitor",
+   "contenido": "silueta",
+   "etiqueta": "CAM 02 · PASILLO",
+   "sello": "HOSPITAL · 04:11:30",
+   "voz": "En la cámara del pasillo, la niña venía hacia aquí. De la mano de un niño.",
+   "subtitulo": "En la cámara del pasillo, la niña venía hacia aquí. De la mano de un niño."
+  },
+  {
+   "tipo": "cara",
+   "animo": "susto",
+   "tension": true,
+   "pills": [
+    [
+     "LA RADIO HABLA",
+     "rojo"
+    ]
+   ],
+   "voz": "[whispers] Y la radio dijo: Prometiste volver a por mí, Daniel.",
+   "subtitulo": "Y la radio dijo: «Prometiste volver a por mí, Daniel.»"
+  },
+  {
+   "tipo": "eleccion",
+   "pregunta": "¿QUÉ HACES?",
+   "A": {
+    "titulo": "QUEDARTE",
+    "detalle": "y esperar a la niña",
+    "icono": "silla"
+   },
+   "B": {
+    "titulo": "REBOBINAR",
+    "detalle": "la cinta de 1998",
+    "icono": "ojo"
+   },
+   "voz": "[dramatically] ¿Me quedo a esperarla… o rebobino la cinta del noventa y ocho?",
+   "subtitulo": "¿Me quedo a esperarla… o rebobino la cinta de 1998?"
+  },
+  {
+   "tipo": "continuara",
+   "siguiente": 3,
+   "boton_A": "A · Esperar a la niña",
+   "boton_B": "B · Rebobinar 1998",
+   "voz": "La parte tres la decides tú.",
+   "subtitulo": "La parte tres la decides tú."
+  }
+ ]
+}

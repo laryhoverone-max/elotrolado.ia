@@ -1,0 +1,142 @@
+{
+ "serie": "La última llamada",
+ "paleta": "carmesi",
+ "protagonista": {
+  "piel": "media",
+  "pelo": [
+   28,
+   22,
+   24
+  ],
+  "peinado": "corto",
+  "jersey": [
+   62,
+   64,
+   74
+  ],
+  "franja": [
+   200,
+   55,
+   65
+  ],
+  "ojos": [
+   110,
+   72,
+   45
+  ],
+  "cascos": false
+ },
+ "color": "rojo",
+ "parte": 2,
+ "salida": "llamada_p2",
+ "caption": "LA ÚLTIMA LLAMADA · Parte 2 📞\nLe devolví la llamada a mi madre muerta. Y su móvil sonó… debajo de mi cama.\n\n¿Qué hago? Vota en los comentarios: dale ❤️ a la Opción A o a la Opción B. La parte 3 la decides tú.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ Opción A · Aguantar quieto hasta las 3:33 (dale ❤️ para votar)",
+ "comentario_B": "🅱️ Opción B · Soltarme y huir del cuarto (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "movil",
+   "modo": "llamada",
+   "arriba": "LLAMANDO…",
+   "contacto": "MAMÁ",
+   "detalle": "móvil",
+   "hora": "03:19",
+   "tension": true,
+   "voz": "[whispers] Le devolví la llamada a mamá. Y su móvil sonó… debajo de mi cama.",
+   "subtitulo": "Le devolví la llamada a mamá. Y su móvil sonó… debajo de mi cama."
+  },
+  {
+   "tipo": "cara",
+   "animo": "susto",
+   "pills": [
+    [
+     "03:19",
+     "rojo"
+    ],
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[nervous] Habéis escogido la B. Su móvil vibraba ahí abajo, a medio metro de mí.",
+   "subtitulo": "Habéis escogido la B. Su móvil vibraba ahí abajo, a medio metro de mí."
+  },
+  {
+   "tipo": "movil",
+   "modo": "llamada",
+   "arriba": "EN LLAMADA · 00:09",
+   "contacto": "MAMÁ",
+   "detalle": "móvil",
+   "hora": "03:20",
+   "voz": "[softly] Hijo, no cuelgues. Lo que está debajo de tu cama no soy yo.",
+   "subtitulo": "«Hijo, no cuelgues. Lo que está debajo de tu cama no soy yo.»"
+  },
+  {
+   "tipo": "cara",
+   "animo": "preocupado",
+   "habla": true,
+   "voz": "[nervous] Pero su móvil lo enterraron con ella. Lo metí yo en el ataúd.",
+   "subtitulo": "Pero su móvil lo enterraron con ella. Lo metí yo en el ataúd."
+  },
+  {
+   "tipo": "movil",
+   "modo": "chat",
+   "contacto": "MAMÁ",
+   "detalle": "escribiendo…",
+   "hora": "03:21",
+   "tension": true,
+   "mensajes": [
+    [
+     "ella",
+     "Tiene mi móvil"
+    ],
+    [
+     "ella",
+     "Por eso sabe imitarme"
+    ],
+    [
+     "rojo",
+     "No te muevas hasta las 3:33"
+    ]
+   ],
+   "voz": "Colgó. Y llegaron más mensajes.",
+   "subtitulo": "Colgó. Y llegaron más mensajes."
+  },
+  {
+   "tipo": "cara",
+   "animo": "susto",
+   "tension": true,
+   "pills": [
+    [
+     "03:21",
+     "rojo"
+    ]
+   ],
+   "voz": "[whispers] Faltan doce minutos. Y una mano fría acaba de agarrarme el tobillo.",
+   "subtitulo": "Faltan doce minutos. Y una mano fría acaba de agarrarme el tobillo."
+  },
+  {
+   "tipo": "eleccion",
+   "pregunta": "¿QUÉ HACES?",
+   "A": {
+    "titulo": "AGUANTAR",
+    "detalle": "quieto hasta las 3:33",
+    "icono": "pregunta"
+   },
+   "B": {
+    "titulo": "HUIR",
+    "detalle": "soltarte y salir del cuarto",
+    "icono": "puerta"
+   },
+   "voz": "[dramatically] ¿Aguanto quieto hasta las tres y treinta y tres… o me suelto y huyo?",
+   "subtitulo": "¿Aguanto quieto hasta las tres y treinta y tres… o me suelto y huyo?"
+  },
+  {
+   "tipo": "continuara",
+   "siguiente": 3,
+   "boton_A": "A · Aguantar quieto",
+   "boton_B": "B · Soltarme y huir",
+   "voz": "La parte tres la decides tú.",
+   "subtitulo": "La parte tres la decides tú."
+  }
+ ]
+}

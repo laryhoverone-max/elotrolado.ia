@@ -1,0 +1,149 @@
+{
+ "serie": "Somos dos",
+ "paleta": "ambar",
+ "protagonista": {
+  "piel": "palida",
+  "pelo": [
+   200,
+   160,
+   82
+  ],
+  "peinado": "rizos",
+  "jersey": [
+   82,
+   52,
+   112
+  ],
+  "franja": [
+   92,
+   200,
+   142
+  ],
+  "ojos": [
+   70,
+   110,
+   170
+  ],
+  "cascos": true,
+  "cascos_color": [
+   24,
+   22,
+   30
+  ]
+ },
+ "color": "naranja",
+ "parte": 2,
+ "salida": "somosdos_p2",
+ "caption": "SOMOS DOS · Parte 2 🏠\nEncendí la luz. No había nadie. Y la app seguía diciendo: distancia, un metro.\n\n¿Qué hago? Vota en los comentarios: dale ❤️ a la Opción A o a la Opción B. La parte 3 la decides tú.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ Opción A · Levantar la manta de la cama (dale ❤️ para votar)",
+ "comentario_B": "🅱️ Opción B · Abrir la puerta del dormitorio (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "cara",
+   "animo": "susto",
+   "tension": true,
+   "pills": [
+    [
+     "02:43",
+     "naranja"
+    ]
+   ],
+   "voz": "[whispers] Encendí la luz. No había nadie. Y la app seguía diciendo: un metro.",
+   "subtitulo": "Encendí la luz. No había nadie. Y la app seguía diciendo: «1 metro»."
+  },
+  {
+   "tipo": "registro",
+   "etiqueta": "APP ALARMA · MI CASA",
+   "sello": "02:43:20",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "filas": [
+    [
+     "LUZ DORMITORIO",
+     "ENCENDIDA",
+     "verde"
+    ],
+    [
+     "DORMITORIO",
+     "2",
+     "rojo"
+    ],
+    [
+     "DISTANCIA",
+     "0,5 m",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Habéis escogido la A. Luz encendida, cuarto vacío… y la distancia bajó a medio metro.",
+   "subtitulo": "Habéis escogido la A. Luz encendida, cuarto vacío… y la distancia bajó a medio metro."
+  },
+  {
+   "tipo": "cara",
+   "animo": "preocupado",
+   "habla": true,
+   "voz": "Entonces me acordé. La alarma no detecta personas. Detecta calor.",
+   "subtitulo": "Entonces me acordé. La alarma no detecta personas. Detecta calor."
+  },
+  {
+   "tipo": "monitor",
+   "contenido": "silueta",
+   "etiqueta": "CAM 04 · DORMITORIO",
+   "sello": "02:44:02",
+   "tension": true,
+   "voz": "[nervous] En la cámara del dormitorio vi mi cama. Y debajo de la manta… algo respiraba.",
+   "subtitulo": "En la cámara del dormitorio vi mi cama. Y debajo de la manta… algo respiraba."
+  },
+  {
+   "tipo": "movil",
+   "modo": "chat",
+   "contacto": "ALARMA · MI CASA",
+   "detalle": "notificación",
+   "hora": "02:44",
+   "tension": true,
+   "mensajes": [
+    [
+     "el",
+     "Persona 2: en la cama"
+    ],
+    [
+     "el",
+     "Persona 3: detrás de la puerta"
+    ],
+    [
+     "rojo",
+     "Puerta dormitorio: cerrada"
+    ]
+   ],
+   "voz": "[whispers] Y llegó otro aviso. La puerta del dormitorio se cerró sola.",
+   "subtitulo": "Y llegó otro aviso. La puerta del dormitorio se cerró sola."
+  },
+  {
+   "tipo": "eleccion",
+   "pregunta": "¿QUÉ HACES?",
+   "A": {
+    "titulo": "LA MANTA",
+    "detalle": "levantarla y ver qué hay",
+    "icono": "ojo"
+   },
+   "B": {
+    "titulo": "LA PUERTA",
+    "detalle": "abrirla y ver quién es el 3",
+    "icono": "puerta"
+   },
+   "voz": "[dramatically] ¿Levanto la manta… o abro la puerta?",
+   "subtitulo": "¿Levanto la manta… o abro la puerta?"
+  },
+  {
+   "tipo": "continuara",
+   "siguiente": 3,
+   "boton_A": "A · Levantar la manta",
+   "boton_B": "B · Abrir la puerta",
+   "voz": "La parte tres la decides tú.",
+   "subtitulo": "La parte tres la decides tú."
+  }
+ ]
+}

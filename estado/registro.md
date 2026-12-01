@@ -16,3 +16,5 @@
 - 2026-11-30 21:00 · turno_p1 (Turno de noche P1) · media_id 17961483639329672 · comentarios A/B publicados (A: entrar en la habitación 9 / B: huir y cerrar el hospital con llave)
 
 - 2026-12-01 00:00 · somosdos_p1 (Somos dos P1) · media_id 18123129659050611 · comentarios A/B publicados (A: encender la luz / B: correr hacia la puerta de la calle)
+
+- 2026-12-01 12:40 · Por petición del dueño, hoy salen las Partes 2 de las 4 historias del 30-nov (15:00 llamada_p2, 18:00 vecino_p2, 21:00 turno_p2, 00:00 somosdos_p2). refugio_p4 y piso13_p2 pasan al 2-dic 15:00 y 18:00. Votos P1: llamada B (3-0), vecino A (4-3), turno sin votos → A, somosdos empate 1-1 → A.
