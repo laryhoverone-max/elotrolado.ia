@@ -14,3 +14,5 @@
 - 2026-11-30 18:00 · vecino_p1 (El vecino de enfrente P1) · media_id 18086245772351346 · comentarios A/B publicados (A: girarse y mirarle a la cara / B: no moverse y apagar la luz)
 
 - 2026-11-30 21:00 · turno_p1 (Turno de noche P1) · media_id 17961483639329672 · comentarios A/B publicados (A: entrar en la habitación 9 / B: huir y cerrar el hospital con llave)
+
+- 2026-12-01 00:00 · somosdos_p1 (Somos dos P1) · media_id 18123129659050611 · comentarios A/B publicados (A: encender la luz / B: correr hacia la puerta de la calle)

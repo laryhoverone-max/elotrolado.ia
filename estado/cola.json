@@ -45,7 +45,13 @@
    "serie": "Somos dos",
    "parte": 1,
    "publicar": "2026-12-01 00:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "18123129659050611",
+   "publicado_a": "2026-12-01 00:00",
+   "comentarios": {
+    "A": "18121448788806506",
+    "B": "18651550714061800"
+   }
   },
   {
    "slug": "refugio_p4",

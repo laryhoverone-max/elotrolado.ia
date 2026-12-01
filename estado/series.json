@@ -55,12 +55,15 @@
    "paleta": "ambar",
    "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "18123129659050611"
+   },
    "trama": "Chico que vive solo; la app de la alarma dice 2 personas en casa, luego 3, dos en su dormitorio (donde está él a oscuras). Notificación: 'Distancia: 1 metro'.",
    "final_P1": {
     "A": "Encender la luz",
     "B": "Correr hacia la puerta de la calle"
-   }
+   },
+   "ultima_publicacion": "2026-12-01 00:00"
   },
   {
    "serie": "El último refugio",
