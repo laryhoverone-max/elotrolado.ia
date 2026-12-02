@@ -1,0 +1,20 @@
+  0.0-  6.6 Coges el último taxi del aeropuerto y el taxímetro no marca euros, marca una cuenta atrás y el
+  6.6- 13.0 taxista solo te dice una cosa, pase lo que pase no mires por la ventanilla de la izquierda.
+ 13.0- 18.7 Son las 3 de la mañana, tu vuelo llega con 4 horas de retraso y solo queda un taxi.
+ 18.7- 24.7 Le das tu dirección, el taxista no se gira, asiente en el espejo y arranca.
+ 24.7- 29.1 En el taxímetro donde va el precio pone 40 minutos y empieza a bajar.
+ 29.1- 33.4 Le preguntas qué es, lo que tenemos para llegar a tu casa, dice.
+ 33.4- 39.9 La autovía está vacía, solo farolas, una detrás de otra. Por tu ventanilla todo normal,
+ 39.9- 45.5 naves y una gasolinera cerrada, pero por la izquierda con el rabillo del ojo ves algo a
+ 45.5- 52.8 vuestra altura, algo que corre y vais a 120. El taxista pone la radio, solo hay ruido y
+ 52.8- 57.8 debajo alguien dice tu nombre. Entonces algo llama a la ventanilla de la izquierda,
+ 57.8- 64.4 3 golpes, despacio, con los nudillos, no miras. Te clavas las uñas en las rodillas y miras al
+ 64.4- 70.2 frente. El taxista acelera, en el taxímetro quedan 20 minutos. Te vibra el móvil,
+ 70.2- 73.9 es un mensaje de tu madre. ¿Estoy aquí fuera, a tu izquierda,
+ 73.9- 80.7 mírame cariño? Tu madre no conduce y vive a 600 kilómetros. El taxista te mira por el
+ 80.8- 87.4 espejo. No es ella, no contestes. Y llega una foto. Eres tú, en este taxi, ahora mismo,
+ 87.4- 94.6 hecha desde tu izquierda. En el taxímetro quedan 5 minutos y en el GPS todavía faltan 12 kilómetros.
+ 94.6-100.9 No vais a llegar. El taxista para en el arcen junto a una gasolinera cerrada, la misma de antes.
+100.9-107.0 Se gira por primera vez y te mira. Cuando llegue a cero, abrirá la puerta. ¿Qué haces?
+107.4-111.8 La A, sales por la derecha y corres hacia la gasolinera, sin mirar atrás.
+111.8-117.6 O la B, miras a la izquierda, por si de verdad es tu madre. Sígueme para ver cómo sigue.

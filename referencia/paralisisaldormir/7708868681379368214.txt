@@ -1,0 +1,38 @@
+  0.0-  5.3 Te despiertas en un búnker bajo tierra y el hombre que te ha encerrado dice que te ha salvado la vida
+  5.6-  9.0 porque según él ahí fuera ya no queda nadie vivo.
+  9.4- 14.4 Lo último que recuerdas es la carretera de noche y unos faros que se te echan encima.
+ 15.1- 19.6 Ahora estás en una cama de hierro con la pierna vendada bajo una bombilla que zumba.
+ 20.0- 23.7 Se abre la puerta y entra un hombre enorme con un plato de sopa.
+ 24.1- 27.2 Tuviste un accidente, te saqué del coche justo a tiempo.
+ 27.4- 28.9 A tiempo de qué?
+ 28.9- 30.5 De que cerrar a la escotilla.
+ 30.5- 33.8 Ha pasado algo con el aire, el que lo respira se muere.
+ 34.3- 36.3 Buscas tu móvil y no está.
+ 36.4- 39.3 Tampoco te serviría, ya no queda nadie para cogerlo.
+ 39.4- 43.3 Te enseña la radio, en todas las emisoras solo ruido.
+ 43.3- 46.3 Y la despensa, latas para dos años.
+ 46.6- 52.1 Tiene tres normas, no se toca la escotilla, no se apaga la luz y se cena a las nueve.
+ 52.3- 54.7 En la cena hay tres platos en la mesa.
+ 55.2- 57.0 Somos tres, le preguntas.
+ 57.3- 59.1 Él sonríe, todavía no.
+ 59.6- 63.2 Esa noche te despierta un golpe, luego otro y otro.
+ 63.8- 66.5 Alguien está llamando a la escotilla, desde fuera.
+ 67.1- 69.9 Si hay fuera están todos muertos, ¿quién llama?
+ 70.4- 74.3 Él se levanta, pone un disco a todo volumen y se queda mirando la escotilla.
+ 74.8- 76.2 Es el viento, dice.
+ 76.9- 80.2 Al día siguiente, mientras duerme, le quitas la llave del cuello.
+ 80.6- 82.8 Abre el cajón que nunca te deja tocar.
+ 83.2- 86.0 Dentro hay siete móviles, cada uno con su funda.
+ 86.4- 88.0 Y uno de ellos es el tuyo.
+ 88.5- 91.1 Lo enciendes, le queda un dos por ciento.
+ 91.5- 92.6 Y tiene cobertura.
+ 93.0- 94.5 Te entran mensajes de tu madre.
+ 94.8- 96.7 El último, de hace diez minutos.
+ 97.1- 99.1 ¿Dónde estás? Te estamos buscando.
+ 99.7-101.5 Ahí fuera hay gente viva.
+102.0-103.6 Detrás de ti, cruje su cama.
+104.0-105.0 Se ha despertado.
+105.4-106.1 ¿Qué haces?
+106.6-109.8 La A. Le enseñas el móvil y le exiges la verdad.
+110.2-114.6 O la B. Lo escondes y le sigues el juego hasta poder abrir la escotilla.
+115.0-116.6 Sígueme para ver cómo sigue.

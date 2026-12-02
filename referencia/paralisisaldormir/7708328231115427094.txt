@@ -1,0 +1,40 @@
+  0.0-  3.9 A las 3 de la mañana, tu móvil empieza a apitar a todo volumen.
+  3.9-  8.7 Es una alerta de emergencia y solo dice, no hagas ningún ruido.
+  8.7- 10.5 La apagas de un manotazo.
+ 10.5- 14.0 Pero ese pitido se ha oído en toda la calle.
+ 14.0- 15.6 Te asomas a la ventana.
+ 15.6- 18.4 La calle está a oscuras, en silencio.
+ 18.4- 22.4 Ni un coche, ni un perro, ni el zumbido de la farola.
+ 22.4- 27.0 En el edificio de enfrente, en cada ventana brilla la pantalla de un móvil.
+ 27.0- 29.1 Todos han recibido la alerta.
+ 29.1- 31.0 Y nadie enciende la luz.
+ 31.0- 34.7 Hasta que, en el tercero, un vecino abre la ventana y grita,
+ 34.7- 36.2 ¿Qué está pasando?
+ 36.2- 38.5 Su voz rebota por toda la calle.
+ 38.5- 44.2 Y al fondo, las farolas empiezan a apagarse, una detrás de otra, hacia su portal.
+ 44.2- 47.3 La última se apaga justo debajo de su ventana.
+ 47.3- 49.1 Y el vecino deja de gritar.
+ 49.1- 52.2 Su ventana se queda abierta y vacía.
+ 52.2- 53.8 Te llega otro mensaje.
+ 53.8- 55.3 Seguía por el sonido.
+ 55.3- 57.9 Si lo oyes cerca, no te muevas.
+ 57.9- 61.8 Vuelves a la cama sin respirar y entonces lo oyes.
+ 61.8- 62.8 PLOCK
+ 62.8- 66.6 Viene de tu cocina, el grifo que nunca cierras del todo.
+ 66.6- 67.6 PLOCK
+ 67.6- 69.0 Cada dos segundos.
+ 69.0- 72.3 En una casa en silencio suena como un martillazo.
+ 72.3- 76.2 Por la ventana ves que se apaga otra farola, la de tu portal.
+ 76.2- 79.0 Al fondo del pasillo, por debajo de la puerta de casa,
+ 79.0- 81.1 se enciende la luz de la escalera.
+ 81.1- 85.0 Alguien está subiendo y no se oye ni un paso.
+ 85.0- 86.0 PLOCK
+ 86.0- 90.8 Para llegar a la cocina tienes que cruzar el pasillo y el suelo de madera cruje.
+ 90.8- 93.6 Si el grifo sigue goteando, lo va a oír.
+ 93.6- 96.0 Si te levantas, también.
+ 96.0- 97.0 ¿Qué haces?
+ 97.0- 98.0 La A.
+ 98.0-101.4 Vas a cerrar el grifo pisando el suelo que cruje.
+101.4-102.7 O la B.
+102.7-105.7 Te quedas quieto en la cama y dejas que goteé.
+105.7-107.0 Sígueme para ver cómo sigue.
