@@ -127,11 +127,19 @@
    "paleta": "noche",
    "ultima_parte": 2,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "2": "17905679361378854"
+   },
    "trama": "Ver CONTEXTO.md. P2 (opción A): en el piso 13 todos tienen su cara; uno lleva su ropa y su reloj: 'Llegas tarde. Hoy te toca a ti quedarte.' El ascensor se cierra.",
    "final_P2": {
-    "A": "Correr al ascensor",
-    "B": "Sentarse a la mesa"
+    "A": "Correr al ascensor antes de que cierre",
+    "B": "Sentarme a la mesa con ellos"
+   },
+   "ultima_publicacion": "2026-12-02 18:00",
+   "voto_P1": "A (1 voto razonado, ver CONTEXTO.md)",
+   "comentarios_P2": {
+    "A": "17914564959592501",
+    "B": "18505469407111267"
    }
   }
  ]

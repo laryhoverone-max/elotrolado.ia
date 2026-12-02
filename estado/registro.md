@@ -42,3 +42,4 @@
 - 4) Cero votos en las 4 Partes 2 (ningún ❤️ en Opción A/B, ningún comentario) → la llamada a votar llega tarde; decir "comenta A o B" en voz y en pantalla también en la escena de elección, y poner en el caption la pregunta en la primera línea.
 - 5) Compartidos cayeron a 0 → caption con frase citable corta en la primera línea (como "Mi madre murió hace dos años. Anoche me llamó.").
 - 2026-12-02 15:00 · refugio_p4 (El último refugio P4) · media_id 18123878518989440 · comentarios A/B publicados (A: creer a la trampilla y abrirle / B: creer a la radio y no abrir). Guion sin caption: se añadieron caption y comentarios antes de publicar.
+- 2026-12-02 18:00 · piso13_p2 (Piso 13 P2) · media_id 17905679361378854 · comentarios A/B publicados (A: correr al ascensor antes de que cierre / B: sentarme a la mesa con ellos)

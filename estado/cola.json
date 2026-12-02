@@ -123,7 +123,13 @@
    "serie": "Piso 13",
    "parte": 2,
    "publicar": "2026-12-02 18:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "17905679361378854",
+   "publicado_a": "2026-12-02 18:00",
+   "comentarios": {
+    "A": "17914564959592501",
+    "B": "18505469407111267"
+   }
   }
  ]
 }
