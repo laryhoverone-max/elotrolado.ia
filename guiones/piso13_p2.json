@@ -1,38 +1,111 @@
 {
-  "serie": "Piso 13",
-  "parte": 2,
-  "salida": "piso13_p2",
-  "escenas": [
-    {"tipo": "monitor", "contenido": "caras", "etiqueta": "CAM 13 · PASILLO", "sello": "PISO 13 · 23:58:41",
-     "tension": true,
-     "voz": "[whispers] Todos tenían mi cara.",
-     "subtitulo": "Todos tenían mi cara."},
-    {"tipo": "pasillo", "pills": [["PISO 13", "verde"], ["HABÉIS ESCOGIDO · A", "naranja"]],
-     "voz": "[nervous] Habéis escogido la A. Entré en el piso trece.",
-     "subtitulo": "Habéis escogido la A. Entré en el piso trece."},
-    {"tipo": "pasillo", "pills": [["PISO 13", "verde"]], "avance": true,
-     "voz": "Todas las puertas estaban abiertas. En cada casa, alguien cenando. En silencio.",
-     "subtitulo": "Todas las puertas estaban abiertas. En cada casa, alguien cenando. En silencio."},
-    {"tipo": "monitor", "contenido": "caras", "etiqueta": "CAM 13 · COMEDOR", "sello": "PISO 13 · 23:59:02",
-     "voz": "Dejaron los cubiertos a la vez. Y me miraron. Con mis ojos.",
-     "subtitulo": "Dejaron los cubiertos a la vez. Y me miraron. Con mis ojos."},
-    {"tipo": "cara", "animo": "susto", "pills": [["ÉL", "azul"]],
-     "voz": "[trembling voice] Uno se levantó. Llevaba mi ropa. Mi reloj.",
-     "subtitulo": "Uno se levantó. Llevaba mi ropa. Mi reloj."},
-    {"tipo": "monitor", "contenido": "cara_verde", "etiqueta": "CAM 13 · COMEDOR", "sello": "PISO 13 · 23:59:30",
-     "texto_pantalla": "TE TOCA A TI.",
-     "voz": "[softly] Llegas tarde. Hoy te toca a ti quedarte.",
-     "subtitulo": "«Llegas tarde. Hoy te toca a ti quedarte.»"},
-    {"tipo": "pasillo", "tension": true, "pills": [["EL ASCENSOR SE CIERRA", "rojo"]],
-     "voz": "Detrás de mí, las puertas del ascensor empezaron a cerrarse.",
-     "subtitulo": "Detrás de mí, las puertas del ascensor empezaron a cerrarse."},
-    {"tipo": "eleccion", "pregunta": "¿QUÉ HACES?",
-     "A": {"titulo": "CORRER", "detalle": "al ascensor antes de que cierre", "icono": "puerta"},
-     "B": {"titulo": "SENTARTE", "detalle": "a la mesa con ellos", "icono": "silla"},
-     "voz": "[dramatically] ¿Qué haces? ¿Corres al ascensor… o te sientas a la mesa?",
-     "subtitulo": "¿Corres al ascensor… o te sientas a la mesa?"},
-    {"tipo": "continuara", "siguiente": 3, "boton_A": "A · Correr al ascensor", "boton_B": "B · Sentarte a la mesa",
-     "voz": "La parte tres la decides tú.",
-     "subtitulo": "La parte tres la decides tú."}
-  ]
+ "serie": "Piso 13",
+ "parte": 2,
+ "salida": "piso13_p2",
+ "escenas": [
+  {
+   "tipo": "monitor",
+   "contenido": "caras",
+   "etiqueta": "CAM 13 · PASILLO",
+   "sello": "PISO 13 · 23:58:41",
+   "tension": true,
+   "voz": "[whispers] Todos tenían mi cara.",
+   "subtitulo": "Todos tenían mi cara."
+  },
+  {
+   "tipo": "pasillo",
+   "pills": [
+    [
+     "PISO 13",
+     "verde"
+    ],
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[nervous] Habéis escogido la A. Entré en el piso trece.",
+   "subtitulo": "Habéis escogido la A. Entré en el piso trece."
+  },
+  {
+   "tipo": "pasillo",
+   "pills": [
+    [
+     "PISO 13",
+     "verde"
+    ]
+   ],
+   "avance": true,
+   "voz": "Todas las puertas estaban abiertas. En cada casa, alguien cenando. En silencio.",
+   "subtitulo": "Todas las puertas estaban abiertas. En cada casa, alguien cenando. En silencio."
+  },
+  {
+   "tipo": "monitor",
+   "contenido": "caras",
+   "etiqueta": "CAM 13 · COMEDOR",
+   "sello": "PISO 13 · 23:59:02",
+   "voz": "Dejaron los cubiertos a la vez. Y me miraron. Con mis ojos.",
+   "subtitulo": "Dejaron los cubiertos a la vez. Y me miraron. Con mis ojos."
+  },
+  {
+   "tipo": "cara",
+   "animo": "susto",
+   "pills": [
+    [
+     "ÉL",
+     "azul"
+    ]
+   ],
+   "voz": "[trembling voice] Uno se levantó. Llevaba mi ropa. Mi reloj.",
+   "subtitulo": "Uno se levantó. Llevaba mi ropa. Mi reloj."
+  },
+  {
+   "tipo": "monitor",
+   "contenido": "cara_verde",
+   "etiqueta": "CAM 13 · COMEDOR",
+   "sello": "PISO 13 · 23:59:30",
+   "texto_pantalla": "TE TOCA A TI.",
+   "voz": "[softly] Llegas tarde. Hoy te toca a ti quedarte.",
+   "subtitulo": "«Llegas tarde. Hoy te toca a ti quedarte.»"
+  },
+  {
+   "tipo": "pasillo",
+   "tension": true,
+   "pills": [
+    [
+     "EL ASCENSOR SE CIERRA",
+     "rojo"
+    ]
+   ],
+   "voz": "Detrás de mí, las puertas del ascensor empezaron a cerrarse.",
+   "subtitulo": "Detrás de mí, las puertas del ascensor empezaron a cerrarse."
+  },
+  {
+   "tipo": "eleccion",
+   "pregunta": "¿QUÉ HACES?",
+   "A": {
+    "titulo": "CORRER",
+    "detalle": "al ascensor antes de que cierre",
+    "icono": "puerta"
+   },
+   "B": {
+    "titulo": "SENTARTE",
+    "detalle": "a la mesa con ellos",
+    "icono": "silla"
+   },
+   "voz": "[dramatically] ¿Qué haces? ¿Corres al ascensor… o te sientas a la mesa?",
+   "subtitulo": "¿Corres al ascensor… o te sientas a la mesa?"
+  },
+  {
+   "tipo": "continuara",
+   "siguiente": 3,
+   "boton_A": "A · Correr al ascensor",
+   "boton_B": "B · Sentarte a la mesa",
+   "voz": "La parte tres la decides tú.",
+   "subtitulo": "La parte tres la decides tú."
+  }
+ ],
+ "caption": "PISO 13 · Parte 2 🛗\nTodos los vecinos tenían mi cara. Y uno llevaba mi reloj.\n\n¿Qué hago? Vota en los comentarios: dale ❤️ a la Opción A o a la Opción B. La parte 3 la decides tú.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ Opción A · Correr al ascensor antes de que cierre (dale ❤️ para votar)",
+ "comentario_B": "🅱️ Opción B · Sentarme a la mesa con ellos (dale ❤️ para votar)"
 }
