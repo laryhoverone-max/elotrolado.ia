@@ -1,0 +1,1076 @@
+{
+ "serie": "El ascensor",
+ "parte": 1,
+ "salida": "ascensor_p1",
+ "estilo": "3d",
+ "formato": "tu",
+ "paleta": "noche",
+ "protagonista": {
+  "sexo": "hombre",
+  "edad": "joven",
+  "piel": "clara",
+  "pelo": [
+   40,
+   32,
+   28
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   70,
+   74,
+   82
+  ],
+  "pantalon": [
+   38,
+   40,
+   48
+  ],
+  "zapatos": [
+   30,
+   30,
+   32
+  ]
+ },
+ "miniatura": {
+  "escena": 9,
+  "momento": 0.5
+ },
+ "caption": "Vuelves a casa a las 3 de la mañana y en el ascensor hay un botón que nunca había estado ahí: el -4. ¿Qué harías tú, A o B? Sígueme para ver cómo sigue.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Sales corriendo a tu casa a ver quién hay dentro (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te quedas y sujetas las puertas para que Carmen no entre (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "cine",
+   "props": [
+    {
+     "p": "portal",
+     "pos": [
+      -5.93,
+      8.0
+     ],
+     "rot": -90
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -1.6,
+      3.2
+     ],
+     "mira": -125,
+     "accion": "andar",
+     "hasta": [
+      -5.0,
+      7.6
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.6,
+     -1.8,
+     1.7
+    ],
+    "hasta": [
+     0.9,
+     -0.6,
+     1.65
+    ],
+    "hacia": [
+     -3.5,
+     6.5,
+     1.3
+    ],
+    "mira_fin": [
+     -5.0,
+     8.0,
+     1.4
+    ],
+    "lente": 26
+   },
+   "anclas": {
+    "portal": [
+     -5.8,
+     8.0,
+     1.3
+    ],
+    "f1": [
+     -3.9,
+     9,
+     4.4
+    ],
+    "f2": [
+     -3.9,
+     18,
+     4.4
+    ],
+    "f3": [
+     3.9,
+     9,
+     4.4
+    ],
+    "f4": [
+     3.9,
+     0,
+     4.4
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "portal",
+     "r": 150,
+     "fuerza": 0.7
+    },
+    {
+     "tipo": "halo",
+     "ancla": "f1",
+     "r": 90
+    },
+    {
+     "tipo": "halo",
+     "ancla": "f2",
+     "r": 60
+    },
+    {
+     "tipo": "halo",
+     "ancla": "f3",
+     "r": 90
+    },
+    {
+     "tipo": "halo",
+     "ancla": "f4",
+     "r": 110
+    }
+   ],
+   "voz": "Vuelves a casa a las tres de la mañana. Entras en el ascensor y en el panel hay un botón que nunca había estado ahí: el menos cuatro.",
+   "subtitulo": "Vuelves a casa a las tres de la mañana. Entras en el ascensor y en el panel hay un botón que nunca había estado ahí: el -4."
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "props": [
+    {
+     "p": "cartel",
+     "pos": [
+      0.722,
+      -0.35
+     ],
+     "rot": -90,
+     "z": 0.8,
+     "tam": [
+      0.24,
+      0.18
+     ],
+     "texto": "Si se para en el -4, NO SALGAS. Y no dejes entrar a nadie."
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.05,
+     -0.15,
+     1.25
+    ],
+    "hasta": [
+     0.3,
+     -0.25,
+     1.1
+    ],
+    "hacia": [
+     0.75,
+     -0.35,
+     1.15
+    ],
+    "mira_fin": [
+     0.75,
+     -0.35,
+     0.85
+    ],
+    "lente": 30
+   },
+   "anclas": {
+    "boton": [
+     0.73,
+     -0.4,
+     1.0
+    ],
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    },
+    {
+     "tipo": "anillo",
+     "ancla": "boton",
+     "r": 70,
+     "color": [
+      255,
+      90,
+      80
+     ],
+     "hasta": 2.5
+    }
+   ],
+   "voz": "Debajo hay una nota pegada con celo. Si se para en el menos cuatro, no salgas. Y no dejes entrar a nadie.",
+   "subtitulo": "Debajo hay una nota pegada con celo: «Si se para en el -4, no salgas. Y no dejes entrar a nadie»."
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "props": [
+    {
+     "p": "puertas_ascensor",
+     "pos": [
+      0,
+      -0.75
+     ],
+     "abierta": 1,
+     "cerrar": [
+      0.6,
+      2.2
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.15,
+      0.1
+     ],
+     "mira": 10
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.6,
+     0.65,
+     2.05
+    ],
+    "hasta": [
+     -0.55,
+     0.6,
+     2.0
+    ],
+    "hacia": [
+     0.2,
+     -0.75,
+     1.0
+    ],
+    "lente": 18
+   },
+   "voz": "Pulsas el seis. Las puertas se cierran. Y el ascensor, en vez de subir, empieza a bajar.",
+   "subtitulo": "Pulsas el 6. Las puertas se cierran. Y el ascensor, en vez de subir, empieza a bajar.",
+   "anclas": {
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "props": [
+    {
+     "p": "puertas_ascensor",
+     "pos": [
+      0,
+      -0.75
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     -0.1,
+     1.75
+    ],
+    "hasta": [
+     0.0,
+     -0.3,
+     1.9
+    ],
+    "hacia": [
+     0,
+     -0.75,
+     2.2
+    ],
+    "lente": 34
+   },
+   "anclas": {
+    "pantalla": [
+     0,
+     -0.73,
+     2.2
+    ],
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    },
+    {
+     "tipo": "digitos",
+     "ancla": "pantalla",
+     "seq": [
+      [
+       0,
+       "1"
+      ],
+      [
+       0.9,
+       "0"
+      ],
+      [
+       1.8,
+       "-1"
+      ]
+     ],
+     "tam": 64
+    }
+   ],
+   "voz": "Uno. Cero. Menos uno. Aprietas el seis otra vez. Y otra. No responde.",
+   "subtitulo": "Uno. Cero. Menos uno. Aprietas el 6 otra vez. Y otra. No responde."
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "camara": {
+    "desde": [
+     -0.2,
+     -0.3,
+     1.35
+    ],
+    "hasta": [
+     -0.15,
+     -0.2,
+     1.45
+    ],
+    "hacia": [
+     0.75,
+     0.3,
+     1.95
+    ],
+    "lente": 28
+   },
+   "anclas": {
+    "altavoz": [
+     0.73,
+     0.3,
+     1.96
+    ],
+    "techo": [
+     0,
+     0,
+     2.29
+    ],
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    },
+    {
+     "tipo": "parpadeo"
+    },
+    {
+     "tipo": "anillo",
+     "ancla": "altavoz",
+     "r": 90,
+     "periodo": 1.8,
+     "desde": 1.2
+    }
+   ],
+   "voz": "Menos dos. La luz parpadea. Y por el altavoz de emergencia se oye una respiración.",
+   "subtitulo": "-2. La luz parpadea. Y por el altavoz de emergencia se oye una respiración."
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.1,
+      0.1
+     ],
+     "mira": 200,
+     "pose": "telefono"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.3,
+     -0.6,
+     1.7
+    ],
+    "hacia": [
+     0.1,
+     0.1,
+     1.5
+    ],
+    "lente": 24
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    },
+    {
+     "tipo": "movil",
+     "contacto": "Carmen · 5ºB",
+     "hora": "03:07",
+     "mensajes": [
+      "¿Estás en el ascensor?",
+      "Espérame. Bajo contigo."
+     ],
+     "cada": 1.8,
+     "desde": 0.6
+    }
+   ],
+   "voz": "Te vibra el móvil. Es Carmen, tu vecina del quinto. ¿Estás en el ascensor? Espérame. Bajo contigo.",
+   "subtitulo": "Te vibra el móvil. Es Carmen, tu vecina del quinto. «¿Estás en el ascensor? Espérame. Bajo contigo».",
+   "anclas": {
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   }
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      0.25
+     ],
+     "mira": 0,
+     "accion": "temblar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     -0.55,
+     1.62
+    ],
+    "hasta": [
+     0.0,
+     -0.35,
+     1.62
+    ],
+    "hacia": [
+     0.0,
+     0.25,
+     1.6
+    ],
+    "lente": 32
+   },
+   "voz": "Carmen murió en verano. Tú fuiste a su entierro.",
+   "subtitulo": "Carmen murió en verano. Tú fuiste a su entierro.",
+   "anclas": {
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "camara": {
+    "desde": [
+     0.1,
+     -0.4,
+     1.3
+    ],
+    "hasta": [
+     0.05,
+     -0.3,
+     1.35
+    ],
+    "hacia": [
+     0,
+     0.1,
+     2.3
+    ],
+    "lente": 22
+   },
+   "anclas": {
+    "techo": [
+     0,
+     0.15,
+     2.3
+    ],
+    "pantalla": [
+     0,
+     -0.73,
+     2.2
+    ],
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    },
+    {
+     "tipo": "anillo",
+     "ancla": "techo",
+     "r": 160,
+     "periodo": 1.0,
+     "desde": 1.4
+    },
+    {
+     "tipo": "temblor",
+     "fuerza": 9,
+     "golpes": [
+      1.5,
+      2.3,
+      3.1
+     ]
+    }
+   ],
+   "voz": "Menos tres. Algo golpea el techo de la cabina. Tres golpes. Despacio.",
+   "subtitulo": "-3. Algo golpea el techo de la cabina. Tres golpes. Despacio."
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "props": [
+    {
+     "p": "puertas_ascensor",
+     "pos": [
+      0,
+      -0.75
+     ],
+     "abrir": [
+      1.6,
+      3.2
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     0.55,
+     1.62
+    ],
+    "hasta": [
+     0.0,
+     0.4,
+     1.6
+    ],
+    "hacia": [
+     0,
+     -0.75,
+     1.5
+    ],
+    "lente": 22
+   },
+   "anclas": {
+    "pantalla": [
+     0,
+     -0.73,
+     2.2
+    ],
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    },
+    {
+     "tipo": "digitos",
+     "ancla": "pantalla",
+     "seq": [
+      [
+       0,
+       "-4"
+      ]
+     ],
+     "tam": 46
+    }
+   ],
+   "voz": "Menos cuatro. El ascensor se para. Y las puertas se abren solas.",
+   "subtitulo": "-4. El ascensor se para. Y las puertas se abren solas."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 12,
+   "luz": "cine",
+   "props": [
+    {
+     "p": "felpudo",
+     "pos": [
+      0.85,
+      3.0
+     ]
+    },
+    {
+     "p": "planta",
+     "pos": [
+      -1.0,
+      1.4
+     ],
+     "hojas": [
+      110,
+      95,
+      55
+     ]
+    },
+    {
+     "p": "luz",
+     "pos": [
+      1.29,
+      3.0
+     ],
+     "tam": [
+      0.02,
+      0.9,
+      2.0
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     -1.9,
+     1.6
+    ],
+    "hasta": [
+     0.05,
+     -1.1,
+     1.6
+    ],
+    "hacia": [
+     0.6,
+     4.0,
+     1.2
+    ],
+    "lente": 24
+   },
+   "anclas": {
+    "puerta": [
+     1.2,
+     3.0,
+     1.1
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "puerta",
+     "r": 200,
+     "fuerza": 0.75
+    }
+   ],
+   "voz": "Fuera hay un pasillo. Es el tuyo: el mismo felpudo, la misma planta seca. Y la puerta de tu casa, abierta, con la luz encendida.",
+   "subtitulo": "Fuera hay un pasillo. Es el tuyo: el mismo felpudo, la misma planta seca. Y la puerta de tu casa, abierta, con la luz encendida."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "props": [
+    {
+     "p": "lampara",
+     "pos": [
+      -1.9,
+      3.9
+     ]
+    },
+    {
+     "p": "mesa",
+     "pos": [
+      0.6,
+      3.0
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      1.4,
+      3.0
+     ],
+     "rot": 90
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -0.3,
+      4.45
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "doble",
+     "pos": [
+      1.6,
+      2.0
+     ],
+     "mira": 95,
+     "accion": "andar",
+     "hasta": [
+      -1.2,
+      2.3
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.2,
+     -1.3,
+     1.6
+    ],
+    "hasta": [
+     0.15,
+     -1.0,
+     1.6
+    ],
+    "hacia": [
+     0.3,
+     2.2,
+     1.2
+    ],
+    "mira_fin": [
+     -0.6,
+     2.4,
+     1.2
+    ],
+    "lente": 26
+   },
+   "anclas": {
+    "lampara": [
+     -1.9,
+     3.9,
+     0.95
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "lampara",
+     "r": 140,
+     "fuerza": 0.8
+    }
+   ],
+   "voz": "Dentro, alguien camina por tu salón. Lleva tu ropa puesta.",
+   "subtitulo": "Dentro, alguien camina por tu salón. Lleva tu ropa puesta."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 12,
+   "luz": "cine",
+   "props": [
+    {
+     "p": "felpudo",
+     "pos": [
+      0.85,
+      3.0
+     ]
+    },
+    {
+     "p": "planta",
+     "pos": [
+      -1.0,
+      1.4
+     ],
+     "hojas": [
+      110,
+      95,
+      55
+     ]
+    },
+    {
+     "p": "luz",
+     "pos": [
+      1.29,
+      3.0
+     ],
+     "tam": [
+      0.02,
+      0.9,
+      2.0
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "mujer",
+      "edad": "anciano",
+      "piel": "palida",
+      "pelo": [
+       200,
+       200,
+       205
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       120,
+       90,
+       110
+      ],
+      "pantalon": [
+       70,
+       60,
+       70
+      ],
+      "vestido": true
+     },
+     "pos": [
+      0,
+      8.8
+     ],
+     "mira": 0,
+     "pose": "brazo_arriba",
+     "accion": "acercarse",
+     "hasta": [
+      0,
+      7.6
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     -1.5,
+     1.6
+    ],
+    "hasta": [
+     0.0,
+     -0.6,
+     1.62
+    ],
+    "hacia": [
+     0,
+     8.5,
+     1.4
+    ],
+    "lente": 34
+   },
+   "anclas": {
+    "puerta": [
+     1.2,
+     3.0,
+     1.1
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "puerta",
+     "r": 160,
+     "fuerza": 0.6
+    }
+   ],
+   "voz": "Al fondo, en la oscuridad, Carmen te saluda con la mano. Y empieza a caminar hacia ti.",
+   "subtitulo": "Al fondo, en la oscuridad, Carmen te saluda con la mano. Y empieza a caminar hacia ti."
+  },
+  {
+   "tipo": "3d",
+   "set": "ascensor",
+   "luz": "metal",
+   "props": [
+    {
+     "p": "puertas_ascensor",
+     "pos": [
+      0,
+      -0.75
+     ],
+     "abierta": 1
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     -0.05,
+     1.8
+    ],
+    "hasta": [
+     0.0,
+     -0.25,
+     1.95
+    ],
+    "hacia": [
+     0,
+     -0.75,
+     2.2
+    ],
+    "lente": 36
+   },
+   "anclas": {
+    "pantalla": [
+     0,
+     -0.73,
+     2.2
+    ],
+    "plafon": [
+     0,
+     0,
+     2.28
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "plafon",
+     "r": 200,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    },
+    {
+     "tipo": "cuenta",
+     "ancla": "pantalla",
+     "desde_n": 10,
+     "inicio": 2.6,
+     "tam": 70,
+     "desde": 2.6
+    },
+    {
+     "tipo": "rojo",
+     "fuerza": 0.25,
+     "desde": 2.6
+    }
+   ],
+   "voz": "Las puertas no se cierran. Y en la pantalla, donde va el piso, empieza una cuenta atrás. Diez segundos.",
+   "subtitulo": "Las puertas no se cierran. Y en la pantalla, donde va el piso, empieza una cuenta atrás. 10 segundos."
+  },
+  {
+   "tipo": "eleccion",
+   "fondo_escena": 11,
+   "pausa": 0.5,
+   "A": {
+    "titulo": "Sales corriendo a tu casa, a ver quién hay dentro",
+    "imagen": 10,
+    "aparece": 0.18
+   },
+   "B": {
+    "titulo": "Te quedas y sujetas las puertas para que Carmen no entre",
+    "imagen": 11,
+    "aparece": 0.5
+   },
+   "voz": "¿Qué haces? La A: sales corriendo a tu casa, a ver quién hay dentro. O la B: te quedas en el ascensor y sujetas las puertas para que Carmen no entre. Sígueme para ver cómo sigue.",
+   "subtitulo": "¿Qué haces? La A: sales corriendo a tu casa, a ver quién hay dentro. O la B: te quedas en el ascensor y sujetas las puertas para que Carmen no entre. Sígueme para ver cómo sigue."
+  }
+ ]
+}

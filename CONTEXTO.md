@@ -1,5 +1,7 @@
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
+> **🎬 NUEVO FORMATO (2-dic, 23:50) — MUESTRA `guiones/ascensor_p1.json` / `videos/ascensor_p1.mp4` PENDIENTE DE APROBACIÓN DEL DUEÑO.** Estilo copiado de @paralisisaldormir (ver `referencia/paralisisaldormir/ANALISIS.md`): `"formato": "tu"` (narración en 2ª persona, 95-120 s, final «¿Qué haces? La A… O la B… Sígueme para ver cómo sigue», tarjetas A/B con imagen), personajes estilizados low-poly, efectos `efectos`+`anclas` (halo, anillo, digitos, cuenta, parpadeo, temblor, movil, rojo). Render ~30 min por vídeo (no cabe en los 10 min de la tarea: hay que dejar los vídeos hechos con antelación en la cola). Cada vídeo gasta ~1.500 créditos de voz.
+
 > **⛔ PAUSA (pedida por el dueño el 2-dic-2026 a las 22:40): NO PUBLICAR NADA.** No crees ni publiques vídeos nuevos aunque la tarea programada lo diga. El dueño no está contento con el estilo actual y se está rehaciendo para que se parezca a la cuenta @paralisisaldormir. Termina la ejecución sin publicar (no hace falta notificar). Esta pausa solo se quita cuando el dueño lo diga y alguien borre este aviso.
 
 > **⚠️ PEDIDO POR EL DUEÑO (2-dic, 22:00) — OBLIGATORIO:**

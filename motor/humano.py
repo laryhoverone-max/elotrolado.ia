@@ -368,6 +368,13 @@ def crear(spec, nombre="humano", estilo=None):
         md = mel.modifiers.new("rig", "ARMATURE"); md.object = ao
         mel.parent = ao
     for pb in ao.pose.bones: pb.rotation_mode = "QUATERNION"
+    if st.get("estilizado", True):
+        # aspecto 3D estilizado (low-poly, caras planas), como @paralisisaldormir
+        objs = [ob]+([hair_obj] if hair_obj else [])+([ro] if sel.any() else [])+([mel] if mel else [])
+        for o_ in objs:
+            for p in o_.data.polygons: p.use_smooth = False
+            d_ = o_.modifiers.new("lowpoly", "DECIMATE"); d_.ratio = st.get("lowpoly", 0.25)
+            if o_ is ob: d_.vertex_group_factor = 0.0
     h = Humano()
     h.rig = ao; h.mesh = ob; h.P = P; h.spec = spec
     h.hip_z = float(P[grp["joint-pelvis"]].mean(axis=0)[2])

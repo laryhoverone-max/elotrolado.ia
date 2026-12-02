@@ -47,3 +47,4 @@
 - 2026-12-02 22:35 · Por petición del dueño: personajes 3D REALISTAS (MakeHuman CC0, con manos), historias con giros inesperados, gancho desde el primer segundo y SIN susurros al empezar. vecino_p3 hecho así y en cola para las 00:00 (P2 sin votos → A, cruzar al 2B; giro: la chica muerta era ella).
 - 2026-12-02 22:34 · El dueño pidió NO publicar vecino_p3. Marcado como 'retenido' en cola.json (no se publica).
 - 2026-12-02 22:40 · PAUSA: el dueño no quiere el estilo actual. No se publica nada hasta rehacer el estilo como @paralisisaldormir.
+- 2026-12-02 23:55 · Muestra del nuevo formato (estilo @paralisisaldormir): ascensor_p1 (1:42). Enviada al dueño; NO en cola (pausa activa).

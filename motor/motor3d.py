@@ -25,6 +25,7 @@ import humano
 from mathutils import Vector
 
 W, H = 720, 1280
+NF = 1
 FPS = 15  # el 3D se renderiza a 15 fps; motor.py funde fotogramas para sacar 30 fps
 TEX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "texturas")
 
@@ -53,6 +54,7 @@ def _save(name, arr):
     return p
 
 def textura(name):
+    if name == "panel_ascensor": _panel_ascensor()
     p = os.path.join(TEX_DIR, name+".png")
     if os.path.exists(p): return p
     n = 512
@@ -95,6 +97,11 @@ def textura(name):
         img = np.array([196, 214, 206])[None, None, :]*(0.85+0.15*nz[..., None])
         img[grid] = [120, 128, 124]
         img *= (1-0.35*(_noise(n, 4, 11) > 0.72))[..., None]
+    elif name == "metal_cepillado":
+        x = np.arange(n)[None, :].repeat(n, 0)
+        nz = _noise(n, 64, 21)
+        img = np.array([128, 130, 136])[None, None, :]*(0.85+0.1*np.sin(x/1.3+nz*20)[..., None]*0.3+0.2*_noise(n, 4, 22)[..., None])
+        img[:, (np.arange(n) % 170) < 3] *= 0.6
     elif name == "asfalto":
         nz = _noise(n, 64, 12)
         img = np.array([62, 62, 66])[None, None, :]*(0.8+0.4*nz[..., None])
@@ -118,6 +125,46 @@ def textura(name):
     else:
         img = np.full((n, n, 3), 128.0)
     return _save(name, img)
+
+def texto_textura(texto, estilo="nota"):
+    from PIL import Image, ImageDraw, ImageFont
+    import hashlib
+    name = "txt_"+hashlib.md5((estilo+texto).encode()).hexdigest()[:10]
+    p = os.path.join(TEX_DIR, name+".png")
+    if os.path.exists(p): return name
+    os.makedirs(TEX_DIR, exist_ok=True)
+    W_, H_ = 600, 450
+    if estilo == "nota":
+        im = Image.new("RGB", (W_, H_), (238, 232, 205)); d = ImageDraw.Draw(im)
+        f = ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeMonoBoldOblique.ttf", 44)
+    else:
+        im = Image.new("RGB", (W_, H_), (20, 22, 26)); d = ImageDraw.Draw(im)
+        f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 46)
+    words = texto.split(); lines = []; cur = ""
+    for w in words:
+        if d.textlength(cur+" "+w, font=f) > W_-60 and cur: lines.append(cur); cur = w
+        else: cur = (cur+" "+w).strip()
+    lines.append(cur)
+    y = H_/2-len(lines)*27
+    for ln in lines:
+        d.text((W_/2, y), ln, font=f, fill=(30, 30, 60) if estilo == "nota" else (235, 235, 240), anchor="ma"); y += 54
+    im.save(p)
+    return name
+
+def _panel_ascensor():
+    from PIL import Image, ImageDraw, ImageFont
+    p = os.path.join(TEX_DIR, "panel_ascensor.png")
+    if os.path.exists(p): return
+    os.makedirs(TEX_DIR, exist_ok=True)
+    im = Image.new("RGB", (280, 600), (120, 122, 128)); d = ImageDraw.Draw(im)
+    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 26)
+    pisos = ["6", "5", "4", "3", "2", "1", "0", "-1", "-2", "-3", "-4"]
+    for i, n in enumerate(pisos):
+        cx = 90 if i % 2 == 0 else 190; cy = 40+i*50
+        col = (60, 10, 10) if n == "-4" else (40, 42, 46)
+        d.ellipse([cx-22, cy-22, cx+22, cy+22], fill=(200, 200, 205), outline=col, width=4)
+        d.text((cx, cy), n, font=f, fill=(150, 20, 20) if n == "-4" else (30, 30, 34), anchor="mm")
+    im.save(p)
 
 # ---------------------------------------------------------------- utilidades de escena
 MATS = {}
@@ -423,7 +470,24 @@ def set_bosque(props):
         cono((x, y, hh*0.75), rng.uniform(1.4, 2.2), hh*0.6, (30, 52, 34))
     return (14, 18, 24)
 
-SETS = {"piscina": set_piscina, "habitacion": set_habitacion, "pasillo": set_pasillo, "bunker": set_bunker,
+def set_ascensor(props):
+    """Cabina de ascensor 1.5 x 1.5 x 2.3. Puertas en y=-0.75 (delante), panel en la pared derecha (x=+0.75)."""
+    w, d, h = 1.5, 1.5, 2.3
+    plano((0, 0, 0), (w, d), color=(70, 66, 62), tex="asfalto", rep=(1, 1))
+    caja((0, 0, h+0.02), (w, d, 0.04), color=(150, 150, 150))
+    caja((0, 0, h-0.01), (0.9, 0.9, 0.02), color=(255, 250, 235))  # plafón de luz
+    for sx in (-1, 1): caja((sx*w/2, 0, h/2), (0.04, d, h), tex="metal_cepillado", rep=(1.2, 1.2))
+    caja((0, d/2, h/2), (w, 0.04, h), tex="metal_cepillado", rep=(1.2, 1.2))
+    caja((0, d/2-0.03, 1.0), (w-0.1, 0.02, 0.05), color=(90, 90, 95))  # pasamanos
+    for sx in (-1, 1): caja((sx*0.55, -d/2, h/2), (0.4, 0.05, h), color=(150, 152, 156))
+    caja((0, -d/2, 2.2), (w, 0.05, 0.2), color=(150, 152, 156))
+    caja((0, -d/2+0.03, 2.2), (0.36, 0.02, 0.12), color=(12, 10, 10))  # pantalla del piso
+    caja((w/2-0.025, -0.35, 1.25), (0.02, 0.3, 0.62), color=(120, 122, 128))  # panel
+    plano((w/2-0.037, -0.35, 1.25), (0.28, 0.6), rot=(math.pi/2, 0, -math.pi/2), tex="panel_ascensor")
+    for i in range(5): caja((w/2-0.03, 0.3, 1.9+i*0.03), (0.01, 0.18, 0.012), color=(40, 40, 44))  # altavoz
+    return (8, 8, 10)
+
+SETS = {"ascensor": set_ascensor, "piscina": set_piscina, "habitacion": set_habitacion, "pasillo": set_pasillo, "bunker": set_bunker,
         "calle": set_calle, "bosque": set_bosque}
 
 def prop(nombre, spec):
@@ -503,6 +567,47 @@ def prop(nombre, spec):
         caja((0, 0, 0.5), (0.7, 1.2, 0.05), (235, 235, 240), parent=P)
         for dx in np.linspace(-0.35, 0.35, 8):
             for dy in (-0.6, 0.6): caja((dx, dy, 0.7), (0.02, 0.02, 0.45), (240, 240, 240), parent=P)
+    elif nombre == "puertas_ascensor":
+        # dos hojas que se abren entre t0 y t1 (segundos)
+        t0, t1 = spec.get("abrir", (None, None)) if isinstance(spec.get("abrir"), list) else (None, None)
+        cerrar = spec.get("cerrar")
+        for sx in (-1, 1):
+            hoja = caja((sx*0.175, 0, 1.05), (0.35, 0.03, 2.1), (175, 178, 184), parent=P)
+            hoja.location.x = sx*0.175
+            if t0 is not None or cerrar:
+                for f in range(1, NF+1):
+                    t = (f-1)/FPS
+                    k = 0.0
+                    if t0 is not None: k = min(1, max(0, (t-t0)/max(0.01, t1-t0)))
+                    if cerrar: k = 1-min(1, max(0, (t-cerrar[0])/max(0.01, cerrar[1]-cerrar[0])))
+                    k = k*k*(3-2*k)
+                    hoja.location.x = sx*(0.175+0.34*k)
+                    hoja.keyframe_insert("location", frame=f)
+            else:
+                hoja.location.x = sx*(0.175+0.34*spec.get("abierta", 0))
+    elif nombre == "felpudo":
+        caja((0, 0, 0.01), (0.9, 0.55, 0.02), spec.get("color", (120, 70, 50)), parent=P)
+    elif nombre == "planta":
+        cilindro((0, 0, 0.2), 0.16, 0.4, (150, 90, 60), parent=P)
+        for k in range(7):
+            a_ = k*0.9
+            cono((math.cos(a_)*0.08, math.sin(a_)*0.08, 0.55+0.05*(k % 3)), 0.07, 0.4, spec.get("hojas", (90, 80, 50))).parent = P
+    elif nombre == "luz":
+        # caja muy clara: fuente de luz (lámpara, puerta iluminada). Con halo en motor.py vía anclas.
+        tam = spec.get("tam", (0.9, 0.05, 2.0))
+        caja((0, 0, spec.get("z", tam[2]/2)), tam, spec.get("color", (255, 214, 150)), parent=P)
+    elif nombre == "cartel":
+        tam = spec.get("tam", (0.2, 0.15))
+        pl = plano((0, 0, 0), tam, rot=(math.pi/2, 0, 0), tex=texto_textura(spec.get("texto", ""), spec.get("estilo_cartel", "nota")))
+        pl.parent = P; pl.location = (0, 0, spec.get("z", 1.4))
+    elif nombre == "farola":
+        cilindro((0, 0, 2.4), 0.06, 4.8, (40, 42, 46), parent=P)
+        caja((-0.35, 0, 4.8), (0.8, 0.22, 0.1), (60, 60, 64), parent=P)
+        caja((-0.6, 0, 4.74), (0.32, 0.18, 0.03), (255, 226, 160), parent=P)
+    elif nombre == "portal":
+        caja((0, 0, 1.3), (1.6, 0.12, 2.6), (60, 55, 50), parent=P)
+        caja((0, -0.07, 1.15), (1.2, 0.02, 2.2), spec.get("color", (255, 214, 150)), parent=P)
+        for dx in (-0.3, 0.3): caja((dx, -0.09, 1.15), (0.04, 0.02, 2.2), (40, 40, 44), parent=P)
     elif nombre == "espejo":
         caja((0, 0, 1.4), (0.04, 0.8, 1.2), (180, 195, 205), parent=P)
     return root
@@ -560,7 +665,22 @@ def ajustes(fondo, nf, out):
     s.render.image_settings.file_format = "PNG"
     s.render.filepath = os.path.join(out, "")
 
+def anclas(esc, nf, out):
+    an = esc.get("anclas")
+    if not an: return
+    from bpy_extras.object_utils import world_to_camera_view
+    sc = bpy.context.scene; cam = sc.camera
+    res = {k: [] for k in an}
+    for f in range(1, nf+1):
+        sc.frame_set(f)
+        for k, pos in an.items():
+            v = world_to_camera_view(sc, cam, Vector(pos))
+            res[k].append([round(v.x, 4), round(1-v.y, 4), round(v.z, 3)])
+    json.dump(res, open(os.path.join(out, "anclas.json"), "w"))
+
 def toma(estilo, esc, nf, out):
+    global NF
+    NF = nf
     limpiar()
     os.makedirs(out, exist_ok=True)
     prota = estilo.get("protagonista", {})
@@ -578,6 +698,7 @@ def toma(estilo, esc, nf, out):
             humano.personaje(ps, prota, nf, FPS, f"pj{len(bpy.data.objects)}")
     camara(esc, nf)
     ajustes(fondo, nf, out)
+    anclas(esc, nf, out)
     bpy.ops.render.render(animation=True)
 
 if __name__ == "__main__":

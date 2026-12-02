@@ -304,7 +304,8 @@ FPS3D = 15      # fps del render 3D (motor3d.py)
 DIR3D = {}      # índice de escena -> carpeta con 0001.png...
 BG3D = {}       # índice de escena -> fondo 3D (desenfocado) para eleccion/continuara
 LUZ = {"dia": (1.05, 1.03, 1.0, 1.08), "tarde": (1.12, 0.98, 0.82, 1.05), "noche": (0.86, 0.9, 1.08, 1.12),
-       "tenue": (0.98, 0.94, 0.9, 1.1)}
+       "tenue": (0.98, 0.94, 0.9, 1.1), "cine": (0.78, 0.84, 1.0, 0.92), "calido": (1.0, 0.84, 0.68, 0.95),
+       "metal": (0.6, 0.64, 0.72, 0.82)}
 _f3 = {}
 def es3d(g): return g.get("estilo") == "3d"
 
@@ -331,6 +332,10 @@ def gradua(img, sc, lt):
 
 def esc_3d(sc, t, lt, dur, idx):
     img = gradua(frame3d(idx, lt), sc, lt).resize((P(W), P(H)), Image.BILINEAR)
+    if es_tu(G):
+        img = bloom(img)
+        img = efectos(img, sc, idx, lt, t)
+        return img, 1.0
     d = ImageDraw.Draw(img)
     pills(d, sc, lt)
     return img, 1.0
@@ -370,6 +375,207 @@ def subtitle_top(img, text, s0, s1, t, y=150):
             d.text((x, yy), words[i], font=f, fill=col)
             x += d.textlength(words[i], font=f)+sp
         yy += P(62)
+
+# ---------- estilo "tu" (como @paralisisaldormir): narración en 2ª persona, efectos sobre el 3D ----------
+FR = "/usr/share/fonts/opentype/inter/Inter-Regular.otf"
+FM = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+FSB = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+def es_tu(g): return g.get("estilo") == "3d" and g.get("formato") == "tu"
+_anc = {}
+def ancla(i, nombre, lt):
+    d = DIR3D[i]
+    if d not in _anc:
+        pth = os.path.join(d, "anclas.json")
+        _anc[d] = json.load(open(pth)) if os.path.exists(pth) else {}
+    a = _anc[d].get(nombre)
+    if not a: return None
+    k = min(len(a)-1, max(0, int(lt*FPS3D)))
+    u, v, z = a[k]
+    if z <= 0: return None
+    return u*W, v*H
+
+def bloom(img, umbral=200, fuerza=0.9):
+    sm = img.resize((P(W)//6, P(H)//6), Image.BILINEAR)
+    a = np.asarray(sm, dtype=np.float32)
+    lum = a.max(axis=2, keepdims=True)
+    m = np.clip((lum-umbral)/(255-umbral), 0, 1)
+    br = Image.fromarray((a*m).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))
+    br = br.resize(img.size, Image.BILINEAR)
+    return Image.fromarray(np.clip(np.asarray(img, dtype=np.float32)+fuerza*np.asarray(br, dtype=np.float32), 0, 255).astype(np.uint8))
+
+def _glow(img, cx, cy, r, col, a):
+    n = int(P(r*2))
+    yy, xx = np.mgrid[0:n, 0:n]
+    d2 = ((xx-n/2)**2+(yy-n/2)**2)/(n/2)**2
+    fall = np.clip(1-d2, 0, 1)**2.2
+    lay = Image.fromarray((fall[..., None]*np.array(col, dtype=np.float32)*a).astype(np.uint8))
+    x0, y0 = int(P(cx-r)), int(P(cy-r))
+    reg = img.crop((x0, y0, x0+lay.size[0], y0+lay.size[1]))
+    reg = Image.fromarray(np.clip(np.asarray(reg, dtype=np.int16)+np.asarray(lay, dtype=np.int16), 0, 255).astype(np.uint8))
+    img.paste(reg, (x0, y0))
+
+def _val_seq(seq, lt):
+    v = seq[0][1]
+    for t0, val in seq:
+        if lt >= t0: v = val
+    return v
+
+def movil(img, ef, lt):
+    a = ease(lt/0.4)
+    img2 = img.filter(ImageFilter.GaussianBlur(P(6)))
+    img.paste(Image.blend(img, img2, a))
+    d = ImageDraw.Draw(img)
+    cx, cy0 = 360, 640+(1-a)*500
+    w, h = 400, 560
+    x0, y0 = cx-w/2, cy0-h/2
+    d.rounded_rectangle([P(x0-12), P(y0-12), P(x0+w+12), P(y0+h+12)], radius=P(52), fill=(12, 12, 14))
+    rojo = ef.get("alerta", False)
+    bgc = (196, 40, 40) if rojo else (242, 242, 246)
+    d.rounded_rectangle([P(x0), P(y0), P(x0+w), P(y0+h)], radius=P(42), fill=bgc)
+    tc = (255, 255, 255) if rojo else (20, 20, 24)
+    d.text((P(cx), P(y0+30)), ef.get("hora", "03:07"), font=F(FSB, 20), fill=tc, anchor="mm")
+    if rojo:
+        d.text((P(cx), P(y0+140)), "⚠", font=F(FB, 70), fill=(255, 255, 255), anchor="mm")
+        yy = y0+230
+        for ln in _wrap(d, ef.get("texto", ""), F(FX, 34), P(w-60)):
+            d.text((P(cx), P(yy)), ln, font=F(FX, 34), fill=(255, 255, 255), anchor="mm"); yy += 44
+    else:
+        d.ellipse([P(x0+24), P(y0+66), P(x0+78), P(y0+120)], fill=(170, 175, 190))
+        d.text((P(x0+92), P(y0+80)), ef.get("contacto", ""), font=F(FB, 22), fill=(20, 20, 24), anchor="lm")
+        d.text((P(x0+92), P(y0+106)), "ahora", font=F(FR, 16), fill=(120, 120, 130), anchor="lm")
+        msgs = ef.get("mensajes", [ef.get("texto", "")])
+        yy = y0+160
+        for i, m in enumerate(msgs):
+            if lt < ef.get("cada", 1.2)*i: break
+            f = F(FM, 22); lines = _wrap(d, m, f, P(w-110))
+            bh = 30*len(lines)+24
+            d.rounded_rectangle([P(x0+24), P(yy), P(x0+w-60), P(yy+bh)], radius=P(18), fill=(225, 226, 232))
+            for j, ln in enumerate(lines): d.text((P(x0+42), P(yy+14+30*j)), ln, font=f, fill=(20, 20, 24))
+            yy += bh+14
+
+def efectos(img, sc, idx, lt, t):
+    """Efectos 2D sobre el fotograma 3D, posicionados con las anclas de la escena."""
+    sh = (0, 0)
+    for ef in sc.get("efectos", []):
+        tp = ef["tipo"]
+        if "desde" in ef and lt < ef["desde"]: continue
+        if "hasta" in ef and lt > ef["hasta"]: continue
+        pos = ancla(idx, ef["ancla"], lt) if "ancla" in ef else None
+        if "ancla" in ef and pos is None: continue
+        if tp == "halo":
+            r = ef.get("r", 90); fl = 1.0
+            if ef.get("parpadeo"): fl = 0.3 if (math.sin(lt*23)+math.sin(lt*7.1)) > 1.2 else 1.0
+            _glow(img, pos[0], pos[1], r, tuple(ef.get("color", (255, 200, 130))), ef.get("fuerza", 0.8)*fl)
+        elif tp == "anillo":
+            per = ef.get("periodo", 1.4); col = tuple(ef.get("color", (230, 240, 255)))
+            for k in range(2):
+                ph = ((lt/per)+k*0.5) % 1.0
+                r = ef.get("r", 140)*(0.25+ph)
+                a = (1-ph)*0.9
+                lay = Image.new("L", img.size, 0)
+                ImageDraw.Draw(lay).ellipse([P(pos[0]-r), P(pos[1]-r), P(pos[0]+r), P(pos[1]+r)], outline=int(255*a), width=P(5))
+                lay = lay.filter(ImageFilter.GaussianBlur(P(2)))
+                img.paste(Image.new("RGB", img.size, col), (0, 0), lay)
+        elif tp in ("digitos", "cuenta"):
+            if tp == "cuenta":
+                n = max(0, ef.get("desde_n", 10)-int(lt-ef.get("inicio", 0)))
+                txt = f"{n:02d}" if ef.get("formato") != "mmss" else f"{n//60:02d}:{n%60:02d}"
+            else:
+                txt = _val_seq(ef["seq"], lt)
+            col = tuple(ef.get("color", (255, 50, 40)))
+            sz = ef.get("tam", 70)
+            _glow(img, pos[0], pos[1], sz*1.2, col, 0.35)
+            d = ImageDraw.Draw(img)
+            d.text((P(pos[0]), P(pos[1])), txt, font=F(MONO, sz), fill=col, anchor="mm")
+        elif tp == "parpadeo":
+            if (math.sin(lt*19)+math.sin(lt*5.3)) > 1.1:
+                img.paste(Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), 0.75))
+        elif tp == "temblor":
+            f_ = ef.get("fuerza", 6)
+            if ef.get("golpes"):
+                g_ = 0
+                for tg in ef["golpes"]:
+                    if 0 <= lt-tg < 0.35: g_ = max(g_, 1-(lt-tg)/0.35)
+                f_ *= g_
+            sh = (int(P(f_*math.sin(lt*53))), int(P(f_*math.cos(lt*41))))
+        elif tp == "movil":
+            movil(img, ef, lt)
+        elif tp == "rojo":
+            k = ef.get("fuerza", 0.35)*(0.8+0.2*math.sin(lt*6))
+            img.paste(Image.blend(img, Image.new("RGB", img.size, (120, 0, 0)), k))
+    if sh != (0, 0):
+        img2 = Image.new("RGB", img.size, (0, 0, 0)); img2.paste(img, sh); img.paste(img2)
+    return img
+
+def subtitle_tu(img, text, s0, s1, t, y=172):
+    """Subtítulos arriba: grupos de 2-5 palabras; la palabra actual en blanco y negrita, el resto en gris."""
+    if not text or t < s0-0.05: return
+    words = text.split()
+    d = ImageDraw.Draw(img)
+    fr, fb = F(FM, 40), F(FB, 40)
+    wts = [len(w)+2 for w in words]; tot = sum(wts)
+    k = clamp((t-s0)/max(0.01, (s1-s0)))*tot
+    cum = np.cumsum(wts)
+    cur = int(np.searchsorted(cum, k, side="right")); cur = min(cur, len(words)-1)
+    pages, pg = [], []
+    for i, w in enumerate(words):
+        pg.append(i)
+        if len(pg) >= 4 or (w[-1] in ".,?!…:»" and len(pg) >= 2): pages.append(pg); pg = []
+    if pg: pages.append(pg)
+    page = next((p_ for p_ in pages if cur in p_), pages[-1])
+    lines, ln = [], []
+    for i in page:
+        if d.textlength(" ".join(words[j] for j in ln+[i]), font=fb) > P(W-140) and ln: lines.append(ln); ln = [i]
+        else: ln.append(i)
+    lines.append(ln)
+    sp = d.textlength(" ", font=fr); yy = P(y)
+    for ln in lines:
+        fonts = [fb if i == cur else fr for i in ln]
+        lw = sum(d.textlength(words[i], font=f) for i, f in zip(ln, fonts))+sp*(len(ln)-1)
+        x = P(W)/2-lw/2
+        for i, f in zip(ln, fonts):
+            col = (255, 255, 255) if i == cur else (150, 152, 160)
+            d.text((x+P(2), yy+P(2)), words[i], font=f, fill=(0, 0, 0))
+            d.text((x, yy), words[i], font=f, fill=col)
+            x += d.textlength(words[i], font=f)+sp
+        yy += P(52)
+
+def marca(img):
+    d = ImageDraw.Draw(img)
+    d.text((P(360), P(935)), "@ELOTROLADO.IA", font=F(FX, 22), fill=(160, 160, 168), anchor="mm")
+
+def tarjetas(img, sc, t, lt, dur):
+    """Final A/B: dos tarjetas con imagen (de otras escenas) y la acción."""
+    d = ImageDraw.Draw(img)
+    for k, (key, col) in enumerate((("A", (90, 200, 120)), ("B", (240, 190, 60)))):
+        o = sc[key]
+        t_ap = o.get("aparece", 0.2+k*0.45)*dur
+        a = ease((lt-t_ap)/0.35)
+        if a <= 0: continue
+        x0, y0, w, h = 110, 430+k*190, 500, 168
+        y0 += (1-a)*40
+        thumb = None
+        if "imagen" in o and o["imagen"] in DIR3D:
+            fs = sorted(x for x in os.listdir(DIR3D[o["imagen"]]) if x.endswith(".png"))
+            thumb = Image.open(os.path.join(DIR3D[o["imagen"]], fs[len(fs)*2//3])).convert("RGB")
+            thumb = gradua(thumb, G["escenas"][o["imagen"]], 9)
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle([P(x0), P(y0), P(x0+w), P(y0+h)], radius=P(18), fill=(10, 12, 16, int(225*a)), outline=col+(int(255*a),), width=P(4))
+        img.paste(lay, (0, 0), lay); d = ImageDraw.Draw(img)
+        if thumb:
+            tw, th = 200, h-24
+            tb = thumb.resize((P(tw), int(P(tw)*thumb.size[1]/thumb.size[0])), Image.BILINEAR)
+            off = (tb.size[1]-P(th))//2
+            tb = tb.crop((0, off, P(tw), off+P(th)))
+            m = Image.new("L", tb.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, tb.size[0], tb.size[1]], radius=P(12), fill=int(255*a))
+            img.paste(tb, (P(x0+12), int(P(y0+12))), m); d = ImageDraw.Draw(img)
+        tx = x0+12+(212 if thumb else 10)
+        d.ellipse([P(tx), P(y0+16), P(tx+42), P(y0+58)], fill=mix((10, 12, 16), col, a))
+        d.text((P(tx+21), P(y0+37)), key, font=F(FX, 24), fill=(15, 15, 20), anchor="mm")
+        yy = y0+72
+        for ln in _wrap(d, o["titulo"], F(FB, 22), P(w-(tx-x0)-24)):
+            d.text((P(tx), P(yy)), ln, font=F(FB, 22), fill=mix((10, 12, 16), (240, 240, 245), a)); yy += 28
 
 # ---------- escenas ----------
 def esc_espalda(sc, t, lt, dur):
@@ -640,6 +846,11 @@ def fondo_final(t):
     return background(t)
 
 def esc_eleccion(sc, t, lt, dur):
+    if G is not None and es_tu(G):
+        i = sc.get("fondo_escena")
+        img = BG3D[i].copy() if i in BG3D else fondo_final(t)
+        tarjetas(img, sc, t, lt, dur)
+        return img, 1.0
     img = fondo_final(t)
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     pulse = 0.5+0.5*math.sin(t*3)
@@ -786,6 +997,8 @@ def _wrap(d, text, f, maxw):
 
 def miniatura(g, out_jpg):
     """Portada 1080x1920. Todo el texto cae dentro del recorte 3:4 de la cuadrícula del perfil (y 160-1120)."""
+    global G
+    G = g
     aplicar_estilo(g)
     m = g.get("miniatura", {})
     sc = dict(g["escenas"][m.get("escena", 0)])
@@ -862,12 +1075,15 @@ def frame(t):
     tp = sc["tipo"]
     img, z = escena(sc, t, lt, dur, speaking, i)
     sub = sc.get("subtitulo", limpia(sc["voz"]))
-    if es3d(G) and tp not in ("eleccion", "continuara"):
+    if es_tu(G):
+        subtitle_tu(img, sub, s0, s0+(s1-s0)*0.95, t)
+        marca(img)
+    elif es3d(G) and tp not in ("eleccion", "continuara"):
         subtitle_top(img, sub, s0, s0+(s1-s0)*0.92, t)
     else:
         sy = 880 if tp not in ("continuara",) else 830
         subtitle(img, sub, s0, s0+(s1-s0)*0.92, t, y=sy)
-    img = Image.blend(img, vignette(img), 0.5) if es3d(G) and tp == "3d" else vignette(img)
+    img = Image.blend(img, vignette(img), 0.5) if es3d(G) and (tp == "3d" or es_tu(G)) else vignette(img)
     if z > 1:
         cw, ch = int(P(W)/z), int(P(H)/z)
         x0, y0 = (P(W)-cw)//2, (P(H)-ch)//2
