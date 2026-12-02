@@ -1,5 +1,7 @@
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
+> **⚠️ DESDE EL 2-DIC-2026 TODOS LOS EPISODIOS NUEVOS SE HACEN EN 3D** (lo pidió el dueño). Donde la tarea programada dice "formato de guiones/llamada_p1.json", usa en su lugar **`guiones/llamada_p3.json`** (formato 3D) y sigue la sección **"ESTILO 3D"** de abajo. Antes de renderizar: `pip install --break-system-packages bpy`. Revisa con `--muestras` antes del render final (~7 min). Si el render te hace llegar unos minutos tarde, publica igualmente en cuanto esté listo.
+
 Última actualización: 2-dic-2026 (estilo 3D). Escrito por Claude para continuar el trabajo en un chat nuevo.
 
 ## Qué quiere el dueño de la cuenta
