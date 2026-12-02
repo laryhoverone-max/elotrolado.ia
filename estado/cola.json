@@ -149,10 +149,10 @@
    "slug": "vecino_p3",
    "serie": "El vecino de enfrente",
    "parte": 3,
-   "publicar": "2026-12-03 00:00",
-   "estado": "pendiente",
+   "estado": "retenido",
    "estilo": "3d-realista",
-   "opcion_elegida": "A (sin votos en la P2; elegida por Claude)"
+   "opcion_elegida": "A (sin votos en la P2; elegida por Claude)",
+   "nota": "El dueño dijo el 2-dic a las 22:34: \"No lo publiques\". NO publicar este vídeo (ni ahora ni más tarde) salvo que el dueño lo pida."
   }
  ]
 }
