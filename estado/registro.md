@@ -33,3 +33,12 @@
 - 2026-12-01 21:00 · turno_p2 (Turno de noche P2) · media_id 18140918641650403 · comentarios A/B publicados (A: quedarme y esperar a la niña / B: rebobinar la grabación de 1998)
 - 2026-12-02 00:00 · somosdos_p2 (Somos dos P2) · media_id 18061520660571321 · comentarios A/B publicados (A: levantar la manta de la cama / B: abrir la puerta del dormitorio)
 
+
+## Análisis 2-dic-2026 (14:50) — Reels del 1-dic (Partes 2)
+- Datos (caché Windsor): llamada_p2 142 vistas / 13,0 s / 45,5 % saltos / 2 com. / 0 compartidos / 1 guardado / 5 ❤️; vecino_p2 167 / 11,8 s / 43,1 % / 2 / 0 / 0 / 5 ❤️; turno_p2 149 / 8,7 s / 52,7 % / 2 / 0 / 0 / 2 ❤️; somosdos_p2 159 / 10,4 s / 50,7 % / 2 / 0 / 0 / 4 ❤️.
+- 1) Las Partes 2 se estancan en ~150 vistas (las P1 del vecino y la llamada llegaron a 485-856): Instagram no empuja continuaciones a quien no vio la P1 → cada parte nueva debe entenderse sola: resumir el conflicto en la primera frase ("Mi madre muerta me llama…") antes de la píldora "HABÉIS ESCOGIDO".
+- 2) Saltos en 3 s bajan algo (43-46 % en llamada/vecino frente a 47-52 % ayer) → las aperturas con amenaza concreta funcionan; seguir así.
+- 3) Turno de noche sigue siendo el más flojo (8,7 s, 52,7 % saltos, 2 ❤️) → candidata a cerrar en la P3 con final potente y abrir serie nueva con paleta violeta u oxido.
+- 4) Cero votos en las 4 Partes 2 (ningún ❤️ en Opción A/B, ningún comentario) → la llamada a votar llega tarde; decir "comenta A o B" en voz y en pantalla también en la escena de elección, y poner en el caption la pregunta en la primera línea.
+- 5) Compartidos cayeron a 0 → caption con frase citable corta en la primera línea (como "Mi madre murió hace dos años. Anoche me llamó.").
+- 2026-12-02 15:00 · refugio_p4 (El último refugio P4) · media_id 18123878518989440 · comentarios A/B publicados (A: creer a la trampilla y abrirle / B: creer a la radio y no abrir). Guion sin caption: se añadieron caption y comentarios antes de publicar.

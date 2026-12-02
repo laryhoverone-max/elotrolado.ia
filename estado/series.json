@@ -107,11 +107,18 @@
    "paleta": "noche",
    "ultima_parte": 4,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "4": "18123878518989440"
+   },
    "trama": "Ver CONTEXTO.md. P4 (opción B): la voz de la trampilla dice 'Soy tú, dentro de tres días', acierta lo del perro Lucas; la radio dice 'No le abras, el de la trampilla no soy yo'.",
    "final_P4": {
     "A": "Creer a la trampilla (abrir)",
     "B": "Creer a la radio (no abrir)"
+   },
+   "ultima_publicacion": "2026-12-02 15:00",
+   "comentarios_P4": {
+    "A": "18140459332716454",
+    "B": "17920888254259927"
    }
   },
   {

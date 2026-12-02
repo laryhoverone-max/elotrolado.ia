@@ -110,7 +110,13 @@
    "serie": "El último refugio",
    "parte": 4,
    "publicar": "2026-12-02 15:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "18123878518989440",
+   "publicado_a": "2026-12-02 15:00",
+   "comentarios": {
+    "A": "18140459332716454",
+    "B": "17920888254259927"
+   }
   },
   {
    "slug": "piso13_p2",
