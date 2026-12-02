@@ -1,0 +1,472 @@
+{
+ "serie": "La última llamada",
+ "parte": 3,
+ "salida": "llamada_p3",
+ "estilo": "3d",
+ "paleta": "carmesi",
+ "color": "rojo",
+ "protagonista": {
+  "piel": "media",
+  "pelo": [
+   28,
+   22,
+   24
+  ],
+  "peinado": "corto",
+  "jersey": [
+   150,
+   38,
+   48
+  ],
+  "pantalon": [
+   40,
+   44,
+   58
+  ],
+  "ojos": [
+   110,
+   72,
+   45
+  ]
+ },
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.75
+ },
+ "caption": "LA ÚLTIMA LLAMADA · Parte 3 📞\nHuí de mi cuarto. Y en el pasillo me esperaba mi madre muerta.\n\n¿A cuál de las dos me creo? Comenta A o B, o dale ❤️ a tu opción. La parte 4 la decides tú.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ Opción A · Creer a la madre del pasillo (dale ❤️ para votar)",
+ "comentario_B": "🅱️ Opción B · Creer a la voz de mi cuarto (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "noche",
+   "tension": true,
+   "props": [
+    {
+     "p": "cama",
+     "debajo": true
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -0.6,
+      4.45
+     ]
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      -2.45,
+      1.2
+     ]
+    },
+    "lampara"
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      1.2,
+      3.15
+     ],
+     "mira": 180,
+     "pose": "tumbado",
+     "accion": "temblar",
+     "z": 0.86
+    }
+   ],
+   "camara": {
+    "desde": [
+     -1.0,
+     2.3,
+     0.55
+    ],
+    "hasta": [
+     -0.8,
+     2.7,
+     0.45
+    ],
+    "hacia": [
+     1.0,
+     3.4,
+     0.35
+    ],
+    "lente": 22
+   },
+   "voz": "[whispers] Algo debajo de mi cama me agarró el tobillo.",
+   "subtitulo": "Algo debajo de mi cama me agarró el tobillo."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "cama"
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -0.6,
+      4.45
+     ]
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      -2.45,
+      1.2
+     ]
+    },
+    "lampara"
+   ],
+   "pills": [
+    [
+     "LA ÚLTIMA LLAMADA",
+     "rojo"
+    ],
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      1.0,
+      2.0
+     ],
+     "mira": -75,
+     "accion": "andar",
+     "hasta": [
+      -1.9,
+      1.2
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.6,
+     -1.2,
+     1.9
+    ],
+    "hasta": [
+     0.8,
+     -1.0,
+     1.7
+    ],
+    "hacia": [
+     0.6,
+     2.2,
+     0.9
+    ],
+    "mira_fin": [
+     -1.6,
+     1.4,
+     1.1
+    ],
+    "lente": 22
+   },
+   "voz": "[nervous] Habéis escogido la B. Di una patada, me solté y corrí hacia la puerta.",
+   "subtitulo": "Habéis escogido la B. Di una patada, me solté y corrí hacia la puerta."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.1,
+      0.2
+     ],
+     "mira": 180,
+     "accion": "andar",
+     "hasta": [
+      0.1,
+      2.4
+     ]
+    },
+    {
+     "quien": {
+      "piel": "palida",
+      "pelo": [
+       150,
+       150,
+       155
+      ],
+      "peinado": "largo",
+      "camiseta": [
+       18,
+       18,
+       22
+      ],
+      "pantalon": [
+       18,
+       18,
+       22
+      ],
+      "ojos": [
+       10,
+       10,
+       10
+      ]
+     },
+     "pos": [
+      0,
+      6.6
+     ],
+     "mira": 0
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.5,
+     -1.6,
+     1.7
+    ],
+    "hasta": [
+     0.4,
+     0.6,
+     1.65
+    ],
+    "hacia": [
+     0,
+     5.6,
+     1.4
+    ],
+    "lente": 26
+   },
+   "voz": "El pasillo estaba a oscuras. Y al fondo, junto a la cocina, había alguien de pie.",
+   "subtitulo": "El pasillo estaba a oscuras. Y al fondo, junto a la cocina, había alguien de pie."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "personajes": [
+    {
+     "quien": {
+      "piel": "palida",
+      "pelo": [
+       150,
+       150,
+       155
+      ],
+      "peinado": "largo",
+      "camiseta": [
+       18,
+       18,
+       22
+      ],
+      "pantalon": [
+       18,
+       18,
+       22
+      ],
+      "ojos": [
+       10,
+       10,
+       10
+      ]
+     },
+     "pos": [
+      0,
+      6.6
+     ],
+     "mira": 0
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.2,
+     2.4,
+     1.6
+    ],
+    "hasta": [
+     0.05,
+     4.9,
+     1.62
+    ],
+    "hacia": [
+     0,
+     6.6,
+     1.55
+    ],
+    "lente": 32
+   },
+   "voz": "[trembling voice] Era mamá. Con el vestido negro con el que la enterramos.",
+   "subtitulo": "Era mamá. Con el vestido negro con el que la enterramos."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "personajes": [
+    {
+     "quien": {
+      "piel": "palida",
+      "pelo": [
+       150,
+       150,
+       155
+      ],
+      "peinado": "largo",
+      "camiseta": [
+       18,
+       18,
+       22
+      ],
+      "pantalon": [
+       18,
+       18,
+       22
+      ],
+      "ojos": [
+       10,
+       10,
+       10
+      ]
+     },
+     "pos": [
+      0,
+      6.6
+     ],
+     "mira": 0,
+     "accion": "habla"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.15,
+     5.35,
+     1.6
+    ],
+    "hasta": [
+     0.1,
+     5.6,
+     1.6
+    ],
+    "hacia": [
+     0,
+     6.6,
+     1.6
+    ],
+    "lente": 40
+   },
+   "voz": "[softly] ¿Por qué has salido, hijo? Te dije que no durmieras en tu cuarto. No que huyeras de él.",
+   "subtitulo": "«¿Por qué has salido, hijo? Te dije que no durmieras en tu cuarto. No que huyeras de él.»"
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "tension": true,
+   "pills": [
+    [
+     "HAY DOS",
+     "rojo"
+    ]
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.1,
+      3.6
+     ],
+     "mira": 180,
+     "accion": "girar",
+     "giro": 150
+    },
+    {
+     "quien": {
+      "piel": "palida",
+      "pelo": [
+       150,
+       150,
+       155
+      ],
+      "peinado": "largo",
+      "camiseta": [
+       18,
+       18,
+       22
+      ],
+      "pantalon": [
+       18,
+       18,
+       22
+      ],
+      "ojos": [
+       10,
+       10,
+       10
+      ]
+     },
+     "pos": [
+      0,
+      6.6
+     ],
+     "mira": 0
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.55,
+     7.75,
+     1.7
+    ],
+    "hasta": [
+     0.5,
+     7.55,
+     1.65
+    ],
+    "hacia": [
+     0,
+     3.0,
+     1.3
+    ],
+    "mira_fin": [
+     0,
+     0.5,
+     1.2
+    ],
+    "lente": 24
+   },
+   "voz": "[whispers] Entonces, desde mi cuarto, otra voz. La de mamá. Hijo, esa no soy yo.",
+   "subtitulo": "Entonces, desde mi cuarto, otra voz. La de mamá. «Hijo, esa no soy yo.»"
+  },
+  {
+   "tipo": "eleccion",
+   "pregunta": "¿A CUÁL CREES?",
+   "A": {
+    "titulo": "LA DEL PASILLO",
+    "detalle": "la que tengo delante, con su vestido",
+    "icono": "ojo"
+   },
+   "B": {
+    "titulo": "LA DEL CUARTO",
+    "detalle": "la voz que sale de debajo de mi cama",
+    "icono": "puerta"
+   },
+   "voz": "[dramatically] ¿A cuál de las dos me creo? Comenta A o B.",
+   "subtitulo": "¿A cuál de las dos me creo? Comenta A o B."
+  },
+  {
+   "tipo": "continuara",
+   "siguiente": 4,
+   "boton_A": "A · La del pasillo",
+   "boton_B": "B · La del cuarto",
+   "voz": "La parte cuatro la decides tú.",
+   "subtitulo": "La parte cuatro la decides tú."
+  }
+ ]
+}

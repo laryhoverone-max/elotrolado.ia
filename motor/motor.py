@@ -127,9 +127,10 @@ def pill(d, cx, y, text, col, size=22, fill=(10, 14, 20), a=1.0):
     d.rounded_rectangle([x0, P(y), x0+pw, P(y)+ph], radius=ph/2, fill=fill, outline=colA, width=P(2.5))
     d.text((P(cx), P(y)+ph/2), text, font=f, fill=colA, anchor="mm")
 
+PILL_Y = 60
 def pills(d, sc, lt):
     for i, (txt, col) in enumerate(sc.get("pills", [])):
-        pill(d, 360, 60+52*i, txt, PILLC.get(col, col), a=ease((lt-0.1*i)/0.3))
+        pill(d, 360, PILL_Y+52*i, txt, PILLC.get(col, col), a=ease((lt-0.1*i)/0.3))
 
 def subtitle(img, text, s0, s1, t, y=880):
     if not text: return
@@ -297,6 +298,78 @@ def monitor_end(img, scr, label, stamp, t, noise=0.0, red=0.0, x=MX, y=MY, w=MW,
         d.text((P(x+w-40), P(y+24)), "REC", font=F(FB, 16), fill=(230, 70, 70), anchor="rm")
         d.ellipse([P(x+w-32), P(y+18), P(x+w-20), P(y+30)], fill=(230, 60, 60))
     d.text((P(x+22), P(y+h-22)), stamp, font=F(FB, 14), fill=mix(GREEN_TXT, (0, 0, 0), 0.3), anchor="lm")
+
+# ---------- escenas 3D (renderizadas con Blender por motor3d.py) ----------
+FPS3D = 15      # fps del render 3D (motor3d.py)
+DIR3D = {}      # índice de escena -> carpeta con 0001.png...
+BG3D = {}       # índice de escena -> fondo 3D (desenfocado) para eleccion/continuara
+LUZ = {"dia": (1.05, 1.03, 1.0, 1.08), "tarde": (1.12, 0.98, 0.82, 1.05), "noche": (0.86, 0.9, 1.08, 1.12),
+       "tenue": (0.98, 0.94, 0.9, 1.1)}
+_f3 = {}
+def es3d(g): return g.get("estilo") == "3d"
+
+def frame3d(i, lt, n=None):
+    d = DIR3D[i]
+    fs = _f3.get(d)
+    if fs is None: fs = _f3[d] = sorted(x for x in os.listdir(d) if x.endswith(".png"))
+    x = max(0.0, lt*FPS3D); k = min(len(fs)-1, int(x)); fr = x-int(x)
+    im = Image.open(os.path.join(d, fs[k])).convert("RGB")
+    if fr > 0.25 and k+1 < len(fs):
+        im = Image.blend(im, Image.open(os.path.join(d, fs[k+1])).convert("RGB"), 0.5)
+    return im
+
+def gradua(img, sc, lt):
+    r, g_, b, gam = LUZ.get(sc.get("luz", "tenue"), LUZ["tenue"])
+    a = np.asarray(img, dtype=np.float32)/255.0
+    a = np.power(a, 1/gam)*np.array([r, g_, b], dtype=np.float32)
+    tint = np.array(BG0, dtype=np.float32)/255.0
+    a = a*0.94+tint*0.12
+    if sc.get("tension"):
+        k = 0.45*ease(lt/0.6)*(0.85+0.15*math.sin(lt*6))
+        a = a*(1-k)+np.array([0.55, 0.04, 0.06])*k*a.mean(axis=2, keepdims=True)*2.2
+    return Image.fromarray(np.clip(a*255, 0, 255).astype(np.uint8))
+
+def esc_3d(sc, t, lt, dur, idx):
+    img = gradua(frame3d(idx, lt), sc, lt).resize((P(W), P(H)), Image.BILINEAR)
+    d = ImageDraw.Draw(img)
+    pills(d, sc, lt)
+    return img, 1.0
+
+def subtitle_top(img, text, s0, s1, t, y=150):
+    """Subtítulos arriba como los vídeos virales 3D: grupos cortos, palabra a palabra."""
+    if not text or t < s0-0.05: return
+    words = text.split()
+    d = ImageDraw.Draw(img)
+    f = F(FX, 50)
+    wts = [len(w)+2 for w in words]; tot = sum(wts)
+    k = clamp((t-s0)/max(0.01, (s1-s0)))*tot
+    # páginas de hasta 4 palabras que quepan en 2 líneas
+    pages, cur = [], []
+    for i, w in enumerate(words):
+        cur.append(i)
+        if len(cur) >= 4 or w[-1] in ".?!…»" and len(cur) >= 2: pages.append(cur); cur = []
+    if cur: pages.append(cur)
+    cum = np.cumsum(wts)
+    pg = pages[-1]
+    for p_ in pages:
+        if cum[p_[-1]] > k: pg = p_; break
+    lines, ln = [], []
+    for i in pg:
+        if d.textlength(" ".join(words[j] for j in ln+[i]), font=f) > P(W-120) and ln: lines.append(ln); ln = [i]
+        else: ln.append(i)
+    lines.append(ln)
+    sp = d.textlength(" ", font=f); yy = P(y)
+    for ln in lines:
+        lw = sum(d.textlength(words[i], font=f) for i in ln)+sp*(len(ln)-1)
+        x = P(W)/2-lw/2
+        for i in ln:
+            a = clamp((k-(cum[i]-wts[i]))/wts[i]*1.6)
+            col = mix((150, 152, 160), (255, 255, 255), a)
+            for ox, oy in ((P(3), P(4)), (P(-1), P(2)), (P(2), P(-1))):
+                d.text((x+ox, yy+oy), words[i], font=f, fill=(0, 0, 0))
+            d.text((x, yy), words[i], font=f, fill=col)
+            x += d.textlength(words[i], font=f)+sp
+        yy += P(62)
 
 # ---------- escenas ----------
 def esc_espalda(sc, t, lt, dur):
@@ -562,8 +635,12 @@ def esc_casa(sc, t, lt, dur):
     pills(d, sc, lt)
     return img, 1+0.06*ease(lt/dur)
 
+def fondo_final(t):
+    if BG3D: return BG3D[max(BG3D)].copy()
+    return background(t)
+
 def esc_eleccion(sc, t, lt, dur):
-    img = background(t)
+    img = fondo_final(t)
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     pulse = 0.5+0.5*math.sin(t*3)
     ld.rectangle([0, 0, P(360), P(1280)], fill=(245, 160, 60, int(14+10*pulse)))
@@ -596,7 +673,7 @@ def esc_eleccion(sc, t, lt, dur):
     return img, 1.0
 
 def esc_continuara(sc, t, lt, dur):
-    img = background(t)
+    img = fondo_final(t)
     d = ImageDraw.Draw(img)
     a = ease(lt/0.4)
     d.text((P(360), P(380)), "CONTINUARÁ", font=F(FK, 74), fill=mix((10, 14, 20), (245, 165, 55), a), anchor="mm")
@@ -684,8 +761,9 @@ def tiempos(g, audio):
 
 # ---------- render ----------
 G = None; T = None
-def escena(sc, t, lt, dur, speaking=False):
+def escena(sc, t, lt, dur, speaking=False, idx=None):
     tp = sc["tipo"]
+    if tp == "3d": return esc_3d(sc, t, lt, dur, idx)
     if tp == "espalda": return esc_espalda(sc, t, lt, dur)
     if tp == "cara": return esc_cara(sc, t, lt, dur, speaking)
     if tp == "monitor": return esc_monitor(sc, t, lt, dur, speaking)
@@ -713,17 +791,33 @@ def miniatura(g, out_jpg):
     sc = dict(g["escenas"][m.get("escena", 0)])
     sc["pills"] = []; sc["texto_pantalla"] = None
     t = 1.0
-    base = background(t)
-    sc_img, _ = escena(sc, t, 3.0, 3.0, False)
-    dd = ImageDraw.Draw(base)
-    nl = len(_wrap(dd, g["serie"].upper(), F(FK, 66), P(640)))
-    sh = m.get("bajar", 250 if nl == 1 else 300)
-    mask = Image.new("L", sc_img.size, 255)
-    md = ImageDraw.Draw(mask)
-    for y in range(0, P(200)):
-        md.line([0, y, P(W), y], fill=int(255*y/P(200)))
-    base.paste(sc_img, (0, P(sh)), mask)
-    img = vignette(base)
+    if sc["tipo"] == "3d":
+        import tempfile
+        idx = m.get("escena", 0)
+        sc3 = dict(sc); sc3["camara"] = dict(sc.get("camara", {}))
+        if "momento" in m:  # fracción del movimiento de cámara (0-1)
+            c = sc3["camara"]; k = m["momento"]
+            for a_, b_ in (("desde", "hasta"), ("hacia", "mira_fin")):
+                if a_ in c and b_ in c: c[a_] = [x+(y-x)*k for x, y in zip(c[a_], c[b_])]
+            c.pop("hasta", None); c.pop("mira_fin", None)
+        gg = dict(g); gg["escenas"] = list(g["escenas"]); gg["escenas"][idx] = sc3
+        tmp = tempfile.mkdtemp()
+        DIR3D.clear(); DIR3D.update(render3d(gg, [(idx, 2)], tmp))
+        img, _ = esc_3d(sc3, t, 0.0, 3.0, idx)
+        img = Image.blend(img, vignette(img), 0.6)
+        subprocess.run(["rm", "-rf", tmp])
+    else:
+        base = background(t)
+        sc_img, _ = escena(sc, t, 3.0, 3.0, False)
+        dd = ImageDraw.Draw(base)
+        nl = len(_wrap(dd, g["serie"].upper(), F(FK, 66), P(640)))
+        sh = m.get("bajar", 250 if nl == 1 else 300)
+        mask = Image.new("L", sc_img.size, 255)
+        md = ImageDraw.Draw(mask)
+        for y in range(0, P(200)):
+            md.line([0, y, P(W), y], fill=int(255*y/P(200)))
+        base.paste(sc_img, (0, P(sh)), mask)
+        img = vignette(base)
     # oscurecer arriba para el título
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     for y in range(0, P(560), 4):
@@ -766,10 +860,14 @@ def frame(t):
     lt, dur = t-t0, t1-t0
     speaking = s0 <= t <= s1
     tp = sc["tipo"]
-    img, z = escena(sc, t, lt, dur, speaking)
-    sy = 880 if tp not in ("continuara",) else 830
-    subtitle(img, sc.get("subtitulo", limpia(sc["voz"])), s0, s0+(s1-s0)*0.92, t, y=sy)
-    img = vignette(img)
+    img, z = escena(sc, t, lt, dur, speaking, i)
+    sub = sc.get("subtitulo", limpia(sc["voz"]))
+    if es3d(G) and tp not in ("eleccion", "continuara"):
+        subtitle_top(img, sub, s0, s0+(s1-s0)*0.92, t)
+    else:
+        sy = 880 if tp not in ("continuara",) else 830
+        subtitle(img, sub, s0, s0+(s1-s0)*0.92, t, y=sy)
+    img = Image.blend(img, vignette(img), 0.5) if es3d(G) and tp == "3d" else vignette(img)
     if z > 1:
         cw, ch = int(P(W)/z), int(P(H)/z)
         x0, y0 = (P(W)-cw)//2, (P(H)-ch)//2
@@ -779,10 +877,46 @@ def frame(t):
         img = Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), 1-lt/0.1)
     return np.asarray(img, dtype=np.uint8).tobytes()
 
-def _init(g, tm):
-    global G, T
+def _init(g, tm, dirs=None):
+    global G, T, PILL_Y
     G, T = g, tm
     aplicar_estilo(g)
+    PILL_Y = 300 if es3d(g) else 60
+    DIR3D.clear(); BG3D.clear()
+    if dirs:
+        DIR3D.update({int(k): v for k, v in dirs.items()})
+        for i in DIR3D:
+            fs = sorted(x for x in os.listdir(DIR3D[i]) if x.endswith(".png"))
+            sc = g["escenas"][i]
+            im = gradua(Image.open(os.path.join(DIR3D[i], fs[-1])).convert("RGB"), sc, 9)
+            im = im.resize((P(W), P(H)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(P(9)))
+            BG3D[i] = Image.blend(im, Image.new("RGB", im.size, (0, 0, 0)), 0.55)
+
+def render3d(g, tomas, base):
+    """tomas: lista (indice_escena, frames). Lanza Blender en 2 procesos en paralelo. Devuelve {i: carpeta}."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    dirs = {i: os.path.join(base, f"esc{i:02d}") for i, _ in tomas}
+    nproc = 2 if len(tomas) > 1 else 1
+    grupos = [[] for _ in range(nproc)]
+    # repartir por nº de frames
+    for i, nf in sorted(tomas, key=lambda x: -x[1]):
+        min(grupos, key=lambda gr: sum(n for _, n in gr)).append((i, nf))
+    procs = []
+    for k, gr in enumerate(grupos):
+        job = {"estilo": {"protagonista": g.get("protagonista", {})},
+               "tomas": [{"escena": g["escenas"][i], "frames": nf, "salida": dirs[i]+"/"} for i, nf in gr]}
+        jp = os.path.join(base, f"job{k}.json"); os.makedirs(base, exist_ok=True)
+        json.dump(job, open(jp, "w"), ensure_ascii=False)
+        env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1")
+        procs.append(subprocess.Popen(["xvfb-run", "-n", str(91+k), "-s", "-screen 0 1280x1280x24", "python3",
+                                       os.path.join(here, "motor3d.py"), jp], env=env,
+                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+    for pr in procs:
+        out = pr.communicate()[0]
+        for l in out.splitlines():
+            if "toma 3D" in l or "Error" in l or "Traceback" in l: print("  ", l.strip())
+        if pr.returncode: print(out[-3000:]); raise SystemExit("Fallo en el render 3D")
+    return dirs
 
 # ---------- música ambiente ----------
 def musica(path, T_, end, sr=44100):
@@ -848,7 +982,17 @@ def render(gpath, audio, out, muestras=None):
     g = json.load(open(gpath))
     tm, end = tiempos(g, audio)
     audio, tm, end = alargar(g, audio, tm, end, out+".voz.wav")
-    _init(g, tm)
+    dirs = None
+    if any(e["tipo"] == "3d" for e in g["escenas"]):
+        tomas = []
+        for i, (r, e) in enumerate(zip(tm, g["escenas"])):
+            if e["tipo"] != "3d": continue
+            if muestras and not any(r[0] <= ts < r[1] for ts in muestras): continue
+            tomas.append((i, int(math.ceil((r[1]-r[0])*FPS3D))+2))
+        import time; t3 = time.time()
+        dirs = render3d(g, tomas, out+".3d")
+        print(f"  render 3D: {time.time()-t3:.0f}s")
+    _init(g, tm, dirs)
     for i, (r, e) in enumerate(zip(tm, g["escenas"])):
         print(f"  escena {i+1} {e['tipo']:10s} {r[0]:6.2f}-{r[1]:6.2f}  voz {r[2]:6.2f}-{r[3]:6.2f}  {limpia(e['voz'])[:50]}")
     print(f"  duración total {end:.2f}s")
@@ -863,7 +1007,7 @@ def render(gpath, audio, out, muestras=None):
     tmpv = out+".v.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                            "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", tmpv], stdin=subprocess.PIPE)
-    with Pool(os.cpu_count(), initializer=_init, initargs=(g, tm)) as pool:
+    with Pool(os.cpu_count(), initializer=_init, initargs=(g, tm, dirs)) as pool:
         for k, buf in enumerate(pool.imap(frame, [i/FPS for i in range(nf)], chunksize=4)):
             ff.stdin.write(buf)
             if k % 150 == 0: print(f"  fotograma {k}/{nf}", flush=True)
@@ -872,6 +1016,7 @@ def render(gpath, audio, out, muestras=None):
                     "[1:a]volume=1.0,apad[v];[2:a]volume=0.32[m];[v][m]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{end:.2f}", "-movflags", "+faststart", out], check=True)
     os.remove(tmpv); os.remove(wav)
+    if dirs: subprocess.run(["rm", "-rf", out+".3d"])
     print("  listo:", out)
 
 if __name__ == "__main__":

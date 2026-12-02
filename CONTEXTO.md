@@ -1,6 +1,6 @@
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
-Última actualización: 30-nov-2026. Escrito por Claude para continuar el trabajo en un chat nuevo.
+Última actualización: 2-dic-2026 (estilo 3D). Escrito por Claude para continuar el trabajo en un chat nuevo.
 
 ## Qué quiere el dueño de la cuenta
 - Que Claude gestione el Instagram **@elotrolado.ia** (cuenta profesional, id Instagram `17841457928792014`).
@@ -15,6 +15,19 @@
 - **Prioridad:** historias con mucho gancho e intriga; cada vídeo mejor que el anterior.
 - **Antes de publicar en automático:** mandar al dueño **2 muestras completas** (animación + voz + texto) para que las apruebe.
 - El dueño escribe en español y quiere las respuestas **todo en español**, explicadas paso a paso y sencillas (usa el móvil).
+
+## ⭐ ESTILO 3D (pedido por el dueño el 2-dic-2026) — OBLIGATORIO EN TODOS LOS VÍDEOS NUEVOS
+El dueño mandó un vídeo de referencia (cuenta viral de terror, 56 mil ❤️) y pidió que los vídeos nuevos sean así, **manteniendo el final A/B y los comentarios de votación**:
+- Animación **3D** con muñecos sencillos tipo Sims/Roblox, escenarios con texturas (hormigón, papel pintado, azulejo, madera…), **cámara que se mueve** por la escena (avanza, gira, sube) y **subtítulos ARRIBA** en grupos cortos de 2-4 palabras que se encienden palabra a palabra. Narrador en primera persona.
+- Se hace con **Blender** (`motor/motor3d.py`, motor Workbench, sin GPU). Lo llama `motor/motor.py` solo: basta con poner `"estilo": "3d"` en el guion y escenas `"tipo": "3d"`. Las escenas `eleccion` y `continuara` se quedan como antes, con un fondo 3D desenfocado detrás.
+- **Antes de renderizar, en cada ejecución nueva:** `pip install --break-system-packages bpy` (1-2 min). El render necesita `xvfb-run` (ya instalado); motor.py lo lanza solo.
+- **Tiempo:** el render de un vídeo de ~40 s tarda ~7 min (el 3D se renderiza a 15 fps y se funden fotogramas). Ojo con la hora: empezar a renderizar en cuanto esté la voz.
+- **Ejemplo completo:** `guiones/llamada_p3.json`. Usarlo como plantilla (en vez de llamada_p1.json).
+- Campos de una escena 3D: `set` (piscina | habitacion | pasillo [+ "largo" en metros] | bunker | calle | bosque), `luz` (dia | tarde | noche | tenue), `props` (cama [+"debajo":true = ojos y mano bajo la cama], ventana [+"ojos"], puerta, armario, mesa, silla, lampara, trampilla, escalera, radio, monitores, ascensor, telefono, cuna, espejo; como texto o {"p":..., "pos":[x,y], "rot":grados}), `personajes` (quien: prota | doble | sombra (negra, ojos blancos) | anciano | nina | {piel, pelo, peinado, camiseta, pantalon, ojos, altura}; `pos` [x,y]; `mira` en grados (0 = mira hacia la cámara, que por defecto está en -Y mirando a +Y; 180 = de espaldas); `pose` de_pie | sentado | brazo_arriba | senala | brazos_cruzados | manos_cara | tumbado (+"z" altura); `accion` quieto | habla | andar/acercarse (+"hasta":[x,y]) | girar (+"giro") | temblar), `camara` (desde, hasta, hacia, mira_fin, lente) y como siempre `voz`, `subtitulo`, `pills`, `tension`.
+- Medidas útiles: habitación x de -2.5 a 2.5, y de -1.5 a 4.5, techo 2.7. Pasillo ancho 2.6, de y=-2 a y=largo-2 (¡la cámara no puede pasar de la pared del fondo!). Altura de ojos de una persona ≈ 1.6.
+- **Miniatura 3D:** `"miniatura": {"escena": N, "momento": 0.75}` → usa un fotograma de esa escena; elegir un plano de cuerpo entero (los primeros planos quedan tapados por el título).
+- **Revisar siempre con `--muestras`** (renderiza solo las escenas de esos segundos) antes del render final: cámara dentro del escenario, personajes mirando bien, que no salga negro.
+- Para variedad entre series: cambiar `set`, `luz`, paleta (tinte suave) y ropa/pelo del protagonista. Si una historia pide un sitio nuevo, añadir una función `set_xxx` en motor3d.py.
 
 ## Herramientas conectadas y cómo se usan
 - **Windsor.ai for Social Media** → leer estadísticas/comentarios (`get_data`, conector `instagram`) y publicar (`execute_action`, acción `create_video_post`, campo `video_url`). Comentarios de votación: acción `create_comment` con `media_id`.

@@ -130,6 +130,14 @@
     "A": "17914564959592501",
     "B": "18505469407111267"
    }
+  },
+  {
+   "slug": "llamada_p3",
+   "serie": "La última llamada",
+   "parte": 3,
+   "publicar": "2026-12-02 21:00",
+   "estado": "pendiente",
+   "estilo": "3d"
   }
  ]
 }
