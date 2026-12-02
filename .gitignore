@@ -1,0 +1,3 @@
+motor/humano/base_cache.npz
+motor/__pycache__/
+*.voz.wav

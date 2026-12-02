@@ -1,0 +1,559 @@
+{
+ "serie": "El vecino de enfrente",
+ "parte": 3,
+ "salida": "vecino_p3",
+ "estilo": "3d",
+ "paleta": "hielo",
+ "color": "azul",
+ "protagonista": {
+  "sexo": "mujer",
+  "edad": "joven",
+  "piel": "clara",
+  "pelo": [
+   96,
+   56,
+   34
+  ],
+  "peinado": "largo",
+  "camiseta": [
+   70,
+   110,
+   96
+  ],
+  "pantalon": [
+   48,
+   80,
+   72
+  ],
+  "ojos": [
+   70,
+   130,
+   80
+  ],
+  "zapatos": [
+   228,
+   200,
+   185
+  ]
+ },
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.0
+ },
+ "caption": "EL VECINO DE ENFRENTE · Parte 3 🏢\nCrucé al piso de enfrente para buscarme a mí misma. Y el portero me contó quién murió allí.\n\n¿Me quedo o vuelvo? Comenta A o B, o dale ❤️ a tu opción. La parte 4 la decides tú.\n\n#historiasdeterror #terror #misterio #giro #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ Opción A · Quedarme con la que tiene mi cara (dale ❤️ para votar)",
+ "comentario_B": "🅱️ Opción B · Volver a mi piso como si nada (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "noche",
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -3.2,
+      5.0
+     ],
+     "mira": -90,
+     "accion": "andar",
+     "hasta": [
+      -0.6,
+      5.2
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.6,
+     1.0,
+     1.4
+    ],
+    "hasta": [
+     1.2,
+     1.6,
+     1.45
+    ],
+    "hacia": [
+     -2.2,
+     5.2,
+     1.0
+    ],
+    "mira_fin": [
+     -0.4,
+     5.4,
+     1.1
+    ],
+    "lente": 30
+   },
+   "voz": "[serious] Crucé la calle descalza, a las tres de la mañana, para buscarme a mí misma.",
+   "subtitulo": "Crucé la calle descalza, a las tres de la mañana, para buscarme a mí misma."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 9,
+   "luz": "tenue",
+   "pills": [
+    [
+     "EL VECINO DE ENFRENTE",
+     "azul"
+    ],
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      1.0
+     ],
+     "mira": 180,
+     "accion": "andar",
+     "hasta": [
+      0.3,
+      3.6
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.5,
+     -1.4,
+     1.6
+    ],
+    "hasta": [
+     -0.4,
+     0.4,
+     1.6
+    ],
+    "hacia": [
+     0.4,
+     5.0,
+     1.2
+    ],
+    "lente": 26
+   },
+   "voz": "Habéis escogido la A. La puerta del dos be estaba abierta. Como si me estuvieran esperando.",
+   "subtitulo": "Habéis escogido la A. La puerta del 2B estaba abierta. Como si me estuvieran esperando."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "ventana",
+     "pos": [
+      -0.6,
+      4.45
+     ],
+     "vidrio": [
+      40,
+      70,
+      110
+     ]
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      -2.45,
+      1.2
+     ]
+    },
+    {
+     "p": "cama",
+     "pos": [
+      1.5,
+      3.3
+     ]
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      2.1,
+      1.6
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "doble",
+     "pos": [
+      -0.6,
+      3.75
+     ],
+     "mira": 180
+    },
+    {
+     "quien": "prota",
+     "pos": [
+      0.5,
+      0.6
+     ],
+     "mira": 160
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.7,
+     -1.1,
+     1.75
+    ],
+    "hasta": [
+     1.3,
+     -0.6,
+     1.7
+    ],
+    "hacia": [
+     -0.4,
+     3.6,
+     1.2
+    ],
+    "lente": 24
+   },
+   "voz": "Ella estaba junto a la ventana. Mirando mi piso. Con mi pijama puesto.",
+   "subtitulo": "Ella estaba junto a la ventana. Mirando mi piso. Con mi pijama puesto."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "ventana",
+     "pos": [
+      -0.6,
+      4.45
+     ],
+     "vidrio": [
+      40,
+      70,
+      110
+     ]
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      -2.45,
+      1.2
+     ]
+    },
+    {
+     "p": "cama",
+     "pos": [
+      1.5,
+      3.3
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "doble",
+     "pos": [
+      -0.6,
+      3.75
+     ],
+     "mira": 0,
+     "accion": "habla"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.45,
+     2.3,
+     1.55
+    ],
+    "hasta": [
+     -0.55,
+     2.75,
+     1.52
+    ],
+    "hacia": [
+     -0.6,
+     3.75,
+     1.45
+    ],
+    "lente": 32
+   },
+   "voz": "[softly] Llevo diez años mirando tu ventana. Esperando a que cruzaras.",
+   "subtitulo": "«Llevo diez años mirando tu ventana. Esperando a que cruzaras.»"
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "ventana",
+     "pos": [
+      -0.6,
+      4.45
+     ],
+     "vidrio": [
+      40,
+      70,
+      110
+     ]
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      -2.45,
+      1.2
+     ]
+    },
+    {
+     "p": "cama",
+     "pos": [
+      1.5,
+      3.3
+     ]
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      2.1,
+      1.6
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "adulto",
+      "pelo": [
+       110,
+       110,
+       110
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       38,
+       58,
+       92
+      ],
+      "pantalon": [
+       34,
+       36,
+       44
+      ],
+      "peso": 0.5
+     },
+     "pos": [
+      -2.0,
+      1.2
+     ],
+     "mira": -150,
+     "accion": "acercarse",
+     "hasta": [
+      -1.1,
+      2.7
+     ]
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      -0.6,
+      3.75
+     ],
+     "mira": 0
+    },
+    {
+     "quien": "prota",
+     "pos": [
+      0.5,
+      0.9
+     ],
+     "mira": 120
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.9,
+     -1.1,
+     1.8
+    ],
+    "hasta": [
+     1.7,
+     -0.9,
+     1.75
+    ],
+    "hacia": [
+     -1.2,
+     1.8,
+     1.1
+    ],
+    "mira_fin": [
+     -0.9,
+     2.6,
+     1.1
+    ],
+    "lente": 22
+   },
+   "voz": "[nervous] Entonces subió el portero. Pasó a mi lado… y solo la saludó a ella.",
+   "subtitulo": "Entonces subió el portero. Pasó a mi lado… y solo la saludó a ella."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "puerta",
+     "pos": [
+      -2.45,
+      1.2
+     ]
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      2.1,
+      1.6
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "adulto",
+      "pelo": [
+       110,
+       110,
+       110
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       38,
+       58,
+       92
+      ],
+      "pantalon": [
+       34,
+       36,
+       44
+      ],
+      "peso": 0.5
+     },
+     "pos": [
+      -1.1,
+      2.7
+     ],
+     "mira": 150,
+     "accion": "habla"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      -0.6,
+      3.75
+     ],
+     "mira": -30
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.15,
+     4.2,
+     1.7
+    ],
+    "hasta": [
+     -0.2,
+     4.1,
+     1.68
+    ],
+    "hacia": [
+     -1.1,
+     2.7,
+     1.5
+    ],
+    "lente": 28
+   },
+   "voz": "[sighs] Señorita, ¿otra vez mirando el piso de enfrente? Ahí murió una chica hace diez años.",
+   "subtitulo": "«Señorita, ¿otra vez mirando el piso de enfrente? Ahí murió una chica hace diez años.»"
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "noche",
+   "tension": true,
+   "pills": [
+    [
+     "LA MUERTA ERA YO",
+     "rojo"
+    ]
+   ],
+   "props": [
+    {
+     "p": "lampara",
+     "pos": [
+      2.1,
+      1.6
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.5,
+      0.9
+     ],
+     "mira": 0,
+     "pose": "manos_cara",
+     "accion": "temblar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.55,
+     -0.45,
+     1.5
+    ],
+    "hasta": [
+     0.53,
+     -0.05,
+     1.5
+    ],
+    "hacia": [
+     0.5,
+     0.9,
+     1.45
+    ],
+    "lente": 34
+   },
+   "voz": "[trembling voice] La chica muerta… era yo.",
+   "subtitulo": "La chica muerta… era yo."
+  },
+  {
+   "tipo": "eleccion",
+   "pregunta": "¿QUÉ HAGO?",
+   "A": {
+    "titulo": "QUEDARME",
+    "detalle": "con la que tiene mi cara",
+    "icono": "ojo"
+   },
+   "B": {
+    "titulo": "VOLVER",
+    "detalle": "a mi piso como si nada",
+    "icono": "puerta"
+   },
+   "voz": "[dramatically] ¿Me quedo con ella… o vuelvo a mi piso? Comenta A o B.",
+   "subtitulo": "¿Me quedo con ella… o vuelvo a mi piso? Comenta A o B."
+  },
+  {
+   "tipo": "continuara",
+   "siguiente": 4,
+   "boton_A": "A · Quedarme con ella",
+   "boton_B": "B · Volver a mi piso",
+   "voz": "La parte cuatro la decides tú.",
+   "subtitulo": "La parte cuatro la decides tú."
+  }
+ ]
+}

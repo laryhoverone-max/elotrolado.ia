@@ -20,6 +20,8 @@ Escena 3D (en el guion):
 import json, math, os, sys, random
 import numpy as np
 import bpy, bmesh
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import humano
 from mathutils import Vector
 
 W, H = 720, 1280
@@ -533,7 +535,7 @@ def camara(spec, nf):
 # ---------------------------------------------------------------- render
 def limpiar():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    MATS.clear()
+    MATS.clear(); humano._MAT.clear()
 
 def ajustes(fondo, nf, out):
     s = bpy.context.scene
@@ -568,9 +570,12 @@ def toma(estilo, esc, nf, out):
     for p in esc.get("props", []):
         prop(p if isinstance(p, str) else p["p"], p)
     for ps in esc.get("personajes", []):
-        J = persona(ps, prota)
-        pose(J, ps.get("pose", "de_pie"))
-        animar(J, ps, nf)
+        if esc.get("munecos"):
+            J = persona(ps, prota)
+            pose(J, ps.get("pose", "de_pie"))
+            animar(J, ps, nf)
+        else:
+            humano.personaje(ps, prota, nf, FPS, f"pj{len(bpy.data.objects)}")
     camara(esc, nf)
     ajustes(fondo, nf, out)
     bpy.ops.render.render(animation=True)

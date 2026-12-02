@@ -6,6 +6,8 @@
  "paleta": "carmesi",
  "color": "rojo",
  "protagonista": {
+  "sexo": "hombre",
+  "edad": "joven",
   "piel": "media",
   "pelo": [
    28,
@@ -13,7 +15,7 @@
    24
   ],
   "peinado": "corto",
-  "jersey": [
+  "camiseta": [
    150,
    38,
    48
@@ -193,6 +195,8 @@
     },
     {
      "quien": {
+      "sexo": "mujer",
+      "edad": "adulto",
       "piel": "palida",
       "pelo": [
        150,
@@ -210,10 +214,11 @@
        18,
        22
       ],
+      "vestido": true,
       "ojos": [
-       10,
-       10,
-       10
+       20,
+       20,
+       20
       ]
      },
      "pos": [
@@ -252,6 +257,8 @@
    "personajes": [
     {
      "quien": {
+      "sexo": "mujer",
+      "edad": "adulto",
       "piel": "palida",
       "pelo": [
        150,
@@ -269,10 +276,11 @@
        18,
        22
       ],
+      "vestido": true,
       "ojos": [
-       10,
-       10,
-       10
+       20,
+       20,
+       20
       ]
      },
      "pos": [
@@ -311,6 +319,8 @@
    "personajes": [
     {
      "quien": {
+      "sexo": "mujer",
+      "edad": "adulto",
       "piel": "palida",
       "pelo": [
        150,
@@ -328,10 +338,11 @@
        18,
        22
       ],
+      "vestido": true,
       "ojos": [
-       10,
-       10,
-       10
+       20,
+       20,
+       20
       ]
      },
      "pos": [
@@ -388,6 +399,8 @@
     },
     {
      "quien": {
+      "sexo": "mujer",
+      "edad": "adulto",
       "piel": "palida",
       "pelo": [
        150,
@@ -405,10 +418,11 @@
        18,
        22
       ],
+      "vestido": true,
       "ojos": [
-       10,
-       10,
-       10
+       20,
+       20,
+       20
       ]
      },
      "pos": [

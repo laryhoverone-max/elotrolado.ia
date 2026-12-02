@@ -144,6 +144,15 @@
     "A": "18193931923409305",
     "B": "17986018592907803"
    }
+  },
+  {
+   "slug": "vecino_p3",
+   "serie": "El vecino de enfrente",
+   "parte": 3,
+   "publicar": "2026-12-03 00:00",
+   "estado": "pendiente",
+   "estilo": "3d-realista",
+   "opcion_elegida": "A (sin votos en la P2; elegida por Claude)"
   }
  ]
 }

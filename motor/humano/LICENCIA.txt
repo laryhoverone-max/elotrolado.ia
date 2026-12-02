@@ -1,0 +1,2 @@
+Modelo humano base, esqueleto y deformaciones de MakeHuman / MPFB2 (https://github.com/makehumancommunity/mpfb2).
+Licencia de estos recursos: CC0 1.0 (dominio público).

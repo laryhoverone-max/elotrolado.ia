@@ -1,6 +1,12 @@
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
-> **⚠️ DESDE EL 2-DIC-2026 TODOS LOS EPISODIOS NUEVOS SE HACEN EN 3D** (lo pidió el dueño). Donde la tarea programada dice "formato de guiones/llamada_p1.json", usa en su lugar **`guiones/llamada_p3.json`** (formato 3D) y sigue la sección **"ESTILO 3D"** de abajo. Antes de renderizar: `pip install --break-system-packages bpy`. Revisa con `--muestras` antes del render final (~7 min). Si el render te hace llegar unos minutos tarde, publica igualmente en cuanto esté listo.
+> **⚠️ PEDIDO POR EL DUEÑO (2-dic, 22:00) — OBLIGATORIO:**
+> 1. **Personajes 3D REALISTAS** (cuerpo humano de MakeHuman, con manos y dedos, proporciones de persona normal). Ya es lo que hace el motor por defecto (`motor/humano.py`). No volver a los muñecos.
+> 2. **Historias con GIROS INESPERADOS**, interesantes y llamativas. Cada parte necesita un giro que nadie vea venir (ej.: "la chica muerta era yo").
+> 3. **Que enganche desde el primer segundo**: la primera frase es la más fuerte y se entiende sola.
+> 4. **NO SUSURRAR AL PRINCIPIO de los vídeos** (no le gusta). Nunca empezar con `[whispers]`; usar `[serious]`, `[intense]`, `[nervous]` o nada. Mejor evitar `[whispers]` en todo el vídeo.
+
+> **⚠️ DESDE EL 2-DIC-2026 TODOS LOS EPISODIOS NUEVOS SE HACEN EN 3D** (lo pidió el dueño). Donde la tarea programada dice "formato de guiones/llamada_p1.json", usa en su lugar **`guiones/vecino_p3.json`** (formato 3D con personajes realistas) y sigue la sección **"ESTILO 3D"** de abajo. Antes de renderizar: `pip install --break-system-packages bpy`. Revisa con `--muestras` antes del render final (~7 min). Si el render te hace llegar unos minutos tarde, publica igualmente en cuanto esté listo.
 
 Última actualización: 2-dic-2026 (estilo 3D). Escrito por Claude para continuar el trabajo en un chat nuevo.
 
@@ -24,7 +30,10 @@ El dueño mandó un vídeo de referencia (cuenta viral de terror, 56 mil ❤️)
 - Se hace con **Blender** (`motor/motor3d.py`, motor Workbench, sin GPU). Lo llama `motor/motor.py` solo: basta con poner `"estilo": "3d"` en el guion y escenas `"tipo": "3d"`. Las escenas `eleccion` y `continuara` se quedan como antes, con un fondo 3D desenfocado detrás.
 - **Antes de renderizar, en cada ejecución nueva:** `pip install --break-system-packages bpy` (1-2 min). El render necesita `xvfb-run` (ya instalado); motor.py lo lanza solo.
 - **Tiempo:** el render de un vídeo de ~40 s tarda ~7 min (el 3D se renderiza a 15 fps y se funden fotogramas). Ojo con la hora: empezar a renderizar en cuanto esté la voz.
-- **Ejemplo completo:** `guiones/llamada_p3.json`. Usarlo como plantilla (en vez de llamada_p1.json).
+- **Ejemplo completo:** `guiones/vecino_p3.json` (personajes realistas). Usarlo como plantilla (en vez de llamada_p1.json).
+- **Personajes (realistas):** en `protagonista` o en `quien` como objeto: `sexo` (hombre|mujer), `edad` (nino|joven|adulto|anciano), `piel` (clara|media|morena|oscura|palida o [r,g,b]), `pelo` [r,g,b], `peinado` (corto|largo|coleta|rizos|calvo), `camiseta`, `pantalon`, `zapatos` [r,g,b], `manga` (larga|corta), `pierna` (larga|corta), `vestido` (true = falda larga), `peso` (-1..1), `musculo` (0..1), `raza` (caucasico|africano|asiatico|mezcla), `ojos`. Atajos de `quien`: prota, doble (= prota), anciano, nina, sombra. Ejemplo completo: `guiones/vecino_p3.json`. La ropa es una capa aparte suavizada (no marca el cuerpo). Para muñecos antiguos: `"munecos": true` en la escena.
+- Poses: de_pie, sentado, brazo_arriba, senala, brazos_cruzados, manos_cara, telefono, tumbado. Acciones: quieto, habla (mueve la mandíbula), andar/acercarse (+hasta), girar (+giro), temblar.
+- Render con personas realistas: ~1 s por fotograma (unos 9-10 min por vídeo).
 - Campos de una escena 3D: `set` (piscina | habitacion | pasillo [+ "largo" en metros] | bunker | calle | bosque), `luz` (dia | tarde | noche | tenue), `props` (cama [+"debajo":true = ojos y mano bajo la cama], ventana [+"ojos"], puerta, armario, mesa, silla, lampara, trampilla, escalera, radio, monitores, ascensor, telefono, cuna, espejo; como texto o {"p":..., "pos":[x,y], "rot":grados}), `personajes` (quien: prota | doble | sombra (negra, ojos blancos) | anciano | nina | {piel, pelo, peinado, camiseta, pantalon, ojos, altura}; `pos` [x,y]; `mira` en grados (0 = mira hacia la cámara, que por defecto está en -Y mirando a +Y; 180 = de espaldas); `pose` de_pie | sentado | brazo_arriba | senala | brazos_cruzados | manos_cara | tumbado (+"z" altura); `accion` quieto | habla | andar/acercarse (+"hasta":[x,y]) | girar (+"giro") | temblar), `camara` (desde, hasta, hacia, mira_fin, lente) y como siempre `voz`, `subtitulo`, `pills`, `tension`.
 - Medidas útiles: habitación x de -2.5 a 2.5, y de -1.5 a 4.5, techo 2.7. Pasillo ancho 2.6, de y=-2 a y=largo-2 (¡la cámara no puede pasar de la pared del fondo!). Altura de ojos de una persona ≈ 1.6.
 - **Miniatura 3D:** `"miniatura": {"escena": N, "momento": 0.75}` → usa un fotograma de esa escena; elegir un plano de cuerpo entero (los primeros planos quedan tapados por el título).
