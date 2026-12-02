@@ -31,3 +31,5 @@
 - 2026-12-01 18:00 · vecino_p2 (El vecino de enfrente P2) · media_id 18155945572531845 · comentarios A/B publicados (A: cruzar al 2B a buscarse / B: llamar al portero para que suba)
 
 - 2026-12-01 21:00 · turno_p2 (Turno de noche P2) · media_id 18140918641650403 · comentarios A/B publicados (A: quedarme y esperar a la niña / B: rebobinar la grabación de 1998)
+- 2026-12-02 00:00 · somosdos_p2 (Somos dos P2) · media_id 18061520660571321 · comentarios A/B publicados (A: levantar la manta de la cama / B: abrir la puerta del dormitorio)
+

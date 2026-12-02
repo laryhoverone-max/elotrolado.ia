@@ -79,21 +79,26 @@
    "serie": "Somos dos",
    "slug": "somosdos",
    "paleta": "ambar",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18123129659050611"
+    "1": "18123129659050611",
+    "2": "18061520660571321"
    },
    "trama": "Chico que vive solo; la app de la alarma dice 2 personas en casa, luego 3, dos en su dormitorio (donde está él a oscuras). Notificación: 'Distancia: 1 metro'.",
    "final_P1": {
     "A": "Encender la luz",
     "B": "Correr hacia la puerta de la calle"
    },
-   "ultima_publicacion": "2026-12-01 00:00",
+   "ultima_publicacion": "2026-12-02 00:00",
    "voto_P1": "Encender la luz (empate 1-1, elegida por Claude)",
    "final_P2": {
-    "A": "Levantar la manta",
+    "A": "Levantar la manta de la cama",
     "B": "Abrir la puerta del dormitorio"
+   },
+   "comentarios_P2": {
+    "A": "18497084536129691",
+    "B": "18353405956269271"
    }
   },
   {
