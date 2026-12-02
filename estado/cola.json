@@ -136,8 +136,14 @@
    "serie": "La última llamada",
    "parte": 3,
    "publicar": "2026-12-02 21:00",
-   "estado": "pendiente",
-   "estilo": "3d"
+   "estado": "publicado",
+   "estilo": "3d",
+   "media_id": "17982466715925322",
+   "publicado_a": "2026-12-02 21:00",
+   "comentarios": {
+    "A": "18193931923409305",
+    "B": "17986018592907803"
+   }
   }
  ]
 }

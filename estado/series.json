@@ -5,22 +5,31 @@
    "serie": "La última llamada",
    "slug": "llamada",
    "paleta": "carmesi",
-   "ultima_parte": 2,
+   "ultima_parte": 3,
    "estado": "activa",
    "media_ids": {
     "1": "18136745242768905",
-    "2": "18003435354105579"
+    "2": "18003435354105579",
+    "3": "17982466715925322"
    },
    "trama": "Su madre murió hace 2 años y le llama a las 3:17: 'no duermas en tu cuarto'. Mensajes: 'Está debajo de tu cama. Y sabe que lo sabes.' Algo araña la madera bajo la cama.",
    "final_P1": {
     "A": "Mirar debajo de la cama",
     "B": "Devolverle la llamada a mamá"
    },
-   "ultima_publicacion": "2026-12-01 15:00",
+   "ultima_publicacion": "2026-12-02 21:00",
    "voto_P1": "Devolverle la llamada a mamá (B 3 me gusta, A 0)",
    "final_P2": {
     "A": "Aguantar quieto hasta las 3:33",
     "B": "Soltarse y huir del cuarto"
+   },
+   "final_P3": {
+    "A": "Creer a la madre del pasillo",
+    "B": "Creer a la voz de mi cuarto"
+   },
+   "comentarios_P3": {
+    "A": "18193931923409305",
+    "B": "17986018592907803"
    }
   },
   {
