@@ -1,5 +1,7 @@
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
+> **⛔ PAUSA (pedida por el dueño el 2-dic-2026 a las 22:40): NO PUBLICAR NADA.** No crees ni publiques vídeos nuevos aunque la tarea programada lo diga. El dueño no está contento con el estilo actual y se está rehaciendo para que se parezca a la cuenta @paralisisaldormir. Termina la ejecución sin publicar (no hace falta notificar). Esta pausa solo se quita cuando el dueño lo diga y alguien borre este aviso.
+
 > **⚠️ PEDIDO POR EL DUEÑO (2-dic, 22:00) — OBLIGATORIO:**
 > 1. **Personajes 3D REALISTAS** (cuerpo humano de MakeHuman, con manos y dedos, proporciones de persona normal). Ya es lo que hace el motor por defecto (`motor/humano.py`). No volver a los muñecos.
 > 2. **Historias con GIROS INESPERADOS**, interesantes y llamativas. Cada parte necesita un giro que nadie vea venir (ej.: "la chica muerta era yo").
