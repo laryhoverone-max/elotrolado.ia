@@ -13,7 +13,7 @@
 
 > **▶️ PAUSA QUITADA por el dueño el 3-dic-2026 a las 09:45.** Se vuelve a publicar con el estilo nuevo aprobado. `ascensor_p1` está en la cola para el 3-dic a las 15:00.
 >
-> **💳 CRÉDITOS DE ELEVENLABS AGOTADOS (3-dic):** quedan ~300 de 10.000 (se recargan el 29-dic). Un vídeo nuevo gasta ~1.500. El dueño dijo que cuando se acaben pasará a un plan de pago. Hasta entonces: si no hay vídeo en la cola y no hay créditos, no publiques; avisa al dueño con una notificación **solo una vez al día** (mira en registro.md si ya se avisó hoy) y apunta el aviso en registro.md.
+> **💳 ELEVENLABS EN PLAN CREATOR (3-dic, 21:18):** el dueño subió de plan. 121.299 créditos/mes, se renuevan el 3 de cada mes (próximo: 3-ene-2027). Un vídeo nuevo gasta ~1.500 → caben ~80 vídeos/mes (~2-3 al día): si a final de mes no llegan, avisa al dueño. Regla que sigue valiendo: si no hay vídeo en la cola y no hay créditos suficientes, no publiques; avisa **una vez al día** y apúntalo en registro.md.
 >
 > **⏱️ CÓMO ENCAJAR EL RENDER (~2,5 h por vídeo) EN LA TAREA PROGRAMADA:** al empezar la ejecución, si hay que hacer un vídeo nuevo, haz primero guion + voz y lanza el render en segundo plano (`nohup`); publica lo que haya en la cola a su hora; después espera a que termine el render y deja el vídeo nuevo en `cola.json` con `publicar` = la siguiente franja (sube el mp4/jpg y espera a que GitHub Pages responda 200). Así cada ejecución publica lo hecho por la anterior. Si una franja se queda sin vídeo, no pasa nada: no publiques dos vídeos en la misma ejecución para recuperar.
 
