@@ -51,3 +51,11 @@
 - 2026-12-03 03:40 · Muestra ascensor_p1 rehecha a petición del dueño: personajes estilizados con ropa/pelo con volumen, más movimiento (respiración, parpadeo, mirar, pulsar, asustarse), render EEVEE con luces y salida 1080×1920. Misma voz (sin gastar créditos). Sigue la PAUSA: no está en cola.
 - 2026-12-03 09:42 · El dueño aprueba la muestra ascensor_p1 v2 («lo veo bien»). La pausa sigue hasta que diga que se reanude.
 - 2026-12-03 09:45 · PAUSA QUITADA por el dueño. ascensor_p1 en cola para hoy a las 15:00. ElevenLabs: quedan ~300 créditos (se recargan el 29-dic); el dueño pasará a plan de pago cuando se acaben.
+
+## Análisis 3-dic-2026 (14:50) — Reels del 2-dic
+- Datos (Windsor): refugio_p4 9,0 s / 47,1 % saltos / 4 ❤️ / 0 compartidos / 0 guardados; piso13_p2 6,1 s / 42,1 % / 6 ❤️ / 0 / 0; llamada_p3 (3D) 11,8 s / 47,6 % / 24 ❤️ / 1 / 1; somosdos_p2 (1-dic 00:00) 10,4 s / 51 % / 6 ❤️.
+- 1) llamada_p3 triplica los ❤️ de cualquier otro (24) y recupera un compartido → la serie «La última llamada» sigue siendo la más fuerte: priorizar su P4.
+- 2) Piso 13 tiene el menor tiempo medio (6,1 s) aunque pocos saltos (42 %): engancha al inicio pero se cae enseguida → poner un mini-giro hacia el segundo 5-8.
+- 3) Saltos en 3 s estables en 42-51 %: la primera frase con amenaza concreta funciona pero no basta; empezar con imagen en movimiento desde el fotograma 1.
+- 4) Compartidos/guardados casi a cero salvo llamada_p3 → mantener la frase citable en la primera línea del caption.
+- 2026-12-03 15:00 · ascensor_p1 (El ascensor P1, estilo nuevo): create_video_post se cortó por tiempo (180 s) sin media_id. A las 15:16 get_data no muestra el Reel. No se reintentó para no duplicar (no podemos borrar). Estado «sin_confirmar»; comentarios A/B sin publicar. Aviso enviado al dueño.
