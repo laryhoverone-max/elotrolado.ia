@@ -153,6 +153,14 @@
    "estilo": "3d-realista",
    "opcion_elegida": "A (sin votos en la P2; elegida por Claude)",
    "nota": "El dueño dijo el 2-dic a las 22:34: \"No lo publiques\". NO publicar este vídeo (ni ahora ni más tarde) salvo que el dueño lo pida."
+  },
+  {
+   "slug": "ascensor_p1",
+   "serie": "El ascensor",
+   "parte": 1,
+   "publicar": "2026-12-03 15:00",
+   "estado": "pendiente",
+   "estilo": "tu-eevee"
   }
  ]
 }

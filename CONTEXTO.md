@@ -11,7 +11,11 @@
 > - **Tiempo de render con EEVEE: ~2 h para un vídeo de 100 s** (2 CPU). Hay que hacer los vídeos con mucha antelación y dejarlos en la cola; no cabe en una ejecución normal de la tarea.
 > - Para revisar encuadres sin gastar horas: `MOTOR3D=workbench python3 motor/motor.py guion.json voz.mp3 x.mp4 --muestras 20,27`.
 
-> **⛔ PAUSA (pedida por el dueño el 2-dic-2026 a las 22:40): NO PUBLICAR NADA.** No crees ni publiques vídeos nuevos aunque la tarea programada lo diga. El dueño no está contento con el estilo actual y se está rehaciendo para que se parezca a la cuenta @paralisisaldormir. Termina la ejecución sin publicar (no hace falta notificar). Esta pausa solo se quita cuando el dueño lo diga y alguien borre este aviso.
+> **▶️ PAUSA QUITADA por el dueño el 3-dic-2026 a las 09:45.** Se vuelve a publicar con el estilo nuevo aprobado. `ascensor_p1` está en la cola para el 3-dic a las 15:00.
+>
+> **💳 CRÉDITOS DE ELEVENLABS AGOTADOS (3-dic):** quedan ~300 de 10.000 (se recargan el 29-dic). Un vídeo nuevo gasta ~1.500. El dueño dijo que cuando se acaben pasará a un plan de pago. Hasta entonces: si no hay vídeo en la cola y no hay créditos, no publiques; avisa al dueño con una notificación **solo una vez al día** (mira en registro.md si ya se avisó hoy) y apunta el aviso en registro.md.
+>
+> **⏱️ CÓMO ENCAJAR EL RENDER (~2,5 h por vídeo) EN LA TAREA PROGRAMADA:** al empezar la ejecución, si hay que hacer un vídeo nuevo, haz primero guion + voz y lanza el render en segundo plano (`nohup`); publica lo que haya en la cola a su hora; después espera a que termine el render y deja el vídeo nuevo en `cola.json` con `publicar` = la siguiente franja (sube el mp4/jpg y espera a que GitHub Pages responda 200). Así cada ejecución publica lo hecho por la anterior. Si una franja se queda sin vídeo, no pasa nada: no publiques dos vídeos en la misma ejecución para recuperar.
 
 > **⚠️ PEDIDO POR EL DUEÑO (2-dic, 22:00) — OBLIGATORIO:**
 > 1. **Personajes 3D REALISTAS** (cuerpo humano de MakeHuman, con manos y dedos, proporciones de persona normal). Ya es lo que hace el motor por defecto (`motor/humano.py`). No volver a los muñecos.

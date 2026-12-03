@@ -50,3 +50,4 @@
 - 2026-12-02 23:55 · Muestra del nuevo formato (estilo @paralisisaldormir): ascensor_p1 (1:42). Enviada al dueño; NO en cola (pausa activa).
 - 2026-12-03 03:40 · Muestra ascensor_p1 rehecha a petición del dueño: personajes estilizados con ropa/pelo con volumen, más movimiento (respiración, parpadeo, mirar, pulsar, asustarse), render EEVEE con luces y salida 1080×1920. Misma voz (sin gastar créditos). Sigue la PAUSA: no está en cola.
 - 2026-12-03 09:42 · El dueño aprueba la muestra ascensor_p1 v2 («lo veo bien»). La pausa sigue hasta que diga que se reanude.
+- 2026-12-03 09:45 · PAUSA QUITADA por el dueño. ascensor_p1 en cola para hoy a las 15:00. ElevenLabs: quedan ~300 créditos (se recargan el 29-dic); el dueño pasará a plan de pago cuando se acaben.
