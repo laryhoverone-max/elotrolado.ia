@@ -59,3 +59,4 @@
 - 3) Saltos en 3 s estables en 42-51 %: la primera frase con amenaza concreta funciona pero no basta; empezar con imagen en movimiento desde el fotograma 1.
 - 4) Compartidos/guardados casi a cero salvo llamada_p3 → mantener la frase citable en la primera línea del caption.
 - 2026-12-03 15:00 · ascensor_p1 (El ascensor P1, estilo nuevo): create_video_post se cortó por tiempo (180 s) sin media_id. A las 15:16 get_data no muestra el Reel. No se reintentó para no duplicar (no podemos borrar). Estado «sin_confirmar»; comentarios A/B sin publicar. Aviso enviado al dueño.
+- 2026-12-03 18:00 · No se publica nada: no hay vídeo en la cola y ElevenLabs tiene 299 créditos (hacen falta ~1.500 por vídeo; se recargan el 29-dic). ascensor_p1 sigue «sin_confirmar»: get_data (caché de Windsor, sin refresco en el plan) no muestra ningún Reel del 3-dic. Aviso diario de créditos enviado al dueño.
