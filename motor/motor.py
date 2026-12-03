@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, S, FPS = 720, 1280, 2, 30
+OW, OH = 1080, 1920  # salida final (Full HD vertical)
 FB = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
 FX = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 FK = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
@@ -1088,7 +1089,7 @@ def frame(t):
         cw, ch = int(P(W)/z), int(P(H)/z)
         x0, y0 = (P(W)-cw)//2, (P(H)-ch)//2
         img = img.crop((x0, y0, x0+cw, y0+ch))
-    img = img.resize((W, H), Image.LANCZOS)
+    img = img.resize((OW, OH), Image.LANCZOS)
     if lt < 0.1 and i > 0:
         img = Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), 1-lt/0.1)
     return np.asarray(img, dtype=np.uint8).tobytes()
@@ -1112,6 +1113,11 @@ def render3d(g, tomas, base):
     """tomas: lista (indice_escena, frames). Lanza Blender en 2 procesos en paralelo. Devuelve {i: carpeta}."""
     here = os.path.dirname(os.path.abspath(__file__))
     dirs = {i: os.path.join(base, f"esc{i:02d}") for i, _ in tomas}
+    # reutilizar escenas ya renderizadas (si se cortó un render a medias)
+    hechas = [(i, nf) for i, nf in tomas if os.path.isdir(dirs[i]) and len([x for x in os.listdir(dirs[i]) if x.endswith(".png")]) >= nf]
+    if hechas: print("  reutilizo escenas ya hechas:", [i for i, _ in hechas])
+    tomas = [t for t in tomas if t not in hechas]
+    if not tomas: return dirs
     nproc = 2 if len(tomas) > 1 else 1
     grupos = [[] for _ in range(nproc)]
     # repartir por nº de frames
@@ -1215,14 +1221,14 @@ def render(gpath, audio, out, muestras=None):
     if muestras:
         base = os.path.splitext(out)[0]
         for ts in muestras:
-            Image.frombytes("RGB", (W, H), frame(ts)).save(f"{base}_{ts:05.2f}.png")
+            Image.frombytes("RGB", (OW, OH), frame(ts)).save(f"{base}_{ts:05.2f}.png")
         return
     wav = out+".musica.wav"
     musica(wav, tm, end)
     nf = int(end*FPS)
     tmpv = out+".v.mp4"
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                           "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", tmpv], stdin=subprocess.PIPE)
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS),
+                           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-profile:v", "high", "-tune", "film", "-pix_fmt", "yuv420p", tmpv], stdin=subprocess.PIPE)
     with Pool(os.cpu_count(), initializer=_init, initargs=(g, tm, dirs)) as pool:
         for k, buf in enumerate(pool.imap(frame, [i/FPS for i in range(nf)], chunksize=4)):
             ff.stdin.write(buf)

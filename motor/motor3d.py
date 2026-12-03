@@ -248,6 +248,21 @@ def cono(loc, r, h, color):
     ob.data.materials.append(mat(color))
     return ob
 
+# ---------------------------------------------------------------- luces (EEVEE)
+def luz(loc, energia, color=(255, 230, 190), tipo="POINT", radio=0.25, tam=None, rot=None, parent=None, sombra=True):
+    L = bpy.data.lights.new("luz", tipo)
+    L.energy = energia; L.color = [c/255 for c in color]
+    if tipo in ("POINT", "SPOT"): L.shadow_soft_size = radio
+    if tipo == "AREA":
+        L.shape = "RECTANGLE"; L.size, L.size_y = (tam or (1, 1))
+    if tipo == "SUN": L.angle = math.radians(3)
+    L.use_shadow = sombra
+    o = bpy.data.objects.new("luz", L); bpy.context.collection.objects.link(o)
+    o.location = loc
+    if rot: o.rotation_euler = [math.radians(a) for a in rot]
+    if parent: o.parent = parent
+    return o
+
 # ---------------------------------------------------------------- personajes
 PIELES = {"clara": (240, 196, 160), "media": (205, 150, 110), "oscura": (130, 88, 60), "palida": (232, 216, 205)}
 
@@ -405,6 +420,7 @@ def set_piscina(props):
     caja((0, 21, 3), (14.4, 0.4, 6), tex="hormigon", rep=(0.2, 0.2))
     for x in (-7.5, 7.5):
         caja((x, 8, 6.05), (1.2, 26, 0.12), color=(190, 182, 165))
+    for y in (2, 10, 18): luz((0, y, 5.5), 300, (255, 245, 230), tipo="AREA", tam=(4, 4))
     return (95, 150, 230)
 
 def set_habitacion(props):
@@ -416,6 +432,8 @@ def set_habitacion(props):
     caja((0, 1.5+d/2, h/2), (w, 0.1, h), tex="papel", rep=(0.6, 0.6))
     caja((0, 1.5-d/2, h/2), (w, 0.1, h), tex="papel", rep=(0.6, 0.6))
     caja((0, 1.5+d/2-0.06, 0.06), (w, 0.04, 0.12), color=(235, 230, 220))
+    if not any((p if isinstance(p, str) else p.get("p")) == "lampara" for p in props):
+        luz((0, 1.5, 2.45), 35, (255, 214, 170), radio=0.3)
     return (20, 22, 30)
 
 def set_pasillo(props, L=22):
@@ -430,6 +448,7 @@ def set_pasillo(props, L=22):
             esfera((s*(w/2-0.08), y-0.35, 1.0), 0.035, (200, 170, 80))
     for y in range(0, int(L)-2, 3):
         caja((0, y, h-0.03), (0.5, 1.2, 0.04), color=(255, 255, 245))
+        if y % 6 == 0: luz((0, y, h-0.12), 32, (255, 226, 190), radio=0.35, sombra=y < 10)
     caja((0, L-2, h/2), (w, 0.1, h), tex="papel", rep=(0.6, 0.6))
     caja((0, -2, h/2), (w, 0.1, h), tex="papel", rep=(0.6, 0.6))
     caja((0, -1.96, 1.02), (0.95, 0.06, 2.04), (115, 78, 50), bevel=0.01)
@@ -443,6 +462,7 @@ def set_bunker(props):
     caja((0, 1.5+d/2, h/2), (w, 0.15, h), tex="hormigon", rep=(0.4, 0.4))
     caja((0, 1.5-d/2, h/2), (w, 0.15, h), tex="hormigon", rep=(0.4, 0.4))
     caja((0, 1.0, h-0.05), (0.3, 0.3, 0.05), color=(255, 230, 170))
+    luz((0, 1.0, h-0.2), 45, (255, 220, 160), radio=0.2)
     return (10, 10, 12)
 
 def set_calle(props):
@@ -455,8 +475,10 @@ def set_calle(props):
         for y in range(0, 50, 9):
             cilindro((s*4.3, y, 2.2), 0.06, 4.4, (40, 42, 46))
             caja((s*3.9, y, 4.4), (0.9, 0.25, 0.12), color=(255, 225, 150))
+            if y < 30: luz((s*3.7, y, 4.2), 420, (255, 190, 120), radio=0.3, sombra=y < 20)
     for y in range(0, 50, 6):
         caja((0, y, 0.005), (0.15, 2.5, 0.01), color=(220, 220, 210))
+    luz((0, 0, 30), 0.25, (150, 170, 255), tipo="SUN", rot=(50, 0, 30))
     return (12, 16, 30)
 
 def set_bosque(props):
@@ -468,6 +490,7 @@ def set_bosque(props):
         hh = rng.uniform(6, 10)
         cilindro((x, y, hh/2), rng.uniform(0.15, 0.3), hh, (70, 56, 44), verts=10)
         cono((x, y, hh*0.75), rng.uniform(1.4, 2.2), hh*0.6, (30, 52, 34))
+    luz((0, 0, 30), 0.6, (150, 170, 255), tipo="SUN", rot=(45, 0, 20))
     return (14, 18, 24)
 
 def set_ascensor(props):
@@ -476,6 +499,7 @@ def set_ascensor(props):
     plano((0, 0, 0), (w, d), color=(70, 66, 62), tex="asfalto", rep=(1, 1))
     caja((0, 0, h+0.02), (w, d, 0.04), color=(150, 150, 150))
     caja((0, 0, h-0.01), (0.9, 0.9, 0.02), color=(255, 250, 235))  # plafón de luz
+    luz((0, 0, h-0.03), 16, (235, 240, 255), tipo="AREA", tam=(0.85, 0.85))
     for sx in (-1, 1): caja((sx*w/2, 0, h/2), (0.04, d, h), tex="metal_cepillado", rep=(1.2, 1.2))
     caja((0, d/2, h/2), (w, 0.04, h), tex="metal_cepillado", rep=(1.2, 1.2))
     caja((0, d/2-0.03, 1.0), (w-0.1, 0.02, 0.05), color=(90, 90, 95))  # pasamanos
@@ -539,6 +563,7 @@ def prop(nombre, spec):
         caja((0, 0, 0.3), (0.5, 0.4, 0.6), (120, 85, 60), parent=P)
         cilindro((0, 0, 0.75), 0.02, 0.3, (60, 60, 60), parent=P)
         cono((0, 0, 0.95), 0.15, 0.22, (250, 230, 180)).parent = P
+        luz((0, 0, 0.85), 30, (255, 200, 140), radio=0.12, parent=P)
     elif nombre == "telefono":
         caja((0, 0, 0.62), (0.18, 0.1, 0.02), (20, 22, 28), parent=P)
         caja((0, 0, 0.63), (0.15, 0.08, 0.01), (150, 210, 255), parent=P)
@@ -596,6 +621,7 @@ def prop(nombre, spec):
         # caja muy clara: fuente de luz (lámpara, puerta iluminada). Con halo en motor.py vía anclas.
         tam = spec.get("tam", (0.9, 0.05, 2.0))
         caja((0, 0, spec.get("z", tam[2]/2)), tam, spec.get("color", (255, 214, 150)), parent=P)
+        luz((0, -0.4, spec.get("z", tam[2]/2)), spec.get("energia", 60), spec.get("color", (255, 214, 150)), radio=0.4, parent=P)
     elif nombre == "cartel":
         tam = spec.get("tam", (0.2, 0.15))
         pl = plano((0, 0, 0), tam, rot=(math.pi/2, 0, 0), tex=texto_textura(spec.get("texto", ""), spec.get("estilo_cartel", "nota")))
@@ -607,6 +633,7 @@ def prop(nombre, spec):
     elif nombre == "portal":
         caja((0, 0, 1.3), (1.6, 0.12, 2.6), (60, 55, 50), parent=P)
         caja((0, -0.07, 1.15), (1.2, 0.02, 2.2), spec.get("color", (255, 214, 150)), parent=P)
+        luz((0, -0.6, 1.6), 80, spec.get("color", (255, 214, 150)), radio=0.5, parent=P)
         for dx in (-0.3, 0.3): caja((dx, -0.09, 1.15), (0.04, 0.02, 2.2), (40, 40, 44), parent=P)
     elif nombre == "espejo":
         caja((0, 0, 1.4), (0.04, 0.8, 1.2), (180, 195, 205), parent=P)
@@ -642,28 +669,64 @@ def limpiar():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     MATS.clear(); humano._MAT.clear()
 
-def ajustes(fondo, nf, out):
+MOTOR = os.environ.get("MOTOR3D", "eevee")
+HUMANO_MATS = {"piel", "camiseta", "pantalon", "zapatos", "labios", "ojo", "iris", "pupila", "ceja", "pelo", "chaqueta"}
+MUESTRAS = int(os.environ.get("MUESTRAS3D", "3"))
+
+def ajustes(fondo, nf, out, esc=None):
     s = bpy.context.scene
-    s.render.engine = "BLENDER_WORKBENCH"
     s.render.resolution_x, s.render.resolution_y = W, H
     s.render.resolution_percentage = 100
     s.render.fps = FPS
     s.frame_start, s.frame_end = 1, nf
-    s.display.render_aa = "5"
-    sh = s.display.shading
-    sh.light = "STUDIO"
-    sh.color_type = "TEXTURE"
-    sh.show_shadows = True; sh.shadow_intensity = 0.55
-    sh.show_cavity = True; sh.cavity_type = "WORLD"
-    sh.curvature_ridge_factor = 0.6; sh.curvature_valley_factor = 0.8
-    sh.show_specular_highlight = False
-    sh.background_type = "VIEWPORT"
-    sh.background_color = [c/255 for c in fondo]
-    s.display.light_direction = (0.45, -0.35, 0.82)
-    s.display.shadow_shift = 0.05
-    s.view_settings.view_transform = "Standard"
+    s.frame_step = int(os.environ.get("PASO3D", "1"))
     s.render.image_settings.file_format = "PNG"
     s.render.filepath = os.path.join(out, "")
+    if MOTOR == "workbench":
+        s.render.engine = "BLENDER_WORKBENCH"
+        s.display.render_aa = "5"
+        sh = s.display.shading
+        sh.light = "STUDIO"; sh.color_type = "TEXTURE"
+        sh.show_shadows = True; sh.shadow_intensity = 0.55
+        sh.show_cavity = True; sh.cavity_type = "WORLD"
+        sh.curvature_ridge_factor = 0.6; sh.curvature_valley_factor = 0.8
+        sh.show_specular_highlight = False
+        sh.background_type = "VIEWPORT"
+        sh.background_color = [c/255 for c in fondo]
+        s.display.light_direction = (0.45, -0.35, 0.82)
+        s.display.shadow_shift = 0.05
+        s.view_settings.view_transform = "Standard"
+        return
+    # EEVEE: luces de verdad, sombras suaves, ambiente nocturno
+    s.render.engine = "BLENDER_EEVEE"
+    ee = s.eevee
+    ee.taa_render_samples = MUESTRAS
+    for k, v in (("shadow_ray_count", int(os.environ.get("RAYOS3D", "1"))), ("shadow_step_count", int(os.environ.get("PASOS_SOMBRA", "6"))), ("use_raytracing", False),
+                 ("use_shadows", True), ("shadow_resolution_scale", 0.75)):
+        try: setattr(ee, k, v)
+        except Exception: pass
+    w = bpy.data.worlds.new("mundo"); s.world = w; w.use_nodes = True
+    amb = (esc or {}).get("ambiente", 0.35)
+    w.node_tree.nodes["Background"].inputs[0].default_value = (*[(c/255)*amb for c in fondo], 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
+    s.view_settings.view_transform = "AgX"
+    s.view_settings.look = "AgX - Medium High Contrast"
+    s.view_settings.exposure = (esc or {}).get("exposicion", 0.0)
+    for m in bpy.data.materials:
+        if not m.use_nodes: m.use_nodes = True
+        bsdf = m.node_tree.nodes.get("Principled BSDF")
+        if not bsdf: continue
+        bsdf.inputs["Roughness"].default_value = 0.62
+        if not bsdf.inputs["Base Color"].is_linked:
+            bsdf.inputs["Base Color"].default_value = m.diffuse_color
+            c = m.diffuse_color
+            # colores casi blancos y cálidos = fuentes de luz (plafones, farolas, pantallas)
+            if max(c[:3]) > 0.97 and sum(c[:3]) > 2.3 and m.name.split(".")[0] not in HUMANO_MATS:
+                bsdf.inputs["Emission Color"].default_value = c
+                bsdf.inputs["Emission Strength"].default_value = 2.5
+    # objetos sin sombra que molesten: ninguno
+    if not any(o.type == "LIGHT" for o in s.objects):
+        luz((1.5, -1.0, 2.6), 60, (255, 225, 190), radio=0.5)
 
 def anclas(esc, nf, out):
     an = esc.get("anclas")
@@ -697,7 +760,7 @@ def toma(estilo, esc, nf, out):
         else:
             humano.personaje(ps, prota, nf, FPS, f"pj{len(bpy.data.objects)}")
     camara(esc, nf)
-    ajustes(fondo, nf, out)
+    ajustes(fondo, nf, out, esc)
     anclas(esc, nf, out)
     bpy.ops.render.render(animation=True)
 

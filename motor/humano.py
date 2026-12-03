@@ -201,8 +201,9 @@ def crear(spec, nombre="humano", estilo=None):
         bones = [who[i] for i in f]
         bn = max(set(bones), key=bones.count)
         m = mid("piel")
-        if bn.startswith(SHIRT) and c[2] < eye_z-0.12: m = mid("camiseta")
-        elif bn.startswith("neck") and c[2] < eye_z-0.17: m = mid("camiseta")
+        cuello_z = eye_z-0.175-0.035*min(1.0, max(0.0, (eyeL[1]+0.035-c[1])/0.04))
+        if bn.startswith(SHIRT+("neck",)) and c[2] < cuello_z: m = mid("camiseta")
+        elif bn.startswith(SHIRT+("neck",)): m = mid("piel")
         elif bn.startswith(ARM_UP): m = mid("camiseta")
         elif bn.startswith(ARM_LO): m = mid("camiseta") if manga == "larga" else mid("piel")
         elif bn.startswith(LEG_UP): m = mid("pantalon")
@@ -212,54 +213,11 @@ def crear(spec, nombre="humano", estilo=None):
             # labios
             dm = c-mouth_c
             if bn.startswith("oris") and abs(dm[2]) < 0.0085 and abs(dm[0]) < 0.024: m = mid("labios")
-            # cejas
-            for e in (eyeL, eyeR):
-                de = c-e
-                if 0.017 < de[2] < 0.024+0.004*(1-abs(de[0])/0.024) and abs(de[0]) < 0.024 and c[1] < e[1]:
-                    m = mid("ceja")
-            # pelo (casquete)
-            peinado = st.get("peinado", "corto")
-            if peinado != "calvo":
-                r = c-head_c
-                frente = r[1] < -0.04          # mitad delantera de la cabeza
-                if frente and r[2] > 0.045+0.25*max(0, -r[1]-0.06): m = mid("pelo")
-                elif not frente and r[2] > -0.035-0.3*max(0, r[1]) and abs(r[0]) < 0.1 and c[2] > eye_z-0.09: m = mid("pelo")
-                elif r[2] > 0.03 and abs(r[0]) > 0.055 and r[1] > -0.06: m = mid("pelo")
         if m == mid("camiseta") and not bn.startswith(ARM_UP+ARM_LO) and c[2] < cintura: m = mid("pantalon")
         if vestido and m == mid("pantalon"): m = mid("camiseta")
         mat_idx[k] = m
     me.polygons.foreach_set("material_index", mat_idx)
-    # pelo con volumen: copia de la zona de pelo, inflada
     peinado = st.get("peinado", "corto")
-    hair_obj = None
-    if peinado != "calvo":
-        hf = faces[mat_idx == mid("pelo")]
-        if len(hf):
-            vi = np.unique(hf.ravel())
-            remap = {v: i for i, v in enumerate(vi)}
-            hv = P[vi].copy()
-            # normales aproximadas: desde el centro de la cabeza
-            dirs = hv-head_c; dirs /= np.linalg.norm(dirs, axis=1, keepdims=True)
-            vol = {"corto": 0.006, "rizos": 0.016, "largo": 0.01, "coleta": 0.008}.get(peinado, 0.008)
-            hv += dirs*vol
-            hme = bpy.data.meshes.new(nombre+"_pelo")
-            hme.from_pydata(hv.tolist(), [], [list(dict.fromkeys(remap[v] for v in f)) for f in hf.tolist()])
-            hme.update()
-            for p in hme.polygons: p.use_smooth = True
-            hme.materials.append(_mat("pelo", pelo))
-            hair_obj = bpy.data.objects.new(nombre+"_pelo", hme)
-            bpy.context.collection.objects.link(hair_obj)
-            hair_vi = vi
-    # pelo largo: melena por detrás hasta los hombros
-    if peinado in ("largo", "coleta"):
-        L = 0.2 if peinado == "largo" else 0.11
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(head_c[0], head_c[1]+0.035, eye_z-0.02-L*0.55), segments=20, ring_count=12)
-        mel = bpy.context.object; mel.name = nombre+"_melena"
-        mel.scale = (0.088, 0.055, L)
-        bpy.ops.object.shade_smooth()
-        mel.data.materials.append(_mat("pelo", pelo))
-    else:
-        mel = None
     # ---------------- esqueleto
     arm = bpy.data.armatures.new(nombre+"_rig")
     ao = bpy.data.objects.new(nombre+"_rig", arm)
@@ -293,88 +251,197 @@ def crear(spec, nombre="humano", estilo=None):
             vg.add([i], w, "REPLACE")
     md = ob.modifiers.new("rig", "ARMATURE"); md.object = ao
     ob.parent = ao
-    # ropa con volumen: capa aparte (camiseta/pantalón) suavizada e hinchada
-    ropa_m = (mid("camiseta"), mid("pantalon"))
-    sel = np.isin(mat_idx, ropa_m)
-    if sel.any():
+    import scipy.sparse as sp, bmesh
+    borde_glob = set()
+    def capa(sufijo, sel, mats_, sub, iters, holg, grosor, borrar=True, extra_sel=None, corte=None):
+        """Capa con volumen (ropa, zapatos, pelo): copia de las caras, alisada (Taubin) e inflada."""
         rf = faces[sel]
-        rvi = np.unique(rf.ravel()); rmap = {v: i for i, v in enumerate(rvi)}
-        RP = P[rvi].copy()
-        # alisar el pecho (la tela no marca el cuerpo)
-        pecho = (RP[:, 2] > eye_z-0.45) & (RP[:, 2] < eye_z-0.2) & (np.abs(RP[:, 0]) < 0.17) & (RP[:, 1] < head_c[1]-0.08)
-        if pecho.any():
-            nb = [set() for _ in rvi]
-            for f in rf.tolist():
-                ii = [rmap[v] for v in f]
-                for x in ii:
-                    nb[x].update(ii)
-            pi = np.where(pecho)[0]
-            # crecer la zona un par de anillos
-            zona = set(pi.tolist())
+        if not len(rf): return None
+        rvi = np.unique(rf.ravel()); rmap = np.full(n, -1, dtype=np.int64); rmap[rvi] = np.arange(len(rvi))
+        RP = P[rvi].copy(); tf = rmap[rf]
+        e = np.concatenate([tf[:, [0, 1]], tf[:, [1, 2]], tf[:, [2, 3]], tf[:, [3, 0]]])
+        e = e[e[:, 0] != e[:, 1]]
+        A = sp.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(rvi),)*2).tocsr()
+        A = ((A+A.T) > 0).astype(float)
+        deg = np.asarray(A.sum(1)).ravel(); deg[deg == 0] = 1
+        for _ in range(iters):
+            for lam in (0.5, -0.53):
+                RP = RP+lam*((A@RP)/deg[:, None]-RP)
+        bv = np.zeros(len(rvi), bool)
+        # bordes (cuello, puños, cintura): alisar la línea del borde para que no salga en dientes de sierra
+        cnt = {}
+        for a_, b_ in map(tuple, np.sort(e, axis=1).tolist()):
+            cnt[(a_, b_)] = cnt.get((a_, b_), 0)+1
+        bd = [k for k, v in cnt.items() if v == 1]
+        if bd:
+            be = np.array(bd)
+            B = sp.coo_matrix((np.ones(len(be)), (be[:, 0], be[:, 1])), shape=(len(rvi),)*2).tocsr()
+            B = ((B+B.T) > 0).astype(float); bdeg = np.asarray(B.sum(1)).ravel()
+            bv = bdeg > 0; bdeg[~bv] = 1
+            borde_glob.update(rvi[bv].tolist())
+            for _ in range(30):
+                nb = (B@RP)/bdeg[:, None]
+                RP[bv] = 0.5*RP[bv]+0.5*nb[bv]
             for _ in range(3):
-                zona |= set(j for i in list(zona) for j in nb[i])
-            zl = np.array(sorted(zona)); print_ = None
-            Z = RP[zl]
-            front = Z[:, 1] < head_c[1]-0.04
-            idx = zl[front]; Zf = RP[idx]
-            for _ in range(3):
-                dxz = ((Zf[:, None, 0]-Zf[None, :, 0])**2+(Zf[:, None, 2]-Zf[None, :, 2])**2)
-                w = np.exp(-dxz/(2*0.03**2))
-                Zf[:, 1] = (w*Zf[None, :, 1]).sum(1)/w.sum(1)
-            z = RP[idx, 2]
-            fz = np.clip((z-(eye_z-0.48))/0.06, 0, 1)*np.clip(((eye_z-0.25)-z)/0.08, 0, 1)
-            fx = np.clip((0.2-np.abs(RP[idx, 0]))/0.05, 0, 1)
-            f = fz*fx
-            RP[idx, 1] = RP[idx, 1]*(1-f)+Zf[:, 1]*f
-        rme = bpy.data.meshes.new(nombre+"_ropa")
-        rme.from_pydata(RP.tolist(), [], [list(dict.fromkeys(rmap[v] for v in f)) for f in rf.tolist()])
+                for lam in (0.5, -0.53):
+                    RP[~bv] = RP[~bv]+lam*((A@RP)/deg[:, None]-RP)[~bv]
+        rme = bpy.data.meshes.new(nombre+sufijo)
+        rme.from_pydata(RP.tolist(), [], [list(dict.fromkeys(r)) for r in tf.tolist()])
         rme.update()
-        for p in rme.polygons: p.use_smooth = True
-        rme.materials.append(me.materials[mid("camiseta")]); rme.materials.append(me.materials[mid("pantalon")])
-        rme.polygons.foreach_set("material_index", (mat_idx[sel] == mid("pantalon")).astype(np.int32))
-        ro = bpy.data.objects.new(nombre+"_ropa", rme)
+        if holg:
+            nrm = np.array([v.normal[:] for v in rme.vertices])
+            off = holg(RP) if callable(holg) else np.full(len(RP), holg)
+            RP = RP+nrm*off[:, None]
+            rme.vertices.foreach_set("co", RP.ravel())
+            rme.update()
+            holg = 0
+        for p_ in rme.polygons: p_.use_smooth = True
+        for m_ in mats_: rme.materials.append(m_)
+        rme.polygons.foreach_set("material_index", np.asarray(sub, dtype=np.int32))
+        ro = bpy.data.objects.new(nombre+sufijo, rme)
         bpy.context.collection.objects.link(ro)
-        rset = set(rvi.tolist())
         for bn, lst in W.items():
             if not lst or bn not in rig: continue
             a = np.array(lst); ii = a[:, 0].astype(int)
-            m_ = np.isin(ii, rvi)
+            m_ = rmap[ii] >= 0
             if not m_.any(): continue
             vg = ro.vertex_groups.new(name=bn)
-            for i, w in zip(ii[m_].tolist(), a[m_, 1].tolist()): vg.add([rmap[i]], w, "REPLACE")
-        # quitar del cuerpo lo que tapa la ropa (si no, asoma a través de la tela)
-        import bmesh
-        bm = bmesh.new(); bm.from_mesh(me)
-        bm.faces.ensure_lookup_table()
-        borrar = [f for f in bm.faces if f.material_index in ropa_m]
-        bmesh.ops.delete(bm, geom=borrar, context="FACES_ONLY")
-        bm.to_mesh(me); bm.free(); me.update()
+            for i, w in zip(rmap[ii[m_]].tolist(), a[m_, 1].tolist()): vg.add([i], w, "REPLACE")
+        if corte:
+            # cortes rectos (bajo de la camiseta / de la chaqueta) en la pose de reposo
+            bm = bmesh.new(); bm.from_mesh(rme)
+            for z_, modo in corte:
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:]+bm.edges[:]+bm.faces[:], plane_co=(0, 0, z_), plane_no=(0, 0, 1))
+                bm.faces.ensure_lookup_table()
+                if modo == "material":
+                    for f_ in bm.faces:
+                        c_ = f_.calc_center_median()
+                        if abs(c_.x) < 0.25: f_.material_index = 1 if c_.z < z_ else 0
+                elif modo == "abrir":
+                    for sx in (1, -1):
+                        bmesh.ops.bisect_plane(bm, geom=bm.verts[:]+bm.edges[:]+bm.faces[:], plane_co=(sx*0.05, 0, 0), plane_no=(1, 0, 0))
+                    bm.faces.ensure_lookup_table()
+                    fuera = [f_ for f_ in bm.faces if abs(f_.calc_center_median().x) < 0.05 and f_.calc_center_median().y < eyeL[1]+0.03
+                             and f_.calc_center_median().z > z_]
+                    bmesh.ops.delete(bm, geom=fuera, context="FACES")
+                else:
+                    fuera = [f_ for f_ in bm.faces if f_.calc_center_median().z < z_ and abs(f_.calc_center_median().x) < 0.25]
+                    bmesh.ops.delete(bm, geom=fuera, context="FACES")
+            bm.to_mesh(rme); bm.free(); rme.update()
         m1 = ro.modifiers.new("rig", "ARMATURE"); m1.object = ao
-        m3 = ro.modifiers.new("holgura", "DISPLACE"); m3.strength = st.get("holgura", 0.012); m3.direction = "NORMAL"
+        if holg:
+            m3 = ro.modifiers.new("holgura", "DISPLACE"); m3.strength = holg; m3.direction = "NORMAL"
+        if grosor:
+            m4 = ro.modifiers.new("grosor", "SOLIDIFY"); m4.thickness = grosor; m4.offset = -1
         ro.parent = ao
-    if hair_obj:
-        for bn, lst in W.items():
-            if not lst or bn not in rig: continue
-            a = np.array(lst); ii = a[:, 0].astype(int)
-            sel = np.isin(ii, hair_vi)
-            if not sel.any(): continue
-            vg = hair_obj.vertex_groups.new(name=bn)
-            rm = {v: k for k, v in enumerate(hair_vi)}
-            for i, w in zip(ii[sel].tolist(), a[sel, 1].tolist()): vg.add([rm[i]], w, "REPLACE")
+        return ro
+    pelo_m = _mat("pelo", pelo)
+    # pelo: casquete alisado e inflado (antes de borrar nada, los índices de 'faces' coinciden con la malla)
+    hair_obj = None
+    if peinado != "calvo":
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16, location=tuple(head_c), segments=64, ring_count=40)
+        hair_obj = bpy.context.object; hair_obj.name = nombre+"_pelo"
+        sw = hair_obj.modifiers.new("sw", "SHRINKWRAP"); sw.target = ob; sw.wrap_method = "NEAREST_SURFACEPOINT"
+        hoff = {"corto": 0.012, "rizos": 0.026, "largo": 0.014, "coleta": 0.011}.get(peinado, 0.012)
+        sw.offset = hoff
+        bpy.ops.object.modifier_apply(modifier="sw")
+        hv = np.array([v.co[:] for v in hair_obj.data.vertices])+np.array(head_c)
+        r = hv-np.array(head_c)
+        # línea del pelo: alta en la frente, baja en la nuca, por encima de las orejas
+        y = r[:, 1]
+        hl = np.interp(y, [-0.12, -0.07, -0.02, 0.05, 0.12], [0.04, 0.03, -0.01, -0.06, -0.085])
+        lado = np.abs(r[:, 0]) > 0.055
+        hl = np.where(lado & (y > -0.06) & (y < 0.03), np.maximum(hl, -0.025), hl)
+        if peinado in ("largo",):
+            hl = np.where(y > -0.04, hl-0.05, hl)
+        borrar_v = r[:, 2] < hl
+        bm = bmesh.new(); bm.from_mesh(hair_obj.data); bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.where(borrar_v)[0].tolist()], context="VERTS")
+        # alisar la línea del pelo (el borde), para que no salga en dientes de sierra
+        bm.verts.ensure_lookup_table()
+        bvs = [v for v in bm.verts if v.is_boundary]
+        for _ in range(25):
+            nuevo = {}
+            for v in bvs:
+                nb = [e.other_vert(v) for e in v.link_edges if e.is_boundary]
+                if len(nb) == 2: nuevo[v] = (v.co*0.4+nb[0].co*0.3+nb[1].co*0.3)
+            for v, c_ in nuevo.items(): v.co = c_
+        # el borde se pega a la piel (si no, flota y hace sombra en la frente)
+        anillo1 = set(e.other_vert(v) for v in bvs for e in v.link_edges) - set(bvs)
+        for v in bvs: v.co = v.co-v.co.normalized()*(hoff*0.85)
+        for v in anillo1: v.co = v.co-v.co.normalized()*(hoff*0.4)
+        bm.to_mesh(hair_obj.data); bm.free()
+        # volumen arriba y alisado
+        for v in hair_obj.data.vertices:
+            rz = v.co.z
+            if rz > 0.03: v.co.z += (rz-0.03)*0.18
+        sm = hair_obj.modifiers.new("sm", "SMOOTH"); sm.factor = 0.8; sm.iterations = 6
+        bpy.ops.object.modifier_apply(modifier="sm")
+        bpy.ops.object.shade_smooth()
+        hair_obj.data.materials.append(pelo_m)
+        so = hair_obj.modifiers.new("grosor", "SOLIDIFY"); so.thickness = 0.01; so.offset = -1
+        hair_obj.modifiers.move(0, 0) if False else None
+        vg = hair_obj.vertex_groups.new(name="head"); vg.add(list(range(len(hair_obj.data.vertices))), 1.0, "REPLACE")
         md = hair_obj.modifiers.new("rig", "ARMATURE"); md.object = ao
+        bpy.ops.object.modifier_move_to_index(modifier="rig", index=0)
         hair_obj.parent = ao
-    if mel:
+        hair_obj.matrix_parent_inverse = ao.matrix_world.inverted()
+    # ropa (camiseta + pantalón en una sola pieza) y zapatos, y se borra del cuerpo lo que tapan
+    ropa_m = (mid("camiseta"), mid("pantalon"))
+    sel_ropa = np.isin(mat_idx, ropa_m)
+    sel_zap = mat_idx == mid("zapatos")
+    ro = capa("_ropa", sel_ropa, [me.materials[mid("camiseta")], me.materials[mid("pantalon")]],
+              (mat_idx[sel_ropa] == mid("pantalon")).astype(int), 60, lambda R: st.get("holgura", 0.018)+0.012*np.clip((eye_z-0.3-R[:, 2])/0.25, 0, 1)*np.clip((R[:, 2]-cintura+0.12)/0.1, 0, 1)*(np.abs(R[:, 0]) < 0.2), 0.008, borrar=False,
+              corte=[(cintura-0.06, "material")])
+    zo = capa("_zapatos", sel_zap, [me.materials[mid("zapatos")]], np.zeros(sel_zap.sum()), 14, 0.016, 0.0, borrar=False)
+    # chaqueta abierta por delante (opcional)
+    if st.get("chaqueta"):
+        tors = (mat_idx == mid("camiseta")) | ((mat_idx == mid("pantalon")) & (cen[:, 2] > cintura-0.2))
+        sel_ch = tors
+        capa("_chaqueta", sel_ch, [_mat("chaqueta", tuple(st["chaqueta"]))], np.zeros(sel_ch.sum()), 10,
+             st.get("holgura", 0.018)+0.009, 0.01, borrar=False, corte=[(cintura-0.11, "borrar"), (cintura-0.2, "abrir")])
+    quitar = sel_ropa | sel_zap
+    # no borrar la piel junto a los bordes de la ropa (si no, se ven huecos)
+    cerca = np.zeros(n, bool); cerca[list(borde_glob)] = True
+    adj = {}
+    for f in faces.tolist():
+        for v in f: adj.setdefault(v, set()).update(f)
+    for _ in range(3):
+        idx_ = np.where(cerca)[0]
+        for v in idx_.tolist(): cerca[list(adj.get(v, ()))] = True
+    quitar &= ~cerca[faces].any(axis=1)
+    bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.faces[i] for i in np.where(quitar)[0].tolist()], context="FACES_ONLY")
+    bm.to_mesh(me); bm.free(); me.update()
+    # pelo largo: melena por detrás hasta los hombros
+    if peinado in ("largo", "coleta"):
+        L = 0.2 if peinado == "largo" else 0.11
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(head_c[0], head_c[1]+0.035, eye_z-0.02-L*0.55), segments=20, ring_count=12)
+        mel = bpy.context.object; mel.name = nombre+"_melena"
+        mel.scale = (0.088, 0.055, L)
+        bpy.ops.object.shade_smooth()
+        mel.data.materials.append(pelo_m)
         vg = mel.vertex_groups.new(name="head"); vg.add(list(range(len(mel.data.vertices))), 1.0, "REPLACE")
         md = mel.modifiers.new("rig", "ARMATURE"); md.object = ao
         mel.parent = ao
+    # cejas: dos trazos con volumen
+    ceja_m = _mat("ceja", tuple(int(c*0.7) for c in pelo) if peinado != "calvo" else (150, 130, 120))
+    for e_ in (eyeL, eyeR):
+        sg = 1 if e_[0] > 0 else -1
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(e_[0]+0.002*sg, e_[1]-0.016, e_[2]+0.022), segments=12, ring_count=6)
+        cj = bpy.context.object; cj.name = nombre+"_ceja"
+        cj.scale = (0.02, 0.005, 0.0038); cj.rotation_euler = (0, math.radians(-8*sg), 0)
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+        bpy.ops.object.shade_smooth()
+        cj.data.materials.append(ceja_m)
+        vg = cj.vertex_groups.new(name="head"); vg.add(list(range(len(cj.data.vertices))), 1.0, "REPLACE")
+        md = cj.modifiers.new("rig", "ARMATURE"); md.object = ao
+        cj.parent = ao
     for pb in ao.pose.bones: pb.rotation_mode = "QUATERNION"
-    if st.get("estilizado", True):
-        # aspecto 3D estilizado (low-poly, caras planas), como @paralisisaldormir
-        objs = [ob]+([hair_obj] if hair_obj else [])+([ro] if sel.any() else [])+([mel] if mel else [])
-        for o_ in objs:
-            for p in o_.data.polygons: p.use_smooth = False
-            d_ = o_.modifiers.new("lowpoly", "DECIMATE"); d_.ratio = st.get("lowpoly", 0.25)
-            if o_ is ob: d_.vertex_group_factor = 0.0
+    # proporciones algo estilizadas (cabeza y manos un poco más grandes, como en la referencia)
+    ao.pose.bones["head"].scale = (1.07, 1.07, 1.07)
+    for L_ in (".L", ".R"):
+        if "wrist"+L_ in ao.pose.bones: ao.pose.bones["wrist"+L_].scale = (1.08, 1.08, 1.08)
     h = Humano()
     h.rig = ao; h.mesh = ob; h.P = P; h.spec = spec
     h.hip_z = float(P[grp["joint-pelvis"]].mean(axis=0)[2])
@@ -426,9 +493,10 @@ def reset(h):
 def brazos_abajo(h):
     for s in (1, -1):
         L = _lado(s)
-        apuntar(h, "upperarm01"+L, (0.17*s, 0.03, -1))
-        apuntar(h, "lowerarm01"+L, (0.08*s, -0.12, -1))
-        _dedos(h, L, 18)
+        apuntar(h, "upperarm01"+L, (0.1*s, 0.04, -1))
+        apuntar(h, "lowerarm01"+L, (0.02*s, -0.2, -1))
+        girar(h, "lowerarm01"+L, (0, 0, 1), -25*s)
+        _dedos(h, L, 28)
 
 POSES = {}
 def pose(h, nombre, extra=None):
@@ -492,13 +560,37 @@ def estilo_de(quien, prota):
               "pelo": pr.get("pelo", (50, 38, 30)), "peinado": pr.get("peinado", "corto"),
               "camiseta": pr.get("camiseta", pr.get("jersey", (60, 70, 110))), "pantalon": pr.get("pantalon", (45, 48, 60)),
               "ojos": pr.get("ojos", (70, 50, 35))}
-        for k in ("peso", "musculo", "raza", "manga", "pierna", "zapatos", "vestido"):
+        for k in ("peso", "musculo", "raza", "manga", "pierna", "zapatos", "vestido", "chaqueta", "holgura"):
             if k in pr: st[k] = pr[k]
         return st
     if isinstance(quien, dict): return dict(quien)
     return dict(QUIEN.get(quien, QUIEN["anciano"]))
 
 def _slerp(a, b, t): return a.slerp(b, t)
+
+def _ruido(t, seed, f=1.0):
+    """Ruido suave (suma de senos desfasados) en [-1, 1]."""
+    r = 0.0
+    for k, (a_, w_) in enumerate(((0.55, 0.37), (0.3, 0.83), (0.15, 1.71))):
+        r += a_*math.sin(t*w_*f*2*math.pi/1.0+seed*(k+1.3)+k)
+    return r
+
+def _ciclo(h, po, fase, amp=1.0, atras=False):
+    """Pose del ciclo de andar/correr en la fase dada (radianes)."""
+    def f(h_):
+        girar(h_, "spine03", (0, 0, 1), 6*amp*math.sin(fase))
+        if amp > 1.2: girar(h_, "spine03", (1, 0, 0), -10)
+        for sg, L, off in ((1, ".L", 0.0), (-1, ".R", math.pi)):
+            ph = fase+off
+            sw = math.sin(ph)                      # >0: pierna adelantada
+            fl = max(0.0, math.cos(ph))            # >0: la pierna avanza (se dobla la rodilla)
+            if atras: sw, fl = -sw, max(0.0, -math.cos(ph))
+            girar(h_, "upperleg01"+L, (1, 0, 0), -26*amp*sw-12*amp*fl)
+            girar(h_, "lowerleg01"+L, (1, 0, 0), 8+40*amp*fl)
+            girar(h_, "foot"+L, (1, 0, 0), -8*amp*sw)
+            girar(h_, "upperarm01"+L, (1, 0, 0), 20*amp*sw)
+            girar(h_, "lowerarm01"+L, (1, 0, 0), -12-14*amp*max(0, -sw) if amp < 1.2 else -70)
+    return pose(h, po, f)
 
 def personaje(spec, prota, nf, fps, nombre):
     st = estilo_de(spec.get("quien", "prota"), prota)
@@ -508,21 +600,26 @@ def personaje(spec, prota, nf, fps, nombre):
             if m.name.split(".")[0] in ("ojo", "iris"): m.diffuse_color = (1, 1, 1, 1)
     po = spec.get("pose", "de_pie")
     acc = spec.get("accion", "quieto")
+    seed = (sum(map(ord, nombre)) % 97)*0.37
     Q0 = pose(h, po)
     Qjaw = pose(h, po, lambda h_: girar(h_, "jaw", (1, 0, 0), -11))["jaw"]
+    QB = pose(h, po, lambda h_: [girar(h_, b_, (1, 0, 0), 32) for b_ in ("orbicularis03.L", "orbicularis03.R") if b_ in h_.rig.pose.bones])
     giro = spec.get("giro", 70)
     Qturn = pose(h, po, lambda h_: (girar(h_, "neck02", (0, 0, 1), giro*0.35), girar(h_, "head", (0, 0, 1), giro*0.65))) if acc == "girar" else None
-    if acc in ("andar", "acercarse"):
-        def paso(s):
-            def f(h_):
-                for sg, L in ((1, ".L"), (-1, ".R")):
-                    k = s*sg
-                    apuntar(h_, "upperleg01"+L, (0.05*sg, -0.42*k, -1))
-                    apuntar(h_, "lowerleg01"+L, (0.03*sg, -0.42*k+(0.35 if k < 0 else 0.05), -1))
-                    apuntar(h_, "upperarm01"+L, (0.15*sg, 0.3*k, -1))
-                    apuntar(h_, "lowerarm01"+L, (0.08*sg, 0.3*k-0.25, -1))
-            return f
-        QA = pose(h, po, paso(1)); QB = pose(h, po, paso(-1))
+    andando = acc in ("andar", "acercarse", "correr", "retroceder")
+    NC = 8
+    if andando:
+        amp = 1.45 if acc == "correr" else 1.0
+        CIC = [_ciclo(h, po, 2*math.pi*i/NC, amp, atras=(acc == "retroceder")) for i in range(NC)]
+    Qsusto = pose(h, po, lambda h_: (girar(h_, "spine03", (1, 0, 0), 10), girar(h_, "head", (1, 0, 0), 8),
+                                     [apuntar(h_, "upperarm01"+L, (0.35*s_, -0.8, -0.35)) for s_, L in ((1, ".L"), (-1, ".R"))],
+                                     [apuntar(h_, "lowerarm01"+L, (0.05*s_, -0.45, 1)) for s_, L in ((1, ".L"), (-1, ".R"))],
+                                     _dedos(h_, ".L", 5), _dedos(h_, ".R", 5))) if acc == "asustarse" else None
+    if acc == "pulsar":
+        Qpul = pose(h, po, lambda h_: (apuntar(h_, "upperarm01.R", (-0.25, -1, -0.15)), apuntar(h_, "lowerarm01.R", (0.05, -1, 0.1)),
+                                       [h_.rig.pose.bones[f"finger{f_}-{j}.R"].__setattr__("rotation_quaternion", Quaternion((1, 0, 0), math.radians(80)))
+                                        for f_ in (1, 3, 4, 5) for j in (1, 2, 3) if f"finger{f_}-{j}.R" in h_.rig.pose.bones], _upd()))
+        Qpul2 = pose(h, po, lambda h_: (apuntar(h_, "upperarm01.R", (-0.25, -1, -0.45)), apuntar(h_, "lowerarm01.R", (0.05, -1, -0.1))))
     aplicar(h, Q0)
     ao = h.rig
     alto = st.get("_alto", 1.0)
@@ -530,43 +627,91 @@ def personaje(spec, prota, nf, fps, nombre):
     x, y = spec["pos"]
     z0 = spec.get("z", 0.0)
     if po == "sentado": z0 += 0.52-h.hip_z*alto
+    rz = math.radians(spec.get("mira", 0))
+    hasta = spec.get("hasta")
+    if andando and hasta and spec.get("mira") is None:
+        d = (hasta[0]-x, hasta[1]-y)
+        rz = math.atan2(d[0], -d[1]) + (math.pi if acc == "retroceder" else 0)
     if po == "tumbado":
-        ao.rotation_euler = (math.radians(-90), 0, math.radians(spec.get("mira", 0)))
+        ao.rotation_euler = (math.radians(-90), 0, rz)
         z0 = spec.get("z", 0.72)
     else:
-        ao.rotation_euler = (0, 0, math.radians(spec.get("mira", 0)))
+        ao.rotation_euler = (0, 0, rz)
     ao.location = (x, y, z0)
-    hasta = spec.get("hasta")
-    animados = ["head", "neck02", "spine03", "jaw"]
-    if acc in ("andar", "acercarse"):
-        animados = list(Q0.keys())
-    pbs = {n: ao.pose.bones[n] for n in animados}
+    pbs = {n: ao.pose.bones[n] for n in Q0}
     from mathutils import Vector as V3
     l0 = V3((x, y, z0))
+    vel = 2*math.pi*(1.0 if acc != "correr" else 1.5)  # pasos por segundo (ciclo completo = 2 pasos)
+    parpadeos = []
+    tb = 0.6+(seed % 1.5)
+    while tb < nf/fps+1:
+        parpadeos.append(tb); tb += 2.2+2.5*abs(math.sin(tb*7.3+seed))
+    t_ev = spec.get("en", 0.25)*(nf/fps) if acc in ("asustarse",) else 0
+    QL = {}
     for f in range(1, nf+1):
         t = (f-1)/fps; k = (f-1)/max(1, nf-1); e = 0.5-0.5*math.cos(math.pi*k)
-        if acc in ("andar", "acercarse"):
-            sw = 0.5+0.5*math.sin(t*6.5)
-            for n, pb in pbs.items():
-                pb.rotation_quaternion = _slerp(QA[n], QB[n], sw)
+        if andando:
+            fase = (t*vel) % (2*math.pi)
+            i = int(fase/(2*math.pi)*NC); u = fase/(2*math.pi)*NC-i
+            A_, B_ = CIC[i % NC], CIC[(i+1) % NC]
+            cur = {n: _slerp(A_[n], B_[n], u) for n in Q0}
             if hasta:
-                p = l0.lerp(V3((hasta[0], hasta[1], z0)), e if acc == "acercarse" else k)
-                ao.location = (p.x, p.y, z0+0.015*abs(math.sin(t*6.5)))
-                ao.keyframe_insert("location", frame=f)
+                p = l0.lerp(V3((hasta[0], hasta[1], z0)), e if acc in ("acercarse",) else k)
+                ao.location = (p.x, p.y, z0+0.018*(1.4 if acc == "correr" else 1)*abs(math.sin(fase)))
+            ao.keyframe_insert("location", frame=f)
         else:
-            for n, pb in pbs.items(): pb.rotation_quaternion = Q0[n]
-        # cabeza y respiración
-        hq = pbs["head"].rotation_quaternion.copy()
+            cur = {n: Q0[n].copy() for n in Q0}
+            # cambio de peso y balanceo suave del cuerpo
+            if po not in ("tumbado", "sentado"):
+                ao.location = (x+0.012*_ruido(t, seed, 0.25), y+0.006*_ruido(t, seed+3, 0.2), z0)
+                ao.keyframe_insert("location", frame=f)
         if Qturn is not None:
-            hq = _slerp(Q0["head"], Qturn["head"], e)
-            pbs["neck02"].rotation_quaternion = _slerp(Q0["neck02"], Qturn["neck02"], e)
-        dx = 0.02*math.sin(t*1.3); dz = 0.015*math.sin(t*0.9)
-        if acc == "habla": dx += 0.03*math.sin(t*4.5)
-        if acc == "temblar": dx += 0.02*math.sin(t*37); dz += 0.02*math.sin(t*29)
-        pbs["head"].rotation_quaternion = hq @ Quaternion((1, 0, 0), dx) @ Quaternion((0, 0, 1), dz)
-        pbs["spine03"].rotation_quaternion = Q0["spine03"] @ Quaternion((1, 0, 0), 0.012*math.sin(t*2.2))
+            for n in ("head", "neck02"): cur[n] = _slerp(Q0[n], Qturn[n], e)
+        if Qsusto is not None:
+            w = min(1.0, max(0.0, (t-t_ev)/0.25)); w = w*w*(3-2*w)
+            for n in Q0: cur[n] = _slerp(cur[n], Qsusto[n], w)
+        if acc == "pulsar":
+            ph = 0.5-0.5*math.cos(min(1.0, t/0.6)*math.pi)
+            tap = max(0.0, math.sin(t*7.0))**3 if t > 0.6 else 0.0
+            for n in Q0:
+                cur[n] = _slerp(_slerp(Q0[n], Qpul2[n], ph), Qpul[n], tap*ph)
+        if po == "brazo_arriba":  # saluda con la mano
+            cur["lowerarm01.R"] = cur["lowerarm01.R"] @ Quaternion((0, 0, 1), 0.38*math.sin(t*5.5))
+        # respiración, hombros y brazos vivos
+        resp = math.sin(t*2*math.pi/3.6+seed)
+        if "spine03" in cur: cur["spine03"] = cur["spine03"] @ Quaternion((1, 0, 0), 0.018*resp)
+        if "spine05" in cur: cur["spine05"] = cur["spine05"] @ Quaternion((0, 0, 1), 0.02*_ruido(t, seed+5, 0.15))
+        for L_, sg in ((".L", 1), (".R", -1)):
+            if "clavicle"+L_ in cur: cur["clavicle"+L_] = cur["clavicle"+L_] @ Quaternion((1, 0, 0), 0.025*resp)
+            if not andando and acc not in ("pulsar", "asustarse") and po in ("de_pie",):
+                cur["upperarm01"+L_] = cur["upperarm01"+L_] @ Quaternion((1, 0, 0), 0.035*_ruido(t, seed+7*sg, 0.18))
+                cur["lowerarm01"+L_] = cur["lowerarm01"+L_] @ Quaternion((1, 0, 0), 0.05*_ruido(t, seed+11*sg, 0.22))
+        # cabeza: mira alrededor con pequeños giros (más nervioso si 'mirar' o 'temblar')
+        yaw = 0.07*_ruido(t, seed+1, 0.17); pit = 0.04*_ruido(t, seed+2, 0.21)
+        if acc == "mirar":
+            yaw += 0.75*math.sin(t*1.6+seed)*abs(math.sin(t*0.7+seed))
+            pit += 0.12*math.sin(t*0.9)
+        if acc == "habla": pit += 0.03*math.sin(t*4.5)
+        if acc == "temblar":
+            yaw += 0.02*math.sin(t*37); pit += 0.02*math.sin(t*29)
+            for n in ("spine03", "upperarm01.L", "upperarm01.R"):
+                cur[n] = cur[n] @ Quaternion((1, 0, 0), 0.012*math.sin(t*41+len(n)))
+        cur["head"] = cur["head"] @ Quaternion((0, 1, 0), yaw) @ Quaternion((1, 0, 0), pit)
+        cur["neck02"] = cur["neck02"] @ Quaternion((0, 1, 0), yaw*0.5)
+        # boca
         if acc == "habla":
             op = max(0.0, math.sin(t*11))*(0.5+0.5*math.sin(t*3.1))
-            pbs["jaw"].rotation_quaternion = _slerp(Q0["jaw"], Qjaw, op)
-        for n, pb in pbs.items(): pb.keyframe_insert("rotation_quaternion", frame=f)
+            cur["jaw"] = _slerp(cur["jaw"], Qjaw, op)
+        # parpadeo
+        bl = 0.0
+        for tb in parpadeos:
+            if abs(t-tb) < 0.12: bl = max(bl, 1-abs(t-tb)/0.12)
+        if bl > 0:
+            for n in ("orbicularis03.L", "orbicularis03.R"):
+                if n in cur: cur[n] = _slerp(cur[n], QB[n], bl)
+        for n, q in cur.items():
+            if QL.get(n) is not None and QL[n] == q and f not in (1, nf): continue
+            pbs[n].rotation_quaternion = q
+            pbs[n].keyframe_insert("rotation_quaternion", frame=f)
+            QL[n] = q
     return h

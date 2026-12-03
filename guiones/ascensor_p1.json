@@ -16,19 +16,24 @@
   ],
   "peinado": "corto",
   "camiseta": [
-   70,
-   74,
-   82
+   34,
+   36,
+   42
   ],
   "pantalon": [
-   38,
-   40,
-   48
+   45,
+   52,
+   70
   ],
   "zapatos": [
-   30,
-   30,
-   32
+   235,
+   235,
+   230
+  ],
+  "chaqueta": [
+   40,
+   62,
+   95
   ]
  },
  "miniatura": {
@@ -253,10 +258,11 @@
     {
      "quien": "prota",
      "pos": [
-      0.15,
-      0.1
+      0.2,
+      -0.2
      ],
-     "mira": 10
+     "mira": 90,
+     "accion": "pulsar"
     }
    ],
    "camara": {
@@ -315,21 +321,21 @@
    ],
    "camara": {
     "desde": [
-     0.0,
-     -0.1,
-     1.75
+     -0.6,
+     0.6,
+     1.8
     ],
     "hasta": [
-     0.0,
-     -0.3,
-     1.9
+     -0.55,
+     0.5,
+     1.75
     ],
     "hacia": [
-     0,
-     -0.75,
-     2.2
+     0.4,
+     -0.6,
+     1.7
     ],
-    "lente": 34
+    "lente": 19
    },
    "anclas": {
     "pantalla": [
@@ -376,7 +382,18 @@
     }
    ],
    "voz": "Uno. Cero. Menos uno. Aprietas el seis otra vez. Y otra. No responde.",
-   "subtitulo": "Uno. Cero. Menos uno. Aprietas el 6 otra vez. Y otra. No responde."
+   "subtitulo": "Uno. Cero. Menos uno. Aprietas el 6 otra vez. Y otra. No responde.",
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.22,
+      -0.25
+     ],
+     "mira": 90,
+     "accion": "pulsar"
+    }
+   ]
   },
   {
    "tipo": "3d",
@@ -384,21 +401,21 @@
    "luz": "metal",
    "camara": {
     "desde": [
-     -0.2,
-     -0.3,
-     1.35
+     0.05,
+     -0.6,
+     1.15
     ],
     "hasta": [
-     -0.15,
-     -0.2,
-     1.45
+     0.0,
+     -0.5,
+     1.2
     ],
     "hacia": [
-     0.75,
+     0.0,
      0.3,
-     1.95
+     1.7
     ],
-    "lente": 28
+    "lente": 24
    },
    "anclas": {
     "altavoz": [
@@ -431,17 +448,21 @@
     },
     {
      "tipo": "parpadeo"
-    },
-    {
-     "tipo": "anillo",
-     "ancla": "altavoz",
-     "r": 90,
-     "periodo": 1.8,
-     "desde": 1.2
     }
    ],
    "voz": "Menos dos. La luz parpadea. Y por el altavoz de emergencia se oye una respiración.",
-   "subtitulo": "-2. La luz parpadea. Y por el altavoz de emergencia se oye una respiración."
+   "subtitulo": "-2. La luz parpadea. Y por el altavoz de emergencia se oye una respiración.",
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      0.3
+     ],
+     "mira": 0,
+     "accion": "mirar"
+    }
+   ]
   },
   {
    "tipo": "3d",
@@ -567,21 +588,21 @@
    "luz": "metal",
    "camara": {
     "desde": [
-     0.1,
-     -0.4,
-     1.3
+     0.25,
+     -0.6,
+     1.0
     ],
     "hasta": [
-     0.05,
-     -0.3,
-     1.35
+     0.2,
+     -0.55,
+     0.95
     ],
     "hacia": [
-     0,
-     0.1,
-     2.3
+     0.0,
+     0.2,
+     1.85
     ],
-    "lente": 22
+    "lente": 20
    },
    "anclas": {
     "techo": [
@@ -630,7 +651,19 @@
     }
    ],
    "voz": "Menos tres. Algo golpea el techo de la cabina. Tres golpes. Despacio.",
-   "subtitulo": "-3. Algo golpea el techo de la cabina. Tres golpes. Despacio."
+   "subtitulo": "-3. Algo golpea el techo de la cabina. Tres golpes. Despacio.",
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      0.25
+     ],
+     "mira": 0,
+     "accion": "asustarse",
+     "en": 0.3
+    }
+   ]
   },
   {
    "tipo": "3d",
@@ -651,19 +684,19 @@
    ],
    "camara": {
     "desde": [
-     0.0,
-     0.55,
-     1.62
+     0.3,
+     0.62,
+     1.72
     ],
     "hasta": [
-     0.0,
-     0.4,
-     1.6
+     0.25,
+     0.55,
+     1.68
     ],
     "hacia": [
-     0,
+     0.0,
      -0.75,
-     1.5
+     1.4
     ],
     "lente": 22
    },
@@ -704,7 +737,18 @@
     }
    ],
    "voz": "Menos cuatro. El ascensor se para. Y las puertas se abren solas.",
-   "subtitulo": "-4. El ascensor se para. Y las puertas se abren solas."
+   "subtitulo": "-4. El ascensor se para. Y las puertas se abren solas.",
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      0.05
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ]
   },
   {
    "tipo": "3d",
