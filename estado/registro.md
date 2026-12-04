@@ -66,3 +66,4 @@
 - 2026-12-04 00:55 · Petición del dueño: publicar turno_p3 a las 10:00 (no salió nada a las 00:00) y a las 15:00 una HISTORIA NUEVA (serie nueva, no una continuación). Voz de turno_p3 generada (1.570 créditos, 103,7 s); render EEVEE en marcha.
 - 2026-12-04 01:45 · Nueva serie «La acampada» (bosque, paleta violeta, protagonista chica morena con rizos): acampada_p1 escrita, voz generada (1.250 créditos, 90 s) y en cola para las 15:00. Motor: props nuevos «tienda» y «hoguera», claro del bosque más ancho, XVFB_N para lanzar dos renders a la vez.
 - 2026-12-04 03:20 · (sesión programada de las 23:50) Render EEVEE de turno_p3 terminado (107,8 s) y subido a videos/turno_p3.mp4 y .jpg, listo para la publicación de las 10:00 que lleva la otra sesión. Cola sin cambios.
+- 2026-12-04 05:45 · acampada_p1 renderizado (91,9 s) y subido con su miniatura; en cola para las 15:00. El render de Blender se quedaba sin memoria: el motor ahora lanza un proceso por escena y reintenta.
