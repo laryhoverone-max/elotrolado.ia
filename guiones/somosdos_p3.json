@@ -1,0 +1,635 @@
+{
+ "serie": "Somos dos",
+ "parte": 3,
+ "salida": "somosdos_p3",
+ "estilo": "3d",
+ "formato": "tu",
+ "paleta": "ambar",
+ "protagonista": {
+  "sexo": "hombre",
+  "edad": "joven",
+  "piel": "palida",
+  "pelo": [
+   200,
+   160,
+   82
+  ],
+  "peinado": "rizos",
+  "camiseta": [
+   82,
+   52,
+   112
+  ],
+  "manga": "larga",
+  "pantalon": [
+   58,
+   50,
+   78
+  ],
+  "pierna": "larga",
+  "zapatos": [
+   50,
+   48,
+   52
+  ]
+ },
+ "miniatura": {
+  "escena": 0,
+  "momento": 0.6
+ },
+ "caption": "Abres la puerta del dormitorio y en el pasillo te está esperando… otro tú. 🏠\nSOMOS DOS · Parte 3. ¿Qué harías tú, A o B? Guárdalo y sígueme para ver la parte 4.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Coges la mano del tú del pasillo (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te giras y miras a lo de la cama (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "props": [],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.2,
+      0.4
+     ],
+     "mira": 180,
+     "accion": "quieto"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      0.0,
+      3.6
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "anclas": {
+    "cara": [
+     0.0,
+     3.6,
+     1.62
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "cara",
+     "r": 150,
+     "fuerza": 0.55,
+     "color": [
+      235,
+      240,
+      255
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.75,
+     -1.6,
+     1.75
+    ],
+    "hasta": [
+     0.6,
+     -0.9,
+     1.7
+    ],
+    "hacia": [
+     0.0,
+     3.6,
+     1.3
+    ],
+    "lente": 28
+   },
+   "voz": "Abres la puerta del dormitorio. Y en el pasillo, a oscuras, alguien te está esperando. Eres tú. Con tu pijama. Mirándote.",
+   "subtitulo": "Abres la puerta del dormitorio. Y en el pasillo, a oscuras, alguien te está esperando. Eres tú. Con tu pijama. Mirándote."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "props": [],
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "personajes": [
+    {
+     "quien": "doble",
+     "pos": [
+      0.0,
+      2.8
+     ],
+     "mira": 0,
+     "pose": "senala"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.1,
+     0.2,
+     1.62
+    ],
+    "hasta": [
+     0.05,
+     0.8,
+     1.62
+    ],
+    "hacia": [
+     0.0,
+     2.8,
+     1.45
+    ],
+    "lente": 32
+   },
+   "voz": "Habéis escogido la B. El otro tú se lleva un dedo a los labios. Y señala detrás de ti. Hacia tu cama.",
+   "subtitulo": "Habéis escogido la B. El otro tú se lleva un dedo a los labios. Y señala detrás de ti. Hacia tu cama."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "tenue",
+   "props": [
+    {
+     "p": "cama",
+     "pos": [
+      0.6,
+      3.2
+     ]
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      2.45,
+      0.6
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      1.6,
+      0.9
+     ],
+     "mira": 160,
+     "accion": "temblar"
+    }
+   ],
+   "anclas": {
+    "manta": [
+     0.6,
+     3.3,
+     0.8
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "manta",
+     "r": 120,
+     "fuerza": 0.35,
+     "color": [
+      255,
+      210,
+      150
+     ]
+    },
+    {
+     "tipo": "parpadeo"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -1.8,
+     -0.9,
+     1.9
+    ],
+    "hasta": [
+     -1.2,
+     0.1,
+     1.6
+    ],
+    "hacia": [
+     0.6,
+     3.0,
+     0.7
+    ],
+    "lente": 26
+   },
+   "voz": "La manta se está moviendo. Algo respira debajo. Despacio. Igual que respiras tú cuando duermes.",
+   "subtitulo": "La manta se está moviendo. Algo respira debajo. Despacio. Igual que respiras tú cuando duermes."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "tenue",
+   "props": [
+    {
+     "p": "cama",
+     "pos": [
+      0.6,
+      3.2
+     ]
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      2.45,
+      0.6
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      1.6,
+      0.9
+     ],
+     "mira": 20,
+     "pose": "telefono"
+    }
+   ],
+   "efectos": [
+    {
+     "tipo": "movil",
+     "contacto": "Yo",
+     "hora": "03:19",
+     "mensajes": [
+      "No te gires.",
+      "Lo de la cama lleva una semana aprendiendo a ser tú."
+     ],
+     "cada": 1.6,
+     "desde": 0.5
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.3,
+     -0.4,
+     1.7
+    ],
+    "hacia": [
+     1.6,
+     0.9,
+     1.45
+    ],
+    "lente": 26
+   },
+   "voz": "Te vibra el móvil. Un mensaje desde tu propio número. No te gires. Lo de la cama lleva una semana aprendiendo a ser tú.",
+   "subtitulo": "Te vibra el móvil. Un mensaje desde tu propio número: «No te gires». «Lo de la cama lleva una semana aprendiendo a ser tú»."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "props": [],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.25,
+      0.3
+     ],
+     "mira": 180,
+     "accion": "quieto"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      0.0,
+      3.2
+     ],
+     "mira": 0,
+     "accion": "acercarse",
+     "hasta": [
+      0.0,
+      1.6
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.7,
+     -1.3,
+     1.55
+    ],
+    "hasta": [
+     -0.55,
+     -0.7,
+     1.5
+    ],
+    "hacia": [
+     0.05,
+     2.2,
+     1.2
+    ],
+    "lente": 28
+   },
+   "voz": "El del pasillo te tiende la mano. En la palma tiene tu cicatriz. La que te hiciste con ocho años.",
+   "subtitulo": "El del pasillo te tiende la mano. En la palma tiene tu cicatriz. La que te hiciste con ocho años."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "tenue",
+   "props": [
+    {
+     "p": "cama",
+     "pos": [
+      0.6,
+      3.2
+     ],
+     "debajo": true
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      2.45,
+      0.6
+     ]
+    }
+   ],
+   "tension": true,
+   "personajes": [
+    {
+     "quien": "sombra",
+     "pos": [
+      -0.5,
+      3.0
+     ],
+     "mira": 0,
+     "accion": "acercarse",
+     "hasta": [
+      -0.3,
+      2.3
+     ]
+    }
+   ],
+   "efectos": [
+    {
+     "tipo": "temblor",
+     "fuerza": 6,
+     "golpes": [
+      0.6
+     ]
+    },
+    {
+     "tipo": "parpadeo"
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.9,
+     -0.6,
+     1.65
+    ],
+    "hasta": [
+     1.7,
+     0.0,
+     1.6
+    ],
+    "hacia": [
+     -0.3,
+     2.8,
+     1.1
+    ],
+    "lente": 28
+   },
+   "voz": "Detrás de ti, el colchón cruje. Lo de la cama se está levantando.",
+   "subtitulo": "Detrás de ti, el colchón cruje. Lo de la cama se está levantando."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "props": [
+    {
+     "p": "espejo",
+     "pos": [
+      -1.22,
+      2.2
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.2,
+      1.0
+     ],
+     "mira": 180,
+     "accion": "mirar"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      -0.1,
+      1.9
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "anclas": {
+    "espejo": [
+     -1.2,
+     2.2,
+     1.4
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "espejo",
+     "r": 150,
+     "fuerza": 0.6,
+     "color": [
+      200,
+      220,
+      255
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.9,
+     -1.0,
+     1.7
+    ],
+    "hasta": [
+     0.8,
+     -0.4,
+     1.7
+    ],
+    "hacia": [
+     -0.6,
+     2.2,
+     1.35
+    ],
+    "lente": 26
+   },
+   "voz": "Entonces miras el espejo del pasillo. Tú te reflejas. Pero el que te tiende la mano... no se refleja.",
+   "subtitulo": "Entonces miras el espejo del pasillo. Tú te reflejas. Pero el que te tiende la mano… no se refleja."
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "largo": 10,
+   "luz": "noche",
+   "props": [],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.2,
+      1.0
+     ],
+     "mira": 180,
+     "pose": "telefono"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      -0.1,
+      1.9
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "efectos": [
+    {
+     "tipo": "movil",
+     "alerta": true,
+     "hora": "03:20",
+     "texto": "ALARMA · Personas en casa: 2",
+     "desde": 1.2
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.6,
+     -0.5,
+     1.75
+    ],
+    "hasta": [
+     0.5,
+     0.0,
+     1.72
+    ],
+    "hacia": [
+     0.0,
+     1.9,
+     1.5
+    ],
+    "lente": 30
+   },
+   "voz": "La alarma solo detecta calor. Y ahora marca dos personas en casa. Tú. Y lo de la cama. El que te da la mano está helado.",
+   "subtitulo": "La alarma solo detecta calor. Y ahora marca 2 personas en casa. Tú. Y lo de la cama. El que te da la mano está helado."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "tenue",
+   "props": [
+    {
+     "p": "cama",
+     "pos": [
+      0.6,
+      3.2
+     ],
+     "debajo": true
+    },
+    {
+     "p": "puerta",
+     "pos": [
+      2.45,
+      0.6
+     ]
+    }
+   ],
+   "tension": true,
+   "personajes": [
+    {
+     "quien": "sombra",
+     "pos": [
+      -0.3,
+      2.3
+     ],
+     "mira": 0,
+     "accion": "habla"
+    }
+   ],
+   "anclas": {
+    "cara": [
+     -0.3,
+     2.3,
+     1.6
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "rojo",
+     "fuerza": 0.22,
+     "desde": 0.5
+    },
+    {
+     "tipo": "temblor",
+     "fuerza": 5,
+     "golpes": [
+      2.5
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.3,
+     0.2,
+     1.6
+    ],
+    "hasta": [
+     -0.3,
+     0.8,
+     1.6
+    ],
+    "hacia": [
+     -0.3,
+     2.3,
+     1.55
+    ],
+    "lente": 36
+   },
+   "voz": "Y desde la cama, algo te habla con tu misma voz: «No le cojas la mano. Él murió en esta casa. Y lleva años buscando un cuerpo caliente».",
+   "subtitulo": "Y desde la cama, algo te habla con tu misma voz: «No le cojas la mano. Él murió en esta casa. Y lleva años buscando un cuerpo caliente»."
+  },
+  {
+   "tipo": "eleccion",
+   "fondo_escena": 6,
+   "pausa": 0.5,
+   "A": {
+    "titulo": "Coges la mano del tú del pasillo",
+    "imagen": 4,
+    "aparece": 0.18
+   },
+   "B": {
+    "titulo": "Te giras y miras a lo de la cama",
+    "imagen": 5,
+    "aparece": 0.5
+   },
+   "voz": "¿Qué haces? La A: coges la mano del tú del pasillo. O la B: te giras y miras a lo de la cama. Sígueme para ver cómo sigue.",
+   "subtitulo": "¿Qué haces? La A: coges la mano del tú del pasillo. O la B: te giras y miras a lo de la cama. Sígueme para ver cómo sigue."
+  }
+ ]
+}

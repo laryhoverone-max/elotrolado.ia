@@ -76,3 +76,4 @@
 - 3) turno_p3 dura ~108 s y la gente ve ~19 s: el 82 % se va antes de la mitad → meter el primer giro antes del segundo 15 y frases cortas en el primer tramo.
 - 4) Compartidos y guardados siguen casi a cero fuera de llamada_p3 → caption con frase citable en primera línea (se mantiene) y añadir «guárdalo para la parte 2» en el caption.
 - 2026-12-04 15:00 · acampada_p1 (La acampada P1, serie nueva) · media_id 18100751426676027 · comentarios A/B publicados (A: correr 2 km a oscuras hasta el coche / B: quedarse con el Leo del bosque).
+- 2026-12-04 18:00 · No se publica nada: la cola no tenía vídeo para las 18:00 (llamada_p4 es para las 21:00). Se hace somosdos_p3 (Somos dos P3, formato «tú»; P2 votada B por comentario de @elmong0.tv: abrir la puerta del dormitorio) para las 00:00. Se salta «El vecino de enfrente» (la más antigua) porque el dueño retuvo su P3.
