@@ -184,9 +184,15 @@
    "serie": "La acampada",
    "parte": 1,
    "publicar": "2026-12-04 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "tu-eevee",
-   "nota": "Historia NUEVA pedida por el dueño para las 15:00 del 4-dic. Vídeo renderizado de antemano en la sesión del 4-dic de madrugada."
+   "nota": "Historia NUEVA pedida por el dueño para las 15:00 del 4-dic. Vídeo renderizado de antemano en la sesión del 4-dic de madrugada.",
+   "media_id": "18100751426676027",
+   "publicado_a": "2026-12-04 15:00",
+   "comentarios": {
+    "A": "18109609655006280",
+    "B": "17971659957207467"
+   }
   }
  ]
 }

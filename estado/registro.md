@@ -68,3 +68,11 @@
 - 2026-12-04 03:20 · (sesión programada de las 23:50) Render EEVEE de turno_p3 terminado (107,8 s) y subido a videos/turno_p3.mp4 y .jpg, listo para la publicación de las 10:00 que lleva la otra sesión. Cola sin cambios.
 - 2026-12-04 05:45 · acampada_p1 renderizado (91,9 s) y subido con su miniatura; en cola para las 15:00. El render de Blender se quedaba sin memoria: el motor ahora lanza un proceso por escena y reintenta.
 - 2026-12-04 10:07 · turno_p3 (Turno de noche P3) · media_id 17919376806509663 · comentarios A/B publicados (A: abrir y dejar entrar a la niña / B: no abrir y seguir viendo la cinta). Publicado tras el visto bueno del dueño, que vio el vídeo antes.
+
+## Análisis 4-dic-2026 (14:50) — Reels del 2-dic al 4-dic
+- Datos (Windsor): llamada_p3 588 vistas / 11,8 s / 47,3 % saltos / 31 ❤️ / 1 compartido / 2 guardados; somosdos_p2 173 / 10,9 s / 51 % / 7 ❤️; piso13_p2 145 / 6,0 s / 43,8 % / 6 ❤️; refugio_p4 112 / 8,9 s / 47,6 % / 4 ❤️; turno_p3 (formato «tú», EEVEE, 10:07) 153 / **19,3 s** / **35,9 %** / 4 ❤️ / 0 / 0. ascensor_p1 sigue sin aparecer en get_data (no salió el 3-dic).
+- 1) El formato nuevo «tú» con EEVEE (turno_p3) tiene el MEJOR tiempo medio (19,3 s, +63 % sobre el mejor anterior) y los MENOS saltos (35,9 %) → el estilo aprobado funciona; mantenerlo.
+- 2) «La última llamada» sigue siendo la serie con más tirón (588 vistas, 31 ❤️, 5 veces más que cualquier otra) → su P4 en formato «tú» es la siguiente prioridad.
+- 3) turno_p3 dura ~108 s y la gente ve ~19 s: el 82 % se va antes de la mitad → meter el primer giro antes del segundo 15 y frases cortas en el primer tramo.
+- 4) Compartidos y guardados siguen casi a cero fuera de llamada_p3 → caption con frase citable en primera línea (se mantiene) y añadir «guárdalo para la parte 2» en el caption.
+- 2026-12-04 15:00 · acampada_p1 (La acampada P1, serie nueva) · media_id 18100751426676027 · comentarios A/B publicados (A: correr 2 km a oscuras hasta el coche / B: quedarse con el Leo del bosque).
