@@ -199,10 +199,10 @@
    "serie": "La última llamada",
    "parte": 4,
    "publicar": "2026-12-04 21:00",
-   "estado": "renderizando",
+   "estado": "pendiente",
    "estilo": "tu-eevee",
    "opcion_elegida": "B (2 ❤️ a la Opción B, 0 a la A)",
-   "nota": "Guion y voz hechos por la sesión de las 14:50; render EEVEE en marcha en esa sesión. Cuando estén videos/llamada_p4.mp4 y .jpg pasará a 'pendiente'. Otras sesiones: NO hacer otra parte 4 de La última llamada."
+   "nota": "Guion, voz (1.286 créditos, 90,5 s) y render EEVEE (92,3 s) hechos por la sesión de las 14:50 del 4-dic. Lo publica la ejecución de las 20:50."
   },
   {
    "slug": "somosdos_p3",
