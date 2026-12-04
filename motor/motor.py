@@ -13,7 +13,7 @@ escena se sacan de los silencios del audio.
 Tipos: espalda, cara, monitor (contenido: silueta | cara_verde | caras | vacio), registro,
 pasillo, eleccion, continuara.
 """
-import json, math, os, random, re, subprocess, sys
+import json, math, os, random, re, subprocess, sys, time
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -1122,26 +1122,36 @@ def render3d(g, tomas, base):
     if hechas: print("  reutilizo escenas ya hechas:", [i for i, _ in hechas])
     tomas = [t for t in tomas if t not in hechas]
     if not tomas: return dirs
-    nproc = 2 if len(tomas) > 1 else 1
-    grupos = [[] for _ in range(nproc)]
-    # repartir por nº de frames
-    for i, nf in sorted(tomas, key=lambda x: -x[1]):
-        min(grupos, key=lambda gr: sum(n for _, n in gr)).append((i, nf))
-    procs = []
-    for k, gr in enumerate(grupos):
-        job = {"estilo": {"protagonista": g.get("protagonista", {})},
-               "tomas": [{"escena": g["escenas"][i], "frames": nf, "salida": dirs[i]+"/"} for i, nf in gr]}
-        jp = os.path.join(base, f"job{k}.json"); os.makedirs(base, exist_ok=True)
-        json.dump(job, open(jp, "w"), ensure_ascii=False)
-        env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1")
-        procs.append(subprocess.Popen(["xvfb-run", "-n", str(int(os.environ.get("XVFB_N", "91"))+k), "-s", "-screen 0 1280x1280x24", "python3",
-                                       os.path.join(here, "motor3d.py"), jp], env=env,
-                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
-    for pr in procs:
-        out = pr.communicate()[0]
-        for l in out.splitlines():
-            if "toma 3D" in l or "Error" in l or "Traceback" in l: print("  ", l.strip())
-        if pr.returncode: print(out[-3000:]); raise SystemExit("Fallo en el render 3D")
+    # Un proceso de Blender por escena (2 a la vez): Blender acumula memoria de una escena a otra
+    # y con varias escenas por proceso el sistema lo mataba (sin memoria). Cada escena se reintenta 3 veces.
+    os.makedirs(base, exist_ok=True)
+    env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1")
+    n0 = int(os.environ.get("XVFB_N", "91"))
+    pend = [(i, nf, 0) for i, nf in sorted(tomas, key=lambda x: -x[1])]
+    activos = {}  # slot -> (proc, i, nf, intento)
+    while pend or activos:
+        for slot in (0, 1):
+            if slot not in activos and pend:
+                i, nf, it = pend.pop(0)
+                job = {"estilo": {"protagonista": g.get("protagonista", {})},
+                       "tomas": [{"escena": g["escenas"][i], "frames": nf, "salida": dirs[i]+"/"}]}
+                jp = os.path.join(base, f"job_esc{i:02d}.json")
+                json.dump(job, open(jp, "w"), ensure_ascii=False)
+                logf = open(jp[:-5]+".log", "w")
+                pr = subprocess.Popen(["xvfb-run", "-a", "-n", str(n0+slot), "-s", "-screen 0 1280x1280x24", "python3",
+                                       os.path.join(here, "motor3d.py"), jp], env=env, stdout=logf, stderr=subprocess.STDOUT)
+                pr.logp = jp[:-5]+".log"; logf.close()
+                activos[slot] = (pr, i, nf, it)
+        time.sleep(2)
+        for slot, (pr, i, nf, it) in list(activos.items()):
+            if pr.poll() is None: continue
+            out = open(pr.logp).read()
+            del activos[slot]
+            for l in out.splitlines():
+                if "toma 3D" in l or "Error" in l or "Traceback" in l: print("  ", l.strip())
+            if pr.returncode:
+                if it < 2: print(f"  escena {i} falló (intento {it+1}); reintento"); pend.append((i, nf, it+1))
+                else: print(out[-3000:]); raise SystemExit("Fallo en el render 3D")
     return dirs
 
 # ---------- música ambiente ----------
