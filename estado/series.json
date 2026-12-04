@@ -5,19 +5,20 @@
    "serie": "La última llamada",
    "slug": "llamada",
    "paleta": "carmesi",
-   "ultima_parte": 3,
+   "ultima_parte": 4,
    "estado": "activa",
    "media_ids": {
     "1": "18136745242768905",
     "2": "18003435354105579",
-    "3": "17982466715925322"
+    "3": "17982466715925322",
+    "4": "18114149567224676"
    },
    "trama": "Su madre murió hace 2 años y le llama a las 3:17: 'no duermas en tu cuarto'. Mensajes: 'Está debajo de tu cama. Y sabe que lo sabes.' Algo araña la madera bajo la cama.",
    "final_P1": {
     "A": "Mirar debajo de la cama",
     "B": "Devolverle la llamada a mamá"
    },
-   "ultima_publicacion": "2026-12-02 21:00",
+   "ultima_publicacion": "2026-12-04 21:00",
    "voto_P1": "Devolverle la llamada a mamá (B 3 me gusta, A 0)",
    "final_P2": {
     "A": "Aguantar quieto hasta las 3:33",
@@ -31,8 +32,19 @@
     "A": "18193931923409305",
     "B": "17986018592907803"
    },
-   "en_preparacion": "llamada_p4 (en cola para el 4-dic 21:00)",
-   "voto_P3": "Creer a la voz de mi cuarto (B 2 me gusta, A 0)"
+   "voto_P3": "Creer a la voz de mi cuarto (B 2 me gusta, A 0)",
+   "final_P4": {
+    "A": "Abrir la puerta y despedirte de mamá",
+    "B": "Quedarte con la voz de debajo de la cama"
+   },
+   "comentarios_P4": {
+    "A": "18142393474727261",
+    "B": "18110876008976680"
+   },
+   "votos_pendientes": {
+    "A": "Abrir la puerta y despedirte de mamá",
+    "B": "Quedarte con la voz de debajo de la cama"
+   }
   },
   {
    "serie": "El vecino de enfrente",

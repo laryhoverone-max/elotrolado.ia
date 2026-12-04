@@ -199,10 +199,16 @@
    "serie": "La última llamada",
    "parte": 4,
    "publicar": "2026-12-04 21:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "tu-eevee",
    "opcion_elegida": "B (2 ❤️ a la Opción B, 0 a la A)",
-   "nota": "Guion, voz (1.286 créditos, 90,5 s) y render EEVEE (92,3 s) hechos por la sesión de las 14:50 del 4-dic. Lo publica la ejecución de las 20:50."
+   "nota": "Guion, voz (1.286 créditos, 90,5 s) y render EEVEE (92,3 s) hechos por la sesión de las 14:50 del 4-dic. Lo publica la ejecución de las 20:50.",
+   "media_id": "18114149567224676",
+   "publicado_a": "2026-12-04 21:00",
+   "comentarios": {
+    "A": "18142393474727261",
+    "B": "18110876008976680"
+   }
   },
   {
    "slug": "somosdos_p3",
