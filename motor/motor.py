@@ -336,6 +336,10 @@ def esc_3d(sc, t, lt, dur, idx):
     if es_tu(G):
         img = bloom(img)
         img = efectos(img, sc, idx, lt, t)
+        if sc.get("pills"):  # p. ej. «HABÉIS ESCOGIDO · B», debajo de los subtítulos
+            d = ImageDraw.Draw(img)
+            for k_, (txt, col) in enumerate(sc["pills"]):
+                pill(d, 360, 440+52*k_, txt, PILLC.get(col, col), size=24, a=ease((lt-0.1*k_)/0.3))
         return img, 1.0
     d = ImageDraw.Draw(img)
     pills(d, sc, lt)
