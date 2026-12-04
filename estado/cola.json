@@ -168,10 +168,16 @@
    "serie": "Turno de noche",
    "parte": 3,
    "publicar": "2026-12-04 10:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "tu-eevee",
    "opcion_elegida": "B (sin votos en la P2; elegida por Claude)",
-   "nota": "Hora pedida por el dueño (10:00) porque a las 00:00 no salió nada. La publica esta sesión con un aviso programado a las 09:50."
+   "nota": "Hora pedida por el dueño (10:00) porque a las 00:00 no salió nada. La publica esta sesión con un aviso programado a las 09:50.",
+   "media_id": "17919376806509663",
+   "publicado_a": "2026-12-04 10:07",
+   "comentarios": {
+    "A": "17896479900535394",
+    "B": "17996156631115341"
+   }
   },
   {
    "slug": "acampada_p1",
