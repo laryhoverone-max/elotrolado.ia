@@ -193,6 +193,16 @@
     "A": "18109609655006280",
     "B": "17971659957207467"
    }
+  },
+  {
+   "slug": "llamada_p4",
+   "serie": "La última llamada",
+   "parte": 4,
+   "publicar": "2026-12-04 21:00",
+   "estado": "renderizando",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "B (2 ❤️ a la Opción B, 0 a la A)",
+   "nota": "Guion y voz hechos por la sesión de las 14:50; render EEVEE en marcha en esa sesión. Cuando estén videos/llamada_p4.mp4 y .jpg pasará a 'pendiente'. Otras sesiones: NO hacer otra parte 4 de La última llamada."
   }
  ]
 }
