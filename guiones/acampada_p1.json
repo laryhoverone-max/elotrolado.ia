@@ -1,0 +1,1131 @@
+{
+ "serie": "La acampada",
+ "parte": 1,
+ "salida": "acampada_p1",
+ "estilo": "3d",
+ "formato": "tu",
+ "paleta": "violeta",
+ "protagonista": {
+  "sexo": "mujer",
+  "edad": "joven",
+  "piel": "morena",
+  "pelo": [
+   30,
+   22,
+   18
+  ],
+  "peinado": "rizos",
+  "camiseta": [
+   70,
+   60,
+   90
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "zapatos": [
+   90,
+   70,
+   55
+  ],
+  "chaqueta": [
+   78,
+   88,
+   52
+  ]
+ },
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.5
+ },
+ "caption": "Tu mejor amigo te escribe a las 3 de la mañana: «Lo que hay fuera de la tienda no soy yo». Y lo estás viendo ahí fuera. 🏕️\nLA ACAMPADA · Parte 1. ¿Qué harías tú, A o B? Sígueme para ver cómo sigue.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Corres 2 km a oscuras hasta el coche (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te quedas con el Leo del bosque (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "fuego",
+     "r": 160,
+     "fuerza": 0.7,
+     "color": [
+      255,
+      140,
+      60
+     ]
+    },
+    {
+     "tipo": "halo",
+     "ancla": "tienda",
+     "r": 120,
+     "fuerza": 0.5
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.4,
+      3.2
+     ],
+     "mira": 200,
+     "accion": "mirar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     2.6,
+     -1.2,
+     1.5
+    ],
+    "hasta": [
+     1.9,
+     -0.2,
+     1.45
+    ],
+    "hacia": [
+     -0.9,
+     3.9,
+     0.9
+    ],
+    "lente": 26
+   },
+   "voz": "Te despiertas a las tres de la mañana, de acampada en mitad del bosque. El saco de dormir de Leo, tu mejor amigo, está vacío. Y todavía está caliente.",
+   "subtitulo": "Te despiertas a las tres de la mañana, de acampada en mitad del bosque. El saco de dormir de Leo, tu mejor amigo, está vacío. Y todavía está caliente."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "fuego",
+     "r": 160,
+     "fuerza": 0.7,
+     "color": [
+      255,
+      140,
+      60
+     ]
+    },
+    {
+     "tipo": "halo",
+     "ancla": "tienda",
+     "r": 120,
+     "fuerza": 0.5
+    },
+    {
+     "tipo": "movil",
+     "contacto": "Leo",
+     "hora": "03:02",
+     "mensajes": [
+      "No salgas de la tienda.",
+      "Lo que hay fuera no soy yo."
+     ],
+     "cada": 1.8,
+     "desde": 0.6
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.4,
+      3.2
+     ],
+     "mira": 200,
+     "pose": "telefono"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.1,
+     1.8,
+     1.7
+    ],
+    "hacia": [
+     -0.4,
+     3.2,
+     1.45
+    ],
+    "lente": 26
+   },
+   "voz": "Te vibra el móvil. Es Leo. No salgas de la tienda. Lo que hay fuera no soy yo.",
+   "subtitulo": "Te vibra el móvil. Es Leo. «No salgas de la tienda». «Lo que hay fuera no soy yo»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "fuego",
+     "r": 160,
+     "fuerza": 0.7,
+     "color": [
+      255,
+      140,
+      60
+     ]
+    },
+    {
+     "tipo": "halo",
+     "ancla": "tienda",
+     "r": 120,
+     "fuerza": 0.5
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.4,
+      2.0
+     ],
+     "mira": 180,
+     "accion": "mirar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.4,
+     -1.6,
+     1.3
+    ],
+    "hasta": [
+     -0.2,
+     -0.6,
+     1.35
+    ],
+    "hacia": [
+     0.0,
+     2.5,
+     1.0
+    ],
+    "mira_fin": [
+     0.0,
+     10,
+     1.6
+    ],
+    "lente": 24
+   },
+   "voz": "Sales igualmente. La hoguera casi se ha apagado. Y el bosque está en silencio. Ni grillos, ni viento. Nada.",
+   "subtitulo": "Sales igualmente. La hoguera casi se ha apagado. Y el bosque está en silencio. Ni grillos, ni viento. Nada."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "fuego",
+     "r": 160,
+     "fuerza": 0.7,
+     "color": [
+      255,
+      140,
+      60
+     ]
+    },
+    {
+     "tipo": "halo",
+     "ancla": "tienda",
+     "r": 120,
+     "fuerza": 0.5
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.5,
+      1.0
+     ],
+     "mira": 180,
+     "accion": "quieto"
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      0.3,
+      12.5
+     ],
+     "mira": 0,
+     "pose": "brazo_arriba"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.5,
+     -0.6,
+     1.7
+    ],
+    "hasta": [
+     -0.4,
+     0.0,
+     1.7
+    ],
+    "hacia": [
+     0.3,
+     12.5,
+     1.3
+    ],
+    "lente": 34
+   },
+   "voz": "Entonces, entre los árboles, alguien te saluda con la mano. Es Leo. Con su sudadera roja. ¡Eh! ¡Ven, corre! ¡He encontrado algo!",
+   "subtitulo": "Entonces, entre los árboles, alguien te saluda con la mano. Es Leo. Con su sudadera roja. «¡Eh! ¡Ven, corre! ¡He encontrado algo!»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ],
+    "cara": [
+     0.3,
+     9.0,
+     1.65
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "cara",
+     "r": 260,
+     "fuerza": 0.8,
+     "color": [
+      240,
+      240,
+      255
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      0.3,
+      9.0
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.3,
+     5.6,
+     1.65
+    ],
+    "hasta": [
+     0.3,
+     6.8,
+     1.65
+    ],
+    "hacia": [
+     0.3,
+     9.0,
+     1.6
+    ],
+    "lente": 40
+   },
+   "voz": "Le enfocas con la linterna. Sonríe. Pero no parpadea. Ni una vez.",
+   "subtitulo": "Le enfocas con la linterna. Sonríe. Pero no parpadea. Ni una vez."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "fuego",
+     "r": 160,
+     "fuerza": 0.7,
+     "color": [
+      255,
+      140,
+      60
+     ]
+    },
+    {
+     "tipo": "halo",
+     "ancla": "tienda",
+     "r": 120,
+     "fuerza": 0.5
+    },
+    {
+     "tipo": "movil",
+     "contacto": "Leo",
+     "hora": "03:05",
+     "mensajes": [
+      "Estoy en el coche, en el aparcamiento. A 2 km.",
+      "Si le estás viendo, no le mires a los ojos."
+     ],
+     "cada": 2.2,
+     "desde": 0.5
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.2,
+      1.2
+     ],
+     "mira": 180,
+     "pose": "telefono"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.5,
+     -0.3,
+     1.7
+    ],
+    "hacia": [
+     0.2,
+     1.2,
+     1.45
+    ],
+    "lente": 26
+   },
+   "voz": "Otro mensaje. Estoy en el coche, en el aparcamiento. A dos kilómetros. Si le estás viendo, no le mires a los ojos.",
+   "subtitulo": "Otro mensaje: «Estoy en el coche, en el aparcamiento. A 2 km». «Si le estás viendo, no le mires a los ojos»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "fuego",
+     "r": 160,
+     "fuerza": 0.7,
+     "color": [
+      255,
+      140,
+      60
+     ]
+    },
+    {
+     "tipo": "halo",
+     "ancla": "tienda",
+     "r": 120,
+     "fuerza": 0.5
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.2,
+      1.2
+     ],
+     "mira": 180,
+     "accion": "retroceder"
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      0.3,
+      10.0
+     ],
+     "mira": 0,
+     "accion": "acercarse",
+     "hasta": [
+      0.3,
+      7.0
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.7,
+     -0.6,
+     1.55
+    ],
+    "hasta": [
+     0.6,
+     0.0,
+     1.55
+    ],
+    "hacia": [
+     0.3,
+     8.0,
+     1.3
+    ],
+    "lente": 30
+   },
+   "voz": "El Leo del bosque da un paso hacia ti. ¿Por qué no vienes? ¿Es por los mensajes? Tú no le has contado nada de los mensajes.",
+   "subtitulo": "El Leo del bosque da un paso hacia ti. «¿Por qué no vienes? ¿Es por los mensajes?». Tú no le has contado nada de los mensajes."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ],
+    "cara": [
+     0.3,
+     7.0,
+     1.65
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "cara",
+     "r": 220,
+     "fuerza": 0.7,
+     "color": [
+      240,
+      240,
+      255
+     ]
+    },
+    {
+     "tipo": "parpadeo"
+    },
+    {
+     "tipo": "temblor",
+     "fuerza": 6,
+     "golpes": [
+      2.0
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      0.3,
+      7.0
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.3,
+     4.6,
+     1.7
+    ],
+    "hasta": [
+     0.3,
+     5.3,
+     1.68
+    ],
+    "hacia": [
+     0.3,
+     7.0,
+     1.62
+    ],
+    "lente": 44
+   },
+   "voz": "Y se ríe. Con la risa de Leo. Pero la risa sigue sonando cuando ya ha cerrado la boca.",
+   "subtitulo": "Y se ríe. Con la risa de Leo. Pero la risa sigue sonando cuando ya ha cerrado la boca."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "fuego",
+     "r": 160,
+     "fuerza": 0.7,
+     "color": [
+      255,
+      140,
+      60
+     ]
+    },
+    {
+     "tipo": "halo",
+     "ancla": "tienda",
+     "r": 120,
+     "fuerza": 0.5
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.2,
+      1.2
+     ],
+     "mira": 180,
+     "accion": "temblar"
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      0.3,
+      6.0
+     ],
+     "mira": 0,
+     "pose": "senala"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.8,
+     -0.4,
+     1.5
+    ],
+    "hasta": [
+     -0.6,
+     0.2,
+     1.5
+    ],
+    "hacia": [
+     0.3,
+     5.0,
+     1.3
+    ],
+    "lente": 28
+   },
+   "voz": "Y entonces dice: el del coche no soy yo. Lleva toda la noche escribiéndote. Mira lo que tengo.",
+   "subtitulo": "Y entonces dice: «El del coche no soy yo. Lleva toda la noche escribiéndote. Mira lo que tengo»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "tienda",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "rot": 0,
+     "luz_dentro": true
+    },
+    {
+     "p": "hoguera",
+     "pos": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "anclas": {
+    "tienda": [
+     -1.6,
+     3.9,
+     0.6
+    ],
+    "fuego": [
+     0.9,
+     2.4,
+     0.25
+    ],
+    "mano": [
+     0.55,
+     6.0,
+     1.95
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "mano",
+     "r": 180,
+     "fuerza": 0.9,
+     "color": [
+      200,
+      220,
+      255
+     ]
+    },
+    {
+     "tipo": "rojo",
+     "fuerza": 0.2,
+     "desde": 2.0
+    }
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      0.3,
+      6.0
+     ],
+     "mira": 0,
+     "pose": "brazo_arriba"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.4,
+     3.4,
+     1.6
+    ],
+    "hasta": [
+     0.4,
+     4.2,
+     1.7
+    ],
+    "hacia": [
+     0.45,
+     6.0,
+     1.8
+    ],
+    "lente": 36
+   },
+   "voz": "Levanta la mano. Tiene el móvil de Leo. Con la pantalla encendida. Y vuestra conversación abierta.",
+   "subtitulo": "Levanta la mano. Tiene el móvil de Leo. Con la pantalla encendida. Y vuestra conversación abierta."
+  },
+  {
+   "tipo": "eleccion",
+   "fondo_escena": 9,
+   "pausa": 0.5,
+   "A": {
+    "titulo": "Corres 2 km a oscuras hasta el coche",
+    "imagen": 2,
+    "aparece": 0.18
+   },
+   "B": {
+    "titulo": "Te quedas con el Leo del bosque",
+    "imagen": 4,
+    "aparece": 0.5
+   },
+   "voz": "¿Qué haces? La A: corres dos kilómetros a oscuras hasta el coche. O la B: te quedas con el Leo del bosque. Sígueme para ver cómo sigue.",
+   "subtitulo": "¿Qué haces? La A: corres 2 km a oscuras hasta el coche. O la B: te quedas con el Leo del bosque. Sígueme para ver cómo sigue."
+  }
+ ]
+}

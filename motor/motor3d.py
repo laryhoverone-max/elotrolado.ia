@@ -486,7 +486,7 @@ def set_bosque(props):
     rng = random.Random(3)
     for _ in range(70):
         x = rng.uniform(-14, 14); y = rng.uniform(1, 40)
-        if abs(x) < 1.6 and y < 16: continue
+        if abs(x) < 2.8 and y < 16: continue
         hh = rng.uniform(6, 10)
         cilindro((x, y, hh/2), rng.uniform(0.15, 0.3), hh, (70, 56, 44), verts=10)
         cono((x, y, hh*0.75), rng.uniform(1.4, 2.2), hh*0.6, (30, 52, 34))
@@ -610,6 +610,21 @@ def prop(nombre, spec):
                     hoja.keyframe_insert("location", frame=f)
             else:
                 hoja.location.x = sx*(0.175+0.34*spec.get("abierta", 0))
+    elif nombre == "tienda":
+        # tienda de campaña tipo tipi; "luz_dentro": true la ilumina por dentro (linterna)
+        c = cono((0, 0, 0.8), 1.25, 1.6, spec.get("color", (60, 95, 70))); c.parent = P
+        ab = cono((0, -0.86, 0.3), 0.42, 0.6, (14, 14, 16)); ab.parent = P; ab.scale = (1, 0.35, 1)  # abertura
+        if spec.get("luz_dentro"):
+            luz((0, 0, 0.6), spec.get("energia", 25), (255, 225, 170), radio=0.2, parent=P)
+    elif nombre == "hoguera":
+        for k in range(5):
+            a_ = k*math.pi/5
+            cilindro((0, 0, 0.08), 0.05, 0.75, (75, 50, 32), rot=(math.pi/2, 0, a_), parent=P)
+        for k in range(8):
+            a_ = k*math.pi/4
+            esfera((math.cos(a_)*0.45, math.sin(a_)*0.45, 0.06), 0.09, (95, 92, 88), parent=P)
+        esfera((0, 0, 0.14), 0.16, (255, 120, 40), scale=(1, 1, 0.6), parent=P)
+        luz((0, 0, 0.35), spec.get("energia", 60), (255, 130, 50), radio=0.3, parent=P)
     elif nombre == "felpudo":
         caja((0, 0, 0.01), (0.9, 0.55, 0.02), spec.get("color", (120, 70, 50)), parent=P)
     elif nombre == "planta":

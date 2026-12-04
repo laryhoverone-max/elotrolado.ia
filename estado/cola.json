@@ -162,6 +162,25 @@
    "estado": "sin_confirmar",
    "estilo": "tu-eevee",
    "nota": "3-dic 15:00: create_video_post se cortó por tiempo (180 s) sin devolver media_id; get_data no muestra el Reel a las 15:16. NO reintentar sin comprobar antes con get_data (media_caption con \"-4\") si ya está publicado: si aparece, poner media_id y publicar los comentarios A/B; si el dueño confirma que no salió, volver a \"pendiente\"."
+  },
+  {
+   "slug": "turno_p3",
+   "serie": "Turno de noche",
+   "parte": 3,
+   "publicar": "2026-12-04 10:00",
+   "estado": "pendiente",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "B (sin votos en la P2; elegida por Claude)",
+   "nota": "Hora pedida por el dueño (10:00) porque a las 00:00 no salió nada. La publica esta sesión con un aviso programado a las 09:50."
+  },
+  {
+   "slug": "acampada_p1",
+   "serie": "La acampada",
+   "parte": 1,
+   "publicar": "2026-12-04 15:00",
+   "estado": "pendiente",
+   "estilo": "tu-eevee",
+   "nota": "Historia NUEVA pedida por el dueño para las 15:00 del 4-dic. Vídeo renderizado de antemano en la sesión del 4-dic de madrugada."
   }
  ]
 }

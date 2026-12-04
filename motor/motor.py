@@ -1134,7 +1134,7 @@ def render3d(g, tomas, base):
         jp = os.path.join(base, f"job{k}.json"); os.makedirs(base, exist_ok=True)
         json.dump(job, open(jp, "w"), ensure_ascii=False)
         env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1")
-        procs.append(subprocess.Popen(["xvfb-run", "-n", str(91+k), "-s", "-screen 0 1280x1280x24", "python3",
+        procs.append(subprocess.Popen(["xvfb-run", "-n", str(int(os.environ.get("XVFB_N", "91"))+k), "-s", "-screen 0 1280x1280x24", "python3",
                                        os.path.join(here, "motor3d.py"), jp], env=env,
                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
     for pr in procs:
