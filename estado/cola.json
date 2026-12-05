@@ -251,6 +251,16 @@
    "estilo": "tu-eevee",
    "opcion_elegida": "A (7 ❤️ a la Opción A + 1 comentario de @romilew pidiendo la A; 0 a la B)",
    "nota": "Guion y voz (1.312 créditos, 86,5 s) hechos por la ejecución de las 14:50 del 5-dic; render EEVEE lanzado a las 15:13 (SLOTS3D=1). Cuando videos/acampada_p2.mp4 y .jpg estén subidos y respondan 200, pasar a 'pendiente'. Si el render no está, relanzar: python3 motor/motor.py guiones/acampada_p2.json voces/acampada_p2.mp3 videos/acampada_p2.mp4 (reanuda)."
+  },
+  {
+   "slug": "piso13_p3",
+   "serie": "Piso 13",
+   "parte": 3,
+   "publicar": "2026-12-06 00:00",
+   "estado": "renderizando",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "B (sin votos en la P2: 0 ❤️ en A y B; elegida por Claude)",
+   "nota": "Guion y voz (1.132 créditos, 75,9 s) hechos por la ejecución de las 17:50 del 5-dic; render EEVEE lanzado a las 18:18 (SLOTS3D=1) en esa misma sesión, que lo subirá y pasará a 'pendiente'. Si a las 23:50 no está videos/piso13_p3.mp4, relanzar: python3 motor/motor.py guiones/piso13_p3.json voces/piso13_p3.mp3 videos/piso13_p3.mp4 (y publicarlo en cuanto esté)."
   }
  ]
 }

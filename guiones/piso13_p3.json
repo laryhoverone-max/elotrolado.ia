@@ -1,0 +1,901 @@
+{
+ "serie": "Piso 13",
+ "parte": 3,
+ "salida": "piso13_p3",
+ "estilo": "3d",
+ "formato": "tu",
+ "paleta": "noche",
+ "protagonista": {
+  "sexo": "hombre",
+  "edad": "adulto",
+  "piel": "media",
+  "pelo": [
+   24,
+   20,
+   18
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   112,
+   112,
+   118
+  ],
+  "manga": "larga",
+  "pantalon": [
+   38,
+   40,
+   48
+  ],
+  "zapatos": [
+   30,
+   28,
+   26
+  ],
+  "chaqueta": [
+   165,
+   135,
+   95
+  ]
+ },
+ "miniatura": {
+  "escena": 0,
+  "momento": 0.7
+ },
+ "caption": "En el piso 13 cenan doce personas con tu cara… y la fecha de tu plato es de hace un año. 🛗\nPISO 13 · Parte 3. Habéis escogido la B. ¿Y ahora, A o B? Guárdalo para la parte 4 y envíaselo a quien vuelva tarde a casa.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Corres al ascensor y bajas a recuperar tu vida (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te quedas y le pides a Laura que mire a quien tiene al lado (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "props": [
+    {
+     "p": "mesa",
+     "pos": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0,
+      1.95
+     ],
+     "rot": 180
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      1.9,
+      4.0
+     ]
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -1.2,
+      4.44
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "doble",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "mira": 0,
+     "pose": "sentado"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "mira": 0,
+     "pose": "sentado",
+     "accion": "habla"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     -1.2,
+     1.55
+    ],
+    "hasta": [
+     0.0,
+     0.6,
+     1.45
+    ],
+    "hacia": [
+     0,
+     3.2,
+     1.1
+    ],
+    "lente": 28
+   },
+   "voz": "[intense] En el piso trece de tu edificio hay una cena. Todos los invitados tienen tu cara. Y te han guardado una silla.",
+   "subtitulo": "[intense] En el piso trece de tu edificio hay una cena. Todos los invitados tienen tu cara. Y te han guardado una silla.",
+   "tension": true
+  },
+  {
+   "tipo": "3d",
+   "set": "pasillo",
+   "luz": "cine",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "props": [
+    "felpudo",
+    {
+     "p": "luz",
+     "pos": [
+      0,
+      9.0
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0,
+      0.5
+     ],
+     "mira": 180,
+     "accion": "andar",
+     "hasta": [
+      0,
+      6.5
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.3,
+     -1.6,
+     1.7
+    ],
+    "hasta": [
+     0.2,
+     0.6,
+     1.7
+    ],
+    "hacia": [
+     0,
+     8,
+     1.3
+    ],
+    "lente": 26
+   },
+   "voz": "Habéis escogido la B. Dejas que el ascensor se cierre a tu espalda. Y entras en el comedor.",
+   "subtitulo": "Habéis escogido la B. Dejas que el ascensor se cierre a tu espalda. Y entras en el comedor."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "props": [
+    {
+     "p": "mesa",
+     "pos": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0,
+      1.95
+     ],
+     "rot": 180
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      1.9,
+      4.0
+     ]
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -1.2,
+      4.44
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0,
+      1.95
+     ],
+     "mira": 180,
+     "pose": "sentado"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "mira": 0,
+     "pose": "sentado",
+     "accion": "habla"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "mira": 0,
+     "pose": "sentado"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -1.3,
+     0.9,
+     1.5
+    ],
+    "hasta": [
+     -1.1,
+     1.1,
+     1.45
+    ],
+    "hacia": [
+     0.3,
+     3.0,
+     1.1
+    ],
+    "lente": 28
+   },
+   "voz": "Te sientas. El que lleva tu reloj te sonríe con tu sonrisa. Tranquilo. Aquí todos llegamos igual. Tarde.",
+   "subtitulo": "Te sientas. El que lleva tu reloj te sonríe con tu sonrisa. «Tranquilo. Aquí todos llegamos igual. Tarde»."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "props": [
+    {
+     "p": "mesa",
+     "pos": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0,
+      1.95
+     ],
+     "rot": 180
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      1.9,
+      4.0
+     ]
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -1.2,
+      4.44
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "doble",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "mira": 0,
+     "pose": "sentado"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "mira": 0,
+     "pose": "sentado"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.6,
+     1.0,
+     1.4
+    ],
+    "hasta": [
+     0.4,
+     1.4,
+     1.32
+    ],
+    "hacia": [
+     0,
+     3.0,
+     0.95
+    ],
+    "lente": 26
+   },
+   "voz": "Te fijas en los platos. Cada uno tiene una fecha escrita a mano. Doce de marzo. Cuatro de junio. Ayer.",
+   "subtitulo": "Te fijas en los platos. Cada uno tiene una fecha escrita a mano. Doce de marzo. Cuatro de junio. Ayer."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "props": [
+    {
+     "p": "mesa",
+     "pos": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0,
+      1.95
+     ],
+     "rot": 180
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      1.9,
+      4.0
+     ]
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -1.2,
+      4.44
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0,
+      1.95
+     ],
+     "mira": 180,
+     "pose": "sentado",
+     "accion": "temblar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     3.6,
+     1.6
+    ],
+    "hasta": [
+     0.0,
+     3.3,
+     1.5
+    ],
+    "hacia": [
+     0,
+     1.95,
+     1.05
+    ],
+    "lente": 30
+   },
+   "voz": "[nervous] Miras el tuyo. La fecha es de hoy. Pero de hace un año.",
+   "subtitulo": "[nervous] Miras el tuyo. La fecha es de hoy. Pero de hace un año.",
+   "tension": true,
+   "efectos": [
+    {
+     "tipo": "rojo",
+     "fuerza": 0.18,
+     "desde": 1.5
+    },
+    {
+     "tipo": "temblor",
+     "fuerza": 6,
+     "golpes": [
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "props": [
+    {
+     "p": "mesa",
+     "pos": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0,
+      1.95
+     ],
+     "rot": 180
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      1.9,
+      4.0
+     ]
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -1.2,
+      4.44
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "doble",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "mira": 0,
+     "pose": "sentado",
+     "accion": "habla"
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "mira": 0,
+     "pose": "sentado"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.3,
+     1.3,
+     1.4
+    ],
+    "hasta": [
+     0.4,
+     1.9,
+     1.35
+    ],
+    "hacia": [
+     0.45,
+     3.25,
+     1.25
+    ],
+    "lente": 32
+   },
+   "voz": "El del reloj se inclina hacia ti. Tú no acabas de llegar. Llevas un año sentado en esa silla. Hoy solo te has acordado.",
+   "subtitulo": "El del reloj se inclina hacia ti. «Tú no acabas de llegar. Llevas un año sentado en esa silla. Hoy solo te has acordado»."
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "props": [
+    {
+     "p": "mesa",
+     "pos": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0,
+      1.95
+     ],
+     "rot": 180
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      1.9,
+      4.0
+     ]
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -1.2,
+      4.44
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0,
+      1.95
+     ],
+     "mira": 180,
+     "pose": "telefono"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.25,
+     0.95,
+     1.75
+    ],
+    "hacia": [
+     0,
+     1.95,
+     1.25
+    ],
+    "lente": 26
+   },
+   "voz": "Sacas el móvil y le escribes a Laura, tu pareja. Estoy en el piso trece. Ayúdame. Contesta enseguida.",
+   "subtitulo": "Sacas el móvil y le escribes a Laura, tu pareja: «Estoy en el piso 13. Ayúdame». Contesta enseguida.",
+   "efectos": [
+    {
+     "tipo": "movil",
+     "contacto": "Laura",
+     "hora": "23:58",
+     "mensajes": [
+      "Estoy en el piso 13. Ayúdame."
+     ],
+     "cada": 1.5,
+     "desde": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "props": [
+    {
+     "p": "mesa",
+     "pos": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0,
+      1.95
+     ],
+     "rot": 180
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      1.9,
+      4.0
+     ]
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -1.2,
+      4.44
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0,
+      1.95
+     ],
+     "mira": 180,
+     "pose": "telefono",
+     "accion": "temblar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.25,
+     1.0,
+     1.75
+    ],
+    "hacia": [
+     0,
+     1.95,
+     1.25
+    ],
+    "lente": 26
+   },
+   "voz": "[nervous] ¿Quién eres? Este número es de mi pareja. Y él está aquí. Conmigo. En el sofá.",
+   "subtitulo": "«¿Quién eres? Este número es de mi pareja». «Y él está aquí. Conmigo. En el sofá».",
+   "tension": true,
+   "efectos": [
+    {
+     "tipo": "movil",
+     "contacto": "Laura",
+     "hora": "23:59",
+     "mensajes": [
+      "¿Quién eres? Este número es de mi pareja.",
+      "Y él está aquí. Conmigo. En el sofá."
+     ],
+     "cada": 1.8,
+     "desde": 0.3
+    },
+    {
+     "tipo": "temblor",
+     "fuerza": 5,
+     "golpes": [
+      3.5
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "3d",
+   "set": "habitacion",
+   "luz": "calido",
+   "tension": true,
+   "props": [
+    {
+     "p": "mesa",
+     "pos": [
+      0,
+      2.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0.45,
+      3.25
+     ],
+     "rot": 0
+    },
+    {
+     "p": "silla",
+     "pos": [
+      0,
+      1.95
+     ],
+     "rot": 180
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      1.9,
+      4.0
+     ]
+    },
+    {
+     "p": "ventana",
+     "pos": [
+      -1.2,
+      4.44
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "doble",
+     "pos": [
+      -0.9,
+      3.5
+     ],
+     "mira": 10
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      0.9,
+      3.5
+     ],
+     "mira": -10
+    },
+    {
+     "quien": "doble",
+     "pos": [
+      0.0,
+      4.0
+     ],
+     "mira": 0,
+     "pose": "senala"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     0.2,
+     1.6
+    ],
+    "hasta": [
+     0.0,
+     0.8,
+     1.6
+    ],
+    "hacia": [
+     0,
+     3.6,
+     1.45
+    ],
+    "lente": 26
+   },
+   "voz": "Al fondo del pasillo, el ascensor se abre solo. Todos se ponen de pie a la vez. A las doce baja uno. Solo uno.",
+   "subtitulo": "Al fondo del pasillo, el ascensor se abre solo. Todos se ponen de pie a la vez. «A las doce baja uno. Solo uno».",
+   "efectos": [
+    {
+     "tipo": "temblor",
+     "fuerza": 6,
+     "golpes": [
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "fondo_escena": 8,
+   "pausa": 0.5,
+   "A": {
+    "titulo": "Corres al ascensor y bajas a recuperar tu vida",
+    "imagen": 1,
+    "aparece": 0.18
+   },
+   "B": {
+    "titulo": "Te quedas y le pides a Laura que mire a quien tiene al lado",
+    "imagen": 7,
+    "aparece": 0.5
+   },
+   "voz": "¿Qué haces? La A: corres al ascensor y bajas a recuperar tu vida. O la B: te quedas y le pides a Laura que mire bien a quien tiene al lado. Sígueme para ver cómo sigue.",
+   "subtitulo": "¿Qué haces? La A: corres al ascensor y bajas a recuperar tu vida. O la B: te quedas y le pides a Laura que mire bien a quien tiene al lado. Sígueme para ver cómo sigue."
+  }
+ ]
+}

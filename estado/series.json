@@ -214,7 +214,7 @@
    "media_ids": {
     "2": "17905679361378854"
    },
-   "trama": "Ver CONTEXTO.md. P2 (opción A): en el piso 13 todos tienen su cara; uno lleva su ropa y su reloj: 'Llegas tarde. Hoy te toca a ti quedarte.' El ascensor se cierra.",
+   "trama": "Ver CONTEXTO.md. P2 (opción A): en el piso 13 todos tienen su cara; uno lleva su ropa y su reloj: 'Llegas tarde. Hoy te toca a ti quedarte.' El ascensor se cierra. P3 (B): se sienta; los platos tienen fechas (las noches que volvió a casa en el ascensor); el suyo es de hoy pero de hace un año: lleva un año sentado ahí. Escribe a Laura (su pareja): '¿Quién eres? Este número es de mi pareja. Y él está aquí, conmigo, en el sofá.' El ascensor se abre: 'A las doce baja uno. Solo uno.'",
    "final_P2": {
     "A": "Correr al ascensor antes de que cierre",
     "B": "Sentarme a la mesa con ellos"
@@ -224,6 +224,43 @@
    "comentarios_P2": {
     "A": "17914564959592501",
     "B": "18505469407111267"
+   },
+   "voto_P2": "Sentarme a la mesa con ellos (B; sin votos, elegida por Claude)",
+   "protagonista": {
+    "sexo": "hombre",
+    "edad": "adulto",
+    "piel": "media",
+    "pelo": [
+     24,
+     20,
+     18
+    ],
+    "peinado": "corto",
+    "camiseta": [
+     112,
+     112,
+     118
+    ],
+    "manga": "larga",
+    "pantalon": [
+     38,
+     40,
+     48
+    ],
+    "zapatos": [
+     30,
+     28,
+     26
+    ],
+    "chaqueta": [
+     165,
+     135,
+     95
+    ]
+   },
+   "final_P3": {
+    "A": "Correr al ascensor y bajar a recuperar tu vida",
+    "B": "Quedarte y pedirle a Laura que mire a quien tiene al lado"
    }
   },
   {
