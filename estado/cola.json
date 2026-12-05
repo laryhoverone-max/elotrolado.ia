@@ -256,11 +256,11 @@
    "slug": "piso13_p3",
    "serie": "Piso 13",
    "parte": 3,
-   "publicar": "2026-12-06 00:00",
-   "estado": "renderizando",
+   "publicar": "2026-12-05 21:00",
+   "estado": "pendiente",
    "estilo": "tu-eevee",
    "opcion_elegida": "B (sin votos en la P2: 0 ❤️ en A y B; elegida por Claude)",
-   "nota": "Guion y voz (1.132 créditos, 75,9 s) hechos por la ejecución de las 17:50 del 5-dic; render EEVEE lanzado a las 18:18 (SLOTS3D=1) en esa misma sesión, que lo subirá y pasará a 'pendiente'. Si a las 23:50 no está videos/piso13_p3.mp4, relanzar: python3 motor/motor.py guiones/piso13_p3.json voces/piso13_p3.mp3 videos/piso13_p3.mp4 (y publicarlo en cuanto esté)."
+   "nota": "Guion y voz (1.132 créditos, 75,9 s) y render EEVEE (77,7 s, aclarado con gamma 1,35) hechos por la ejecución de las 17:50 del 5-dic. Puesto a las 21:00 por si acampada_p2 no llega (su render no ha subido); si las dos están listas, a las 21:00 sale acampada_p2 (va antes en la lista) y piso13_p3 a las 00:00."
   }
  ]
 }
