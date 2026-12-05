@@ -1,5 +1,7 @@
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
+> **⏸️ PAUSA (5-dic-2026, 23:18): el dueño dijo «Deja de publicar, ponlo en pausa».** La tarea programada está desactivada. NO publicar nada ni hacer vídeos nuevos hasta que el dueño diga que se reanude.
+
 > **🧸 PRUEBA PENDIENTE DE APROBACIÓN (4-dic, 23:00): MUÑECOS SENCILLOS.** Al dueño siguen sin gustarle los personajes realistas («movimiento extraño e incoherente») y pidió una versión más sencilla con movimiento más natural. Hecho: `motor/sencillo.py` (formas redondeadas, ojos grandes; pasos calculados con la distancia recorrida, sin ruido aleatorio, miradas con pausas, anticipación en sustos, la cabeza gira antes que el cuerpo). Se activa con `"muneco": "sencillo"` en el guion y se renderiza con `FPS3D=30` (antes 15 + mezcla de fotogramas = tirones). Muestra: `guiones/prueba_sencillo.json` (27 s; render EEVEE ~85 min con 2 CPU). Acción nueva: `"luego": "mirar"` tras andar; `"empieza"` (s) para girar/andar. **Hasta que el dueño la apruebe, los vídeos siguen como estaban.**
 
 > **🧠 MEMORIA EN EL RENDER (5-dic):** con 2 escenas a la vez Blender se queda sin memoria (sobre todo en `calle` con 2+ personajes) y muere a los pocos fotogramas. Ahora cada intento **reanuda** desde los PNG ya hechos, y conviene lanzar el render con **`SLOTS3D=1`** (una escena cada vez, ~5 fotogramas/min ≈ 3 h para 85 s). Si `motor.py` acaba con «Fallo en el render 3D», basta con relanzarlo: aprovecha lo hecho.
