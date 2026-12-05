@@ -209,17 +209,18 @@
    "serie": "Piso 13",
    "slug": "piso13",
    "paleta": "noche",
-   "ultima_parte": 2,
+   "ultima_parte": 3,
    "estado": "activa",
    "media_ids": {
-    "2": "17905679361378854"
+    "2": "17905679361378854",
+    "3": "18619934113065871"
    },
    "trama": "Ver CONTEXTO.md. P2 (opción A): en el piso 13 todos tienen su cara; uno lleva su ropa y su reloj: 'Llegas tarde. Hoy te toca a ti quedarte.' El ascensor se cierra. P3 (B): se sienta; los platos tienen fechas (las noches que volvió a casa en el ascensor); el suyo es de hoy pero de hace un año: lleva un año sentado ahí. Escribe a Laura (su pareja): '¿Quién eres? Este número es de mi pareja. Y él está aquí, conmigo, en el sofá.' El ascensor se abre: 'A las doce baja uno. Solo uno.'",
    "final_P2": {
     "A": "Correr al ascensor antes de que cierre",
     "B": "Sentarme a la mesa con ellos"
    },
-   "ultima_publicacion": "2026-12-02 18:00",
+   "ultima_publicacion": "2026-12-05 21:00",
    "voto_P1": "A (1 voto razonado, ver CONTEXTO.md)",
    "comentarios_P2": {
     "A": "17914564959592501",
@@ -259,6 +260,14 @@
     ]
    },
    "final_P3": {
+    "A": "Correr al ascensor y bajar a recuperar tu vida",
+    "B": "Quedarte y pedirle a Laura que mire a quien tiene al lado"
+   },
+   "comentarios_P3": {
+    "A": "18114206441097303",
+    "B": "18112688816645702"
+   },
+   "votos_pendientes": {
     "A": "Correr al ascensor y bajar a recuperar tu vida",
     "B": "Quedarte y pedirle a Laura que mire a quien tiene al lado"
    }

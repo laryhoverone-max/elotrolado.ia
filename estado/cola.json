@@ -250,17 +250,23 @@
    "estado": "renderizando",
    "estilo": "tu-eevee",
    "opcion_elegida": "A (7 ❤️ a la Opción A + 1 comentario de @romilew pidiendo la A; 0 a la B)",
-   "nota": "Guion y voz (1.312 créditos, 86,5 s) hechos por la ejecución de las 14:50 del 5-dic; render EEVEE lanzado a las 15:13 (SLOTS3D=1). Cuando videos/acampada_p2.mp4 y .jpg estén subidos y respondan 200, pasar a 'pendiente'. Si el render no está, relanzar: python3 motor/motor.py guiones/acampada_p2.json voces/acampada_p2.mp3 videos/acampada_p2.mp4 (reanuda)."
+   "nota": "Guion y voz (1.312 créditos, 86,5 s) hechos por la ejecución de las 14:50 del 5-dic; render EEVEE lanzado a las 15:13 (SLOTS3D=1). Cuando videos/acampada_p2.mp4 y .jpg estén subidos y respondan 200, pasar a 'pendiente'. Si el render no está, relanzar: python3 motor/motor.py guiones/acampada_p2.json voces/acampada_p2.mp3 videos/acampada_p2.mp4 (reanuda). · 5-dic 20:50: el render NO llegó (404 en GitHub Pages, sin vídeo en el repo); a las 21:00 salió piso13_p3. Hay que relanzar el render (sale de cero, los PNG estaban en otra sesión) y ponerlo en la siguiente franja libre."
   },
   {
    "slug": "piso13_p3",
    "serie": "Piso 13",
    "parte": 3,
    "publicar": "2026-12-05 21:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "tu-eevee",
    "opcion_elegida": "B (sin votos en la P2: 0 ❤️ en A y B; elegida por Claude)",
-   "nota": "Guion y voz (1.132 créditos, 75,9 s) y render EEVEE (77,7 s, aclarado con gamma 1,35) hechos por la ejecución de las 17:50 del 5-dic. Puesto a las 21:00 por si acampada_p2 no llega (su render no ha subido); si las dos están listas, a las 21:00 sale acampada_p2 (va antes en la lista) y piso13_p3 a las 00:00."
+   "nota": "Guion y voz (1.132 créditos, 75,9 s) y render EEVEE (77,7 s, aclarado con gamma 1,35) hechos por la ejecución de las 17:50 del 5-dic. Puesto a las 21:00 por si acampada_p2 no llega (su render no ha subido); si las dos están listas, a las 21:00 sale acampada_p2 (va antes en la lista) y piso13_p3 a las 00:00.",
+   "media_id": "18619934113065871",
+   "publicado_a": "2026-12-05 21:00",
+   "comentarios": {
+    "A": "18114206441097303",
+    "B": "18112688816645702"
+   }
   }
  ]
 }
