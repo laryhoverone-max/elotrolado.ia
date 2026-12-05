@@ -301,7 +301,7 @@ def monitor_end(img, scr, label, stamp, t, noise=0.0, red=0.0, x=MX, y=MY, w=MW,
     d.text((P(x+22), P(y+h-22)), stamp, font=F(FB, 14), fill=mix(GREEN_TXT, (0, 0, 0), 0.3), anchor="lm")
 
 # ---------- escenas 3D (renderizadas con Blender por motor3d.py) ----------
-FPS3D = 15      # fps del render 3D (motor3d.py)
+FPS3D = int(os.environ.get("FPS3D", "15"))      # fps del render 3D (motor3d.py); FPS3D=30 = más fluido
 DIR3D = {}      # índice de escena -> carpeta con 0001.png...
 BG3D = {}       # índice de escena -> fondo 3D (desenfocado) para eleccion/continuara
 LUZ = {"dia": (1.05, 1.03, 1.0, 1.08), "tarde": (1.12, 0.98, 0.82, 1.05), "noche": (0.86, 0.9, 1.08, 1.12),
@@ -316,7 +316,7 @@ def frame3d(i, lt, n=None):
     if fs is None: fs = _f3[d] = sorted(x for x in os.listdir(d) if x.endswith(".png"))
     x = max(0.0, lt*FPS3D); k = min(len(fs)-1, int(x)); fr = x-int(x)
     im = Image.open(os.path.join(d, fs[k])).convert("RGB")
-    if fr > 0.25 and k+1 < len(fs):
+    if FPS3D < 30 and fr > 0.25 and k+1 < len(fs):
         im = Image.blend(im, Image.open(os.path.join(d, fs[k+1])).convert("RGB"), 0.5)
     return im
 
@@ -1133,7 +1133,7 @@ def render3d(g, tomas, base):
         for slot in (0, 1):
             if slot not in activos and pend:
                 i, nf, it = pend.pop(0)
-                job = {"estilo": {"protagonista": g.get("protagonista", {})},
+                job = {"estilo": {"protagonista": g.get("protagonista", {}), "muneco": g.get("muneco")},
                        "tomas": [{"escena": g["escenas"][i], "frames": nf, "salida": dirs[i]+"/"}]}
                 jp = os.path.join(base, f"job_esc{i:02d}.json")
                 json.dump(job, open(jp, "w"), ensure_ascii=False)

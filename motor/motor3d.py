@@ -22,11 +22,12 @@ import numpy as np
 import bpy, bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import humano
+import sencillo
 from mathutils import Vector
 
 W, H = 720, 1280
 NF = 1
-FPS = 15  # el 3D se renderiza a 15 fps; motor.py funde fotogramas para sacar 30 fps
+FPS = int(os.environ.get("FPS3D", "15"))  # 15 por defecto (motor.py funde fotogramas); FPS3D=30 = movimiento más fluido
 TEX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "texturas")
 
 # ---------------------------------------------------------------- texturas procedurales
@@ -682,10 +683,10 @@ def camara(spec, nf):
 # ---------------------------------------------------------------- render
 def limpiar():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    MATS.clear(); humano._MAT.clear()
+    MATS.clear(); humano._MAT.clear(); sencillo._MAT.clear()
 
 MOTOR = os.environ.get("MOTOR3D", "eevee")
-HUMANO_MATS = {"piel", "camiseta", "pantalon", "zapatos", "labios", "ojo", "iris", "pupila", "ceja", "pelo", "chaqueta"}
+HUMANO_MATS = {"brillo", "ojo_s", "ojo", "piel", "camiseta", "pantalon", "zapatos", "labios", "ojo", "iris", "pupila", "ceja", "pelo", "chaqueta"}
 MUESTRAS = int(os.environ.get("MUESTRAS3D", "3"))
 
 def ajustes(fondo, nf, out, esc=None):
@@ -768,7 +769,9 @@ def toma(estilo, esc, nf, out):
     for p in esc.get("props", []):
         prop(p if isinstance(p, str) else p["p"], p)
     for ps in esc.get("personajes", []):
-        if esc.get("munecos"):
+        if (esc.get("muneco") or estilo.get("muneco")) == "sencillo":
+            sencillo.personaje(ps, prota, nf, FPS, f"pj{len(bpy.data.objects)}")
+        elif esc.get("munecos"):
             J = persona(ps, prota)
             pose(J, ps.get("pose", "de_pie"))
             animar(J, ps, nf)
