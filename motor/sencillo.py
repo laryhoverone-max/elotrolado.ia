@@ -297,6 +297,8 @@ def personaje(spec, prota, nf, fps, nombre):
     st = estilo_de(spec.get("quien", "prota"), prota)
     M = crear(st, nombre)
     J = M.J
+    if st.get("cabeza"):  # tamaño de la cabeza (1 = cabezón por defecto; 0.75 = proporciones de adulto)
+        J["cabeza"].scale = (st["cabeza"],)*3
     alto = st.get("_alto", 1.0) * {"nino": 0.66, "anciano": 0.96}.get(st.get("edad"), 1.0) * spec.get("altura", 1.0)
     J["root"].scale = (alto,)*3
     po = spec.get("pose", "de_pie")
