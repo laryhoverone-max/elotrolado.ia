@@ -215,10 +215,16 @@
    "serie": "Somos dos",
    "parte": 3,
    "publicar": "2026-12-05 00:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "tu-eevee",
    "opcion_elegida": "B (1 comentario de @elmong0.tv pidiendo la B; 0 ❤️ en A y B)",
-   "nota": "Vídeo (84 s) y miniatura listos en videos/ (render EEVEE de la sesión de las 17:50). Lo publica la ejecución de las 23:50."
+   "nota": "Vídeo (84 s) y miniatura listos en videos/ (render EEVEE de la sesión de las 17:50). Lo publica la ejecución de las 23:50.",
+   "media_id": "18114156374185751",
+   "publicado_a": "2026-12-05 00:00",
+   "comentarios": {
+    "A": "18114027926184720",
+    "B": "18012678477006836"
+   }
   }
  ]
 }
