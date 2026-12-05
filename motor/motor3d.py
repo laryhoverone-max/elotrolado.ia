@@ -626,6 +626,16 @@ def prop(nombre, spec):
             esfera((math.cos(a_)*0.45, math.sin(a_)*0.45, 0.06), 0.09, (95, 92, 88), parent=P)
         esfera((0, 0, 0.14), 0.16, (255, 120, 40), scale=(1, 1, 0.6), parent=P)
         luz((0, 0, 0.35), spec.get("energia", 60), (255, 130, 50), radio=0.3, parent=P)
+    elif nombre == "trampilla_suelo":
+        # trampilla metálica en el suelo (exterior del búnker); "abierta": true = hueco negro con luz cálida abajo
+        caja((0, 0, 0.05), (1.3, 1.3, 0.1), (60, 62, 60), parent=P, bevel=0.02)
+        if spec.get("abierta"):
+            caja((0, 0, 0.101), (0.9, 0.9, 0.004), (6, 6, 8), parent=P)
+            caja((0, 0.5, 0.55), (0.9, 0.06, 0.9), (75, 78, 75), parent=P)
+            luz((0, 0, 0.05), spec.get("energia", 25), (255, 210, 150), radio=0.3, parent=P)
+        else:
+            caja((0, 0, 0.11), (0.9, 0.9, 0.03), (80, 82, 80), parent=P)
+            cilindro((0, -0.3, 0.14), 0.1, 0.04, (150, 60, 40), parent=P)
     elif nombre == "felpudo":
         caja((0, 0, 0.01), (0.9, 0.55, 0.02), spec.get("color", (120, 70, 50)), parent=P)
     elif nombre == "planta":

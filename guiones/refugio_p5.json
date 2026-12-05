@@ -1,0 +1,921 @@
+{
+ "serie": "El último refugio",
+ "parte": 5,
+ "salida": "refugio_p5",
+ "estilo": "3d",
+ "formato": "tu",
+ "paleta": "noche",
+ "protagonista": {
+  "sexo": "hombre",
+  "edad": "adulto",
+  "piel": "clara",
+  "pelo": [
+   52,
+   34,
+   72
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   30,
+   38,
+   72
+  ],
+  "manga": "larga",
+  "pantalon": [
+   52,
+   52,
+   58
+  ],
+  "zapatos": [
+   30,
+   30,
+   32
+  ],
+  "chaqueta": [
+   150,
+   78,
+   36
+  ],
+  "ojos": [
+   60,
+   120,
+   120
+  ]
+ },
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.7
+ },
+ "caption": "Abres la trampilla… y el que entra en tu búnker eres tú. 📻\nEL ÚLTIMO REFUGIO · Parte 5 · FINAL. Habéis escogido la A. ¿Qué historia nueva empezamos mañana, A o B? Guárdalo y sígueme.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Historia nueva: un crucero vacío en mitad del mar (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Historia nueva: encerrado de noche en tu antiguo colegio (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "3d",
+   "set": "bunker",
+   "luz": "cine",
+   "tension": true,
+   "props": [
+    "trampilla",
+    "escalera",
+    {
+     "p": "radio",
+     "pos": [
+      -1.4,
+      3.2
+     ]
+    },
+    {
+     "p": "monitores",
+     "pos": [
+      1.3,
+      3.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -1.4,
+      2.5
+     ],
+     "rot": 0
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.2,
+      1.4
+     ],
+     "mira": 160,
+     "accion": "temblar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.3,
+     -0.6,
+     1.4
+    ],
+    "hasta": [
+     1.0,
+     -0.2,
+     1.5
+    ],
+    "hacia": [
+     0,
+     2.6,
+     2.0
+    ],
+    "lente": 24
+   },
+   "efectos": [
+    {
+     "tipo": "temblor",
+     "fuerza": 7,
+     "golpes": [
+      0.6,
+      1.1,
+      1.6
+     ]
+    }
+   ],
+   "voz": "[intense] Llevas cuarenta y siete días bajo tierra. Y lo que golpea tu trampilla tiene tu misma voz.",
+   "subtitulo": "Llevas cuarenta y siete días bajo tierra. Y lo que golpea tu trampilla tiene tu misma voz."
+  },
+  {
+   "tipo": "3d",
+   "set": "bunker",
+   "luz": "cine",
+   "props": [
+    "trampilla",
+    "escalera",
+    {
+     "p": "radio",
+     "pos": [
+      -1.4,
+      3.2
+     ]
+    },
+    {
+     "p": "monitores",
+     "pos": [
+      1.3,
+      3.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -1.4,
+      2.5
+     ],
+     "rot": 0
+    }
+   ],
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.3,
+      1.0
+     ],
+     "mira": 180,
+     "accion": "andar",
+     "hasta": [
+      0.0,
+      2.5
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     -1.5,
+     -0.3,
+     1.6
+    ],
+    "hasta": [
+     -1.2,
+     0.3,
+     1.7
+    ],
+    "hacia": [
+     0,
+     2.7,
+     1.8
+    ],
+    "lente": 24
+   },
+   "voz": "Habéis escogido la A. Crees a la trampilla. Subes la escalera, descorres el cerrojo… y abres.",
+   "subtitulo": "Habéis escogido la A. Crees a la trampilla. Subes la escalera, descorres el cerrojo… y abres."
+  },
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "trampilla_suelo",
+     "pos": [
+      0,
+      3.2
+     ],
+     "abierta": true
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.3,
+      2.0
+     ],
+     "mira": 20,
+     "accion": "mirar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     2.6,
+     -2.4,
+     2.6
+    ],
+    "hasta": [
+     2.0,
+     -1.4,
+     2.2
+    ],
+    "hacia": [
+     0.2,
+     3.0,
+     1.0
+    ],
+    "mira_fin": [
+     0,
+     8,
+     1.6
+    ],
+    "lente": 24
+   },
+   "voz": "Arriba no hay nadie. Ni gente, ni coches, ni una luz encendida. Una ciudad entera… vacía.",
+   "subtitulo": "Arriba no hay nadie. Ni gente, ni coches, ni una luz encendida. Una ciudad entera… vacía."
+  },
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "noche",
+   "tension": true,
+   "props": [
+    {
+     "p": "trampilla_suelo",
+     "pos": [
+      0,
+      3.2
+     ],
+     "abierta": true
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      1.6
+     ],
+     "mira": 0,
+     "accion": "asustarse",
+     "en": 0.45
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "adulto",
+      "piel": [
+       215,
+       190,
+       170
+      ],
+      "pelo": [
+       52,
+       34,
+       72
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       24,
+       28,
+       48
+      ],
+      "manga": "larga",
+      "pantalon": [
+       52,
+       52,
+       58
+      ],
+      "zapatos": [
+       30,
+       30,
+       32
+      ],
+      "chaqueta": [
+       90,
+       52,
+       30
+      ],
+      "ojos": [
+       60,
+       120,
+       120
+      ],
+      "peso": -1
+     },
+     "pos": [
+      0.7,
+      5.2
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     -1.4,
+     1.65
+    ],
+    "hasta": [
+     0.0,
+     -0.6,
+     1.65
+    ],
+    "hacia": [
+     0.2,
+     3.0,
+     1.45
+    ],
+    "lente": 30
+   },
+   "efectos": [
+    {
+     "tipo": "temblor",
+     "fuerza": 6,
+     "golpes": [
+      1.4
+     ]
+    }
+   ],
+   "voz": "[nervous] Entonces, detrás de ti, alguien se ríe. Con tu risa.",
+   "subtitulo": "Entonces, detrás de ti, alguien se ríe. Con tu risa."
+  },
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "trampilla_suelo",
+     "pos": [
+      0,
+      3.2
+     ],
+     "abierta": true
+    }
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "adulto",
+      "piel": [
+       215,
+       190,
+       170
+      ],
+      "pelo": [
+       52,
+       34,
+       72
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       24,
+       28,
+       48
+      ],
+      "manga": "larga",
+      "pantalon": [
+       52,
+       52,
+       58
+      ],
+      "zapatos": [
+       30,
+       30,
+       32
+      ],
+      "chaqueta": [
+       90,
+       52,
+       30
+      ],
+      "ojos": [
+       60,
+       120,
+       120
+      ],
+      "peso": -1
+     },
+     "pos": [
+      0.0,
+      4.6
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     1.6,
+     1.65
+    ],
+    "hasta": [
+     0.0,
+     2.4,
+     1.62
+    ],
+    "hacia": [
+     0.0,
+     4.6,
+     1.55
+    ],
+    "lente": 40
+   },
+   "efectos": [
+    {
+     "tipo": "parpadeo"
+    }
+   ],
+   "voz": "Es igual que tú. Pero más flaco, con los ojos hundidos y las uñas rotas de tanto arañar. Como si llevara tres días más aquí fuera.",
+   "subtitulo": "Es igual que tú. Pero más flaco, con los ojos hundidos y las uñas rotas de tanto arañar. Como si llevara tres días más aquí fuera."
+  },
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "noche",
+   "tension": true,
+   "props": [
+    {
+     "p": "trampilla_suelo",
+     "pos": [
+      0,
+      3.2
+     ],
+     "abierta": true
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.7,
+      1.4
+     ],
+     "mira": 160,
+     "accion": "temblar"
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "adulto",
+      "piel": [
+       215,
+       190,
+       170
+      ],
+      "pelo": [
+       52,
+       34,
+       72
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       24,
+       28,
+       48
+      ],
+      "manga": "larga",
+      "pantalon": [
+       52,
+       52,
+       58
+      ],
+      "zapatos": [
+       30,
+       30,
+       32
+      ],
+      "chaqueta": [
+       90,
+       52,
+       30
+      ],
+      "ojos": [
+       60,
+       120,
+       120
+      ],
+      "peso": -1
+     },
+     "pos": [
+      0.5,
+      4.4
+     ],
+     "mira": -10,
+     "accion": "habla"
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.0,
+     -1.1,
+     1.75
+    ],
+    "hasta": [
+     0.8,
+     -0.5,
+     1.72
+    ],
+    "hacia": [
+     -0.1,
+     4.4,
+     1.5
+    ],
+    "lente": 30
+   },
+   "voz": "Sonríe, como sonríes tú cuando mientes. Gracias por abrir. Tres días ahí fuera son mucho tiempo. Ahora te toca a ti.",
+   "subtitulo": "Sonríe, como sonríes tú cuando mientes. «Gracias por abrir. Tres días ahí fuera son mucho tiempo. Ahora te toca a ti»."
+  },
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "trampilla_suelo",
+     "pos": [
+      0,
+      3.2
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.6,
+      1.6
+     ],
+     "mira": 30,
+     "accion": "asustarse",
+     "en": 0.6
+    }
+   ],
+   "camara": {
+    "desde": [
+     -1.6,
+     -0.8,
+     2.4
+    ],
+    "hasta": [
+     -1.3,
+     -0.2,
+     2.2
+    ],
+    "hacia": [
+     0.0,
+     3.2,
+     0.1
+    ],
+    "lente": 26
+   },
+   "efectos": [
+    {
+     "tipo": "temblor",
+     "fuerza": 9,
+     "golpes": [
+      2.2
+     ]
+    }
+   ],
+   "voz": "Antes de que puedas moverte, baja por la trampilla y la cierra desde dentro. Oyes el cerrojo.",
+   "subtitulo": "Antes de que puedas moverte, baja por la trampilla y la cierra desde dentro. Oyes el cerrojo."
+  },
+  {
+   "tipo": "3d",
+   "set": "bunker",
+   "luz": "tenue",
+   "props": [
+    "trampilla",
+    "escalera",
+    {
+     "p": "radio",
+     "pos": [
+      -1.4,
+      3.2
+     ]
+    },
+    {
+     "p": "monitores",
+     "pos": [
+      1.3,
+      3.6
+     ]
+    },
+    {
+     "p": "silla",
+     "pos": [
+      -1.4,
+      2.5
+     ],
+     "rot": 0
+    },
+    {
+     "p": "lampara",
+     "pos": [
+      -0.6,
+      3.9
+     ]
+    }
+   ],
+   "pills": [
+    [
+     "OYENTES · 2",
+     "rojo"
+    ]
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "adulto",
+      "piel": [
+       215,
+       190,
+       170
+      ],
+      "pelo": [
+       52,
+       34,
+       72
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       24,
+       28,
+       48
+      ],
+      "manga": "larga",
+      "pantalon": [
+       52,
+       52,
+       58
+      ],
+      "zapatos": [
+       30,
+       30,
+       32
+      ],
+      "chaqueta": [
+       90,
+       52,
+       30
+      ],
+      "ojos": [
+       60,
+       120,
+       120
+      ],
+      "peso": -1
+     },
+     "pos": [
+      -1.4,
+      2.5
+     ],
+     "mira": 0,
+     "pose": "sentado"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.3,
+     0.4,
+     1.55
+    ],
+    "hasta": [
+     0.0,
+     0.8,
+     1.5
+    ],
+    "hacia": [
+     -1.4,
+     2.6,
+     1.0
+    ],
+    "lente": 28
+   },
+   "efectos": [
+    {
+     "tipo": "temblor",
+     "fuerza": 5,
+     "golpes": [
+      0.4,
+      0.9,
+      1.4,
+      1.9
+     ]
+    }
+   ],
+   "voz": "Golpeas hasta que te sangran los nudillos. Y abajo, en tu búnker, la radio se enciende sola. Oyentes: dos.",
+   "subtitulo": "Golpeas hasta que te sangran los nudillos. Y abajo, en tu búnker, la radio se enciende sola. Oyentes: dos."
+  },
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "noche",
+   "tension": true,
+   "props": [
+    {
+     "p": "trampilla_suelo",
+     "pos": [
+      0,
+      3.2
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      2.4
+     ],
+     "mira": 180,
+     "accion": "retroceder",
+     "hasta": [
+      0.0,
+      1.6
+     ]
+    },
+    {
+     "quien": "sombra",
+     "pos": [
+      -2.6,
+      9.0
+     ],
+     "mira": 20,
+     "accion": "acercarse",
+     "hasta": [
+      -1.1,
+      4.6
+     ]
+    },
+    {
+     "quien": "sombra",
+     "pos": [
+      2.4,
+      10.0
+     ],
+     "mira": -20,
+     "accion": "acercarse",
+     "hasta": [
+      1.2,
+      5.0
+     ]
+    },
+    {
+     "quien": "sombra",
+     "pos": [
+      0.2,
+      12.0
+     ],
+     "mira": 0,
+     "accion": "acercarse",
+     "hasta": [
+      0.1,
+      6.2
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     -2.2,
+     3.2
+    ],
+    "hasta": [
+     0.0,
+     -1.2,
+     2.8
+    ],
+    "hacia": [
+     0.0,
+     5.0,
+     1.0
+    ],
+    "lente": 26
+   },
+   "efectos": [
+    {
+     "tipo": "rojo",
+     "fuerza": 0.2,
+     "desde": 2.5
+    }
+   ],
+   "voz": "[intense] Y por fin lo entiendes. Las voces que te suplicaban cada noche… siempre fuiste tú. Y ahora las sombras de las cámaras vienen a por ti.",
+   "subtitulo": "Y por fin lo entiendes. Las voces que te suplicaban cada noche… siempre fuiste tú. Y ahora las sombras de las cámaras vienen a por ti."
+  },
+  {
+   "tipo": "3d",
+   "set": "calle",
+   "luz": "noche",
+   "tension": true,
+   "props": [
+    {
+     "p": "trampilla_suelo",
+     "pos": [
+      0,
+      3.2
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      2.4
+     ],
+     "mira": 0,
+     "accion": "temblar"
+    },
+    {
+     "quien": "sombra",
+     "pos": [
+      -1.0,
+      4.8
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    },
+    {
+     "quien": "sombra",
+     "pos": [
+      1.1,
+      5.2
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.0,
+     0.4,
+     0.6
+    ],
+    "hasta": [
+     0.0,
+     0.8,
+     0.7
+    ],
+    "hacia": [
+     0.0,
+     3.2,
+     1.3
+    ],
+    "lente": 24
+   },
+   "efectos": [
+    {
+     "tipo": "temblor",
+     "fuerza": 6,
+     "golpes": [
+      0.5,
+      1.0
+     ]
+    },
+    {
+     "tipo": "rojo",
+     "fuerza": 0.18
+    }
+   ],
+   "voz": "Te agachas y golpeas la trampilla. Ábreme. Soy tú. Y desde abajo, tu propia voz te pregunta: ¿Cómo se llamaba tu perro?",
+   "subtitulo": "Te agachas y golpeas la trampilla. «Ábreme. Soy tú». Y desde abajo, tu propia voz te pregunta: «¿Cómo se llamaba tu perro?»"
+  },
+  {
+   "tipo": "eleccion",
+   "fondo_escena": 8,
+   "pausa": 0.5,
+   "A": {
+    "titulo": "Un crucero vacío en mitad del mar",
+    "imagen": 2,
+    "aparece": 0.3
+   },
+   "B": {
+    "titulo": "Encerrado de noche en tu antiguo colegio",
+    "imagen": 7,
+    "aparece": 0.55
+   },
+   "voz": "Fin de El último refugio. Mañana empieza una historia nueva, y la eliges tú. La A: un crucero vacío en mitad del mar. O la B: encerrado de noche en tu antiguo colegio. Sígueme para verla.",
+   "subtitulo": "Fin de «El último refugio». Mañana empieza una historia nueva, y la eliges tú. La A: un crucero vacío en mitad del mar. O la B: encerrado de noche en tu antiguo colegio. Sígueme para verla."
+  }
+ ]
+}
