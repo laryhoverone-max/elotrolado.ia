@@ -1130,7 +1130,7 @@ def render3d(g, tomas, base):
     pend = [(i, nf, 0) for i, nf in sorted(tomas, key=lambda x: -x[1])]
     activos = {}  # slot -> (proc, i, nf, intento)
     while pend or activos:
-        for slot in (0, 1):
+        for slot in range(int(os.environ.get("SLOTS3D", "2"))):  # SLOTS3D=1 = una escena cada vez (menos memoria)
             if slot not in activos and pend:
                 i, nf, it = pend.pop(0)
                 job = {"estilo": {"protagonista": g.get("protagonista", {}), "muneco": g.get("muneco")},

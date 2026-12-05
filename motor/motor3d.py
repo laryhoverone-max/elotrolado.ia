@@ -708,6 +708,13 @@ def ajustes(fondo, nf, out, esc=None):
     s.frame_step = int(os.environ.get("PASO3D", "1"))
     s.render.image_settings.file_format = "PNG"
     s.render.filepath = os.path.join(out, "")
+    # Reanudar: si un intento anterior murió (sin memoria), no repetir los fotogramas ya hechos.
+    # Se borra el último PNG por si quedó a medio escribir.
+    if os.path.isdir(out):
+        ya = sorted(x for x in os.listdir(out) if x.endswith(".png"))
+        if ya and len(ya) < nf:
+            os.remove(os.path.join(out, ya[-1]))
+    s.render.use_overwrite = False
     if MOTOR == "workbench":
         s.render.engine = "BLENDER_WORKBENCH"
         s.display.render_aa = "5"

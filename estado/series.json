@@ -166,6 +166,33 @@
    "comentarios_P4": {
     "A": "18140459332716454",
     "B": "17920888254259927"
+   },
+   "voto_P4": "Creer a la trampilla y abrir (A; sin votos, elegida por Claude)",
+   "final_P5": {
+    "A": "Historia nueva: un crucero vacío en mitad del mar",
+    "B": "Historia nueva: encerrado de noche en tu antiguo colegio"
+   },
+   "nota_P5": "refugio_p5 = FINAL (en cola para el 5-dic 15:00). Al abrir, el de fuera es él mismo 3 días después: baja y se encierra; el protagonista queda fuera, en una ciudad vacía con las sombras, y acaba llamando a la trampilla ('Ábreme. Soy tú'). Cuando se publique, poner estado 'terminada'. El voto de la P5 decide la serie NUEVA.",
+   "protagonista": {
+    "sexo": "hombre",
+    "edad": "adulto",
+    "piel": "clara",
+    "pelo": [
+     52,
+     34,
+     72
+    ],
+    "peinado": "corto",
+    "camiseta": [
+     30,
+     38,
+     72
+    ],
+    "chaqueta": [
+     150,
+     78,
+     36
+    ]
    }
   },
   {
