@@ -289,7 +289,7 @@
    "media_ids": {
     "1": "18100751426676027"
    },
-   "trama": "De acampada en el bosque a las 3:00. El saco de Leo (su mejor amigo) está vacío. Leo le escribe: 'No salgas de la tienda. Lo que hay fuera no soy yo'. Entre los árboles, un Leo con sudadera roja que no parpadea la llama. Mensaje: 'Estoy en el coche, a 2 km. No le mires a los ojos'. El Leo del bosque sabe lo de los mensajes, su risa sigue sonando con la boca cerrada, dice que el del coche no es él y levanta el móvil de Leo con la conversación abierta.",
+   "trama": "De acampada en el bosque a las 3:00. El saco de Leo (su mejor amigo) está vacío. Leo le escribe: 'No salgas de la tienda. Lo que hay fuera no soy yo'. Entre los árboles, un Leo con sudadera roja que no parpadea la llama. Mensaje: 'Estoy en el coche, a 2 km. No le mires a los ojos'. El Leo del bosque sabe lo de los mensajes, su risa sigue sonando con la boca cerrada, dice que el del coche no es él y levanta el móvil de Leo con la conversación abierta. P2 (A): llega al coche; el Leo del coche dice que lleva allí desde las 12 y que no escribió nada (perdió el móvil en el bosque). Los mensajes venían del número de la protagonista, enviados mientras dormía. Se enciende la farola: el Leo del bosque grita '¡No subas! ¡Mírale las manos!'; el del coche tiene tierra bajo las uñas. Nuevo mensaje desde su propio número: 'No subas a ese coche. Yo subí.'",
    "protagonista": {
     "sexo": "mujer",
     "edad": "joven",
@@ -330,6 +330,11 @@
    "comentarios_P1": {
     "A": "18109609655006280",
     "B": "17971659957207467"
+   },
+   "voto_P1": "Correr 2 km hasta el coche (A 7 me gusta + 1 comentario, B 0)",
+   "final_P2": {
+    "A": "Subir al coche con este Leo y arrancar",
+    "B": "Ir hacia el Leo de la farola"
    }
   }
  ]

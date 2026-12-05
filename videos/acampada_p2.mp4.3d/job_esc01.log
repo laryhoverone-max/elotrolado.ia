@@ -1,0 +1,7 @@
+/home/claude/elotrolado.ia/motor/motor3d.py:180: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+/home/claude/elotrolado.ia/motor/motor3d.py:762: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new("mundo"); s.world = w; w.use_nodes = True
+/home/claude/elotrolado.ia/motor/motor3d.py:770: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes: m.use_nodes = True
+00:03.254  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.

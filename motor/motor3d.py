@@ -656,6 +656,27 @@ def prop(nombre, spec):
         cilindro((0, 0, 2.4), 0.06, 4.8, (40, 42, 46), parent=P)
         caja((-0.35, 0, 4.8), (0.8, 0.22, 0.1), (60, 60, 64), parent=P)
         caja((-0.6, 0, 4.74), (0.32, 0.18, 0.03), (255, 226, 160), parent=P)
+        if spec.get("encendida"):
+            luz((-0.6, 0, 4.5), spec.get("energia", 300), (255, 200, 130), radio=0.3, parent=P)
+    elif nombre == "coche":
+        # turismo de 4,2 m a lo largo de Y, morro hacia -Y (hacia la cámara por defecto). "faros": true enciende los faros
+        col = spec.get("color", (120, 30, 34))
+        caja((0, 0, 0.55), (1.75, 4.2, 0.6), col, parent=P, bevel=0.12)
+        caja((0, 0.25, 1.1), (1.55, 2.1, 0.55), col, parent=P, bevel=0.1)
+        caja((0, -0.84, 1.08), (1.45, 0.04, 0.45), (18, 22, 30), parent=P)   # parabrisas
+        caja((0, 1.32, 1.08), (1.45, 0.04, 0.42), (18, 22, 30), parent=P)    # luna trasera
+        for sx in (-1, 1):
+            caja((sx*0.785, 0.25, 1.1), (0.02, 1.9, 0.42), (18, 22, 30), parent=P)  # ventanillas
+            for dy in (-1.35, 1.35):
+                cilindro((sx*0.82, dy, 0.33), 0.33, 0.24, (18, 18, 20), rot=(0, math.pi/2, 0), parent=P, verts=20)
+                cilindro((sx*0.84, dy, 0.33), 0.18, 0.22, (150, 150, 155), rot=(0, math.pi/2, 0), parent=P, verts=16)
+            caja((sx*0.6, -2.1, 0.7), (0.38, 0.04, 0.14), (255, 245, 215) if spec.get("faros") else (200, 200, 190), parent=P)
+            caja((sx*0.62, 2.1, 0.72), (0.32, 0.04, 0.12), (200, 30, 30), parent=P)
+        if spec.get("faros"):
+            for sx in (-1, 1):
+                l_ = luz((sx*0.6, -2.3, 0.7), spec.get("energia", 400), (255, 240, 210), tipo="SPOT", radio=0.1, rot=(90, 0, 180), parent=P)
+        if spec.get("luz_dentro"):
+            luz((0, 0.1, 1.2), 6, (255, 220, 170), radio=0.15, parent=P)
     elif nombre == "portal":
         caja((0, 0, 1.3), (1.6, 0.12, 2.6), (60, 55, 50), parent=P)
         caja((0, -0.07, 1.15), (1.2, 0.02, 2.2), spec.get("color", (255, 214, 150)), parent=P)

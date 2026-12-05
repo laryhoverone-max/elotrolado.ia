@@ -1,0 +1,1053 @@
+{
+ "serie": "La acampada",
+ "parte": 2,
+ "salida": "acampada_p2",
+ "estilo": "3d",
+ "formato": "tu",
+ "paleta": "violeta",
+ "protagonista": {
+  "sexo": "mujer",
+  "edad": "joven",
+  "piel": "morena",
+  "pelo": [
+   30,
+   22,
+   18
+  ],
+  "peinado": "rizos",
+  "camiseta": [
+   70,
+   60,
+   90
+  ],
+  "pantalon": [
+   35,
+   45,
+   80
+  ],
+  "zapatos": [
+   40,
+   40,
+   44
+  ],
+  "chaqueta": [
+   78,
+   88,
+   52
+  ],
+  "pierna": "larga"
+ },
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.6
+ },
+ "caption": "Corres 2 km hasta el coche… y descubres que los mensajes que te salvaron te los mandaste tú. Desde tu número. Mientras dormías. 🏕️\nLA ACAMPADA · Parte 2. Habéis escogido la A. ¿Y ahora, A o B? Guárdalo para la parte 3 y sígueme.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Subes al coche con este Leo y arrancas (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Vas hacia el Leo de la farola (dale ❤️ para votar)",
+ "escenas": [
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "tension": true,
+   "props": [],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      9.0
+     ],
+     "mira": 0,
+     "accion": "correr",
+     "hasta": [
+      0.0,
+      2.5
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.5,
+     -0.5,
+     1.6
+    ],
+    "hasta": [
+     0.5,
+     -2.5,
+     1.5
+    ],
+    "hacia": [
+     0,
+     7,
+     1.3
+    ],
+    "mira_fin": [
+     0,
+     3,
+     1.3
+    ],
+    "lente": 30
+   },
+   "efectos": [
+    {
+     "tipo": "temblor",
+     "fuerza": 5,
+     "golpes": [
+      2.0,
+      4.0
+     ]
+    }
+   ],
+   "voz": "[intense] Corres dos kilómetros a oscuras por el bosque. Y lo que te persigue se ríe con la voz de tu mejor amigo.",
+   "subtitulo": "[intense] Corres dos kilómetros a oscuras por el bosque. Y lo que te persigue se ríe con la voz de tu mejor amigo."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "props": [],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      1.5
+     ],
+     "mira": 180,
+     "accion": "correr",
+     "hasta": [
+      0.0,
+      12.0
+     ]
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.6,
+     -1.5,
+     1.9
+    ],
+    "hasta": [
+     0.6,
+     5.5,
+     1.9
+    ],
+    "hacia": [
+     0,
+     6,
+     1.3
+    ],
+    "mira_fin": [
+     0,
+     15,
+     1.3
+    ],
+    "lente": 28
+   },
+   "voz": "Habéis escogido la A. Dejas atrás la tienda, la hoguera y al Leo que no parpadea. No miras atrás. Ni una vez.",
+   "subtitulo": "Habéis escogido la A. Dejas atrás la tienda, la hoguera y al Leo que no parpadea. No miras atrás. Ni una vez."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.0,
+      4.0
+     ],
+     "mira": 200,
+     "pose": "telefono"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.2,
+     2.6,
+     1.7
+    ],
+    "hacia": [
+     0.0,
+     4.0,
+     1.45
+    ],
+    "lente": 26
+   },
+   "efectos": [
+    {
+     "tipo": "movil",
+     "contacto": "Leo",
+     "hora": "03:09",
+     "mensajes": [
+      "Sigue recto. Ya veo tu linterna.",
+      "Te espero con la puerta abierta."
+     ],
+     "cada": 1.8,
+     "desde": 0.8
+    }
+   ],
+   "voz": "Te vibra el móvil. Es Leo. Sigue recto. Ya veo tu linterna. Te espero con la puerta abierta.",
+   "subtitulo": "Te vibra el móvil. Es Leo. «Sigue recto. Ya veo tu linterna». «Te espero con la puerta abierta»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "coche",
+     "pos": [
+      0.7,
+      9.2
+     ],
+     "rot": 0,
+     "faros": true,
+     "energia": 150,
+     "luz_dentro": true
+    },
+    {
+     "p": "farola",
+     "pos": [
+      -2.4,
+      14.0
+     ]
+    }
+   ],
+   "anclas": {
+    "faroI": [
+     0.1,
+     6.9,
+     0.7
+    ],
+    "faroD": [
+     1.3,
+     6.9,
+     0.7
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "faroI",
+     "r": 110,
+     "fuerza": 0.8,
+     "color": [
+      255,
+      240,
+      210
+     ]
+    },
+    {
+     "tipo": "halo",
+     "ancla": "faroD",
+     "r": 110,
+     "fuerza": 0.8,
+     "color": [
+      255,
+      240,
+      210
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      0.4,
+      1.0
+     ],
+     "mira": 180,
+     "accion": "andar",
+     "hasta": [
+      0.0,
+      5.0
+     ]
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      -1.3,
+      7.4
+     ],
+     "mira": 0,
+     "pose": "brazo_arriba"
+    }
+   ],
+   "camara": {
+    "desde": [
+     1.2,
+     -1.4,
+     1.75
+    ],
+    "hasta": [
+     1.0,
+     0.6,
+     1.7
+    ],
+    "hacia": [
+     -0.5,
+     8,
+     1.2
+    ],
+    "lente": 28
+   },
+   "voz": "Al final del camino, unos faros. El coche. Y Leo, junto a la puerta, haciéndote señas. ¡Corre! ¡Sube!",
+   "subtitulo": "Al final del camino, unos faros. El coche. Y Leo, junto a la puerta, haciéndote señas. «¡Corre! ¡Sube!»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "coche",
+     "pos": [
+      0.7,
+      9.2
+     ],
+     "rot": 0,
+     "faros": true,
+     "energia": 150,
+     "luz_dentro": true
+    },
+    {
+     "p": "farola",
+     "pos": [
+      -2.4,
+      14.0
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.3,
+      5.4
+     ],
+     "mira": 170,
+     "accion": "quieto"
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      -0.8,
+      7.2
+     ],
+     "mira": -15,
+     "accion": "habla"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.45,
+     4.3,
+     1.72
+    ],
+    "hasta": [
+     0.35,
+     4.6,
+     1.7
+    ],
+    "hacia": [
+     -0.8,
+     7.2,
+     1.55
+    ],
+    "lente": 34
+   },
+   "voz": "Está temblando. ¿Por qué has tardado tanto? Llevo aquí desde las doce. Te he escrito diez veces.",
+   "subtitulo": "Está temblando. «¿Por qué has tardado tanto? Llevo aquí desde las doce. Te he escrito diez veces»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "coche",
+     "pos": [
+      0.7,
+      9.2
+     ],
+     "rot": 0,
+     "faros": true,
+     "energia": 150,
+     "luz_dentro": true
+    },
+    {
+     "p": "farola",
+     "pos": [
+      -2.4,
+      14.0
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.3,
+      5.4
+     ],
+     "mira": 10,
+     "pose": "telefono"
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      -0.8,
+      6.6
+     ],
+     "mira": 10,
+     "accion": "temblar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.2,
+     3.9,
+     1.68
+    ],
+    "hasta": [
+     -0.25,
+     4.2,
+     1.66
+    ],
+    "hacia": [
+     -0.5,
+     5.8,
+     1.5
+    ],
+    "lente": 28
+   },
+   "efectos": [
+    {
+     "tipo": "movil",
+     "contacto": "Leo",
+     "hora": "03:09",
+     "mensajes": [
+      "Sigue recto. Ya veo tu linterna.",
+      "Te espero con la puerta abierta."
+     ],
+     "cada": 0.2,
+     "desde": 0.3,
+     "hasta": 2.6
+    }
+   ],
+   "voz": "Le enseñas los mensajes. Los lee… y se queda blanco. Yo no te he escrito nada. Perdí el móvil en el bosque.",
+   "subtitulo": "Le enseñas los mensajes. Los lee… y se queda blanco. «Yo no te he escrito nada. Perdí el móvil en el bosque»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "tension": true,
+   "props": [
+    {
+     "p": "coche",
+     "pos": [
+      0.7,
+      9.2
+     ],
+     "rot": 0,
+     "faros": true,
+     "energia": 150,
+     "luz_dentro": true
+    },
+    {
+     "p": "farola",
+     "pos": [
+      -2.4,
+      14.0
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.3,
+      5.4
+     ],
+     "mira": 0,
+     "pose": "telefono"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.3,
+     4.0,
+     1.62
+    ],
+    "hasta": [
+     -0.3,
+     4.5,
+     1.6
+    ],
+    "hacia": [
+     -0.3,
+     5.4,
+     1.5
+    ],
+    "lente": 30
+   },
+   "efectos": [
+    {
+     "tipo": "movil",
+     "contacto": "Tú (este número)",
+     "hora": "03:09",
+     "mensajes": [
+      "Sigue recto. Ya veo tu linterna.",
+      "Te espero con la puerta abierta."
+     ],
+     "cada": 0.2,
+     "desde": 0.8
+    },
+    {
+     "tipo": "rojo",
+     "fuerza": 0.2,
+     "desde": 2.5
+    },
+    {
+     "tipo": "temblor",
+     "fuerza": 6,
+     "golpes": [
+      2.6
+     ]
+    }
+   ],
+   "voz": "[nervous] Miras el remitente. No es el número de Leo. Es el tuyo. Esos mensajes te los has mandado tú. Mientras dormías.",
+   "subtitulo": "[nervous] Miras el remitente. No es el número de Leo. Es el tuyo. Esos mensajes te los has mandado tú. Mientras dormías."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "coche",
+     "pos": [
+      0.7,
+      9.2
+     ],
+     "rot": 0,
+     "faros": true,
+     "energia": 150,
+     "luz_dentro": true
+    },
+    {
+     "p": "farola",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "encendida": true,
+     "energia": 350
+    }
+   ],
+   "anclas": {
+    "farola": [
+     -3.0,
+     14.0,
+     4.6
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "farola",
+     "r": 140,
+     "fuerza": 0.8,
+     "color": [
+      255,
+      200,
+      130
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.3,
+      5.4
+     ],
+     "mira": 180,
+     "accion": "quieto"
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      -0.8,
+      7.2
+     ],
+     "mira": 180,
+     "accion": "quieto"
+    },
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      -2.0,
+      13.6
+     ],
+     "mira": 0,
+     "accion": "quieto"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.9,
+     2.6,
+     1.9
+    ],
+    "hasta": [
+     0.7,
+     3.6,
+     1.85
+    ],
+    "hacia": [
+     -1.6,
+     12.5,
+     1.5
+    ],
+    "lente": 28
+   },
+   "voz": "Entonces se enciende la farola del fondo del aparcamiento. Debajo, quieto, está el Leo del bosque. Con su sudadera roja.",
+   "subtitulo": "Entonces se enciende la farola del fondo del aparcamiento. Debajo, quieto, está el Leo del bosque. Con su sudadera roja."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "tension": true,
+   "props": [
+    {
+     "p": "coche",
+     "pos": [
+      0.7,
+      9.2
+     ],
+     "rot": 0,
+     "faros": true,
+     "energia": 150,
+     "luz_dentro": true
+    },
+    {
+     "p": "farola",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "encendida": true,
+     "energia": 350
+    }
+   ],
+   "anclas": {
+    "farola": [
+     -3.0,
+     14.0,
+     4.6
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "halo",
+     "ancla": "farola",
+     "r": 140,
+     "fuerza": 0.8,
+     "color": [
+      255,
+      200,
+      130
+     ]
+    },
+    {
+     "tipo": "temblor",
+     "fuerza": 7,
+     "golpes": [
+      0.4,
+      1.4
+     ]
+    }
+   ],
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      -2.0,
+      13.6
+     ],
+     "mira": 5,
+     "pose": "senala"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -1.5,
+     9.2,
+     1.7
+    ],
+    "hasta": [
+     -1.6,
+     10.2,
+     1.7
+    ],
+    "hacia": [
+     -2.0,
+     13.6,
+     1.55
+    ],
+    "lente": 34
+   },
+   "voz": "Y te grita: ¡No subas a ese coche! ¡Mírale las manos!",
+   "subtitulo": "Y te grita: «¡No subas a ese coche! ¡Mírale las manos!»."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "props": [
+    {
+     "p": "coche",
+     "pos": [
+      0.7,
+      9.2
+     ],
+     "rot": 0,
+     "faros": true,
+     "energia": 150,
+     "luz_dentro": true
+    },
+    {
+     "p": "farola",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "encendida": true,
+     "energia": 350
+    }
+   ],
+   "tension": true,
+   "personajes": [
+    {
+     "quien": {
+      "sexo": "hombre",
+      "edad": "joven",
+      "piel": "clara",
+      "pelo": [
+       60,
+       40,
+       25
+      ],
+      "peinado": "corto",
+      "camiseta": [
+       165,
+       28,
+       32
+      ],
+      "manga": "larga",
+      "pantalon": [
+       40,
+       45,
+       60
+      ],
+      "zapatos": [
+       60,
+       60,
+       62
+      ]
+     },
+     "pos": [
+      -0.8,
+      7.2
+     ],
+     "mira": -10,
+     "accion": "quieto"
+    }
+   ],
+   "camara": {
+    "desde": [
+     -0.5,
+     5.3,
+     1.55
+    ],
+    "hasta": [
+     -0.6,
+     5.9,
+     1.4
+    ],
+    "hacia": [
+     -0.8,
+     7.2,
+     1.25
+    ],
+    "lente": 32
+   },
+   "efectos": [
+    {
+     "tipo": "parpadeo"
+    },
+    {
+     "tipo": "rojo",
+     "fuerza": 0.18,
+     "desde": 2.5
+    }
+   ],
+   "voz": "Miras las manos del Leo del coche. Tiene tierra bajo las uñas. Mucha. Como si se hubiera pasado la noche cavando.",
+   "subtitulo": "Miras las manos del Leo del coche. Tiene tierra bajo las uñas. Mucha. Como si se hubiera pasado la noche cavando."
+  },
+  {
+   "tipo": "3d",
+   "set": "bosque",
+   "luz": "noche",
+   "tension": true,
+   "props": [
+    {
+     "p": "coche",
+     "pos": [
+      0.7,
+      9.2
+     ],
+     "rot": 0,
+     "faros": true,
+     "energia": 150,
+     "luz_dentro": true
+    },
+    {
+     "p": "farola",
+     "pos": [
+      -2.4,
+      14.0
+     ],
+     "encendida": true,
+     "energia": 350
+    }
+   ],
+   "personajes": [
+    {
+     "quien": "prota",
+     "pos": [
+      -0.3,
+      5.4
+     ],
+     "mira": 20,
+     "pose": "telefono",
+     "accion": "temblar"
+    }
+   ],
+   "camara": {
+    "desde": [
+     0.1,
+     4.1,
+     1.7
+    ],
+    "hacia": [
+     -0.3,
+     5.4,
+     1.45
+    ],
+    "lente": 26
+   },
+   "efectos": [
+    {
+     "tipo": "movil",
+     "contacto": "Tú (este número)",
+     "hora": "03:14",
+     "mensajes": [
+      "No subas a ese coche.",
+      "Yo subí."
+     ],
+     "cada": 1.6,
+     "desde": 1.6
+    }
+   ],
+   "voz": "Te vibra el móvil otra vez. Desde tu propio número: No subas a ese coche. Yo subí.",
+   "subtitulo": "Te vibra el móvil otra vez. Desde tu propio número: «No subas a ese coche». «Yo subí»."
+  },
+  {
+   "tipo": "eleccion",
+   "fondo_escena": 10,
+   "pausa": 0.5,
+   "A": {
+    "titulo": "Subes al coche con este Leo y arrancas",
+    "imagen": 4,
+    "aparece": 0.18
+   },
+   "B": {
+    "titulo": "Vas hacia el Leo de la farola",
+    "imagen": 8,
+    "aparece": 0.5
+   },
+   "voz": "¿Qué haces? La A: subes al coche con este Leo y arrancas. O la B: vas hacia el Leo de la farola. Sígueme para ver cómo sigue.",
+   "subtitulo": "¿Qué haces? La A: subes al coche con este Leo y arrancas. O la B: vas hacia el Leo de la farola. Sígueme para ver cómo sigue."
+  }
+ ]
+}

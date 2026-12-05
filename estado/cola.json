@@ -241,6 +241,16 @@
     "A": "18118683059162296",
     "B": "18134496163699844"
    }
+  },
+  {
+   "slug": "acampada_p2",
+   "serie": "La acampada",
+   "parte": 2,
+   "publicar": "2026-12-05 21:00",
+   "estado": "renderizando",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "A (7 ❤️ a la Opción A + 1 comentario de @romilew pidiendo la A; 0 a la B)",
+   "nota": "Guion y voz (1.312 créditos, 86,5 s) hechos por la ejecución de las 14:50 del 5-dic; render EEVEE lanzado a las 15:13 (SLOTS3D=1). Cuando videos/acampada_p2.mp4 y .jpg estén subidos y respondan 200, pasar a 'pendiente'. Si el render no está, relanzar: python3 motor/motor.py guiones/acampada_p2.json voces/acampada_p2.mp3 videos/acampada_p2.mp4 (reanuda)."
   }
  ]
 }
