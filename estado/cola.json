@@ -231,10 +231,16 @@
    "serie": "El último refugio",
    "parte": 5,
    "publicar": "2026-12-05 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "tu-eevee",
    "opcion_elegida": "A (sin votos en la P4: 0 ❤️ en A y B; elegida por Claude)",
-   "nota": "FINAL de la serie (5 partes). El voto A/B de este vídeo elige la HISTORIA NUEVA: A = un crucero vacío en mitad del mar / B = encerrado de noche en tu antiguo colegio. Vídeo (86,7 s) y miniatura hechos por la ejecución de las 23:50 del 4-dic."
+   "nota": "FINAL de la serie (5 partes). El voto A/B de este vídeo elige la HISTORIA NUEVA: A = un crucero vacío en mitad del mar / B = encerrado de noche en tu antiguo colegio. Vídeo (86,7 s) y miniatura hechos por la ejecución de las 23:50 del 4-dic.",
+   "media_id": "18113770855922477",
+   "publicado_a": "2026-12-05 15:00",
+   "comentarios": {
+    "A": "18118683059162296",
+    "B": "18134496163699844"
+   }
   }
  ]
 }
