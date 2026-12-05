@@ -1,3 +1,4 @@
 motor/humano/base_cache.npz
 motor/__pycache__/
 *.voz.wav
+videos/*.mp4.3d/
