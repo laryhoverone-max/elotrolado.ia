@@ -765,6 +765,8 @@ def ajustes(fondo, nf, out, esc=None):
     w.node_tree.nodes["Background"].inputs[1].default_value = 1.0
     s.view_settings.view_transform = "AgX"
     s.view_settings.look = "AgX - Medium High Contrast"
+    if (esc or {}).get("transform") == "Standard":
+        s.view_settings.view_transform = "Standard"; s.view_settings.look = "None"
     s.view_settings.exposure = (esc or {}).get("exposicion", 0.0)
     for m in bpy.data.materials:
         if not m.use_nodes: m.use_nodes = True
@@ -781,6 +783,35 @@ def ajustes(fondo, nf, out, esc=None):
     # objetos sin sombra que molesten: ninguno
     if not any(o.type == "LIGHT" for o in s.objects):
         luz((1.5, -1.0, 2.6), 60, (255, 225, 190), radio=0.5)
+    if (esc or {}).get("toon"):
+        toon(s, esc["toon"] if isinstance(esc["toon"], dict) else {})
+
+def toon(s, cfg):
+    """Acabado de dibujo (estilo ilustrado): color casi plano (emisión del propio color + un poco de luz)
+    y contornos con Freestyle. cfg: plano (0..1, cuánto color plano), linea (grosor en px)."""
+    k = cfg.get("plano", 0.55)
+    for m in bpy.data.materials:
+        if not m.use_nodes: continue
+        nt = m.node_tree; bsdf = nt.nodes.get("Principled BSDF")
+        if not bsdf: continue
+        if bsdf.inputs["Emission Strength"].default_value > 1.0: continue  # fuentes de luz
+        bsdf.inputs["Roughness"].default_value = 1.0
+        for nm in ("Specular IOR Level", "Specular"):
+            if nm in bsdf.inputs: bsdf.inputs[nm].default_value = 0.0
+        bc = bsdf.inputs["Base Color"]
+        if bc.is_linked: nt.links.new(bc.links[0].from_socket, bsdf.inputs["Emission Color"])
+        else: bsdf.inputs["Emission Color"].default_value = bc.default_value
+        bsdf.inputs["Emission Strength"].default_value = k
+    s.render.use_freestyle = True
+    s.render.line_thickness_mode = "ABSOLUTE"; s.render.line_thickness = cfg.get("linea", 1.4)
+    vl = s.view_layers[0]; vl.use_freestyle = True
+    fs = vl.freestyle_settings
+    ls = fs.linesets[0] if fs.linesets else fs.linesets.new("lineas")
+    ls.select_by_visibility = True; ls.select_silhouette = True; ls.select_border = True
+    ls.select_crease = True; fs.crease_angle = math.radians(cfg.get("pliegue", 120))
+    if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new("trazo")
+    ls.linestyle.color = [c/255 for c in cfg.get("color_linea", (40, 32, 30))]
+    ls.linestyle.alpha = cfg.get("alfa_linea", 0.75)
 
 def anclas(esc, nf, out):
     an = esc.get("anclas")
@@ -804,6 +835,8 @@ def toma(estilo, esc, nf, out):
     st = esc.get("set", "habitacion")
     fondo = SETS[st](esc.get("props", []), esc["largo"]) if st == "pasillo" and "largo" in esc else SETS[st](esc.get("props", []))
     if "fondo" in esc: fondo = esc["fondo"]
+    if esc.get("sol"):  # luz de día extra (energía del sol)
+        luz((0, 0, 30), esc["sol"], (255, 244, 225), tipo="SUN", rot=(48, 0, 35))
     for p in esc.get("props", []):
         prop(p if isinstance(p, str) else p["p"], p)
     for ps in esc.get("personajes", []):

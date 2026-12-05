@@ -513,6 +513,13 @@ def pose(h, nombre, extra=None):
                 if bn in h.rig.pose.bones: h.rig.pose.bones[bn].rotation_quaternion = Quaternion((1, 0, 0), math.radians(75))
         h.rig.pose.bones["finger2-1.R"].rotation_quaternion = (1, 0, 0, 0)
         _upd()
+    elif nombre == "manos_delante":  # plano en primera persona: te miras las manos
+        for s in (1, -1):
+            L = _lado(s)
+            apuntar(h, "upperarm01"+L, (0.02*s, -0.8, -0.6))
+            apuntar(h, "lowerarm01"+L, (-0.3*s, -1, 0.4))
+            girar(h, "lowerarm01"+L, (0, 1, 0), 70*s)
+            _dedos(h, L, 6)
     elif nombre == "brazos_cruzados":
         for s in (1, -1):
             L = _lado(s)
@@ -598,6 +605,9 @@ def personaje(spec, prota, nf, fps, nombre):
     if st.get("_sombra"):
         for m in h.mesh.data.materials:
             if m.name.split(".")[0] in ("ojo", "iris"): m.diffuse_color = (1, 1, 1, 1)
+    if spec.get("sin_cabeza"):  # plano en primera persona: la cámara va donde estaría la cabeza
+        for bn in ("head", "neck02"):
+            if bn in h.rig.pose.bones: h.rig.pose.bones[bn].scale = (0.001,)*3
     po = spec.get("pose", "de_pie")
     acc = spec.get("accion", "quieto")
     seed = (sum(map(ord, nombre)) % 97)*0.37
