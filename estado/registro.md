@@ -99,3 +99,4 @@
 - 2026-12-05 23:18 · PAUSA pedida por el dueño («Deja de publicar, ponlo en pausa»). Tarea programada desactivada. No se publica nada hasta que lo pida.
 - 2026-12-07 · El dueño elige personajes de **Quaternius** (low-poly gratuitos, CC0) para sustituir a los muñecos hechos con código. Esperando que mande el pack (desde aquí no se puede descargar). Publicaciones siguen en pausa.
 - 2026-12-07 · Prueba 2D plano DE DÍA sin audio («El crucero», 31 s) enviada al dueño: motor/prueba2d_dia.py (mismos colores de piel/pelo/ropa que muestra2d.py). Esperando su opinión. Publicaciones en pausa.
+- 2026-12-07 · Prueba 2D de día v2 enviada (más movimiento, subtítulos abajo, sin marca de agua, miniatura con título amarillo abajo). motor.py actualizado igual para los vídeos «tú» y las miniaturas.

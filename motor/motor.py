@@ -540,9 +540,8 @@ def subtitle_tu(img, text, s0, s1, t, y=172):
         lw = sum(d.textlength(words[i], font=f) for i, f in zip(ln, fonts))+sp*(len(ln)-1)
         x = P(W)/2-lw/2
         for i, f in zip(ln, fonts):
-            col = (255, 255, 255) if i == cur else (150, 152, 160)
-            d.text((x+P(2), yy+P(2)), words[i], font=f, fill=(0, 0, 0))
-            d.text((x, yy), words[i], font=f, fill=col)
+            col = (255, 214, 40) if i == cur else (255, 255, 255)
+            d.text((x, yy), words[i], font=f, fill=col, stroke_width=P(3), stroke_fill=(12, 14, 22))
             x += d.textlength(words[i], font=f)+sp
         yy += P(52)
 
@@ -1036,39 +1035,28 @@ def miniatura(g, out_jpg):
             md.line([0, y, P(W), y], fill=int(255*y/P(200)))
         base.paste(sc_img, (0, P(sh)), mask)
         img = vignette(base)
-    # oscurecer arriba para el título
+    # oscurecer ABAJO para el título (pedido del dueño 7-dic: letras llamativas abajo y centradas)
     lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-    for y in range(0, P(560), 4):
-        ld.rectangle([0, y, P(W), y+4], fill=(4, 6, 10, int(235*(1-y/P(560))**1.2)))
+    for y in range(P(640), P(H), 4):
+        ld.rectangle([0, y, P(W), y+4], fill=(4, 6, 12, int(225*((y-P(640))/(P(H)-P(640)))**0.9)))
     img.paste(lay, (0, 0), lay)
     d = ImageDraw.Draw(img)
-    acc = PILLC.get(g.get("color", "rojo"), (235, 80, 80))
-    # título de la serie
-    f = F(FK, 66)
-    lines = _wrap(d, g["serie"].upper(), f, P(640))
-    if len(lines) > 2: f = F(FK, 52); lines = _wrap(d, g["serie"].upper(), f, P(660))
-    lh = f.size/S*1.08
-    y = 215
+    titulo = g["serie"].upper()
+    f = F(FK, 100)
+    lines = _wrap(d, titulo, f, P(660))
+    while len(lines) > 2 or max(d.textlength(l, font=f) for l in lines) > P(660):
+        f = F(FK, int(f.size/S)-6); lines = _wrap(d, titulo, f, P(660))
+    lh = f.size/S*1.05
+    y = 930 - lh*(len(lines)-1)  # dentro del recorte 3:4 del perfil (y 160-1120)
     for ln in lines:
-        d.text((P(360)+P(3), P(y)+P(4)), ln, font=f, fill=(0, 0, 0), anchor="mm")
-        d.text((P(360), P(y)), ln, font=f, fill=(255, 255, 255), anchor="mm")
+        d.text((P(360)+P(5), P(y)+P(6)), ln, font=f, fill=(0, 0, 0), anchor="mm", stroke_width=P(9), stroke_fill=(0, 0, 0))
+        d.text((P(360), P(y)), ln, font=f, fill=(255, 214, 40), anchor="mm", stroke_width=P(8), stroke_fill=(12, 12, 20))
         y += lh
-    # PARTE N
-    fp = F(FK, 50)
-    txt = f"PARTE {g['parte']}"
-    tw = d.textlength(txt, font=fp)
-    y0 = y-lh/2+22
-    d.rounded_rectangle([P(360)-tw/2-P(34), P(y0), P(360)+tw/2+P(34), P(y0+76)], radius=P(38), fill=(245, 175, 70))
-    d.text((P(360), P(y0+38)), txt, font=fp, fill=(18, 18, 26), anchor="mm")
-    # franja inferior: TÚ ELIGES + A/B
-    yb = 1072
-    lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-    ld.rounded_rectangle([P(150), P(yb-30), P(570), P(yb+30)], radius=P(30), fill=(8, 10, 16, 220))
-    img.paste(lay, (0, 0), lay); d = ImageDraw.Draw(img)
-    d.ellipse([P(162), P(yb-22), P(206), P(yb+22)], fill=A_COL); d.text((P(184), P(yb)), "A", font=F(FX, 26), fill=(20, 22, 30), anchor="mm")
-    d.ellipse([P(514), P(yb-22), P(558), P(yb+22)], fill=B_COL); d.text((P(536), P(yb)), "B", font=F(FX, 26), fill=(20, 22, 30), anchor="mm")
-    d.text((P(360), P(yb)), "TÚ ELIGES", font=F(FX, 28), fill=(235, 236, 242), anchor="mm")
-    d.text((P(360), P(1190)), "@elotrolado.ia", font=F(FB, 24), fill=(150, 158, 175), anchor="mm")
+    fp = F(FX, 42); txt = f"PARTE {g['parte']}"; tw = d.textlength(txt, font=fp)
+    y0 = y - lh/2 + 26
+    d.rounded_rectangle([P(360)-tw/2-P(30), P(y0), P(360)+tw/2+P(30), P(y0+66)], radius=P(33), fill=(220, 40, 50))
+    d.text((P(360), P(y0+33)), txt, font=fp, fill=(255, 255, 255), anchor="mm")
+    d.text((P(360), P(y0+108)), "TÚ ELIGES · A o B", font=F(FX, 30), fill=(255, 255, 255), anchor="mm", stroke_width=P(3), stroke_fill=(12, 12, 20))
     img.resize((1080, 1920), Image.LANCZOS).save(out_jpg, "JPEG", quality=92)
 
 def frame(t):
@@ -1081,8 +1069,7 @@ def frame(t):
     img, z = escena(sc, t, lt, dur, speaking, i)
     sub = sc.get("subtitulo", limpia(sc["voz"]))
     if es_tu(G):
-        subtitle_tu(img, sub, s0, s0+(s1-s0)*0.95, t)
-        marca(img)
+        subtitle_tu(img, sub, s0, s0+(s1-s0)*0.95, t, y=905)  # abajo (pedido del dueño 7-dic); sin marca de agua
     elif es3d(G) and tp not in ("eleccion", "continuara"):
         subtitle_top(img, sub, s0, s0+(s1-s0)*0.92, t)
     else:
