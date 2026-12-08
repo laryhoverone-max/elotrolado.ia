@@ -1,0 +1,164 @@
+{
+ "serie": "La noria",
+ "parte": 1,
+ "salida": "noria_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "tarde",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   236,
+   196,
+   166
+  ],
+  "piel_s": [
+   206,
+   160,
+   130
+  ],
+  "pelo": [
+   150,
+   98,
+   52
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   176,
+   40
+  ],
+  "pantalon": [
+   60,
+   90,
+   150
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   220,
+   180,
+   150
+  ],
+  "piel_s": [
+   188,
+   146,
+   118
+  ],
+  "pelo": [
+   40,
+   34,
+   30
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   200,
+   40,
+   48
+  ],
+  "chaleco": [
+   30,
+   40,
+   70
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "gorra": [
+   30,
+   40,
+   70
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "noria",
+   "voz": "[serious] Estás en lo más alto de la noria cuando se para de golpe. Y se apaga la música de toda la feria.",
+   "pills": [
+    [
+     "18:40 · LA FERIA",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "cabina",
+   "voz": "Abajo, el feriante te saluda con la mano. Sonríe. Te hace un gesto: tranquilo, ahora arranca.",
+   "pills": [
+    [
+     "EL FERIANTE",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "voz": "Pero te vibra el móvil. «Soy el feriante. Me han encerrado en la caseta. El que te saluda no trabaja aquí».",
+   "contacto": "Feriante (Paco)",
+   "mensajes": [
+    "Soy el feriante.",
+    "Me han encerrado en la caseta.",
+    "El que te saluda NO trabaja aquí."
+   ],
+   "fondo": "noria",
+   "pills": [
+    [
+     "PACO · FERIANTE",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "cara",
+   "voz": "[nervous] Vuelves a mirar abajo. Ya no saluda.",
+   "fondo": "noria",
+   "tension": true
+  },
+  {
+   "tipo": "trepa",
+   "voz": "Está subiendo por los hierros de la noria. Rápido. Sin dejar de sonreír. Y no aparta los ojos de ti.",
+   "pills": [
+    [
+     "ESTÁ SUBIENDO",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "trepa_movil",
+   "voz": "Te llega otro mensaje del mismo número: «Ya casi estoy». Y el hombre que sube… lleva un móvil en la mano. El del feriante.",
+   "pills": [
+    [
+     "«YA CASI ESTOY»",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: saltas a la cabina de abajo antes de que llegue. O la B: cierras la puerta de la cabina y te agarras fuerte. Sígueme para ver cómo sigue.",
+   "A": {
+    "titulo": "Saltas a la cabina de abajo",
+    "imagen": "noria"
+   },
+   "B": {
+    "titulo": "Cierras la puerta y te agarras fuerte",
+    "imagen": "trepa"
+   }
+  }
+ ],
+ "caption": "Se para la noria contigo arriba del todo… y el feriante que te saluda no trabaja en la feria. 🎡\nLA NORIA · Parte 1. ¿Qué harías tú, A o B? Guárdalo para la parte 2 y envíaselo a quien le den miedo las alturas.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Saltas a la cabina de abajo antes de que llegue (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Cierras la puerta de la cabina y te agarras fuerte (dale ❤️ para votar)",
+ "miniatura": {
+  "tipo": "trepa",
+  "momento": 0.75
+ }
+}

@@ -267,6 +267,24 @@
     "A": "18114206441097303",
     "B": "18112688816645702"
    }
+  },
+  {
+   "slug": "crucero_p1",
+   "serie": "El crucero",
+   "parte": 1,
+   "publicar": "2026-12-08 18:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "nota": "Historia nueva en el estilo predeterminado 2D de día (aprobado 8-dic). Vídeo y miniatura listos. OJO: las publicaciones están en PAUSA; solo se publica si el dueño reactiva la tarea o lo pide."
+  },
+  {
+   "slug": "noria_p1",
+   "serie": "La noria",
+   "parte": 1,
+   "publicar": "2026-12-08 21:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "nota": "Historia nueva en el estilo predeterminado 2D de día (aprobado 8-dic). Vídeo y miniatura listos. OJO: las publicaciones están en PAUSA; solo se publica si el dueño reactiva la tarea o lo pide."
   }
  ]
 }

@@ -1,0 +1,127 @@
+{
+ "serie": "El crucero",
+ "parte": 1,
+ "salida": "crucero_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   176,
+   118,
+   84
+  ],
+  "piel_s": [
+   140,
+   88,
+   62
+  ],
+  "pelo": [
+   34,
+   24,
+   22
+  ],
+  "peinado": "rizos",
+  "chaqueta": [
+   86,
+   98,
+   62
+  ],
+  "camiseta": [
+   88,
+   70,
+   118
+  ],
+  "pantalon": [
+   40,
+   50,
+   86
+  ]
+ },
+ "escenas": [
+  {
+   "tipo": "cubierta",
+   "voz": "[serious] Te despiertas en la tumbona de un crucero, en mitad del mar… y no queda nadie a bordo.",
+   "pills": [
+    [
+     "12:00 · EN MITAD DEL MAR",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "cubierta_prota",
+   "voz": "Ni camareros. Ni música. Ni un solo pasajero. Las toallas siguen en las tumbonas, todavía mojadas, como si todos se hubieran ido hace un minuto.",
+   "pills": [
+    [
+     "TÚ",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "voz": "Entonces te vibra el móvil. Número desconocido: «No mires a la piscina». Y justo después: «Por favor».",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "¿Estás en la cubierta?",
+    "No mires a la piscina.",
+    "Por favor."
+   ],
+   "fondo": "cubierta",
+   "pills": [
+    [
+     "NÚMERO DESCONOCIDO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "cara",
+   "voz": "[nervous] Pero ya es tarde. Ya has mirado.",
+   "fondo": "mar",
+   "tension": true
+  },
+  {
+   "tipo": "piscina",
+   "voz": "Todos los pasajeros están dentro del agua. Cientos. Quietos, con el agua hasta la barbilla. Y todos te miran a ti. Sonriendo.",
+   "pills": [
+    [
+     "NO PARPADEAN",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "piscina_doble",
+   "voz": "Y en la primera fila hay alguien con tu pelo… y tu cara. Te saluda despacio. Y vuelve a vibrar el móvil: «Esa sí eres tú. La de la cubierta, no».",
+   "pills": [
+    [
+     "ES TU CARA",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: saltas al mar y nadas lejos del barco. O la B: bajas al comedor a buscar al capitán. Sígueme para ver cómo sigue.",
+   "A": {
+    "titulo": "Saltas al mar y nadas lejos",
+    "imagen": "cubierta"
+   },
+   "B": {
+    "titulo": "Bajas al comedor a buscar al capitán",
+    "imagen": "piscina"
+   }
+  }
+ ],
+ "caption": "Te despiertas en un crucero en mitad del mar… y todos los pasajeros están en la piscina, mirándote. Uno tiene tu cara. 🚢\nEL CRUCERO · Parte 1. ¿Qué harías tú, A o B? Guárdalo para la parte 2 y envíaselo a quien vaya a irse de crucero.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Saltas al mar y nadas lejos del barco (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Bajas al comedor a buscar al capitán (dale ❤️ para votar)",
+ "miniatura": {
+  "tipo": "piscina_doble",
+  "momento": 0.6
+ }
+}
