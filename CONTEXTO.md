@@ -6,7 +6,7 @@
 
 > **📝 PEDIDO POR EL DUEÑO (7-dic) — OBLIGATORIO EN TODOS LOS VÍDEOS:** (1) **subtítulos ABAJO** (no arriba), palabra actual en amarillo; (2) **SIN marca de agua** @elotrolado.ia; (3) **miniatura con el título en letras grandes amarillas, ABAJO y centrado** + pastilla roja «PARTE N» (ya hecho en `motor/motor.py` → `miniatura()`); (4) **más movimiento** (personajes que andan, miran, parpadean; cámara que se mueve). Le gustó el **2D plano de día con colores vivos** (`motor/prueba2d_dia.py`, prueba «El crucero», 31 s, sin audio); esperando su visto bueno final para usarlo en los vídeos.
 
-> **⏸️ PAUSA (5-dic-2026, 23:18): el dueño dijo «Deja de publicar, ponlo en pausa».** La tarea programada está desactivada. NO publicar nada ni hacer vídeos nuevos hasta que el dueño diga que se reanude.
+> **▶️ PAUSA QUITADA el 8-dic-2026 a las 18:40.** NUEVOS HORARIOS pedidos por el dueño: **12:00, 15:00 y 19:00** (hora de Canarias), 3 vídeos al día. La tarea programada se ejecuta a las 11:50, 14:50 y 18:50.
 
 > **🧸 PRUEBA PENDIENTE DE APROBACIÓN (4-dic, 23:00): MUÑECOS SENCILLOS.** Al dueño siguen sin gustarle los personajes realistas («movimiento extraño e incoherente») y pidió una versión más sencilla con movimiento más natural. Hecho: `motor/sencillo.py` (formas redondeadas, ojos grandes; pasos calculados con la distancia recorrida, sin ruido aleatorio, miradas con pausas, anticipación en sustos, la cabeza gira antes que el cuerpo). Se activa con `"muneco": "sencillo"` en el guion y se renderiza con `FPS3D=30` (antes 15 + mezcla de fotogramas = tirones). Muestra: `guiones/prueba_sencillo.json` (27 s; render EEVEE ~85 min con 2 CPU). Acción nueva: `"luego": "mirar"` tras andar; `"empieza"` (s) para girar/andar. **Hasta que el dueño la apruebe, los vídeos siguen como estaban.**
 
@@ -107,7 +107,7 @@ El dueño mandó un vídeo de referencia (cuenta viral de terror, 56 mil ❤️)
 - Menos de 100 seguidores → Instagram no da países. El público parece latinoamericano.
 
 ## Horarios decididos (hora de Canarias, UTC+0 en invierno)
-**15:00, 18:00, 21:00 y 00:00.**
+**12:00, 15:00 y 19:00** (cambiado por el dueño el 8-dic-2026; antes 15:00, 18:00, 21:00 y 00:00).
 
 ## Trama de las series
 - **El último refugio:** un hombre lleva semanas en un búnker bajo tierra, con cascos y una radio. Por las cámaras ve sombras. Alguien llama a la trampilla imitando voces ("Papá… ábreme. Tengo frío"). La voz de la radio era la suya; 47 emisiones con un solo oyente: él. Final de P3: A = abrir la trampilla y salir / B = preguntarle quién es. **P4 (opción B):** pregunta "¿Quién eres?" y la voz responde "Soy tú. Dentro de tres días."; tiene que saber cosas que solo él sabe.

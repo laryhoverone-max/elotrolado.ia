@@ -273,18 +273,24 @@
    "serie": "El crucero",
    "parte": 1,
    "publicar": "2026-12-08 18:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
-   "nota": "Historia nueva en el estilo predeterminado 2D de día (aprobado 8-dic). Vídeo y miniatura listos. OJO: las publicaciones están en PAUSA; solo se publica si el dueño reactiva la tarea o lo pide."
+   "nota": "Publicado a mano a las 18:40 a petición del dueño.",
+   "media_id": "18062085497807129",
+   "publicado_a": "2026-12-08 18:40",
+   "comentarios": {
+    "A": "18434030710155109",
+    "B": "17898950994684864"
+   }
   },
   {
    "slug": "noria_p1",
    "serie": "La noria",
    "parte": 1,
-   "publicar": "2026-12-08 21:00",
+   "publicar": "2026-12-09 12:00",
    "estado": "pendiente",
    "estilo": "2d-dia",
-   "nota": "Historia nueva en el estilo predeterminado 2D de día (aprobado 8-dic). Vídeo y miniatura listos. OJO: las publicaciones están en PAUSA; solo se publica si el dueño reactiva la tarea o lo pide."
+   "nota": "Historia nueva, estilo 2D de día. Vídeo y miniatura listos (responden 200). Movido a la franja de las 12:00 del 9-dic (el crucero salió a las 18:40 del 8-dic)."
   }
  ]
 }

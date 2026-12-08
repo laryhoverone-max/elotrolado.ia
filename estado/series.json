@@ -388,9 +388,11 @@
    "slug": "crucero",
    "paleta": "dia-mar",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "18062085497807129"
+   },
    "trama": "Te despiertas en la tumbona de un crucero vacío a mediodía. Número desconocido: 'No mires a la piscina'. Todos los pasajeros están en la piscina con el agua hasta la barbilla, mirándote y sonriendo (caras de malo). En la primera fila, una con tu pelo y tu cara te saluda. Mensaje: 'Esa sí eres tú. La de la cubierta, no'.",
    "protagonista": {
     "sexo": "mujer",
@@ -427,6 +429,15 @@
     ]
    },
    "final_P1": {
+    "A": "Saltas al mar y nadas lejos del barco",
+    "B": "Bajas al comedor a buscar al capitán"
+   },
+   "ultima_publicacion": "2026-12-08 18:40",
+   "comentarios_P1": {
+    "A": "18434030710155109",
+    "B": "17898950994684864"
+   },
+   "votos_pendientes": {
     "A": "Saltas al mar y nadas lejos del barco",
     "B": "Bajas al comedor a buscar al capitán"
    }
