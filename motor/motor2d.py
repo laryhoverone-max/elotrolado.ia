@@ -8,7 +8,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
 Tipos de escena: cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
-piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, eleccion (A/B con titulo e imagen = otro tipo).
+piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
 """
 import json, math, os, random, re, subprocess, sys
@@ -831,6 +831,76 @@ def esc_retrovisor(e, t, k):
     capa(img, lambda d_: d_.polygon([(mx0+60, my0+10), (mx0+220, my0+10), (mx0+90, my1-10), (mx0+20, my1-10)], fill=(255, 255, 255, 50)))
     return zoom(img, 1.0+0.15*ease(k), 0.5, 0.3, dx=math.sin(t*1.3)*10, dy=math.sin(t*16)*3)
 
+# ======================================================================== escenas: dentro de la cabina (noria_p2)
+VENT = (120, 200, 960, 1500)
+def _exterior(t):
+    img = Image.new("RGB", (W, H)); cielo_tarde(img, t)
+    d = ImageDraw.Draw(img)
+    d.line([(-100, 1500), (1200, 300)], fill=(236, 236, 242), width=34)
+    d.line([(-100, 260), (760, 1600)], fill=(220, 220, 230), width=20)
+    for i in range(6):
+        x, y = -100+i*260, 1500-i*240
+        brillo(img, x, y, 14, (255, 230, 120), 0.4)
+    return img
+
+def _marco_ventana(img, t):
+    c = CABC[0]
+    pared = Image.new("RGB", (W, H)); degradado(pared, tuple(min(255, v+10) for v in c), tuple(max(0, v-30) for v in c))
+    m = Image.new("L", (W, H), 255); ImageDraw.Draw(m).rounded_rectangle(VENT, radius=70, fill=0)
+    img.paste(pared, (0, 0), m)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle(VENT, radius=70, outline=tuple(max(0, v-60) for v in c), width=18)
+    capa(img, lambda d_: d_.polygon([(VENT[0]+80, VENT[1]+20), (VENT[0]+260, VENT[1]+20), (VENT[0]+120, VENT[3]-20), (VENT[0]+30, VENT[3]-20)], fill=(255, 255, 255, 40)))
+    marco_cabina(img, t, prota())
+
+def esc_ventana_cabina(e, t, k):
+    img = _exterior(t)
+    golpes = e.get("golpes", [0.3, 0.42, 0.54])
+    sh = sum(math.exp(-((k-a)*45)**2) for a in golpes)
+    if e.get("cara", True):
+        a0 = e.get("aparece", 0.0)
+        fy = 900+900*(1-ease((k-a0)/0.18)) if a0 > 0 else 900
+        lado = e.get("mira") == "lado" and k > e.get("gira", 0.45)
+        mira = (-1, 0.45) if lado else (0, 0.15)
+        son = 0.5+0.5*abs(math.sin(t*8)) if e.get("habla") and k > 0.15 else 0.6+0.4*ease(k/0.5)
+        cara(img, 540+math.sin(t*1.3)*12, fy, 330, malo(), mira=mira, sonrisa=son, cierre=parpadeo(t, 3.7))
+        capa(img, lambda d_: d_.ellipse([380, fy+260, 700, fy+400], fill=(255, 255, 255, int(40+30*math.sin(t*3)))), blur=30)
+    if k > golpes[0]-0.08 or e.get("cara", True):
+        d = ImageDraw.Draw(img); sp = malo(); piel = T(sp["piel"]); ps = T(sp["piel_s"])
+        hx, hy = 820, 560; z = 1+0.12*sh
+        r = 110*z
+        d.ellipse([hx-r, hy-r*0.9, hx+r, hy+r*1.1], fill=piel)
+        for j in range(4):
+            fx = hx-r*0.75+j*r*0.5
+            d.rounded_rectangle([fx-r*0.2, hy-r*2.0+abs(j-1.5)*r*0.25, fx+r*0.2, hy-r*0.4], radius=int(r*0.2), fill=piel)
+        d.rounded_rectangle([hx-r*1.45, hy-r*0.6, hx-r*0.85, hy+r*0.1], radius=int(r*0.25), fill=piel)
+        d.arc([hx-r*0.6, hy-r*0.3, hx+r*0.6, hy+r*0.7], 200, 340, fill=ps, width=5)
+    _marco_ventana(img, t)
+    img = zoom(img, 1.02+0.1*ease(k), 0.5, 0.42, dx=math.sin(t*1.8)*14+math.sin(t*60)*14*sh, dy=math.sin(t*50)*8*sh)
+    rr = 0.1*ease((k-0.5)/0.4) if e.get("tension") else 0
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
+
+def esc_reflejo(e, t, k):
+    img = _exterior(t)
+    sp = prota()
+    refl = Image.new("RGB", (W, H), (70, 46, 56)); d = ImageDraw.Draw(refl)
+    cami = T(sp.get("camiseta", (240, 176, 40)))
+    for x in (330, 760):
+        d.rounded_rectangle([x-250, 1250, x+250, 2000], radius=200, fill=cami)
+        d.rounded_rectangle([x-60, 1120, x+60, 1300], radius=40, fill=T(sp["piel_s"]))
+    gira = ease((k-0.55)/0.12)
+    cara(refl, 760, 980, 210, sp, miedo=0.9, mira=(-0.6*ease((k-0.3)/0.1), 0.1), cierre=parpadeo(t, 2.3))
+    dsp = dict(sp, malo=k > 0.72)
+    cara(refl, 330-10*gira, 1000, 210, dsp, miedo=0.0, mira=(1.0*gira, 0.1), sonrisa=0.4+0.6*ease((k-0.72)/0.1), cierre=0 if k > 0.55 else 0.9)
+    d = ImageDraw.Draw(refl); piel = T(sp["piel"])
+    d.ellipse([470, 1430, 610, 1540], fill=piel); d.ellipse([520, 1450, 660, 1560], fill=T(sp["piel_s"]))  # manos cogidas
+    al = 0.12+0.5*ease((k-0.08)/0.35)
+    img = Image.blend(img, refl, al)
+    _marco_ventana(img, t)
+    img = zoom(img, 1.02+0.3*ease((k-0.5)/0.4), 0.38, 0.5, dx=math.sin(t*1.6)*10, dy=math.sin(t*40)*5*ease((k-0.72)/0.05))
+    rr = 0.16*ease((k-0.7)/0.2)
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
+
 # ======================================================================== escenas comunes
 def esc_movil(e, t, k):
     sp = prota()
@@ -887,7 +957,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -926,7 +996,8 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
        "comedor": esc_comedor, "comedor_prota": esc_comedor_prota, "capitan": esc_capitan, "foto": esc_foto,
-       "bus_carretera": esc_bus_carretera, "bus_interior": esc_bus_interior, "retrovisor": esc_retrovisor}
+       "bus_carretera": esc_bus_carretera, "bus_interior": esc_bus_interior, "retrovisor": esc_retrovisor,
+       "ventana_cabina": esc_ventana_cabina, "reflejo": esc_reflejo}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

@@ -1,0 +1,186 @@
+{
+ "serie": "La noria",
+ "parte": 2,
+ "salida": "noria_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "tarde",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   236,
+   196,
+   166
+  ],
+  "piel_s": [
+   206,
+   160,
+   130
+  ],
+  "pelo": [
+   150,
+   98,
+   52
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   176,
+   40
+  ],
+  "pantalon": [
+   60,
+   90,
+   150
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   220,
+   180,
+   150
+  ],
+  "piel_s": [
+   188,
+   146,
+   118
+  ],
+  "pelo": [
+   40,
+   34,
+   30
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   200,
+   40,
+   48
+  ],
+  "chaleco": [
+   30,
+   40,
+   70
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "gorra": [
+   30,
+   40,
+   70
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "ventana_cabina",
+   "cara": false,
+   "golpes": [
+    0.55,
+    0.68,
+    0.8
+   ],
+   "voz": "[intense] Cierras la puerta de la cabina justo a tiempo. Y un segundo después, una mano golpea el cristal.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "ventana_cabina",
+   "aparece": 0.05,
+   "mira": "lado",
+   "gira": 0.55,
+   "golpes": [
+    0.3,
+    0.4,
+    0.5
+   ],
+   "voz": "Es él. Pega la cara al cristal y sonríe. Pero no te mira a ti. Mira el asiento vacío que tienes al lado.",
+   "pills": [
+    [
+     "EL QUE SUBE",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "cara",
+   "fondo": "noria",
+   "tension": true,
+   "voz": "[nervous] Tú subiste solo. Estás seguro. Compraste un ticket. Uno."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "noria",
+   "contacto": "Feriante (Paco)",
+   "mensajes": [
+    "Ya he salido de la caseta.",
+    "Lo veo todo desde la taquilla.",
+    "En tu cabina subieron DOS.",
+    "No te gires."
+   ],
+   "voz": "Te vibra el móvil. Es Paco, el feriante de verdad. «Ya he salido. Lo veo todo desde la taquilla. En tu cabina subieron dos. No te gires».",
+   "pills": [
+    [
+     "PACO · FERIANTE",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "reflejo",
+   "tension": true,
+   "voz": "Pero el sol pega en el cristal… y en el reflejo lo ves. Hay alguien sentado a tu lado. Lleva tu camiseta amarilla. Tiene tu cara. Y lleva todo el viaje cogiéndote de la mano.",
+   "pills": [
+    [
+     "NO ESTÁS SOLO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "ventana_cabina",
+   "mira": "lado",
+   "gira": 0.0,
+   "habla": true,
+   "golpes": [
+    0.85
+   ],
+   "tension": true,
+   "voz": "Fuera, el hombre mueve los labios despacio: «Ábreme. No vengo a por ti. Vengo a por él».",
+   "pills": [
+    [
+     "«ÁBREME»",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: abres la puerta y le dejas entrar. O la B: te giras y miras quién tienes al lado. Vota con un corazón en el comentario A o B, y sígueme para la parte tres.",
+   "A": {
+    "titulo": "Abres la puerta y le dejas entrar",
+    "imagen": "ventana_cabina"
+   },
+   "B": {
+    "titulo": "Te giras a mirar quién va a tu lado",
+    "imagen": "reflejo"
+   }
+  }
+ ],
+ "caption": "Cierras la cabina de la noria… y en el reflejo del cristal ves que alguien con tu cara va sentado a tu lado. 🎡\nLA NORIA · Parte 2. ¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 3 y envíaselo a quien suba contigo a la noria.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Abres la puerta y dejas entrar al hombre (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te giras y miras quién va sentado a tu lado (dale ❤️ para votar)",
+ "miniatura": {
+  "tipo": "reflejo",
+  "momento": 0.85
+ }
+}

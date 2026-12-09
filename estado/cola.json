@@ -329,6 +329,16 @@
     "A": "17929840413203427",
     "B": "17961842598269806"
    }
+  },
+  {
+   "slug": "noria_p2",
+   "serie": "La noria",
+   "parte": 2,
+   "publicar": "2026-12-10 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (6 ❤️ a la Opción B y 2 comentarios «B», frente a 4 ❤️ a la A)",
+   "nota": "Hecho por la ejecución de las 18:50 del 9-dic (voz 889 créditos, 59,6 s). Escenas nuevas en motor2d: ventana_cabina, reflejo."
   }
  ]
 }

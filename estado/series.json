@@ -546,7 +546,14 @@
    "votos_pendientes": {
     "A": "Saltas a la cabina de abajo antes de que llegue",
     "B": "Cierras la puerta de la cabina y te agarras fuerte"
-   }
+   },
+   "voto_P1": "B (6 ❤️ a la B + 2 comentarios «B»; 4 ❤️ a la A)",
+   "final_P2": {
+    "A": "Abres la puerta y dejas entrar al hombre",
+    "B": "Te giras y miras quién va sentado a tu lado"
+   },
+   "trama_P2": "Cierras la cabina; el hombre pega la cara al cristal y mira el asiento vacío de tu lado. Paco: 'En tu cabina subieron dos. No te gires'. En el reflejo: alguien con tu cara y tu camiseta, cogiéndote de la mano. El de fuera: 'Ábreme. No vengo a por ti. Vengo a por él'.",
+   "nota": "P2 en cola para el 10-dic 12:00 (votos pendientes de la P2 empiezan al publicarla)."
   },
   {
    "serie": "El autobús",
