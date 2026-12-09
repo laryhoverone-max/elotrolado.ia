@@ -2,6 +2,8 @@
 
 > **⭐⭐ ESTILO PREDETERMINADO DESDE EL 8-DIC-2026 (aprobado por el dueño: «me gusta cantidad»): 2D PLANO DE DÍA** con buena luz y colores vivos, mucho movimiento (personajes que andan, miran, parpadean, sudan; cámara que se mueve; objetos que se mueven), subtítulos ABAJO (palabra actual en amarillo), SIN marca de agua, miniatura con el título grande amarillo ABAJO y centrado. Motor: **`motor/motor2d.py`** (guion con `"estilo": "2d-dia"`; ejemplos `guiones/crucero_p1.json` y `guiones/noria_p1.json`). Render ~9 min por vídeo de 1 min (2 CPU), no necesita Blender. Para una historia en un sitio nuevo, añade una función `esc_xxx` en motor2d.py y regístrala en `ESC`. El 3D (Blender) y el 2D nocturno antiguo quedan solo como referencia.
 >
+> **📲 PEDIDO POR EL DUEÑO (9-dic):** después de publicar cada Reel, mandarle por el chat (SendUserFile) el vídeo y la miniatura.
+>
 > **😠 PERSONAJES MALOS (pedido del dueño 8-dic):** si un personaje es malo o inquietante, ponle **cara de malo / de enfado** (en motor2d: `"malo": true` en su spec → cejas en V, ojos entornados, sonrisa torcida). Si la historia todavía no quiere revelar que es malo, no hace falta: respeta siempre la historia.
 
 > **📝 PEDIDO POR EL DUEÑO (7-dic) — OBLIGATORIO EN TODOS LOS VÍDEOS:** (1) **subtítulos ABAJO** (no arriba), palabra actual en amarillo; (2) **SIN marca de agua** @elotrolado.ia; (3) **miniatura con el título en letras grandes amarillas, ABAJO y centrado** + pastilla roja «PARTE N» (ya hecho en `motor/motor.py` → `miniatura()`); (4) **más movimiento** (personajes que andan, miran, parpadean; cámara que se mueve). Le gustó el **2D plano de día con colores vivos** (`motor/prueba2d_dia.py`, prueba «El crucero», 31 s, sin audio); esperando su visto bueno final para usarlo en los vídeos.
