@@ -319,10 +319,16 @@
    "serie": "El autobús",
    "parte": 1,
    "publicar": "2026-12-09 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "Serie nueva (crucero y noria no llevaban 18 h desde su última parte)",
-   "nota": "Hecho por la ejecución de las 14:50 del 9-dic (voz 925 créditos, 61,4 s). Escenas nuevas en motor2d: bus_carretera, bus_interior (+dormidos), retrovisor; fondo 'bus'."
+   "nota": "Hecho por la ejecución de las 14:50 del 9-dic (voz 925 créditos, 61,4 s). Escenas nuevas en motor2d: bus_carretera, bus_interior (+dormidos), retrovisor; fondo 'bus'.",
+   "media_id": "18122453113798882",
+   "publicado_a": "2026-12-09 19:00",
+   "comentarios": {
+    "A": "17929840413203427",
+    "B": "17961842598269806"
+   }
   }
  ]
 }
