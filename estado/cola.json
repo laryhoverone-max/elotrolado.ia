@@ -297,6 +297,16 @@
     "A": "17932064946433452",
     "B": "18089143457707225"
    }
+  },
+  {
+   "slug": "crucero_p2",
+   "serie": "El crucero",
+   "parte": 2,
+   "publicar": "2026-12-09 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (1 ❤️ a la Opción B, 0 a la A)",
+   "nota": "Hecho por la ejecución de las 11:50 del 9-dic (voz 978 créditos, 69,7 s). Escenas nuevas en motor2d: comedor (+pasos), comedor_prota, capitan, foto."
   }
  ]
 }

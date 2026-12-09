@@ -1,0 +1,178 @@
+{
+ "serie": "El crucero",
+ "parte": 2,
+ "salida": "crucero_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   176,
+   118,
+   84
+  ],
+  "piel_s": [
+   140,
+   88,
+   62
+  ],
+  "pelo": [
+   34,
+   24,
+   22
+  ],
+  "peinado": "rizos",
+  "chaqueta": [
+   86,
+   98,
+   62
+  ],
+  "camiseta": [
+   88,
+   70,
+   118
+  ],
+  "pantalon": [
+   40,
+   50,
+   86
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   226,
+   190,
+   160
+  ],
+  "piel_s": [
+   196,
+   158,
+   130
+  ],
+  "pelo": [
+   200,
+   200,
+   205
+  ],
+  "peinado": "corto",
+  "gorra": [
+   250,
+   250,
+   252
+  ],
+  "chaqueta": [
+   248,
+   248,
+   250
+  ],
+  "camiseta": [
+   30,
+   40,
+   80
+  ],
+  "pantalon": [
+   248,
+   248,
+   250
+  ]
+ },
+ "escenas": [
+  {
+   "tipo": "comedor",
+   "voz": "[serious] Bajas al comedor del crucero vacío… y la cena de cientos de personas sigue humeando en los platos.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "comedor_prota",
+   "voz": "Copas llenas. Sillas apartadas, como si todos se hubieran ido a la vez. Y en una mesa, una tarjeta con tu nombre.",
+   "pills": [
+    [
+     "TÚ",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "capitan",
+   "voz": "Al fondo, alguien come solo. Uniforme blanco, gorra de capitán. Sin levantar la vista, te dice: «Siéntate. Llegas tarde».",
+   "pills": [
+    [
+     "EL CAPITÁN",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "movil",
+   "voz": "Te vibra el móvil. El mismo número de antes: «No te sientes. Si te sientas, ya no te levantas».",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Estás en el comedor, ¿verdad?",
+    "No te sientes.",
+    "Si te sientas, ya no te levantas."
+   ],
+   "fondo": "comedor",
+   "pills": [
+    [
+     "NÚMERO DESCONOCIDO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "cara",
+   "voz": "[nervous] Le preguntas dónde está todo el mundo. Y el capitán, sonriendo, señala la pared.",
+   "fondo": "comedor",
+   "tension": true
+  },
+  {
+   "tipo": "foto",
+   "voz": "Es la foto del embarque. Todos sonriendo. Y tú, en primera fila, con la misma ropa que llevas ahora. Debajo, la fecha: agosto de 1998. El año en que este barco se hundió.",
+   "pills": [
+    [
+     "1998",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "comedor",
+   "pasos": true,
+   "voz": "Y entonces lo oyes. Pasos mojados bajando por la escalera. Los de la piscina vienen a por ti.",
+   "pills": [
+    [
+     "YA BAJAN",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: te sientas y escuchas al capitán. O la B: corres al puente de mando a pedir ayuda por radio. Sígueme para ver cómo sigue.",
+   "A": {
+    "titulo": "Te sientas y escuchas al capitán",
+    "imagen": "capitan"
+   },
+   "B": {
+    "titulo": "Corres al puente a pedir ayuda",
+    "imagen": "cubierta"
+   }
+  }
+ ],
+ "caption": "Bajas al comedor de un crucero vacío… la cena sigue caliente, y en la foto del embarque de 1998 sales tú. 🚢\nEL CRUCERO · Parte 2. ¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 3 y envíaselo a quien vaya a irse de crucero.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Te sientas y escuchas al capitán (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Corres al puente de mando a pedir ayuda por radio (dale ❤️ para votar)",
+ "miniatura": {
+  "tipo": "capitan",
+  "momento": 0.75
+ }
+}

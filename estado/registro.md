@@ -111,3 +111,4 @@
 - 4) Los votos siguen siendo pocos (1 ❤️): en el caption y la última frase repetir «vota con ❤️ en el comentario A o B» de forma explícita.
 - 5) Guardados/compartidos siguen a 0: mantener «guárdalo para la parte 2» y la petición de enviárselo a alguien concreto.
 - 2026-12-09 12:00 · noria_p1 (La noria P1, 2D de día, serie nueva) · media_id 18135895220497475 · comentarios A/B publicados (A: saltar a la cabina de abajo / B: cerrar la puerta y agarrarse fuerte). Votos crucero_p1 hasta ahora: B 1 ❤️, A 0.
+- 2026-12-09 12:35 · crucero_p2 (El crucero P2, 2D de día) escrito, con voz (978 créditos, 69,7 s) y renderizado; en cola «pendiente» para las 15:00. Opción de la P1: B (1 ❤️ frente a 0). Giro: en la foto del embarque de agosto de 1998 (el año en que se hundió el barco) sales tú. Final: A sentarte y escuchar al capitán / B correr al puente de mando a pedir ayuda por radio. Motor: escenas comedor, comedor_prota, capitan y foto.

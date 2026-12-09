@@ -8,7 +8,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
 Tipos de escena: cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
-piscina, piscina_doble, noria, cabina, trepa, trepa_movil, eleccion (A/B con titulo e imagen = otro tipo).
+piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, noria, cabina, trepa, trepa_movil, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
 """
 import json, math, os, random, re, subprocess, sys
@@ -364,6 +364,8 @@ def fondo(nom, t):
     img = Image.new("RGB", (W, H))
     if nom == "noria":
         cielo_tarde(img, t); suelo_feria(img, t); noria(img, t, 540, 820, 430, -math.pi/2, 0, luces=False, chico=False)
+    elif nom == "comedor":
+        img = _comedor(t, 0.5)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -430,6 +432,185 @@ def esc_trepa_movil(e, t, k):
     img = zoom(img, 1.0+0.1*ease(k), 0.5, 0.4, dx=math.sin(t*25)*4*ease(k))
     return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), 0.15+0.12*ease(k))
 
+
+# ======================================================================== escenas: comedor del crucero (crucero_p2)
+MOQUETA = (168, 46, 58); MOQ_L = (190, 70, 74); PARED = ((252, 238, 214), (232, 206, 172))
+
+def pared_comedor(img, t, y1=1000):
+    degradado(img, PARED[0], PARED[1], 0, y1)
+    d = ImageDraw.Draw(img)
+    for i, x in enumerate((70, 400, 730)):  # ventanales con el mar de día
+        d.rounded_rectangle([x, 300, x+280, 820], radius=40, fill=(200, 160, 90))
+        d.rounded_rectangle([x+16, 316, x+264, 804], radius=30, fill=(150, 205, 245))
+        d.rectangle([x+16, 600, x+264, 804], fill=AGUA)
+        for j in range(4):
+            yy = 630+j*45; ph = t*1.5+j+i
+            d.line([(x+30+10*math.sin(ph), yy), (x+250+10*math.sin(ph+1), yy)], fill=AGUA_L, width=3)
+        d.line([(x+140, 316), (x+140, 804)], fill=(200, 160, 90), width=10)
+    d.rectangle([0, y1-60, W, y1], fill=(150, 100, 60))
+
+def lampara(img, t, x=540, y=0, s=1.0):
+    d = ImageDraw.Draw(img)
+    ang = math.sin(t*1.1)*0.06
+    bx, by = x+math.sin(ang)*200*s, y+200*s
+    d.line([(x, y), (bx, by)], fill=(200, 170, 90), width=int(6*s))
+    brillo(img, bx, by+50*s, 150*s, (255, 236, 170), 0.45)
+    d = ImageDraw.Draw(img)
+    d.polygon([(bx-130*s, by+70*s), (bx+130*s, by+70*s), (bx+60*s, by), (bx-60*s, by)], fill=(240, 200, 90))
+    for j in range(7):
+        xx = bx-110*s+j*36*s
+        d.line([(xx, by+70*s), (xx, by+110*s+8*math.sin(t*3+j))], fill=(255, 250, 220), width=int(5*s))
+        d.ellipse([xx-8*s, by+105*s+8*math.sin(t*3+j), xx+8*s, by+121*s+8*math.sin(t*3+j)], fill=(255, 250, 230))
+
+def suelo_comedor(img, y0=1000):
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, y0, W, H], fill=MOQUETA)
+    for j in range(8):
+        y = y0+40+j*(j+3)*14
+        for i in range(-2, 14):
+            x = i*110+(j % 2)*55
+            d.ellipse([x-10, y-6, x+10, y+6], fill=MOQ_L)
+
+def humo(img, x, y, s, t):
+    def dib(d_):
+        for j in range(3):
+            pts = [(x+(j-1)*16*s+math.sin(t*2.4+i*0.7+j)*12*s, y-i*14*s) for i in range(9)]
+            d_.line(pts, fill=(255, 255, 255, 150), width=max(2, int(7*s)), joint="curve")
+    capa(img, dib, blur=3*s)
+
+def mesa(img, x, y, s, t, tarjeta=None, humea=True):
+    d = ImageDraw.Draw(img)
+    d.rectangle([x-12*s, y, x+12*s, y+150*s], fill=(120, 80, 50))
+    d.ellipse([x-170*s, y-40*s, x+170*s, y+40*s], fill=(250, 250, 246))
+    d.rectangle([x-170*s, y, x+170*s, y+70*s], fill=(250, 250, 246))
+    d.ellipse([x-170*s, y+30*s, x+170*s, y+110*s], fill=(236, 236, 230))
+    for i, dx in enumerate((-95, 0, 95)):
+        px = x+dx*s; py = y-8*s+(abs(dx) < 1)*(-10*s)
+        d.ellipse([px-38*s, py-14*s, px+38*s, py+14*s], fill=(255, 255, 255), outline=(210, 200, 190), width=max(1, int(2*s)))
+        d.ellipse([px-22*s, py-8*s, px+22*s, py+8*s], fill=(214, 130, 70) if i != 1 else (120, 170, 80))
+        if humea: humo(img, px, py-10*s, s, t+i+x*0.01)
+        d = ImageDraw.Draw(img)
+    for dx in (-140, 140):  # copas
+        cx = x+dx*s
+        d.polygon([(cx-14*s, y-70*s), (cx+14*s, y-70*s), (cx+6*s, y-40*s), (cx-6*s, y-40*s)], fill=(170, 30, 50))
+        d.line([(cx, y-40*s), (cx, y-15*s)], fill=(220, 220, 230), width=max(1, int(3*s)))
+    if tarjeta:
+        d.polygon([(x-60*s, y+20*s), (x+60*s, y+20*s), (x+50*s, y-30*s), (x-50*s, y-30*s)], fill=(255, 250, 235), outline=(200, 170, 100))
+        d.text((x, y-4*s), tarjeta, font=F(FX, max(10, int(24*s))), fill=(160, 30, 40), anchor="mm")
+
+def silla(d, x, y, s, gira=0.0):
+    c = (150, 40, 52)
+    d.rounded_rectangle([x-50*s+gira*30*s, y-120*s, x+50*s+gira*30*s, y+10*s], radius=int(20*s), fill=c)
+    d.rectangle([x-55*s, y, x+55*s, y+30*s], fill=(120, 30, 42))
+    for sx in (-1, 1): d.line([(x+sx*45*s, y+30*s), (x+sx*48*s, y+110*s)], fill=(100, 60, 40), width=max(2, int(8*s)))
+
+def _comedor(t, k, tarjeta=False):
+    img = Image.new("RGB", (W, H)); pared_comedor(img, t); suelo_comedor(img)
+    d = ImageDraw.Draw(img)
+    for x, y, s in ((200, 1060, 0.5), (540, 1050, 0.5), (880, 1060, 0.5), (110, 1240, 0.75), (970, 1240, 0.75)):
+        silla(d, x-60*s, y+20*s, s); silla(d, x+60*s, y+20*s, s, gira=0.6)
+        mesa(img, x, y, s, t); d = ImageDraw.Draw(img)
+    lampara(img, t, 540, 0, 1.0)
+    return img
+
+def esc_comedor(e, t, k):
+    img = _comedor(t, k)
+    d = ImageDraw.Draw(img)
+    if e.get("pasos"):  # huellas mojadas que llegan desde la puerta, y caras asomando
+        d.rounded_rectangle([420, 760, 660, 1000], radius=20, fill=(90, 60, 40))
+        d.rectangle([440, 780, 640, 1000], fill=(50, 34, 28))
+        rg = rnd(5)
+        for i, (x, sp_) in enumerate(((480, 0.25), (540, 0.35), (600, 0.45))):
+            a = ease((k-sp_)/0.2)
+            if a > 0:
+                pi_ = rg.choice([((226, 190, 160), (196, 158, 130)), ((120, 80, 56), (92, 60, 42)), ((176, 118, 84), (140, 88, 62))])
+                cara(img, x, 830+(1-a)*60, 40, {"piel": pi_[0], "piel_s": pi_[1], "pelo": (40, 30, 26), "malo": True}, mira=(0, 0.4), sonrisa=0.9)
+        d = ImageDraw.Draw(img)
+        n = int(14*ease(k/0.9))
+        for i in range(n):
+            y = 1020+i*62; x = 540+(1 if i % 2 else -1)*(20+i*3)
+            s = 0.6+i*0.08
+            d.ellipse([x-18*s, y-10*s, x+18*s, y+26*s], fill=(110, 30, 44))
+            d.ellipse([x-12*s, y-24*s, x+12*s, y-8*s], fill=(110, 30, 44))
+        r = 0.2*ease(k)
+        img = zoom(img, 1.05+0.3*ease(k), 0.5, 0.45, dx=math.sin(t*28)*5*ease(k))
+        return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), r)
+    return zoom(img, 1.0+0.2*ease(k), 0.5, 0.55, dx=math.sin(t*0.9)*20)
+
+def esc_comedor_prota(e, t, k):
+    img = _comedor(t, k)
+    andar = 1.0 if k < 0.55 else max(0.0, 1-(k-0.55)/0.06)
+    cx = 540; top = 1180-260*ease(min(1, k/0.6)); s = 0.85-0.25*ease(min(1, k/0.6))
+    mira = (-1, 0) if k < 0.25 else (1, 0) if k < 0.45 else (0, 0.6)
+    capa(img, lambda d_: d_.ellipse([cx-150*s, top+690*s, cx+150*s, top+740*s], fill=(80, 20, 30, 120)), blur=10)
+    cuerpo(img, cx, top, s, prota(), fase=t*8, anda=andar, mira=mira, cierre=parpadeo(t, 2.3), miedo=0.4+0.4*ease((k-0.6)/0.3), t=t)
+    mesa(img, 540, 1640, 1.25, t, tarjeta="TU SITIO" if k > 0.55 else None)
+    return zoom(img, 1.0+0.25*ease((k-0.55)/0.4), 0.5, 0.85)
+
+def esc_capitan(e, t, k):
+    img = Image.new("RGB", (W, H)); pared_comedor(img, t, 1000); suelo_comedor(img)
+    lampara(img, t, 540, 0, 0.8)
+    d = ImageDraw.Draw(img)
+    levanta = ease((k-0.45)/0.12)
+    cuerpo(img, 540, 600-levanta*20, 0.62, malo(), mira=(0, 0.9-1.4*levanta), cierre=parpadeo(t, 3.1)*(1-levanta),
+           sonrisa=0.1+0.9*levanta, t=t)
+    d = ImageDraw.Draw(img)
+    d.rectangle([300, 880, 780, 1000], fill=(250, 250, 246))  # mesa presidencial: el capitán está sentado detrás
+    d.rectangle([300, 870, 780, 890], fill=(236, 236, 230))
+    for x in (380, 700):
+        d.polygon([(x-12, 820), (x+12, 820), (x+5, 850), (x-5, 850)], fill=(170, 30, 50)); d.line([(x, 850), (x, 872)], fill=(220, 220, 230), width=3)
+    # mesa larga en perspectiva hacia el capitán
+    d.polygon([(380, 1000), (700, 1000), (1100, H), (-20, H)], fill=(250, 250, 246))
+    d.polygon([(380, 1000), (700, 1000), (700, 1012), (380, 1012)], fill=(230, 230, 224))
+    for j in range(5):
+        a = j/5; y = 1060+a*a*820; w = 170+520*a
+        for sx in (-1, 1):
+            px = 540+sx*w*0.6; s = 0.4+1.2*a
+            d.ellipse([px-40*s, y-14*s, px+40*s, y+14*s], fill=(255, 255, 255), outline=(210, 200, 190), width=2)
+            d.ellipse([px-24*s, y-8*s, px+24*s, y+8*s], fill=(214, 130, 70))
+            humo(img, px, y-10*s, s*0.8, t+j+sx); d = ImageDraw.Draw(img)
+    d.ellipse([500, 990, 580, 1016], fill=(255, 255, 255)); d.ellipse([515, 995, 565, 1011], fill=(214, 130, 70))
+    img = zoom(img, 1.0+0.55*ease(k), 0.5, 0.33, dx=math.sin(t*0.8)*10)
+    return img
+
+def esc_foto(e, t, k):
+    img = Image.new("RGB", (W, H)); degradado(img, PARED[0], PARED[1], 0, H)
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = 90, 420, 990, 1180
+    d.rectangle([x0-40, y0-40, x1+40, y1+130], fill=(170, 120, 60))
+    d.rectangle([x0, y0, x1, y1], fill=(170, 205, 230))
+    d.rectangle([x0, y0+430, x1, y1], fill=(240, 240, 236))
+    d.polygon([(x0+80, y0+430), (x1-80, y0+430), (x1-140, y0+120), (x0+140, y0+120)], fill=(245, 245, 250))  # el barco detrás
+    d.rectangle([x0+300, y0+60, x0+380, y0+130], fill=(230, 80, 70))
+    rg = rnd(11)
+    pieles = [((226, 190, 160), (196, 158, 130)), ((120, 80, 56), (92, 60, 42)), ((210, 160, 120), (176, 130, 96)), ((240, 205, 180), (210, 172, 148))]
+    yo = None
+    for fila, (yy, r, n) in enumerate(((y0+330, 34, 9), (y0+440, 40, 8), (y0+570, 48, 7))):
+        for i in range(n):
+            x = x0+60+(x1-x0-120)*(i+0.5)/n
+            sp = {"piel": rg.choice(pieles)[0], "pelo": rg.choice([(34, 24, 22), (120, 80, 40), (200, 170, 90)]),
+                  "peinado": rg.choice(("corto", "largo"))}
+            sp["piel_s"] = tuple(max(0, c-30) for c in sp["piel"])
+            soy = fila == 2 and i == 3
+            if soy: sp = dict(prota()); yo = (x, yy)
+            ropa = rg.choice(CABC)
+            if soy: ropa = T(prota().get("chaqueta") or prota().get("camiseta"))
+            d.rounded_rectangle([x-r*1.1, yy+r*0.9, x+r*1.1, yy+r*2.6], radius=int(r*0.5), fill=ropa)
+            cara(img, x, yy, r, sp, miedo=0.0, sonrisa=0.0)
+            d = ImageDraw.Draw(img)
+            d.arc([x-r*0.3, yy+r*0.45, x+r*0.3, yy+r*0.8], 20, 160, fill=(80, 30, 30), width=3)
+    if yo and k > 0.35:
+        a = ease((k-0.35)/0.1)
+        rr = max(10, 85*a+6*math.sin(t*8))
+        d.ellipse([yo[0]-rr, yo[1]-rr, yo[0]+rr, yo[1]+rr], outline=(220, 30, 40), width=10)
+    fl = F(FX, 54)
+    d.text((W/2, y1+65), "EMBARQUE · AGOSTO 1998", font=fl, fill=(255, 240, 210), anchor="mm")
+    if k > 0.7:
+        a = ease((k-0.7)/0.08)
+        capa(img, lambda d_: d_.rectangle([0, 0, W, H], fill=(150, 0, 0, int(60*a))))
+    zx = (yo[0]/W) if yo else 0.5
+    return zoom(img, 1.0+0.7*ease((k-0.15)/0.5), 0.5+(zx-0.5)*0.6, 0.5, dx=math.sin(t*20)*3*ease((k-0.7)/0.1))
+
 # ======================================================================== escenas comunes
 def esc_movil(e, t, k):
     sp = prota()
@@ -486,7 +667,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -523,7 +704,8 @@ def esc_eleccion(e, t, k, t_fin=None):
 
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
-       "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion}
+       "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
+       "comedor": esc_comedor, "comedor_prota": esc_comedor_prota, "capitan": esc_capitan, "foto": esc_foto}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
