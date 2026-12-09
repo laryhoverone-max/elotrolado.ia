@@ -303,10 +303,16 @@
    "serie": "El crucero",
    "parte": 2,
    "publicar": "2026-12-09 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (1 ❤️ a la Opción B, 0 a la A)",
-   "nota": "Hecho por la ejecución de las 11:50 del 9-dic (voz 978 créditos, 69,7 s). Escenas nuevas en motor2d: comedor (+pasos), comedor_prota, capitan, foto."
+   "nota": "Hecho por la ejecución de las 11:50 del 9-dic (voz 978 créditos, 69,7 s). Escenas nuevas en motor2d: comedor (+pasos), comedor_prota, capitan, foto.",
+   "media_id": "18109729265527851",
+   "publicado_a": "2026-12-09 15:00",
+   "comentarios": {
+    "A": "18475756192185161",
+    "B": "18120227081276028"
+   }
   }
  ]
 }

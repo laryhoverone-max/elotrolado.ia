@@ -388,10 +388,11 @@
    "slug": "crucero",
    "paleta": "dia-mar",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18062085497807129"
+    "1": "18062085497807129",
+    "2": "18109729265527851"
    },
    "trama": "Te despiertas en la tumbona de un crucero vacío a mediodía. Número desconocido: 'No mires a la piscina'. Todos los pasajeros están en la piscina con el agua hasta la barbilla, mirándote y sonriendo (caras de malo). En la primera fila, una con tu pelo y tu cara te saluda. Mensaje: 'Esa sí eres tú. La de la cubierta, no'.",
    "protagonista": {
@@ -432,15 +433,25 @@
     "A": "Saltas al mar y nadas lejos del barco",
     "B": "Bajas al comedor a buscar al capitán"
    },
-   "ultima_publicacion": "2026-12-08 18:40",
+   "ultima_publicacion": "2026-12-09 15:00",
    "comentarios_P1": {
     "A": "18434030710155109",
     "B": "17898950994684864"
    },
    "votos_pendientes": {
-    "A": "Saltas al mar y nadas lejos del barco",
-    "B": "Bajas al comedor a buscar al capitán"
-   }
+    "A": "Te sientas y escuchas al capitán",
+    "B": "Corres al puente de mando a pedir ayuda por radio"
+   },
+   "comentarios_P2": {
+    "A": "18475756192185161",
+    "B": "18120227081276028"
+   },
+   "voto_P1": "B (1 ❤️ a la B, 0 a la A)",
+   "final_P2": {
+    "A": "Te sientas y escuchas al capitán",
+    "B": "Corres al puente de mando a pedir ayuda por radio"
+   },
+   "trama_P2": "Bajas al comedor: la cena sigue caliente; el capitán te espera; en la foto del embarque de agosto de 1998 (año del hundimiento) sales tú."
   },
   {
    "serie": "La noria",
