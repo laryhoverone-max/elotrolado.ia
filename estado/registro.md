@@ -102,3 +102,12 @@
 - 2026-12-07 · Prueba 2D de día v2 enviada (más movimiento, subtítulos abajo, sin marca de agua, miniatura con título amarillo abajo). motor.py actualizado igual para los vídeos «tú» y las miniaturas.
 - 2026-12-08 15:35 · Estilo 2D de día marcado como PREDETERMINADO (motor/motor2d.py) + regla de caras de malo. Hechos con voz: crucero_p1 (El crucero P1, 58 s, 827 créditos) y noria_p1 (La noria P1, 52 s, 772 créditos), con miniaturas nuevas. En cola para las 18:00 y 21:00 del 8-dic, pero las publicaciones siguen en pausa hasta que el dueño diga.
 - 2026-12-08 18:40 · crucero_p1 (El crucero P1, 2D de día) publicado a mano a petición del dueño · media_id 18062085497807129 · comentarios A/B publicados (A: saltar al mar / B: bajar al comedor a buscar al capitán). Pausa quitada. Nuevos horarios: 12:00, 15:00 y 19:00. noria_p1 pasa a las 12:00 del 9-dic.
+
+## Análisis 9-dic-2026 (11:50) — primer Reel 2D de día (crucero_p1) y acumulado
+- Datos (Windsor, caché): crucero_p1 (2D de día, 8-dic 18:40) 333 vistas / 19,9 s / 41,8 % saltos / 6 ❤️ / 2 comentarios (los nuestros) / 0 / 0 · votos: B 1 ❤️, A 0. Acumulado: acampada_p1 245 / 53,4 s / 29,8 %; piso13_p3 145 / 19,8 s / 39,3 %; llamada_p4 148 / 11,7 s / 52,6 %; turno_p3 174 / 17,6 s / 37,4 %.
+- 1) El 2D de día arranca bien en alcance: crucero_p1 es el 2.º Reel con más vistas desde el cambio de formato (333) en menos de 1 día → mantener el estilo 2D.
+- 2) Pero 41,8 % de saltos en 3 s: peor que acampada (30 %). La primera frase debe ser una imagen concreta y rara que se entienda sola («El barco lleva 3 días sin nadie… y la cena sigue caliente»), sin introducción.
+- 3) La gente ve ~20 s de ~58 s: meter el primer giro antes del segundo 15-20 y frases cortas al principio.
+- 4) Los votos siguen siendo pocos (1 ❤️): en el caption y la última frase repetir «vota con ❤️ en el comentario A o B» de forma explícita.
+- 5) Guardados/compartidos siguen a 0: mantener «guárdalo para la parte 2» y la petición de enviárselo a alguien concreto.
+- 2026-12-09 12:00 · noria_p1 (La noria P1, 2D de día, serie nueva) · media_id 18135895220497475 · comentarios A/B publicados (A: saltar a la cabina de abajo / B: cerrar la puerta y agarrarse fuerte). Votos crucero_p1 hasta ahora: B 1 ❤️, A 0.

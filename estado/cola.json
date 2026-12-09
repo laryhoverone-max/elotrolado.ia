@@ -288,9 +288,15 @@
    "serie": "La noria",
    "parte": 1,
    "publicar": "2026-12-09 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
-   "nota": "Historia nueva, estilo 2D de día. Vídeo y miniatura listos (responden 200). Movido a la franja de las 12:00 del 9-dic (el crucero salió a las 18:40 del 8-dic)."
+   "nota": "Historia nueva, estilo 2D de día. Vídeo y miniatura listos (responden 200). Movido a la franja de las 12:00 del 9-dic (el crucero salió a las 18:40 del 8-dic).",
+   "media_id": "18135895220497475",
+   "publicado_a": "2026-12-09 12:00",
+   "comentarios": {
+    "A": "17932064946433452",
+    "B": "18089143457707225"
+   }
   }
  ]
 }

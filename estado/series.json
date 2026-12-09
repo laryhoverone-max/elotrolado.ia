@@ -447,9 +447,11 @@
    "slug": "noria",
    "paleta": "dia-tarde-feria",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "18135895220497475"
+   },
    "trama": "Feria al atardecer. La noria se para contigo arriba del todo y se apaga la música. El 'feriante' te saluda desde abajo (cara de malo). Mensaje de Paco, el feriante de verdad: 'Me han encerrado en la caseta. El que te saluda no trabaja aquí'. El hombre sube por los hierros sonriendo. Otro mensaje: 'Ya casi estoy'… y el que sube lleva el móvil del feriante en la mano.",
    "protagonista": {
     "sexo": "hombre",
@@ -522,6 +524,15 @@
     "malo": true
    },
    "final_P1": {
+    "A": "Saltas a la cabina de abajo antes de que llegue",
+    "B": "Cierras la puerta de la cabina y te agarras fuerte"
+   },
+   "ultima_publicacion": "2026-12-09 12:00",
+   "comentarios_P1": {
+    "A": "17932064946433452",
+    "B": "18089143457707225"
+   },
+   "votos_pendientes": {
     "A": "Saltas a la cabina de abajo antes de que llegue",
     "B": "Cierras la puerta de la cabina y te agarras fuerte"
    }
