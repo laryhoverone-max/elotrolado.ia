@@ -1,0 +1,79 @@
+{
+ "serie": "El autobús",
+ "parte": 1,
+ "salida": "autobus_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [244, 214, 192],
+  "piel_s": [214, 176, 152],
+  "pelo": [196, 84, 40],
+  "peinado": "largo",
+  "chaqueta": null,
+  "camiseta": [40, 170, 160],
+  "pantalon": [70, 60, 110]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [200, 150, 112],
+  "piel_s": [168, 120, 88],
+  "pelo": [60, 56, 54],
+  "peinado": "corto",
+  "camiseta": [236, 236, 230],
+  "chaleco": [40, 70, 130],
+  "pantalon": [40, 50, 70],
+  "gorra": [40, 70, 130],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "bus_carretera",
+   "voz": "[serious] Todos los pasajeros del autobús se han quedado dormidos a la vez. Todos menos tú.",
+   "pills": [["13:10 · EN MITAD DEL DESIERTO", "naranja"]]
+  },
+  {
+   "tipo": "bus_interior",
+   "dormidos": true,
+   "voz": "Hace un minuto iban hablando, riendo, comiendo pipas. Ahora tienen la cabeza caída hacia el pasillo. Y ninguno ronca.",
+   "pills": [["LÍNEA 7", "azul"]]
+  },
+  {
+   "tipo": "retrovisor",
+   "voz": "En el espejo, el conductor te mira. Sonríe. Y pregunta por el micrófono: «¿Tú no te has bebido el agua?»",
+   "pills": [["EL CONDUCTOR", "azul"]],
+   "tension": true
+  },
+  {
+   "tipo": "cara",
+   "fondo": "bus",
+   "voz": "[nervous] La botella que os dio al subir sigue llena en tu mochila. Era gratis. Era para todos."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "bus",
+   "contacto": "Número desconocido",
+   "mensajes": ["Asiento 14.", "No estoy dormida.", "Cuando pare, CORRE."],
+   "voz": "Te vibra el móvil. Número desconocido: «Asiento catorce. No estoy dormida. Cuando pare, corre».",
+   "pills": [["ASIENTO 14", "rojo"]]
+  },
+  {
+   "tipo": "bus_interior",
+   "dormidos": false,
+   "voz": "[intense] El autobús frena en seco. Y todos los pasajeros abren los ojos a la vez. Todos menos la del asiento catorce. Y te dicen, con la voz del conductor: «Bébetela».",
+   "pills": [["FRENA EN SECO", "rojo"]],
+   "tension": true
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: rompes la ventanilla de emergencia y saltas al desierto. O la B: finges que bebes y despiertas a la chica del asiento catorce. Vota con un me gusta en la A o en la B, y sígueme para ver cómo sigue.",
+   "A": {"titulo": "Saltas por la ventanilla", "imagen": "bus_carretera"},
+   "B": {"titulo": "Finges beber y la despiertas", "imagen": "bus_interior"}
+  }
+ ],
+ "caption": "Todos los pasajeros se duermen a la vez… menos tú, que no te bebiste el agua del conductor. 🚌\nEL AUTOBÚS · Parte 1. ¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 2 y envíaselo a quien viaje siempre en autobús.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Rompes la ventanilla de emergencia y saltas al desierto (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Finges que bebes y despiertas a la chica del asiento 14 (dale ❤️ para votar)",
+ "miniatura": {"escena": 5, "momento": 0.85}
+}

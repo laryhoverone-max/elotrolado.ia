@@ -547,6 +547,51 @@
     "A": "Saltas a la cabina de abajo antes de que llegue",
     "B": "Cierras la puerta de la cabina y te agarras fuerte"
    }
+  },
+  {
+   "serie": "El autobús",
+   "slug": "autobus",
+   "paleta": "desierto-mediodia",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Mediodía, autobús de la Línea 7 cruzando el desierto. Todos los pasajeros se duermen a la vez menos tú: no te bebiste la botella de agua que el conductor (cara de malo) os dio al subir. Él te mira por el retrovisor: «¿Tú no te has bebido el agua?». Mensaje de número desconocido: «Asiento 14. No estoy dormida. Cuando pare, corre». Giro: el bus frena en seco, todos se giran y abren los ojos a la vez menos la del asiento 14 (rubia, sigue dormida) y te dicen con la voz del conductor: «Bébetela».",
+   "protagonista": {
+    "sexo": "mujer",
+    "piel": [
+     244,
+     214,
+     192
+    ],
+    "piel_s": [
+     214,
+     176,
+     152
+    ],
+    "pelo": [
+     196,
+     84,
+     40
+    ],
+    "peinado": "largo",
+    "chaqueta": null,
+    "camiseta": [
+     40,
+     170,
+     160
+    ],
+    "pantalon": [
+     70,
+     60,
+     110
+    ]
+   },
+   "final_P1": {
+    "A": "Rompes la ventanilla de emergencia y saltas al desierto",
+    "B": "Finges que bebes y despiertas a la chica del asiento 14"
+   },
+   "nota": "P1 en cola para el 9-dic 19:00."
   }
  ]
 }

@@ -8,7 +8,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
 Tipos de escena: cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
-piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, noria, cabina, trepa, trepa_movil, eleccion (A/B con titulo e imagen = otro tipo).
+piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
 """
 import json, math, os, random, re, subprocess, sys
@@ -366,6 +366,8 @@ def fondo(nom, t):
         cielo_tarde(img, t); suelo_feria(img, t); noria(img, t, 540, 820, 430, -math.pi/2, 0, luces=False, chico=False)
     elif nom == "comedor":
         img = _comedor(t, 0.5)
+    elif nom == "bus":
+        img = _bus_interior(t, 0.5)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -611,6 +613,224 @@ def esc_foto(e, t, k):
     zx = (yo[0]/W) if yo else 0.5
     return zoom(img, 1.0+0.7*ease((k-0.15)/0.5), 0.5+(zx-0.5)*0.6, 0.5, dx=math.sin(t*20)*3*ease((k-0.7)/0.1))
 
+
+# ======================================================================== escenas: el autobús por el desierto (autobus_p1)
+CIELO_D = ((70, 150, 235), (255, 226, 160)); ARENA = (232, 178, 104); ARENA_O = (206, 146, 80); BUS_C = (250, 196, 40)
+ASIENTO = (220, 92, 60); ASIENTO_O = (180, 64, 44)
+
+def _pega(img, x, y, n, dib, ang):
+    """Dibuja en un recorte con dos fondos distintos: lo que no cambia es el dibujo (sin bordes de color)."""
+    ps = []
+    for key in ((1, 254, 1), (254, 1, 254)):
+        p = Image.new("RGB", (n, n), key); dib(p)
+        if ang: p = p.rotate(ang, resample=Image.NEAREST, fillcolor=key)
+        ps.append(np.asarray(p).astype(int))
+    m = Image.fromarray(((np.abs(ps[0]-ps[1]).sum(axis=2) < 30)*255).astype(np.uint8))
+    img.paste(Image.fromarray(ps[0].astype(np.uint8)), (int(x-n/2), int(y-n/2)), m)
+
+def cabeza(img, x, y, r, sp, ang=0.0, **kw):
+    """Cara en un recorte aparte (rápido) y girada `ang` grados (cabeza caída)."""
+    n = int(r*3.2)
+    _pega(img, x, y, n, lambda p: cara(p, n/2, n/2, r, sp, **kw), ang)
+
+def nuca(img, x, y, r, sp, ang=0.0):
+    """Cabeza vista de espaldas (pelo, orejas y cuello)."""
+    n = int(r*3.2)
+    def dib(p):
+        d = ImageDraw.Draw(p); c = n/2
+        piel, ps_ = T(sp.get("piel", (200, 150, 110))), T(sp.get("piel_s", (170, 120, 90)))
+        d.rounded_rectangle([c-r*0.4, c+r*0.5, c+r*0.4, c+r*1.5], radius=int(r*0.2), fill=ps_)
+        for sx in (-1, 1): d.ellipse([c+sx*r*0.98-r*0.17, c-r*0.1, c+sx*r*0.98+r*0.17, c+r*0.3], fill=piel)
+        col = T(sp.get("pelo", (40, 30, 26)))
+        if sp.get("peinado") == "largo":
+            d.rounded_rectangle([c-r*1.05, c-r*1.08, c+r*1.05, c+r*1.45], radius=int(r*0.7), fill=col)
+        else:
+            d.ellipse([c-r, c-r*1.08, c+r, c+r*0.95], fill=col)
+            d.ellipse([c-r*0.35, c-r*0.6, c+r*0.35, c-r*0.25], fill=tuple(min(255, v+25) for v in col))
+    _pega(img, x, y, n, dib, ang)
+
+def desierto(img, t, y0=1100, vel=1.0):
+    degradado(img, CIELO_D[0], CIELO_D[1], 0, y0)
+    brillo(img, 820, 260, 240, (255, 250, 210), 0.6)
+    d = ImageDraw.Draw(img)
+    d.ellipse([740, 180, 900, 340], fill=(255, 252, 230))
+    for j, (c, h, sp_) in enumerate((((214, 140, 110), 220, 0.15), ((196, 112, 80), 150, 0.35))):  # mesetas lejanas
+        off = (t*40*sp_*vel) % 700
+        for i in range(-1, 4):
+            x = i*700-off+j*260
+            d.polygon([(x, y0), (x+60, y0-h), (x+300, y0-h), (x+380, y0-h*0.4), (x+420, y0)], fill=c)
+    d.rectangle([0, y0, W, H], fill=ARENA)
+    rg = rnd(4)
+    for i in range(40):  # piedras y matojos que pasan
+        yy = y0+20+rg.random()**1.5*(H-y0)
+        sp_ = 0.3+2.5*(yy-y0)/(H-y0)
+        x = (rg.uniform(0, W+200)-t*260*sp_*vel) % (W+200)-100
+        s = 0.4+1.4*(yy-y0)/(H-y0)
+        d.ellipse([x-14*s, yy-6*s, x+14*s, yy+6*s], fill=ARENA_O)
+
+def cactus(d, x, y, s):
+    c = (60, 150, 90)
+    d.rounded_rectangle([x-22*s, y-260*s, x+22*s, y], radius=int(22*s), fill=c)
+    for sx, h in ((-1, 150), (1, 190)):
+        xa, xb = sorted((x+sx*22*s, x+sx*80*s))
+        d.rounded_rectangle([xa, y-h*s, xb, y-(h-36)*s], radius=int(18*s), fill=c)
+        xe = x+sx*80*s
+        d.rounded_rectangle([xe-18*s, y-(h+70)*s, xe+18*s, y-(h-36)*s], radius=int(18*s), fill=c)
+
+def esc_bus_carretera(e, t, k):
+    img = Image.new("RGB", (W, H)); desierto(img, t, 1060)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 1180, W, 1420], fill=(80, 80, 88))  # carretera
+    for i in range(8):
+        x = (i*220-t*900) % (W+220)-110
+        d.rectangle([x, 1292, x+120, 1308], fill=(250, 240, 200))
+    for i, s in enumerate((1.1, 0.7)):
+        x = (i*640+300-t*(500 if s > 1 else 180)) % (W+500)-250
+        cactus(d, x, 1180 if s < 1 else 1600, s)
+    by = 820+math.sin(t*18)*4; bx0, bx1 = 60, 1020
+    capa(img, lambda d_: d_.ellipse([bx0, by+400, bx1, by+470], fill=(60, 40, 20, 110)), blur=14)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([bx0, by, bx1, by+430], radius=50, fill=BUS_C)
+    d.rectangle([bx0, by+300, bx1, by+340], fill=(230, 110, 40))
+    d.rounded_rectangle([bx1-120, by+40, bx1-20, by+250], radius=20, fill=(120, 180, 220))  # parabrisas
+    d.text((bx0+480, by+390), "LÍNEA 7", font=F(FX, 44), fill=(120, 60, 20), anchor="mm")
+    heads = [(0, 0.0), (1, 25), (2, -20), (3, 30), (4, 0)]  # ventanillas: cabezas caídas; la 4 eres tú
+    for i, ang in heads:
+        x = bx0+60+i*170
+        d.rounded_rectangle([x, by+60, x+150, by+250], radius=18, fill=(150, 205, 235))
+        if i == 4:
+            sp = prota(); mira = (-1, 0) if k < 0.5 else (1, 0) if k < 0.75 else (0, 0)
+            cabeza(img, x+75, by+170, 44, sp, mira=mira, miedo=0.6, cierre=parpadeo(t, 1.9))
+        else:
+            sp = {"piel": [(226, 190, 160), (150, 100, 70), (200, 150, 110), (240, 205, 180)][i % 4], "pelo": [(40, 30, 26), (180, 140, 70), (20, 20, 20), (110, 70, 40)][i % 4]}
+            sp["piel_s"] = tuple(max(0, c-30) for c in sp["piel"])
+            cabeza(img, x+75+ang*0.8, by+185+abs(ang)*0.5, 40, sp, ang=ang, cierre=1.0, miedo=0.0)
+        d = ImageDraw.Draw(img)
+    for wx in (bx0+180, bx1-200):  # ruedas
+        d.ellipse([wx-75, by+360, wx+75, by+510], fill=(30, 30, 34))
+        d.ellipse([wx-35, by+400, wx+35, by+470], fill=(170, 170, 176))
+        a = t*14
+        d.line([(wx+math.cos(a)*30, by+435+math.sin(a)*30), (wx-math.cos(a)*30, by+435-math.sin(a)*30)], fill=(90, 90, 96), width=8)
+    img = zoom(img, 1.0+0.55*ease(k/0.9), 0.86, 0.47, dy=math.sin(t*18)*3)
+    return img
+
+FRENTE = (290, 430, 790, 820)
+def _bus_interior(t, k, abiertos=0.0, frena=0.0, foco14=0.0):
+    img = Image.new("RGB", (W, H))
+    fx0, fy0, fx1, fy1 = FRENTE
+    sub = Image.new("RGB", (W, H)); desierto(sub, t*(1-frena), 1000, vel=3.0)  # lo que se ve por el parabrisas
+    img.paste(sub.resize((fx1-fx0, fy1-fy0), box=(0, 300, W, 1500)), (fx0, fy0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([fx0, fy0+260, fx1, fy1], fill=(70, 70, 78))  # salpicadero
+    d.polygon([(0, 0), (W, 0), (fx1, fy0), (fx0, fy0)], fill=(236, 230, 214))  # techo
+    for i in range(1, 6):
+        a = (i/6)**1.6; y = fy0*(1-a)
+        d.line([(fx0*(1-a), y), (W-(W-fx1)*(1-a), y)], fill=(214, 206, 186), width=4)
+    for sx in (-1, 1):  # paredes con ventanillas que dejan ver el desierto pasar
+        xa, xb = (0, fx0) if sx < 0 else (W, fx1)
+        d.polygon([(xa, 0), (xb, fy0), (xb, fy1), (xa, 1300)], fill=(214, 200, 170))
+        for j in range(4):
+            u0, u1 = 0.08+j*0.235, 0.08+j*0.235+0.19
+            pts = []
+            for u, v in ((u0, 0.18), (u1, 0.18), (u1, 0.52), (u0, 0.52)):
+                x = xa+(xb-xa)*u; yt = 0+(fy0-0)*u; yb = 1300+(fy1-1300)*u
+                pts.append((x, yt+(yb-yt)*v))
+            d.polygon(pts, fill=(150, 205, 240))
+            yy = [p[1] for p in pts]
+            ym = pts[0][1]+(pts[3][1]-pts[0][1])*0.55
+            d.polygon([pts[0][0:1]+(ym,), (pts[1][0], pts[1][1]+(pts[2][1]-pts[1][1])*0.55), pts[2], pts[3]], fill=ARENA)
+            ph = (t*(1-frena)*2.2+j*0.37) % 1.0  # poste que pasa
+            px = pts[0][0]+(pts[1][0]-pts[0][0])*ph
+            d.line([(px, min(yy)), (px, max(yy))], fill=(120, 90, 60), width=max(3, int(12*abs(pts[1][0]-pts[0][0])/200)))
+    d.polygon([(0, 1300), (fx0, fy1), (fx1, fy1), (W, 1300), (W, H), (0, H)], fill=(110, 110, 120))  # suelo
+    d.polygon([(fx0+170, fy1), (fx1-170, fy1), (720, H), (360, H)], fill=(130, 130, 140))  # pasillo
+    # conductor (de espaldas) y retrovisor
+    cx_, cy_ = 390, 740
+    d.rounded_rectangle([cx_-70, cy_+20, cx_+70, fy1], radius=24, fill=(40, 70, 130))
+    d.ellipse([cx_-42, cy_-46, cx_+42, cy_+40], fill=(60, 56, 54))
+    d.chord([cx_-46, cy_-60, cx_+46, cy_+10], 180, 360, fill=(40, 70, 130))
+    d.rounded_rectangle([470, 450, 640, 500], radius=14, fill=(40, 40, 46))
+    d.rounded_rectangle([478, 456, 632, 494], radius=10, fill=(170, 200, 220))
+    for sx in (-1, 1):
+        d.ellipse([555+sx*22-10, 468, 555+sx*22+10, 482], fill=(246, 242, 236)); d.ellipse([555+sx*22-4, 471, 555+sx*22+4, 479], fill=(20, 16, 14))
+    filas = [0.3, 0.38, 0.48, 0.62, 0.8, 1.04]
+    rg = rnd(21)
+    pieles = [((226, 190, 160), (196, 158, 130)), ((150, 100, 70), (120, 76, 52)), ((200, 150, 110), (170, 122, 88)), ((240, 205, 180), (210, 172, 148))]
+    pelos = [(40, 30, 26), (180, 140, 70), (20, 20, 20), (110, 70, 40), (150, 150, 150)]
+    vx, vy = 540, 640
+    for fi, s in enumerate(filas):
+        ytop = vy+(1250-vy)*s
+        for sx in (-1, 1):
+            for col, off in enumerate((300, 560)):
+                x = vx+sx*off*s
+                num = 14 if (fi == 3 and sx == 1 and col == 0) else None
+                pi_, ps_ = rg.choice(pieles)
+                sp = {"piel": pi_, "piel_s": ps_, "pelo": rg.choice(pelos), "peinado": rg.choice(("corto", "corto", "largo"))}
+                r = 88*s; ang = sx*rg.uniform(18, 30)
+                vacio = fi == 5 and sx == -1 and col == 0
+                hx, hy = x, ytop-r*0.72
+                if not vacio:
+                    if num:
+                        sp = {"piel": (236, 200, 176), "piel_s": (206, 166, 140), "pelo": (230, 200, 120), "peinado": "largo"}
+                    abre = abiertos if not num else 0.0
+                    if abre > 0.5:
+                        cabeza(img, hx, hy-r*0.05, r, dict(sp, malo=True), mira=(-sx*0.3*(1-s), 0.3), sonrisa=0.5+0.5*abiertos)
+                    else:
+                        cae = (1-2*abre)
+                        nuca(img, hx-sx*r*0.35*cae, hy+r*0.18*cae, r, sp, ang=ang*cae+math.sin(t*17+fi)*1.5)
+                d = ImageDraw.Draw(img)
+                d.rounded_rectangle([x-125*s, ytop, x+125*s, ytop+330*s], radius=int(40*s), fill=ASIENTO)
+                d.rounded_rectangle([x-125*s, ytop, x+125*s, ytop+60*s], radius=int(30*s), fill=(240, 236, 226))
+                for j in range(3):
+                    d.line([(x-100*s, ytop+(100+j*70)*s), (x+100*s, ytop+(100+j*70)*s)], fill=ASIENTO_O, width=max(2, int(10*s)))
+                if num:
+                    pr = 1+0.08*math.sin(t*6)*foco14
+                    tw = 70*s*pr
+                    d.rounded_rectangle([x-tw, ytop+12*s, x+tw, ytop+52*s*pr], radius=int(12*s), fill=(220, 40, 50) if foco14 > 0.1 else (60, 60, 70))
+                    d.text((x, ytop+32*s*pr), "14", font=F(FX, max(10, int(36*s*pr))), fill=(255, 255, 255), anchor="mm")
+    return img
+
+def esc_bus_interior(e, t, k):
+    if e.get("dormidos", False):
+        img = _bus_interior(t, k)
+        return zoom(img, 1.05+0.2*ease(k), 0.5, 0.5, dx=math.sin(t*0.7)*25, dy=math.sin(t*17)*3)
+    frena = ease(k/0.08)
+    abiertos = ease((k-0.22)/0.04)
+    foco = ease((k-0.42)/0.08)*(1-ease((k-0.72)/0.06))
+    img = _bus_interior(t, k, abiertos=abiertos, frena=frena, foco14=foco)
+    golpe = math.sin(min(k, 0.15)/0.15*math.pi)*0.12
+    z = 1.0+golpe+0.25*foco+0.12*ease((k-0.75)/0.2)
+    cx = 0.5+0.12*foco; cy = 0.5+0.06*foco
+    img = zoom(img, z, cx, cy, dx=math.sin(t*30)*6*ease((k-0.78)/0.05))
+    r = 0.08*abiertos+0.14*ease((k-0.75)/0.1)
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), r) if r > 0 else img
+
+def esc_retrovisor(e, t, k):
+    img = Image.new("RGB", (W, H)); desierto(img, t, 1150, vel=3.0)
+    d = ImageDraw.Draw(img)
+    d.polygon([(300, 1150), (780, 1150), (1300, H), (-220, H)], fill=(80, 80, 88))
+    for i in range(6):
+        p = ((i/6)+t*1.2) % 1.0; y = 1150+(H-1150)*p*p; w = 6+30*p*p
+        d.rectangle([540-w, y, 540+w, y+20+90*p*p], fill=(250, 240, 200))
+    d.rectangle([0, 1560, W, H], fill=(54, 54, 62))  # salpicadero
+    d.ellipse([-260, 1500, 420, 2200], outline=(30, 30, 36), width=60)  # volante
+    d.line([(760, 1560), (720, 1420)], fill=(30, 30, 36), width=14)  # micrófono
+    d.rounded_rectangle([690, 1360, 760, 1440], radius=30, fill=(40, 40, 46))
+    mx0, my0, mx1, my1 = 120, 330, 960, 760
+    d.line([(540, 0), (540, my0)], fill=(40, 40, 46), width=26)
+    d.rounded_rectangle([mx0-22, my0-22, mx1+22, my1+22], radius=70, fill=(36, 36, 42))
+    m = Image.new("RGB", (mx1-mx0, my1-my0), (236, 230, 214))
+    md = ImageDraw.Draw(m)
+    md.rectangle([0, 300, m.width, m.height], fill=ASIENTO)
+    sonr = 0.2+0.8*ease((k-0.25)/0.15)
+    mira = (0, 0) if not (0.55 < k < 0.68) else (0.8, 0)
+    sp = malo()
+    cara(m, m.width/2-40, 250, 330, sp, mira=mira, sonrisa=sonr, cierre=parpadeo(t, 3.3))
+    mm = Image.new("L", m.size, 0); ImageDraw.Draw(mm).rounded_rectangle([0, 0, m.width, m.height], radius=55, fill=255)
+    img.paste(m, (mx0, my0), mm)
+    capa(img, lambda d_: d_.polygon([(mx0+60, my0+10), (mx0+220, my0+10), (mx0+90, my1-10), (mx0+20, my1-10)], fill=(255, 255, 255, 50)))
+    return zoom(img, 1.0+0.15*ease(k), 0.5, 0.3, dx=math.sin(t*1.3)*10, dy=math.sin(t*16)*3)
+
 # ======================================================================== escenas comunes
 def esc_movil(e, t, k):
     sp = prota()
@@ -667,7 +887,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -705,7 +925,8 @@ def esc_eleccion(e, t, k, t_fin=None):
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
-       "comedor": esc_comedor, "comedor_prota": esc_comedor_prota, "capitan": esc_capitan, "foto": esc_foto}
+       "comedor": esc_comedor, "comedor_prota": esc_comedor_prota, "capitan": esc_capitan, "foto": esc_foto,
+       "bus_carretera": esc_bus_carretera, "bus_interior": esc_bus_interior, "retrovisor": esc_retrovisor}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
@@ -807,7 +1028,7 @@ def miniatura(g, out):
     """Portada 1080x1920: fotograma de la escena g['miniatura'] y el título GRANDE en amarillo, ABAJO y centrado."""
     _init(g, [], 0)
     m = g.get("miniatura", {})
-    e = next((x for x in g["escenas"] if x["tipo"] == m.get("tipo")), g["escenas"][0])
+    e = g["escenas"][m["escena"]] if "escena" in m else next((x for x in g["escenas"] if x["tipo"] == m.get("tipo")), g["escenas"][0])
     img = ESC[e["tipo"]](e, 2.0, m.get("momento", 0.7))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     for y in range(900, H, 4):

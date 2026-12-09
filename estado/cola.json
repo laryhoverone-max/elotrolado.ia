@@ -313,6 +313,16 @@
     "A": "18475756192185161",
     "B": "18120227081276028"
    }
+  },
+  {
+   "slug": "autobus_p1",
+   "serie": "El autobús",
+   "parte": 1,
+   "publicar": "2026-12-09 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie nueva (crucero y noria no llevaban 18 h desde su última parte)",
+   "nota": "Hecho por la ejecución de las 14:50 del 9-dic (voz 925 créditos, 61,4 s). Escenas nuevas en motor2d: bus_carretera, bus_interior (+dormidos), retrovisor; fondo 'bus'."
   }
  ]
 }
