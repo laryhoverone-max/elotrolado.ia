@@ -1,0 +1,168 @@
+{
+ "serie": "El súper",
+ "parte": 1,
+ "salida": "super_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   120,
+   80,
+   56
+  ],
+  "piel_s": [
+   92,
+   60,
+   42
+  ],
+  "pelo": [
+   20,
+   18,
+   18
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   110,
+   90,
+   210
+  ],
+  "pantalon": [
+   50,
+   50,
+   60
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   226,
+   190,
+   160
+  ],
+  "piel_s": [
+   196,
+   158,
+   130
+  ],
+  "pelo": [
+   150,
+   90,
+   40
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   40,
+   160,
+   110
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "gorra": [
+   40,
+   160,
+   110
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "caja",
+   "altavoz": true,
+   "voz": "[serious] Por los altavoces del súper dicen: «Que nadie mire al cliente de la caja tres». Tú estás en la caja tres.",
+   "pills": [
+    [
+     "CAJA 3",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "super",
+   "modo": "espaldas",
+   "voz": "Todos los clientes se dan la vuelta a la vez y miran al suelo. Los niños también. Nadie dice nada.",
+   "pills": [
+    [
+     "SUPER 24 H",
+     "verde"
+    ]
+   ]
+  },
+  {
+   "tipo": "caja",
+   "habla": true,
+   "espaldas": true,
+   "voz": "Tu cajero no. Tu cajero te mira fijo y sonríe. «¿Ha encontrado todo lo que buscaba?»",
+   "pills": [
+    [
+     "EL CAJERO",
+     "azul"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "tarta",
+   "voz": "[nervous] Miras la cinta. Tu compra ya no está. Hay una tarta con velas encendidas. Y en chocolate pone: «Feliz último día».",
+   "tension": true
+  },
+  {
+   "tipo": "movil",
+   "fondo": "super",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "No pagues.",
+    "La caja 3 lleva cerrada desde 2019.",
+    "Sal por el almacén. YA."
+   ],
+   "voz": "Te vibra el móvil. Número desconocido: «No pagues. La caja tres lleva cerrada desde dos mil diecinueve. Sal por el almacén. Ya».",
+   "pills": [
+    [
+     "NO PAGUES",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "super",
+   "modo": "cantan",
+   "tension": true,
+   "voz": "[intense] Y entonces todos los clientes, sin levantar la vista del suelo, empiezan a cantar a la vez, con la voz del cajero: «Feliz último día… te deseamos a ti».",
+   "pills": [
+    [
+     "TODOS CANTAN",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: sales corriendo por la puerta del almacén. O la B: soplas las velas y pagas, como si nada. Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "Huyes por la puerta del almacén",
+    "imagen": "super"
+   },
+   "B": {
+    "titulo": "Soplas las velas y pagas",
+    "imagen": "tarta"
+   }
+  }
+ ],
+ "caption": "Por los altavoces del súper dicen: «Que nadie mire al cliente de la caja 3»… y tú estás en la caja 3. 🛒\nEL SÚPER · Parte 1. ¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 2 y envíaselo a quien haga siempre la compra.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Sales corriendo por la puerta del almacén (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Soplas las velas y pagas como si nada (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 5,
+  "momento": 0.6
+ }
+}

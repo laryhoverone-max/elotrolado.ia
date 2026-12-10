@@ -357,13 +357,14 @@
    "opcion_elegida": "B (17 ❤️ a la Opción B + 6 personas comentando B; 10 ❤️ a la A + 4 personas comentando A)"
   },
   {
-   "slug": "nueva_19h",
-   "serie": "(historia NUEVA)",
+   "slug": "super_p1",
+   "serie": "El súper",
    "parte": 1,
    "publicar": "2026-12-10 19:00",
-   "estado": "en_preparacion",
+   "estado": "pendiente",
    "estilo": "2d-dia",
-   "nota": "PEDIDO DEL DUEÑO (10-dic 11:47): a las 19:00 sale una HISTORIA NUEVA (parte 1), no la continuación de otra serie, siguiendo el MODELO A SEGUIR de El autobús. La prepara la sesión del chat con el dueño; si a las 18:50 no está lista, hazla tú."
+   "opcion_elegida": "Serie NUEVA pedida por el dueño para las 19:00 (molde de El autobús)",
+   "nota": "Hecho en el chat con el dueño (voz 455 créditos, 64,7 s). Escenas nuevas: super (normal|espaldas|cantan), caja, tarta; fondo 'super'."
   }
  ]
 }
