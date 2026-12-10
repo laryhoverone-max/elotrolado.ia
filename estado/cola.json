@@ -371,6 +371,16 @@
    "estilo": "2d-dia",
    "opcion_elegida": "Serie NUEVA pedida por el dueño para las 19:00 (molde de El autobús)",
    "nota": "Hecho en el chat con el dueño (voz 455 créditos, 64,7 s). Escenas nuevas: super (normal|espaldas|cantan), caja, tarta; fondo 'super'."
+  },
+  {
+   "slug": "crucero_p3",
+   "serie": "El crucero",
+   "parte": 3,
+   "publicar": "2026-12-11 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (1 ❤️ a la B, 0 a la A)",
+   "nota": "Hecho por la ejecución de las 14:50 del 10-dic (voz 416 créditos, 57,6 s). Escenas nuevas en motor2d: puente (vacio|radio|capitan), pasajeros, bajo_agua; fondo 'puente'."
   }
  ]
 }

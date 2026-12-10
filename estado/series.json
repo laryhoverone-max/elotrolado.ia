@@ -451,7 +451,14 @@
     "A": "Te sientas y escuchas al capitán",
     "B": "Corres al puente de mando a pedir ayuda por radio"
    },
-   "trama_P2": "Bajas al comedor: la cena sigue caliente; el capitán te espera; en la foto del embarque de agosto de 1998 (año del hundimiento) sales tú."
+   "trama_P2": "Bajas al comedor: la cena sigue caliente; el capitán te espera; en la foto del embarque de agosto de 1998 (año del hundimiento) sales tú.",
+   "voto_P2": "B (1 ❤️ a la B, 0 a la A)",
+   "final_P3": {
+    "A": "Rompes el cristal y nadas hacia la luz",
+    "B": "Coges el timón e intentas subir el barco"
+   },
+   "trama_P3": "Puente de mando: el barco navega solo. Guardacostas por radio: 'No estás sola. Hay novecientas personas contigo'. Los pasajeros, empapados en cubierta, levantan la cabeza a la vez. El capitán: 'Aquí abajo no la necesita nadie'. Mensaje: 'Mira bien el cielo. Y no respires'. Giro: un pez cruza por delante del sol; el 'cielo' es la superficie: el barco está hundido contigo dentro.",
+   "nota": "P3 en cola para el 11-dic 12:00."
   },
   {
    "serie": "La noria",

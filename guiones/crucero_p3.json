@@ -1,0 +1,175 @@
+{
+ "serie": "El crucero",
+ "parte": 3,
+ "salida": "crucero_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   176,
+   118,
+   84
+  ],
+  "piel_s": [
+   140,
+   88,
+   62
+  ],
+  "pelo": [
+   34,
+   24,
+   22
+  ],
+  "peinado": "rizos",
+  "chaqueta": [
+   86,
+   98,
+   62
+  ],
+  "camiseta": [
+   88,
+   70,
+   118
+  ],
+  "pantalon": [
+   40,
+   50,
+   86
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   226,
+   190,
+   160
+  ],
+  "piel_s": [
+   196,
+   158,
+   130
+  ],
+  "pelo": [
+   200,
+   200,
+   205
+  ],
+  "peinado": "corto",
+  "gorra": [
+   250,
+   250,
+   252
+  ],
+  "chaqueta": [
+   248,
+   248,
+   250
+  ],
+  "camiseta": [
+   30,
+   40,
+   80
+  ],
+  "pantalon": [
+   248,
+   248,
+   250
+  ]
+ },
+ "escenas": [
+  {
+   "tipo": "puente",
+   "voz": "[serious] El crucero navega solo. No hay nadie al timón. Y por la radio alguien dice tu nombre.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "puente",
+   "voz": "Coges el micrófono. «Ayuda. Estoy sola en el barco». Y te contestan: «Aquí guardacostas. No estás sola. Hay novecientas personas contigo».",
+   "modo": "radio",
+   "pills": [
+    [
+     "GUARDACOSTAS",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "pasajeros",
+   "voz": "[nervous] Miras por la ventana. Los pasajeros están en cubierta, empapados. Y todos, a la vez, levantan la cabeza.",
+   "cuando": 0.62,
+   "tension": true,
+   "pills": [
+    [
+     "900 PASAJEROS",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "puente",
+   "voz": "Detrás de ti, el capitán sonríe: «Suelta la radio. Aquí abajo no la necesita nadie».",
+   "modo": "capitan",
+   "tension": true,
+   "pills": [
+    [
+     "EL CAPITÁN",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "voz": "Aquí abajo. Te vibra el móvil: «Mira bien el cielo. Y no respires».",
+   "fondo": "puente",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Mira el cielo.",
+    "Eso no es el cielo.",
+    "No respires."
+   ],
+   "pills": [
+    [
+     "NÚMERO DESCONOCIDO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "bajo_agua",
+   "voz": "[intense] Miras. Un pez cruza por delante del sol. Eso no es el cielo. Es la superficie. El barco se hundió hace años… contigo dentro.",
+   "tension": true,
+   "pills": [
+    [
+     "ESO NO ES EL CIELO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: rompes el cristal y nadas hacia la luz. O la B: coges el timón e intentas subir el barco. Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "Rompes el cristal y nadas a la luz",
+    "imagen": "bajo_agua"
+   },
+   "B": {
+    "titulo": "Coges el timón y subes el barco",
+    "imagen": "puente"
+   }
+  }
+ ],
+ "caption": "Pides ayuda por radio desde un crucero vacío… y te contestan que hay novecientas personas contigo. 🚢\nEL CRUCERO · Parte 3. ¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 4 y envíaselo a quien nunca se subiría a un crucero.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Rompes el cristal y nadas hacia la luz (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Coges el timón e intentas subir el barco (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 5,
+  "momento": 0.5
+ },
+ "luz": "dia"
+}

@@ -8,7 +8,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
 Tipos de escena: cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
-piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas), tarta, eleccion (A/B con titulo e imagen = otro tipo).
+piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas), tarta, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
 """
 import json, math, os, random, re, subprocess, sys
@@ -370,6 +370,8 @@ def fondo(nom, t):
         img = _bus_interior(t, 0.5)
     elif nom == "super":
         img = _super(t, 0.5)
+    elif nom == "puente":
+        img = _puente(t, 0.5)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -868,6 +870,146 @@ def esc_retrovisor(e, t, k):
     capa(img, lambda d_: d_.polygon([(mx0+60, my0+10), (mx0+220, my0+10), (mx0+90, my1-10), (mx0+20, my1-10)], fill=(255, 255, 255, 50)))
     return zoom(img, 1.0+0.15*ease(k), 0.5, 0.3, dx=math.sin(t*1.3)*10, dy=math.sin(t*16)*3)
 
+# ======================================================================== escenas: puente de mando (crucero_p3)
+def _pez(d, x, y, s, col, t, dir_=1):
+    a = math.sin(t*9+x*0.01)*14*s
+    d.polygon([(x-dir_*60*s, y), (x-dir_*115*s, y-38*s+a), (x-dir_*115*s, y+38*s+a)], fill=tuple(max(0, c-40) for c in col))
+    d.ellipse([x-75*s, y-40*s, x+75*s, y+40*s], fill=col)
+    d.ellipse([x+dir_*42*s-9*s, y-18*s, x+dir_*42*s+9*s, y], fill=(255, 255, 255))
+    d.ellipse([x+dir_*45*s-5*s, y-14*s, x+dir_*45*s+5*s, y-4*s], fill=(20, 20, 30))
+
+def _bajo_agua(img, t, sol=(540, 330), peces=1.0):
+    """Lo que parecía cielo es la superficie del mar vista desde abajo."""
+    degradado(img, (150, 226, 246), (30, 120, 190), 0, H)
+    brillo(img, sol[0], sol[1], 340, (255, 250, 215), 0.7)
+    def rayos(d_):
+        for i in range(7):
+            x = 540+(i-3)*150+math.sin(t*0.9+i)*40
+            d_.polygon([(sol[0]+(i-3)*26, sol[1]), (x-60, H), (x+80, H)], fill=(255, 255, 255, 26))
+    capa(img, rayos, blur=8)
+    d = ImageDraw.Draw(img)
+    pts = [(sol[0]+math.cos(a*math.pi/12)*(115+12*math.sin(t*3+a*1.7)), sol[1]+math.sin(a*math.pi/12)*(95+10*math.sin(t*2.6+a*2.1))) for a in range(24)]
+    d.polygon(pts, fill=(255, 253, 228))
+    for j in range(5):  # ondas de la superficie
+        yy = 60+j*75
+        d.line([(x, yy+14*math.sin(x*0.012+t*2+j)) for x in range(-20, W+41, 30)], fill=(220, 246, 252), width=5)
+    rg = rnd(8)
+    for i in range(26):  # burbujas
+        bx = rg.uniform(0, W)+math.sin(t*2+i)*14; by = H-((t*(90+rg.uniform(0, 90))+rg.uniform(0, H)) % (H+80)); br = rg.uniform(6, 18)
+        d.ellipse([bx-br, by-br, bx+br, by+br], outline=(235, 250, 255), width=3)
+    if peces > 0:
+        for i, (y, sc, col, v, dr) in enumerate(((sol[1]+20, 1.3, (240, 130, 50), 210, 1), (780, 0.7, (250, 210, 70), 150, -1), (980, 0.9, (230, 90, 110), 170, 1), (600, 0.5, (250, 210, 70), 190, 1))):
+            x = (t*v+i*370) % (W+500)-250
+            if dr < 0: x = W-x
+            _pez(d, x, y+math.sin(t*2+i)*20, sc*peces, col, t, dr)
+
+def _timon(d, cx, cy, r, ang):
+    c, c2 = (150, 92, 46), (112, 66, 32)
+    for i in range(8):
+        a = ang+i*math.pi/4; x, y = math.cos(a), math.sin(a)
+        d.line([(cx, cy), (cx+x*r*1.22, cy+y*r*1.22)], fill=c2, width=int(r*0.1))
+        ex, ey = cx+x*r*1.25, cy+y*r*1.25; q = r*0.09
+        d.ellipse([ex-q, ey-q, ex+q, ey+q], fill=(214, 168, 80))
+    d.ellipse([cx-r, cy-r, cx+r, cy+r], outline=c, width=int(r*0.17))
+    d.ellipse([cx-r*0.24, cy-r*0.24, cx+r*0.24, cy+r*0.24], fill=(214, 168, 80))
+    d.ellipse([cx-r*0.1, cy-r*0.1, cx+r*0.1, cy+r*0.1], fill=c2)
+
+def _puente(t, k, bajo=False, timon=True, habla=False, gira=1.0):
+    img = Image.new("RGB", (W, H))
+    if bajo: _bajo_agua(img, t, (540, 420))
+    else:
+        cielo(img, t, sol=(830, 380)); mar(img, t, 800+math.sin(t*1.2)*10, 1020)
+        d = ImageDraw.Draw(img)
+        d.polygon([(360, 1020), (720, 1020), (560, 850), (520, 850)], fill=(206, 156, 104))  # proa
+        gaviota(d, (t*130) % (W+300)-150, 520+math.sin(t*1.3)*30, 1.0, t)
+    d = ImageDraw.Draw(img); marco = (232, 236, 240); som = (196, 204, 214)
+    d.rectangle([0, 0, W, 230], fill=marco); d.rectangle([0, 214, W, 230], fill=som)
+    for x in (-10, 340, 690, 1040):
+        d.rectangle([x, 220, x+50, 1010], fill=marco); d.rectangle([x+40, 220, x+50, 1010], fill=som)
+    for i, x in enumerate((180, 540, 900)):  # luces de techo
+        on = math.sin(t*6+i*2) > -0.85
+        d.rounded_rectangle([x-90, 90, x+90, 130], radius=20, fill=(255, 246, 200) if on else (190, 190, 180))
+    d.rectangle([0, 1000, W, H], fill=(38, 74, 110))  # consola
+    d.polygon([(0, 1000), (W, 1000), (W, 1070), (0, 1070)], fill=(58, 104, 148))
+    rg = rnd(3)
+    for i in range(30):  # botones
+        x = 60+(i % 10)*106; y = 1640+(i//10)*90
+        c = rg.choice([(240, 80, 70), (90, 210, 120), (250, 200, 70), (120, 200, 250)])
+        if math.sin(t*rg.uniform(2, 6)+i) < 0: c = tuple(v//2 for v in c)
+        d.ellipse([x-18, y-18, x+18, y+18], fill=c)
+    rx, ry = 180, 1200  # radar
+    d.ellipse([rx-135, ry-135, rx+135, ry+135], fill=(20, 50, 44), outline=(190, 200, 205), width=12)
+    for r in (45, 90): d.ellipse([rx-r, ry-r, rx+r, ry+r], outline=(60, 150, 110), width=3)
+    a = t*2.2; d.line([(rx, ry), (rx+math.cos(a)*122, ry+math.sin(a)*122)], fill=(120, 255, 170), width=6)
+    n = 40 if habla else 1
+    for i in range(n):
+        aa, rr = rg.uniform(0, 6.28), rg.uniform(10, 112)
+        if n == 1 or math.sin(t*4+i) > -0.3:
+            px, py = rx+math.cos(aa)*rr, ry+math.sin(aa)*rr; d.ellipse([px-5, py-5, px+5, py+5], fill=(160, 255, 190))
+    x0 = 780  # radio
+    d.rounded_rectangle([x0, 1080, x0+250, 1330], radius=24, fill=(30, 34, 44), outline=(190, 200, 205), width=6)
+    for j in range(4):
+        w = 190 if not habla else 60+130*abs(math.sin(t*11+j*1.3))
+        d.rounded_rectangle([x0+30, 1112+j*30, x0+30+w, 1128+j*30], radius=8, fill=(250, 190, 70) if habla else (90, 96, 110))
+    led = (255, 70, 60) if math.sin(t*8) > 0 else (110, 30, 30)
+    d.ellipse([x0+190, 1260, x0+225, 1295], fill=led)
+    d.text((x0+30, 1278), "CANAL 16", font=F(FB, 28), fill=(220, 230, 240), anchor="lm")
+    if timon: _timon(d, 480, 1180, 190, math.sin(t*0.9)*1.5*gira)
+    return img
+
+def esc_puente(e, t, k):
+    """modo: vacio | radio | capitan (el capitán asoma detrás, cara de malo)"""
+    m = e.get("modo", "vacio"); inc = math.sin(t*1.1)*14
+    if m == "capitan":
+        img = _puente(t, k, timon=False)
+        a = ease((k-0.15)/0.25)
+        cuerpo(img, 740+(1-a)*600, 400, 1.2, malo(), sonrisa=0.2+0.8*ease((k-0.45)/0.15), mira=(-0.6, 0.2), t=t, cierre=parpadeo(t, 3.1), fase=t*7, anda=1-a)
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 1150, W, H], fill=(38, 74, 110)); d.rectangle([0, 1150, W, 1200], fill=(58, 104, 148))
+        cuerpo(img, 290, 720, 1.5, prota(), pose="movil", miedo=0.5+0.5*ease((k-0.4)/0.2), mira=(1 if k > 0.42 else 0, 0), t=t, cierre=parpadeo(t, 2.2))
+        return zoom(img, 1.0+0.28*ease(k), 0.62, 0.3, dx=inc)
+    img = _puente(t, k, habla=m == "radio")
+    if m == "radio":  # la mano con el micrófono
+        sp = prota(); piel = T(sp.get("piel", (176, 118, 84))); ma = T(sp.get("chaqueta") or sp.get("camiseta", (88, 70, 118)))
+        d = ImageDraw.Draw(img); a = ease(k/0.2); y = 700+(1-a)*900+math.sin(t*3)*10
+        d.line([(900, 1260), (980, y+420), (600, y+240)], fill=(24, 24, 30), width=12, joint="curve")
+        d.line([(130, y+1500), (520, y+260)], fill=ma, width=170)
+        d.ellipse([430, y+130, 640, y+340], fill=piel)
+        d.rounded_rectangle([470, y-60, 610, y+220], radius=50, fill=(36, 38, 48))
+        for j in range(4): d.line([(495, y-20+j*26), (585, y-20+j*26)], fill=(120, 126, 140), width=8)
+        for j in range(4): d.rounded_rectangle([475, y+135+j*46, 640, y+172+j*46], radius=18, fill=T(sp.get("piel_s", (140, 88, 62))) if j % 2 else piel)
+        return zoom(img, 1.05+0.15*ease(k), 0.6, 0.5, dx=inc)
+    return zoom(img, 1.02+0.2*ease(k), 0.45, 0.55, dx=inc, dy=math.sin(t*1.7)*8)
+
+def esc_pasajeros(e, t, k):
+    """Desde el puente: todos los pasajeros en cubierta, empapados; a la vez levantan la cabeza. 'cuando' (fracción)."""
+    img = Image.new("RGB", (W, H)); cielo(img, t, sol=(200, 240)); mar(img, t, 520, 700); barandilla(img, 700); cubierta_suelo(img, 700)
+    q = e.get("cuando", 0.6); lev = k >= q
+    rg = rnd(21)
+    pieles = [((226, 190, 160), (196, 158, 130)), ((120, 80, 56), (92, 60, 42)), ((210, 160, 120), (176, 130, 96)), ((240, 205, 180), (210, 172, 148))]
+    for f, (y, s, n) in enumerate(((600, 0.38, 8), (760, 0.5, 6), (960, 0.66, 5), (1230, 0.9, 4))):
+        for i in range(n):
+            pi_ = rg.choice(pieles)
+            sp = {"piel": pi_[0], "piel_s": pi_[1], "pelo": rg.choice([(34, 24, 22), (110, 70, 40), (190, 160, 90), (150, 150, 155)]), "peinado": rg.choice(("corto", "largo")),
+                  "camiseta": rg.choice(CABC), "pantalon": (60, 70, 100), "malo": True}
+            x = W*(i+0.5)/n+(f % 2)*30-15+math.sin(t*1.2+i+f)*5
+            capa_y = y+740*s
+            d = ImageDraw.Draw(img); d.ellipse([x-110*s, capa_y-20*s, x+110*s, capa_y+24*s], fill=(120, 170, 200))  # charco
+            cuerpo(img, x, y, s, sp, mira=(0, -0.7 if lev else 1), cierre=0.0 if lev else 1.0, sonrisa=0.95 if lev else 0.0, t=t)
+            d = ImageDraw.Draw(img)
+            for j in range(3):  # agua que les cae
+                gy = y+(160+((t*320+j*170+i*70) % 520))*s; gx = x+(j-1)*60*s
+                d.ellipse([gx-7*s, gy-14*s, gx+7*s, gy+14*s], fill=(150, 220, 250))
+    golpe = max(0, 1-abs(k-q)/0.06)
+    img = zoom(img, 1.0+0.18*ease(k)+0.06*golpe, 0.5, 0.5, dx=math.sin(t*50)*14*golpe)
+    if lev: img = Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), 0.12)
+    return img
+
+def esc_bajo_agua(e, t, k):
+    """Por el ventanal del puente: el 'cielo' es la superficie del mar vista desde abajo."""
+    img = _puente(t, k, bajo=True, gira=0.4)
+    return zoom(img, 1.0+0.45*ease(k), 0.5, 0.12, dx=math.sin(t*1.1)*14)
+
 # ======================================================================== escenas: dentro de la cabina (noria_p2)
 VENT = (120, 200, 960, 1500)
 def _exterior(t):
@@ -1118,7 +1260,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -1159,6 +1301,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "comedor": esc_comedor, "comedor_prota": esc_comedor_prota, "capitan": esc_capitan, "foto": esc_foto,
        "bus_carretera": esc_bus_carretera, "bus_interior": esc_bus_interior, "retrovisor": esc_retrovisor,
        "ventana_cabina": esc_ventana_cabina, "reflejo": esc_reflejo, "asiento14": esc_asiento14,
+       "puente": esc_puente, "pasajeros": esc_pasajeros, "bajo_agua": esc_bajo_agua,
        "super": esc_super, "caja": esc_caja, "tarta": esc_tarta}
 
 # ======================================================================== textos (ABAJO)
