@@ -8,7 +8,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
 Tipos de escena: cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
-piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, eleccion (A/B con titulo e imagen = otro tipo).
+piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas), tarta, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
 """
 import json, math, os, random, re, subprocess, sys
@@ -368,6 +368,8 @@ def fondo(nom, t):
         img = _comedor(t, 0.5)
     elif nom == "bus":
         img = _bus_interior(t, 0.5)
+    elif nom == "super":
+        img = _super(t, 0.5)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -794,8 +796,8 @@ def esc_bus_interior(e, t, k):
     if e.get("dormidos", False):
         img = _bus_interior(t, k)
         return zoom(img, 1.05+0.2*ease(k), 0.5, 0.5, dx=math.sin(t*0.7)*25, dy=math.sin(t*17)*3)
-    frena = ease(k/0.08)
-    abiertos = ease((k-0.22)/0.04)
+    frena = ease(k/0.08) if e.get("frena", True) else 0.0
+    abiertos = ease((k-e.get("abren", 0.22))/0.04)
     foco = ease((k-0.42)/0.08)*(1-ease((k-0.72)/0.06))
     img = _bus_interior(t, k, abiertos=abiertos, frena=frena, foco14=foco)
     golpe = math.sin(min(k, 0.15)/0.15*math.pi)*0.12
@@ -804,6 +806,41 @@ def esc_bus_interior(e, t, k):
     img = zoom(img, z, cx, cy, dx=math.sin(t*30)*6*ease((k-0.78)/0.05))
     r = 0.08*abiertos+0.14*ease((k-0.75)/0.1)
     return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), r) if r > 0 else img
+
+CHICA14 = {"piel": (236, 200, 176), "piel_s": (206, 166, 140), "pelo": (230, 200, 120), "peinado": "largo", "camiseta": (230, 120, 150)}
+def esc_asiento14(e, t, k):
+    """Primer plano de la chica del asiento 14 junto a la ventanilla. abre: momento en que abre los ojos; mano: te agarra la muñeca."""
+    img = Image.new("RGB", (W, H)); desierto(img, t, 900, vel=3.0)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 180], fill=(214, 200, 170)); d.rectangle([0, 1250, W, H], fill=(214, 200, 170))
+    d.rectangle([0, 0, 90, H], fill=(214, 200, 170)); d.rectangle([W-90, 0, W, H], fill=(214, 200, 170))
+    d.rounded_rectangle([90, 180, W-90, 1250], radius=40, outline=(190, 176, 146), width=16)
+    d.rounded_rectangle([60, 700, 1020, H+200], radius=120, fill=ASIENTO)
+    d.rounded_rectangle([60, 700, 1020, 820], radius=60, fill=(240, 236, 226))
+    d.text((540, 760), "14", font=F(FX, 70), fill=(220, 40, 50), anchor="mm")
+    sp = CHICA14
+    a0 = e.get("abre", 0.35)
+    abierto = k > a0
+    ang = 0 if abierto else 14
+    cuerpo_y = 1260
+    d.rounded_rectangle([300, cuerpo_y, 780, H+300], radius=200, fill=T(sp["camiseta"]))
+    d.rounded_rectangle([480, 1080, 600, 1300], radius=40, fill=T(sp["piel_s"]))
+    sal = math.sin(min(1, (k-a0)/0.05)*math.pi)*20 if abierto and k < a0+0.05 else 0
+    cara(img, 540+(0 if abierto else 30), 900-sal, 260, sp, miedo=0.9 if abierto else 0.0, mira=(0.6, 0.3) if abierto else (0, 0),
+         cierre=1.0 if not abierto else parpadeo(t, 4.1), t=t)
+    if e.get("mano") and k > a0:
+        a = ease((k-a0)/0.06)
+        pp = T(prota().get("piel", (244, 214, 192))); pc = T(prota().get("camiseta", (40, 170, 160)))
+        d = ImageDraw.Draw(img)
+        y = H-380*a
+        d.rounded_rectangle([700, y+60, 1180, y+260], radius=90, fill=pc)  # tu brazo
+        d.ellipse([620, y+40, 800, y+250], fill=pp)
+        d.rounded_rectangle([560, y+20, 900, y+120], radius=50, fill=T(sp["piel"]))  # su mano agarrándote
+        for j in range(4): d.line([(600+j*60, y+30), (600+j*60, y+110)], fill=T(sp["piel_s"]), width=6)
+        capa(img, lambda d_: d_.rectangle([0, 0, W, H], fill=(140, 200, 255, int(50*a))))
+    img = zoom(img, 1.0+0.12*ease(k), 0.5, 0.45, dx=math.sin(t*1.4)*10, dy=math.sin(t*17)*3)
+    rr = 0.12*ease((k-0.6)/0.3) if e.get("tension") else 0
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
 
 def esc_retrovisor(e, t, k):
     img = Image.new("RGB", (W, H)); desierto(img, t, 1150, vel=3.0)
@@ -901,6 +938,130 @@ def esc_reflejo(e, t, k):
     rr = 0.16*ease((k-0.7)/0.2)
     return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
 
+# ======================================================================== escenas: supermercado (super_p1)
+SUELO_S = (232, 234, 228); PARED_S = ((214, 244, 232), (190, 226, 214)); VERDE_S = (40, 160, 110)
+PROD = [(230, 70, 70), (250, 200, 50), (60, 140, 220), (240, 140, 40), (120, 190, 80), (200, 90, 170), (250, 250, 245)]
+def _estantes(d, t):
+    for sx in (-1, 1):
+        for j in range(5):  # baldas en perspectiva
+            y0 = 520+j*150; y1 = y0+40
+            xa = 0 if sx < 0 else W; xb = 330 if sx < 0 else W-330
+            d.polygon([(xa, y0-90+j*20), (xb, y0+60), (xb, y1+60), (xa, y1+30+j*20)], fill=(200, 200, 206))
+            rg = rnd(j*7+sx)
+            for i in range(9):
+                u = i/9; x = xa+(xb-xa)*u; w = (xb-xa)/9*0.8
+                hh = 90*(1-u*0.55)
+                yb = (y0-90+j*20)*(1-u)+(y0+60)*u
+                d.rectangle([min(x, x+w), yb-hh, max(x, x+w), yb], fill=rg.choice(PROD))
+
+def _super(t, k, modo="normal", giro=0.0):
+    img = Image.new("RGB", (W, H)); degradado(img, PARED_S[0], PARED_S[1], 0, 900)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 120], fill=(245, 248, 246))
+    for i in range(4):  # fluorescentes
+        x = 120+i*260; d.rounded_rectangle([x, 40, x+180, 70], radius=10, fill=(255, 255, 240))
+    d.rounded_rectangle([300, 180, 780, 280], radius=24, fill=VERDE_S)
+    d.text((540, 230), "SUPER 24 H", font=F(FX, 64), fill=(255, 255, 255), anchor="mm")
+    d.polygon([(0, 900), (W, 900), (W, H), (0, H)], fill=SUELO_S)
+    for i in range(12):  # baldosas
+        y = 900+(i/12)**1.7*(H-900); d.line([(0, y), (W, y)], fill=(214, 216, 210), width=3)
+    for i in range(-6, 7):
+        d.line([(540+i*60, 900), (540+i*260, H)], fill=(214, 216, 210), width=3)
+    _estantes(d, t)
+    gente = [(250, 760, 0.42, 0), (520, 720, 0.36, 1), (800, 770, 0.44, 2), (380, 940, 0.62, 3), (700, 960, 0.66, 4), (180, 1180, 0.85, 5), (900, 1200, 0.88, 6)]
+    rg = rnd(31)
+    pieles = [((226, 190, 160), (196, 158, 130)), ((150, 100, 70), (120, 76, 52)), ((200, 150, 110), (170, 122, 88)), ((240, 205, 180), (210, 172, 148))]
+    pelos = [(40, 30, 26), (180, 140, 70), (20, 20, 20), (110, 70, 40), (150, 150, 150)]
+    ropas = [(230, 90, 90), (60, 120, 200), (240, 180, 60), (90, 170, 120), (150, 100, 200), (240, 240, 240), (60, 60, 70)]
+    for x, y, sc, i in sorted(gente, key=lambda g: g[1]):
+        pi_, ps_ = rg.choice(pieles)
+        sp = {"piel": pi_, "piel_s": ps_, "pelo": rg.choice(pelos), "peinado": rg.choice(("corto", "largo", "rizos")), "camiseta": ropas[i % 7], "pantalon": (50, 60, 90)}
+        if i == 1: sc *= 0.8  # un niño
+        d = ImageDraw.Draw(img)
+        r = 105*sc; hy = y-r*2.1
+        d.rounded_rectangle([x-90*sc, y-r*1.25, x+90*sc, y+260*sc], radius=int(50*sc), fill=sp["camiseta"])
+        d.rounded_rectangle([x-60*sc, y+250*sc, x+60*sc, y+560*sc], radius=int(30*sc), fill=sp["pantalon"])
+        espaldas = modo == "espaldas" and giro > (i*0.08)
+        if espaldas:
+            nuca(img, x, hy+r*0.25, r, sp, ang=math.sin(t*2+i)*2)
+        elif modo == "cantan":
+            son = 0.5+0.5*abs(math.sin(t*6+i*0.4))
+            cabeza(img, x, hy+r*0.25, r, dict(sp, malo=True), mira=(0, 1), sonrisa=son, ang=math.sin(t*1.5+i)*4)
+        else:
+            m = math.sin(t*0.9+i*1.7)
+            cabeza(img, x, hy, r, sp, mira=(m, 0), miedo=0.1, cierre=parpadeo(t, 2.3+i*0.4, i*0.3))
+    return img
+
+def esc_super(e, t, k):
+    modo = e.get("modo", "normal")
+    giro = ease((k-0.15)/0.5) if modo == "espaldas" else 1.0
+    img = _super(t, k, modo, giro)
+    img = zoom(img, 1.05+0.18*ease(k), 0.5, 0.55, dx=math.sin(t*0.8)*24, dy=math.sin(t*1.1)*6)
+    rr = 0.14*ease((k-0.2)/0.5) if e.get("tension") else 0
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
+
+def _tarta(d, img, cx, cy, s, t, texto=True):
+    d.ellipse([cx-260*s, cy+120*s, cx+260*s, cy+200*s], fill=(240, 240, 245))
+    d.rectangle([cx-220*s, cy-40*s, cx+220*s, cy+160*s], fill=(250, 230, 236))
+    d.ellipse([cx-220*s, cy+110*s, cx+220*s, cy+200*s], fill=(250, 230, 236))
+    d.ellipse([cx-220*s, cy-90*s, cx+220*s, cy+10*s], fill=(255, 244, 248))
+    for i in range(9):  # borde de nata
+        x = cx-200*s+i*50*s; d.ellipse([x-22*s, cy-30*s, x+22*s, cy+10*s], fill=(255, 255, 255))
+    if texto:
+        d.text((cx, cy+60*s), "FELIZ", font=F(FX, int(46*s)), fill=(110, 60, 40), anchor="mm")
+        d.text((cx, cy+115*s), "ÚLTIMO DÍA", font=F(FX, int(46*s)), fill=(110, 60, 40), anchor="mm")
+    for i in range(5):
+        x = cx-120*s+i*60*s; y = cy-50*s-abs(i-2)*6*s
+        d.rounded_rectangle([x-9*s, y-110*s, x+9*s, y], radius=int(5*s), fill=(90, 160, 230) if i % 2 else (240, 110, 150))
+        fl = 1+0.2*math.sin(t*14+i*1.3)
+        brillo(img, x, y-135*s, 40*s, (255, 200, 90), 0.6)
+        d = ImageDraw.Draw(img)
+        d.ellipse([x-12*s, y-160*s*fl, x+12*s, y-112*s], fill=(255, 190, 60))
+        d.ellipse([x-6*s, y-140*s, x+6*s, y-116*s], fill=(255, 250, 200))
+    return d
+
+def esc_caja(e, t, k):
+    img = _super(t, 0.0, "espaldas" if e.get("espaldas") else "normal", 1.0).filter(ImageFilter.GaussianBlur(8))
+    d = ImageDraw.Draw(img)
+    luz = 0.5+0.5*math.sin(t*8)
+    d.rounded_rectangle([380, 140, 700, 260], radius=20, fill=(30, 40, 50))
+    d.text((540, 200), "CAJA 3", font=F(FX, 70), fill=(255, 80, 80) if luz > 0.5 else (200, 60, 60), anchor="mm")
+    cuerpo(img, 540, 330, 1.45, malo(), t=t, mira=(0, 0.1), sonrisa=(0.5+0.5*abs(math.sin(t*8))) if e.get("habla") and k > 0.35 else 0.85,
+           cierre=parpadeo(t, 3.1))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 1250, W, H], fill=(70, 74, 82))  # mostrador
+    d.rectangle([0, 1250, W, 1290], fill=(120, 124, 132))
+    d.rounded_rectangle([720, 1050, 980, 1260], radius=16, fill=(40, 40, 48))  # caja registradora
+    d.rounded_rectangle([745, 1075, 955, 1160], radius=10, fill=(120, 220, 160))
+    d.text((850, 1118), "0,00 €", font=F(FX, 44), fill=(20, 60, 40), anchor="mm")
+    d.rectangle([0, 1420, W, 1720], fill=(36, 36, 40))  # cinta que avanza
+    for i in range(14):
+        x = (i*90-t*120) % (W+90)-45; d.line([(x, 1420), (x, 1720)], fill=(56, 56, 62), width=6)
+    if e.get("tarta"):
+        _tarta(d, img, 540-200*(1-ease(k/0.6)), 1430, 0.9, t)
+    else:
+        d = ImageDraw.Draw(img)
+        for i, (c, w_, h_) in enumerate(((230, 70, 70), (250, 200, 50), (60, 140, 220))):
+            x = (300+i*220-t*120) % (W+300)-150
+            d.rounded_rectangle([x, 1600-h_ if False else 1450, x+160, 1650], radius=16, fill=(c, w_, h_))
+    if e.get("altavoz"):
+        a = abs(math.sin(t*4))
+        d.ellipse([60, 330, 220, 490], fill=(250, 250, 250)); d.polygon([(110, 370), (150, 370), (190, 330), (190, 490), (150, 450), (110, 450)], fill=(40, 40, 48))
+        for j in range(3): d.arc([150-j*30-40*a, 340-j*30, 260+j*30+40*a, 480+j*30], 300, 60, fill=(255, 255, 255), width=8)
+    img = zoom(img, 1.02+0.14*ease(k), 0.5, 0.42, dx=math.sin(t*1.2)*12)
+    rr = 0.12*ease((k-0.4)/0.5) if e.get("tension") else 0
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
+
+def esc_tarta(e, t, k):
+    img = Image.new("RGB", (W, H)); d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, H], fill=(36, 36, 40))
+    for i in range(16):
+        x = (i*90-t*40) % (W+90)-45; d.line([(x, 0), (x, H)], fill=(56, 56, 62), width=8)
+    _tarta(d, img, 540, 980, 1.9, t, texto=k > 0.45)
+    img = zoom(img, 1.0+0.35*ease((k-0.3)/0.6), 0.5, 0.6, dx=math.sin(t*1.4)*10)
+    rr = 0.15*ease((k-0.5)/0.4)
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
+
 # ======================================================================== escenas comunes
 def esc_movil(e, t, k):
     sp = prota()
@@ -957,7 +1118,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -997,7 +1158,8 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
        "comedor": esc_comedor, "comedor_prota": esc_comedor_prota, "capitan": esc_capitan, "foto": esc_foto,
        "bus_carretera": esc_bus_carretera, "bus_interior": esc_bus_interior, "retrovisor": esc_retrovisor,
-       "ventana_cabina": esc_ventana_cabina, "reflejo": esc_reflejo}
+       "ventana_cabina": esc_ventana_cabina, "reflejo": esc_reflejo, "asiento14": esc_asiento14,
+       "super": esc_super, "caja": esc_caja, "tarta": esc_tarta}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

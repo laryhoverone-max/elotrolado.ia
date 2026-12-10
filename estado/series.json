@@ -600,7 +600,7 @@
     "A": "Rompes la ventanilla de emergencia y saltas al desierto",
     "B": "Finges que bebes y despiertas a la chica del asiento 14"
    },
-   "nota": "P1 publicada el 9-dic 19:00.",
+   "nota": "P2 en cola para el 10-dic 15:00.",
    "ultima_publicacion": "2026-12-09 19:00",
    "comentarios_P1": {
     "A": "17929840413203427",
@@ -609,6 +609,30 @@
    "votos_pendientes": {
     "A": "Rompes la ventanilla de emergencia y saltas al desierto",
     "B": "Finges que bebes y despiertas a la chica del asiento 14"
+   },
+   "voto_P1": "B (17 ❤️ + 6 comentarios B; 10 ❤️ + 4 comentarios A)",
+   "final_P2": {
+    "A": "Tiras del freno de emergencia y huyes con ella",
+    "B": "Te sientas a su lado y finges dormir hasta la última parada"
+   },
+   "trama_P2": "Finges que bebes; todos vuelven a dormirse. La del asiento 14 (rubia) se despierta y te agarra con la mano helada: 'Yo tampoco me la bebí. Hace veinte años'. Su mensaje se envió el 9-dic-2006. Todos dicen con la voz del conductor: 'Catorce. Vuelve a dormirte'.",
+   "chica14": {
+    "piel": [
+     236,
+     200,
+     176
+    ],
+    "pelo": [
+     230,
+     200,
+     120
+    ],
+    "peinado": "largo",
+    "camiseta": [
+     230,
+     120,
+     150
+    ]
    }
   }
  ]

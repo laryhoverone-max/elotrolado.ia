@@ -1,0 +1,181 @@
+{
+ "serie": "El autobús",
+ "parte": 2,
+ "salida": "autobus_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   244,
+   214,
+   192
+  ],
+  "piel_s": [
+   214,
+   176,
+   152
+  ],
+  "pelo": [
+   196,
+   84,
+   40
+  ],
+  "peinado": "largo",
+  "chaqueta": null,
+  "camiseta": [
+   40,
+   170,
+   160
+  ],
+  "pantalon": [
+   70,
+   60,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   200,
+   150,
+   112
+  ],
+  "piel_s": [
+   168,
+   120,
+   88
+  ],
+  "pelo": [
+   60,
+   56,
+   54
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   236,
+   236,
+   230
+  ],
+  "chaleco": [
+   40,
+   70,
+   130
+  ],
+  "pantalon": [
+   40,
+   50,
+   70
+  ],
+  "gorra": [
+   40,
+   70,
+   130
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "retrovisor",
+   "voz": "[serious] Finges que bebes. El agua te cae por dentro de la manga. Y el conductor, en el espejo, sonríe.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "bus_interior",
+   "dormidos": true,
+   "voz": "Todos los pasajeros cierran los ojos a la vez. Las cabezas vuelven a caer. Y el autobús arranca.",
+   "pills": [
+    [
+     "LÍNEA 7",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "cara",
+   "fondo": "bus",
+   "voz": "[nervous] Te levantas despacio. Diez pasos hasta el asiento catorce. Nadie se mueve.",
+   "tension": true
+  },
+  {
+   "tipo": "asiento14",
+   "abre": 0.3,
+   "mano": true,
+   "voz": "Le tocas el hombro. Abre los ojos de golpe y te agarra la muñeca. Tiene la mano helada.",
+   "pills": [
+    [
+     "ASIENTO 14",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "asiento14",
+   "abre": 0.0,
+   "tension": true,
+   "voz": "«Yo tampoco me la bebí», te dice. «Hace veinte años. Y desde entonces, este autobús no ha parado nunca».",
+   "pills": [
+    [
+     "HACE 20 AÑOS",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "fondo": "bus",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Asiento 14.",
+    "No estoy dormida.",
+    "Cuando pare, CORRE.",
+    "Enviado el 9 dic 2006"
+   ],
+   "voz": "Miras el móvil. Su mensaje de antes… se envió el nueve de diciembre de dos mil seis.",
+   "pills": [
+    [
+     "9 DIC 2006",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "bus_interior",
+   "frena": false,
+   "abren": 0.1,
+   "voz": "[intense] Entonces todos abren los ojos a la vez, se giran hacia ti y dicen, con la voz del conductor: «Catorce. Vuelve a dormirte». Y ella cierra los ojos.",
+   "pills": [
+    [
+     "«VUELVE A DORMIRTE»",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: tiras del freno de emergencia y huyes con ella. O la B: te sientas a su lado y finges dormir hasta la última parada. Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "Freno de emergencia y huyes con ella",
+    "imagen": "bus_carretera"
+   },
+   "B": {
+    "titulo": "Finges dormir hasta la última parada",
+    "imagen": "asiento14"
+   }
+  }
+ ],
+ "caption": "La chica del asiento 14 tampoco se bebió el agua… hace 20 años. Y el autobús no ha parado desde entonces. 🚌\nEL AUTOBÚS · Parte 2. ¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 3 y envíaselo a quien viaje siempre en autobús.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Tiras del freno de emergencia y huyes con ella (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te sientas a su lado y finges dormir hasta la última parada (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.6
+ }
+}

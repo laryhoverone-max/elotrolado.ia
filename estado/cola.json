@@ -345,9 +345,10 @@
    "serie": "El autobús",
    "parte": 2,
    "publicar": "2026-12-10 15:00",
-   "estado": "en_preparacion",
+   "estado": "pendiente",
    "estilo": "2d-dia",
-   "nota": "PEDIDO DEL DUEÑO (10-dic 11:47): a las 15:00 sale El autobús P2 (NO crucero_p3). Lo está haciendo la sesión del chat con el dueño; si a las 14:50 no está 'pendiente' con vídeo subido, hazlo tú (votos de autobus_p1)."
+   "nota": "Pedido del dueño (10-dic): a las 15:00 sale El autobús P2. Hecho en el chat con el dueño (voz 475 créditos, 64,4 s). Escena nueva: asiento14.",
+   "opcion_elegida": "B (17 ❤️ a la Opción B + 6 personas comentando B; 10 ❤️ a la A + 4 personas comentando A)"
   },
   {
    "slug": "nueva_19h",
