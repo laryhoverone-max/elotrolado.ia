@@ -117,3 +117,12 @@
 - 2026-12-09 19:00 · autobus_p1 (El autobús P1, 2D de día, serie nueva) · media_id 18122453113798882 · comentarios A/B publicados (A: saltar por la ventanilla al desierto / B: fingir que bebes y despertar a la del asiento 14).
 - 2026-12-09 19:25 · noria_p2 (La noria P2, 2D de día) escrito, con voz (889 créditos, 59,6 s) y renderizado; en cola «pendiente» para las 12:00 del 10-dic. Opción de la P1: B (6 ❤️ + 2 comentarios «B» frente a 4 ❤️ a la A). Giro: en el reflejo del cristal, alguien con tu cara va sentado a tu lado cogiéndote de la mano; el de fuera viene «a por él». Final: A abrir la puerta / B girarte a mirar. Motor: escenas ventana_cabina y reflejo.
 - 2026-12-10 · El dueño: «El vídeo del autobús fue todo un éxito, así deberían ser todos». autobus_p1: 1.458 alcance / 28,0 s / 27,6 % saltos / 100 ❤️ / 37 comentarios / 1 compartido / 10 guardados (noria_p1 1.264 / 26,5 s / 32,1 % / 58 ❤️ / 7; crucero_p1 1.161 / 20,0 s / 38 % / 27 ❤️). Anotado en CONTEXTO.md como MODELO A SEGUIR.
+
+## Análisis 10-dic-2026 (11:50) — Reels del 9-dic
+- Datos (vistas / tiempo medio / saltos 3 s / ❤️ / comentarios / compartidos / guardados): autobus_p1 (19:00) 2.018 / 28,0 s / 27,6 % / 100 / 37 / 1 / 10 · noria_p1 (12:00) 1.571 / 26,5 s / 32,1 % / 58 / 7 / 1 / 2 · crucero_p2 (15:00) 297 / 22,2 s / 37,2 % / 10 / 2 (los nuestros) / 0 / 1.
+- Votos: autobus_p1 → B 17 ❤️, A 10 ❤️ (los comentarios «A»/«B» sueltos vienen en ráfagas de muchos seguidos en segundos: cuentan poco; mandan los ❤️). crucero_p2 → B 1 ❤️, A 0. noria_p1 → B 6, A 4.
+- 1) Las PARTES 1 llegan a 5-7 veces más gente que la continuación del crucero (2.018 y 1.571 vistas frente a 297) → abrir cada parte 2+ con una frase que se entienda sin haber visto nada, sin «como recordarás».
+- 2) Menos saltos = más alcance (27,6 % → 2.018; 32,1 % → 1.571; 37,2 % → 297) → el gancho sigue siendo lo primero: situación cotidiana + algo imposible en una línea.
+- 3) Pedir el voto con ❤️ en la voz y el caption funciona: de 1 ❤️ (crucero) a 27 ❤️ (autobús) → mantener la frase exacta.
+- 4) Se ven ~28 s de 60: el giro de grupo debe caer antes del segundo 25-30, no al final.
+- 5) Compartidos casi a 0 (0-1) aunque los guardados suben (10) → dar un motivo concreto para enviarlo («envíaselo a quien…» ligado a la situación).
