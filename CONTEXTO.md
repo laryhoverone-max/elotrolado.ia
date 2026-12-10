@@ -1,5 +1,15 @@
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
+> **🏆 MODELO A SEGUIR (dueño, 10-dic): «El autobús fue todo un éxito, así deberían ser todos».** `guiones/autobus_p1.json` es la PLANTILLA de todos los vídeos nuevos. Datos: 1.458 de alcance, 28 s de media vista, 27,6 % de saltos (el mejor), 100 ❤️, 37 comentarios, 10 guardados (los demás 2D: 1-2). Qué lo hizo funcionar, y hay que repetirlo:
+> 1. **Primera frase de 1 línea, rara y que se entiende sola**, sin presentación: «Todos los pasajeros se han quedado dormidos a la vez. Todos menos tú.» (~6 s).
+> 2. **Sitio cotidiano** que todos conocen (autobús, metro, súper, colegio, ascensor, sala de espera…) y **una regla simple que tú rompiste sin querer** (no bebiste el agua que daban gratis) → el espectador entiende al instante por qué le pasa a él.
+> 3. **El malo aparece pronto y con cara de malo**, con una frase corta y cotidiana que da miedo («¿Tú no te has bebido el agua?»).
+> 4. **Un aliado misterioso por el móvil** con una orden concreta y un número («Asiento catorce. No estoy dormida. Cuando pare, corre»).
+> 5. **Giro de grupo**: muchos personajes hacen lo mismo A LA VEZ (abren los ojos, se giran) y hablan con una sola voz; uno solo es la excepción.
+> 6. **Frases muy cortas**, 7 escenas, ~60 s, detalles concretos y visuales (pipas, cabeza caída, «ninguno ronca»).
+> 7. **Dilema A/B fácil de entender**: una opción de huida física arriesgada vs. una de engaño/aliado. Final de voz: «Vota con un me gusta en la A o en la B, y sígueme…». Caption: frase gancho + «¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo para la parte N y envíaselo a…».
+> Las series nuevas deben seguir este molde; las que ya están en marcha (crucero, noria) adaptan lo que puedan (frases cortas, giro de grupo, aliado, regla).
+
 > **⭐⭐ ESTILO PREDETERMINADO DESDE EL 8-DIC-2026 (aprobado por el dueño: «me gusta cantidad»): 2D PLANO DE DÍA** con buena luz y colores vivos, mucho movimiento (personajes que andan, miran, parpadean, sudan; cámara que se mueve; objetos que se mueven), subtítulos ABAJO (palabra actual en amarillo), SIN marca de agua, miniatura con el título grande amarillo ABAJO y centrado. Motor: **`motor/motor2d.py`** (guion con `"estilo": "2d-dia"`; ejemplos `guiones/crucero_p1.json` y `guiones/noria_p1.json`). Render ~9 min por vídeo de 1 min (2 CPU), no necesita Blender. Para una historia en un sitio nuevo, añade una función `esc_xxx` en motor2d.py y regístrala en `ESC`. El 3D (Blender) y el 2D nocturno antiguo quedan solo como referencia.
 >
 > **📲 PEDIDO POR EL DUEÑO (9-dic):** después de publicar cada Reel, mandarle por el chat (SendUserFile) el vídeo y la miniatura.
