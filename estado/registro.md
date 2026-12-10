@@ -126,3 +126,4 @@
 - 3) Pedir el voto con ❤️ en la voz y el caption funciona: de 1 ❤️ (crucero) a 27 ❤️ (autobús) → mantener la frase exacta.
 - 4) Se ven ~28 s de 60: el giro de grupo debe caer antes del segundo 25-30, no al final.
 - 5) Compartidos casi a 0 (0-1) aunque los guardados suben (10) → dar un motivo concreto para enviarlo («envíaselo a quien…» ligado a la situación).
+- 2026-12-10 12:00 · noria_p2 (La noria P2, 2D de día) · media_id 18110030345324764 · comentarios A/B publicados (A: abrir la puerta y dejar entrar al hombre / B: girarte a mirar quién va a tu lado). Opción de la P1: B (6 ❤️ frente a 4). No se adelanta ningún vídeo: las franjas de las 15:00 (autobus_p2, votos hasta ahora B 17 ❤️ / A 10 ❤️) y 19:00 (historia nueva) las prepara la sesión del chat con el dueño.

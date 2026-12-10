@@ -335,10 +335,16 @@
    "serie": "La noria",
    "parte": 2,
    "publicar": "2026-12-10 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (6 ❤️ a la Opción B y 2 comentarios «B», frente a 4 ❤️ a la A)",
-   "nota": "Hecho por la ejecución de las 18:50 del 9-dic (voz 889 créditos, 59,6 s). Escenas nuevas en motor2d: ventana_cabina, reflejo."
+   "nota": "Hecho por la ejecución de las 18:50 del 9-dic (voz 889 créditos, 59,6 s). Escenas nuevas en motor2d: ventana_cabina, reflejo.",
+   "media_id": "18110030345324764",
+   "publicado_a": "2026-12-10 12:00",
+   "comentarios": {
+    "A": "18083263199737388",
+    "B": "18162018148511347"
+   }
   },
   {
    "slug": "autobus_p2",

@@ -458,10 +458,11 @@
    "slug": "noria",
    "paleta": "dia-tarde-feria",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18135895220497475"
+    "1": "18135895220497475",
+    "2": "18110030345324764"
    },
    "trama": "Feria al atardecer. La noria se para contigo arriba del todo y se apaga la música. El 'feriante' te saluda desde abajo (cara de malo). Mensaje de Paco, el feriante de verdad: 'Me han encerrado en la caseta. El que te saluda no trabaja aquí'. El hombre sube por los hierros sonriendo. Otro mensaje: 'Ya casi estoy'… y el que sube lleva el móvil del feriante en la mano.",
    "protagonista": {
@@ -538,14 +539,14 @@
     "A": "Saltas a la cabina de abajo antes de que llegue",
     "B": "Cierras la puerta de la cabina y te agarras fuerte"
    },
-   "ultima_publicacion": "2026-12-09 12:00",
+   "ultima_publicacion": "2026-12-10 12:00",
    "comentarios_P1": {
     "A": "17932064946433452",
     "B": "18089143457707225"
    },
    "votos_pendientes": {
-    "A": "Saltas a la cabina de abajo antes de que llegue",
-    "B": "Cierras la puerta de la cabina y te agarras fuerte"
+    "A": "Abres la puerta y dejas entrar al hombre",
+    "B": "Te giras y miras quién va sentado a tu lado"
    },
    "voto_P1": "B (6 ❤️ a la B + 2 comentarios «B»; 4 ❤️ a la A)",
    "final_P2": {
@@ -553,7 +554,11 @@
     "B": "Te giras y miras quién va sentado a tu lado"
    },
    "trama_P2": "Cierras la cabina; el hombre pega la cara al cristal y mira el asiento vacío de tu lado. Paco: 'En tu cabina subieron dos. No te gires'. En el reflejo: alguien con tu cara y tu camiseta, cogiéndote de la mano. El de fuera: 'Ábreme. No vengo a por ti. Vengo a por él'.",
-   "nota": "P2 en cola para el 10-dic 12:00 (votos pendientes de la P2 empiezan al publicarla)."
+   "nota": "P2 publicada el 10-dic 12:00.",
+   "comentarios_P2": {
+    "A": "18083263199737388",
+    "B": "18162018148511347"
+   }
   },
   {
    "serie": "El autobús",
