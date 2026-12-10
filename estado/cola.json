@@ -339,6 +339,24 @@
    "estilo": "2d-dia",
    "opcion_elegida": "B (6 ❤️ a la Opción B y 2 comentarios «B», frente a 4 ❤️ a la A)",
    "nota": "Hecho por la ejecución de las 18:50 del 9-dic (voz 889 créditos, 59,6 s). Escenas nuevas en motor2d: ventana_cabina, reflejo."
+  },
+  {
+   "slug": "autobus_p2",
+   "serie": "El autobús",
+   "parte": 2,
+   "publicar": "2026-12-10 15:00",
+   "estado": "en_preparacion",
+   "estilo": "2d-dia",
+   "nota": "PEDIDO DEL DUEÑO (10-dic 11:47): a las 15:00 sale El autobús P2 (NO crucero_p3). Lo está haciendo la sesión del chat con el dueño; si a las 14:50 no está 'pendiente' con vídeo subido, hazlo tú (votos de autobus_p1)."
+  },
+  {
+   "slug": "nueva_19h",
+   "serie": "(historia NUEVA)",
+   "parte": 1,
+   "publicar": "2026-12-10 19:00",
+   "estado": "en_preparacion",
+   "estilo": "2d-dia",
+   "nota": "PEDIDO DEL DUEÑO (10-dic 11:47): a las 19:00 sale una HISTORIA NUEVA (parte 1), no la continuación de otra serie, siguiendo el MODELO A SEGUIR de El autobús. La prepara la sesión del chat con el dueño; si a las 18:50 no está lista, hazla tú."
   }
  ]
 }

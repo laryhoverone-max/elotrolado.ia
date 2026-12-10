@@ -1,5 +1,7 @@
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
+> **📅 PEDIDO DEL DUEÑO PARA HOY 10-DIC:** 12:00 noria_p2 (ya en cola) · **15:00 El autobús P2** (no crucero_p3) · **19:00 una historia NUEVA** (parte 1, molde de El autobús). No adelantes otros vídeos para esas franjas: los prepara la sesión del chat con el dueño (mira cola.json).
+>
 > **🏆 MODELO A SEGUIR (dueño, 10-dic): «El autobús fue todo un éxito, así deberían ser todos».** `guiones/autobus_p1.json` es la PLANTILLA de todos los vídeos nuevos. Datos: 1.458 de alcance, 28 s de media vista, 27,6 % de saltos (el mejor), 100 ❤️, 37 comentarios, 10 guardados (los demás 2D: 1-2). Qué lo hizo funcionar, y hay que repetirlo:
 > 1. **Primera frase de 1 línea, rara y que se entiende sola**, sin presentación: «Todos los pasajeros se han quedado dormidos a la vez. Todos menos tú.» (~6 s).
 > 2. **Sitio cotidiano** que todos conocen (autobús, metro, súper, colegio, ascensor, sala de espera…) y **una regla simple que tú rompiste sin querer** (no bebiste el agua que daban gratis) → el espectador entiende al instante por qué le pasa a él.
