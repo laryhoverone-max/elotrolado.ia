@@ -367,10 +367,16 @@
    "serie": "El súper",
    "parte": 1,
    "publicar": "2026-12-10 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "Serie NUEVA pedida por el dueño para las 19:00 (molde de El autobús)",
-   "nota": "Hecho en el chat con el dueño (voz 455 créditos, 64,7 s). Escenas nuevas: super (normal|espaldas|cantan), caja, tarta; fondo 'super'."
+   "nota": "Hecho en el chat con el dueño (voz 455 créditos, 64,7 s). Escenas nuevas: super (normal|espaldas|cantan), caja, tarta; fondo 'super'.",
+   "media_id": "18104232497093023",
+   "publicado_a": "2026-12-10 19:00",
+   "comentarios": {
+    "A": "18098780462174287",
+    "B": "18083140982408489"
+   }
   },
   {
    "slug": "crucero_p3",

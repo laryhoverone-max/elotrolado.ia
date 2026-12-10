@@ -131,3 +131,4 @@
 
 - 2026-12-10 15:00 · autobus_p2 (El autobús P2, 2D de día) · media_id 18028718207939871 · comentarios A/B publicados (A: freno de emergencia y huir con ella / B: fingir dormir hasta la última parada). Opción de la P1: B (17 ❤️ frente a 10). Siguiente: super_p1 a las 19:00 (ya en cola).
 - 2026-12-10 15:20 · Adelantado crucero_p3 para el 11-dic 12:00 (voz 416 créditos, 57,6 s; opción B: 1 ❤️ frente a 0).
+- 2026-12-10 19:00 · super_p1 (El súper P1, 2D de día, serie nueva) · media_id 18104232497093023 · comentarios A/B publicados (A: salir corriendo por el almacén / B: soplar las velas y pagar). La siguiente franja (11-dic 12:00) ya tiene crucero_p3 en cola; para las 15:00 toca noria_p3 con los votos que haya entonces.

@@ -657,9 +657,11 @@
    "slug": "super",
    "paleta": "super-blanco-verde",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "18104232497093023"
+   },
    "trama": "Supermercado 24 h de día. Por megafonía: 'Que nadie mire al cliente de la caja 3'; tú estás en la caja 3 (cerrada desde 2019). Todos se giran y miran al suelo. El cajero (cara de malo) sonríe: '¿Ha encontrado todo lo que buscaba?'. En la cinta, una tarta con velas: 'Feliz último día'. Número desconocido: 'No pagues. Sal por el almacén. Ya'. Todos cantan sin levantar la vista, con la voz del cajero.",
    "protagonista": {
     "sexo": "hombre",
@@ -735,7 +737,16 @@
     "A": "Sales corriendo por la puerta del almacén",
     "B": "Soplas las velas y pagas como si nada"
    },
-   "nota": "P1 en cola para el 10-dic 19:00."
+   "nota": "P1 publicada el 10-dic 19:00.",
+   "ultima_publicacion": "2026-12-10 19:00",
+   "comentarios_P1": {
+    "A": "18098780462174287",
+    "B": "18083140982408489"
+   },
+   "votos_pendientes": {
+    "A": "Sales corriendo por la puerta del almacén",
+    "B": "Soplas las velas y pagas como si nada"
+   }
   }
  ]
 }
