@@ -565,10 +565,11 @@
    "slug": "autobus",
    "paleta": "desierto-mediodia",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18122453113798882"
+    "1": "18122453113798882",
+    "2": "18028718207939871"
    },
    "trama": "Mediodía, autobús de la Línea 7 cruzando el desierto. Todos los pasajeros se duermen a la vez menos tú: no te bebiste la botella de agua que el conductor (cara de malo) os dio al subir. Él te mira por el retrovisor: «¿Tú no te has bebido el agua?». Mensaje de número desconocido: «Asiento 14. No estoy dormida. Cuando pare, corre». Giro: el bus frena en seco, todos se giran y abren los ojos a la vez menos la del asiento 14 (rubia, sigue dormida) y te dicen con la voz del conductor: «Bébetela».",
    "protagonista": {
@@ -605,15 +606,15 @@
     "A": "Rompes la ventanilla de emergencia y saltas al desierto",
     "B": "Finges que bebes y despiertas a la chica del asiento 14"
    },
-   "nota": "P2 en cola para el 10-dic 15:00.",
-   "ultima_publicacion": "2026-12-09 19:00",
+   "nota": "P2 publicada el 10-dic 15:00.",
+   "ultima_publicacion": "2026-12-10 15:00",
    "comentarios_P1": {
     "A": "17929840413203427",
     "B": "17961842598269806"
    },
    "votos_pendientes": {
-    "A": "Rompes la ventanilla de emergencia y saltas al desierto",
-    "B": "Finges que bebes y despiertas a la chica del asiento 14"
+    "A": "Tiras del freno de emergencia y huyes con ella",
+    "B": "Te sientas a su lado y finges dormir hasta la última parada"
    },
    "voto_P1": "B (17 ❤️ + 6 comentarios B; 10 ❤️ + 4 comentarios A)",
    "final_P2": {
@@ -638,6 +639,10 @@
      120,
      150
     ]
+   },
+   "comentarios_P2": {
+    "A": "18118180592071184",
+    "B": "18498123811104047"
    }
   },
   {

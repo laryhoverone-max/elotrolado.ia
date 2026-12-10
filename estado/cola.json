@@ -351,10 +351,16 @@
    "serie": "El autobús",
    "parte": 2,
    "publicar": "2026-12-10 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "nota": "Pedido del dueño (10-dic): a las 15:00 sale El autobús P2. Hecho en el chat con el dueño (voz 475 créditos, 64,4 s). Escena nueva: asiento14.",
-   "opcion_elegida": "B (17 ❤️ a la Opción B + 6 personas comentando B; 10 ❤️ a la A + 4 personas comentando A)"
+   "opcion_elegida": "B (17 ❤️ a la Opción B + 6 personas comentando B; 10 ❤️ a la A + 4 personas comentando A)",
+   "media_id": "18028718207939871",
+   "publicado_a": "2026-12-10 15:00",
+   "comentarios": {
+    "A": "18118180592071184",
+    "B": "18498123811104047"
+   }
   },
   {
    "slug": "super_p1",
