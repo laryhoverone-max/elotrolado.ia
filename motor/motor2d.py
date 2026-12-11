@@ -1262,7 +1262,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -1297,6 +1297,46 @@ def esc_eleccion(e, t, k, t_fin=None):
         d.text((W/2, 1230), f"La parte {G['parte']+1} la decides tú", font=F(FB, 44), fill=(220, 224, 235), anchor="mm")
     return img
 
+def esc_parada(e, t, k):
+    """El autobús parado en una parada del desierto: el conductor da una botella a 'tú esta mañana', que llega andando."""
+    img = Image.new("RGB", (W, H)); desierto(img, t, 1100, vel=0.0)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 1380, W, 1560], fill=(80, 80, 88))  # carretera
+    d.rectangle([0, 1370, W, 1390], fill=(170, 160, 140))  # bordillo
+    # poste y cartel de parada
+    d.rectangle([952, 760, 968, 1500], fill=(90, 90, 98))
+    d.rounded_rectangle([860, 700, 1060, 860], radius=20, fill=(40, 70, 130))
+    d.text((960, 750), "PARADA", font=F(FX, 34), fill=(255, 255, 255), anchor="mm")
+    d.text((960, 810), "LÍNEA 7", font=F(FX, 40), fill=(255, 214, 40), anchor="mm")
+    # autobús parado a la izquierda, puerta abierta
+    bx1 = 400
+    d.rounded_rectangle([-200, 640, bx1, 1450], radius=50, fill=BUS_C)
+    d.rectangle([-200, 1220, bx1, 1270], fill=(230, 110, 40))
+    d.rounded_rectangle([170, 720, 360, 1400], radius=16, fill=(40, 34, 30))  # puerta abierta
+    d.rounded_rectangle([-160, 720, 120, 1000], radius=20, fill=(150, 205, 235))
+    d.ellipse([-40, 1360, 200, 1600], fill=(30, 30, 34)); d.ellipse([30, 1430, 130, 1530], fill=(170, 170, 176))
+    # sombras
+    capa(img, lambda d_: [d_.ellipse([400, 1470, 640, 1520], fill=(60, 40, 20, 90))], blur=10)
+    # el conductor junto a la puerta, con la botella
+    s = 0.95; cx = 520; top = 1500-760*s
+    cuerpo(img, cx, top, s, malo(), t=t, mira=(0.6, 0.1), sonrisa=0.85, cierre=parpadeo(t, 3.2))
+    # tú, esta mañana, llegando andando
+    ll = ease(k/0.55)
+    px = 1010-250*ll; anda = 1.0 if k < 0.55 else 0.0
+    capa(img, lambda d_: d_.ellipse([px-110, 1470, px+110, 1520], fill=(60, 40, 20, 90)), blur=10)
+    sp = dict(prota())
+    cuerpo(img, px, top+10, s*0.98, sp, fase=t*7, anda=anda, t=t, mira=(-0.7, 0), miedo=0.0, sonrisa=0.4, cierre=parpadeo(t, 2.7))
+    d = ImageDraw.Draw(img)
+    hx, hy = cx+104*s, top+95*s+345*s
+    a = ease((k-0.45)/0.15)
+    bxp = hx+60*a; byp = hy-90*a
+    d.rounded_rectangle([bxp-18, byp-70, bxp+18, byp+10], radius=12, fill=(170, 220, 250))
+    d.rectangle([bxp-10, byp-86, bxp+10, byp-68], fill=(40, 110, 200))
+    d.rectangle([bxp-18, byp-40, bxp+18, byp-20], fill=(240, 240, 240))
+    img = zoom(img, 1.05+0.22*ease(k), 0.6, 0.55, dx=math.sin(t*0.9)*14)
+    rr = 0.14*ease((k-0.6)/0.3) if e.get("tension") else 0
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
+
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -1304,7 +1344,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "bus_carretera": esc_bus_carretera, "bus_interior": esc_bus_interior, "retrovisor": esc_retrovisor,
        "ventana_cabina": esc_ventana_cabina, "reflejo": esc_reflejo, "asiento14": esc_asiento14,
        "puente": esc_puente, "pasajeros": esc_pasajeros, "bajo_agua": esc_bajo_agua,
-       "super": esc_super, "caja": esc_caja, "tarta": esc_tarta}
+       "super": esc_super, "caja": esc_caja, "tarta": esc_tarta, "parada": esc_parada}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

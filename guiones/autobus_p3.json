@@ -1,0 +1,165 @@
+{
+ "serie": "El autobús",
+ "parte": 3,
+ "salida": "autobus_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   244,
+   214,
+   192
+  ],
+  "piel_s": [
+   214,
+   176,
+   152
+  ],
+  "pelo": [
+   196,
+   84,
+   40
+  ],
+  "peinado": "largo",
+  "chaqueta": null,
+  "camiseta": [
+   40,
+   170,
+   160
+  ],
+  "pantalon": [
+   70,
+   60,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   200,
+   150,
+   112
+  ],
+  "piel_s": [
+   168,
+   120,
+   88
+  ],
+  "pelo": [
+   60,
+   56,
+   54
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   236,
+   236,
+   230
+  ],
+  "chaleco": [
+   40,
+   70,
+   130
+  ],
+  "pantalon": [
+   40,
+   50,
+   70
+  ],
+  "gorra": [
+   40,
+   70,
+   130
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "asiento14",
+   "abre": 2.0,
+   "voz": "[serious] Llevas tres horas fingiendo que duermes en un autobús que no para nunca. A tu lado, la chica del asiento catorce no respira.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "bus_interior",
+   "dormidos": true,
+   "tension": true,
+   "voz": "El conductor recorre el pasillo contando cabezas. «Doce. Trece. Catorce»… Y se para delante de ti.",
+   "pills": [
+    [
+     "LÍNEA 7",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "retrovisor",
+   "voz": "Notas su aliento en la cara. No abres los ojos. Él se ríe y vuelve al volante."
+  },
+  {
+   "tipo": "cara",
+   "fondo": "bus",
+   "tension": true,
+   "voz": "[nervous] La ventanilla del fondo está rota. Fuera, en la arena, hay alguien de pie. «Ese quiso saltar», dice ella sin abrir los ojos.",
+   "pills": [
+    [
+     "VENTANILLA ROTA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "bus_carretera",
+   "voz": "[serious] Por fin, el autobús frena. «Última parada», dice el conductor. Las puertas se abren."
+  },
+  {
+   "tipo": "parada",
+   "voz": "Y en la parada, con tu misma camiseta, estás tú. Tú, esta mañana. Y el conductor te da una botella de agua.",
+   "pills": [
+    [
+     "ESTA MAÑANA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "bus_interior",
+   "frena": false,
+   "abren": 0.1,
+   "tension": true,
+   "voz": "[intense] Todos abren los ojos a la vez y te dicen con la voz del conductor: «Ya sube otra. Ahora la catorce eres tú».",
+   "pills": [
+    [
+     "LA 14 ERES TÚ",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: bajas corriendo y le tiras la botella de la mano. O la B: te quedas y le escribes: «Asiento catorce. Cuando pare, corre». Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "Bajas corriendo y le tiras la botella",
+    "imagen": "parada"
+   },
+   "B": {
+    "titulo": "Le escribes: «Cuando pare, corre»",
+    "imagen": "asiento14"
+   }
+  }
+ ],
+ "caption": "Fingiste dormir hasta la última parada… y en la parada estabas tú, esta mañana, cogiendo la botella de agua. 🚌\nEL AUTOBÚS · Parte 3. ¿A o B? Vota con ❤️ en el comentario A o B. Y dime en comentarios: ¿tú te la habrías bebido? Guárdalo para la parte 4 y envíaselo a quien siempre se duerme en el autobús.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Bajas corriendo y le tiras la botella de la mano (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te quedas y le escribes: «Asiento 14. Cuando pare, corre» (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 5,
+  "momento": 0.6
+ }
+}

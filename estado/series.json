@@ -629,7 +629,7 @@
     "A": "Rompes la ventanilla de emergencia y saltas al desierto",
     "B": "Finges que bebes y despiertas a la chica del asiento 14"
    },
-   "nota": "P2 publicada el 10-dic 15:00.",
+   "nota": "P3 hecha el 11-dic, en cola para las 19:00.",
    "ultima_publicacion": "2026-12-10 15:00",
    "comentarios_P1": {
     "A": "17929840413203427",
@@ -666,6 +666,12 @@
    "comentarios_P2": {
     "A": "18118180592071184",
     "B": "18498123811104047"
+   },
+   "voto_P2": "B (12 ❤️ a la B; 9 ❤️ + 1 comentario a la A; comentario «La C rompo una ventana» con 11 ❤️)",
+   "trama_P3": "Finges dormir junto a la del 14. El conductor cuenta cabezas y se para delante de ti. La ventanilla del fondo está rota y fuera hay alguien de pie: «Ese quiso saltar». Última parada: en la parada estás tú, esta mañana, y el conductor te da la botella. Todos: «Ya sube otra. Ahora la catorce eres tú».",
+   "final_P3": {
+    "A": "Bajas corriendo y le tiras la botella de la mano",
+    "B": "Te quedas y le escribes: «Asiento 14. Cuando pare, corre»"
    }
   },
   {

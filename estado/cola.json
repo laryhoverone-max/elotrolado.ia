@@ -409,6 +409,16 @@
     "A": "18008125332031924",
     "B": "18156937732539283"
    }
+  },
+  {
+   "slug": "autobus_p3",
+   "serie": "El autobús",
+   "parte": 3,
+   "publicar": "2026-12-11 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (12 ❤️ a la B frente a 9 ❤️ + 1 comentario «A»)",
+   "nota": "Hecho por la ejecución de las 14:50 del 11-dic (voz 501 créditos, 68,9 s). Escena nueva en motor2d: parada. Guiño a la «opción C» del público (ventanilla rota: «Ese quiso saltar»)."
   }
  ]
 }
