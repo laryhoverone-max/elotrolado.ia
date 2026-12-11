@@ -415,10 +415,16 @@
    "serie": "El autobús",
    "parte": 3,
    "publicar": "2026-12-11 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (12 ❤️ a la B frente a 9 ❤️ + 1 comentario «A»)",
-   "nota": "Hecho por la ejecución de las 14:50 del 11-dic (voz 501 créditos, 68,9 s). Escena nueva en motor2d: parada. Guiño a la «opción C» del público (ventanilla rota: «Ese quiso saltar»)."
+   "nota": "Hecho por la ejecución de las 14:50 del 11-dic (voz 501 créditos, 68,9 s). Escena nueva en motor2d: parada. Guiño a la «opción C» del público (ventanilla rota: «Ese quiso saltar»).",
+   "media_id": "18144156946541317",
+   "publicado_a": "2026-12-11 19:00",
+   "comentarios": {
+    "A": "18153883216483428",
+    "B": "18069897134796069"
+   }
   }
  ]
 }
