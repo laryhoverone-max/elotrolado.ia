@@ -764,7 +764,7 @@
     "A": "Sales corriendo por la puerta del almacén",
     "B": "Soplas las velas y pagas como si nada"
    },
-   "nota": "P1 publicada el 10-dic 19:00.",
+   "nota": "P2 hecha el 11-dic, en cola para las 12:00 del 12-dic.",
    "ultima_publicacion": "2026-12-10 19:00",
    "comentarios_P1": {
     "A": "18098780462174287",
@@ -773,6 +773,47 @@
    "votos_pendientes": {
     "A": "Sales corriendo por la puerta del almacén",
     "B": "Soplas las velas y pagas como si nada"
+   },
+   "voto_P1": "A (35 ❤️ + 1 comentario A; 7 ❤️ a la B)",
+   "cajera": {
+    "sexo": "mujer",
+    "piel": [
+     200,
+     150,
+     110
+    ],
+    "piel_s": [
+     170,
+     122,
+     88
+    ],
+    "pelo": [
+     214,
+     110,
+     40
+    ],
+    "peinado": "largo",
+    "camiseta": [
+     240,
+     240,
+     236
+    ],
+    "chaleco": [
+     40,
+     160,
+     110
+    ],
+    "pantalon": [
+     50,
+     50,
+     58
+    ],
+    "malo": true
+   },
+   "trama_P2": "Huyes al almacén: está lleno de treinta cajeros iguales, de pie, con los ojos cerrados; sus placas dicen «Antes era cliente. Caja 3». Mensaje: «Todos soplaron las velas. No toques ningún chaleco. Corre a la puerta verde». La puerta se cierra, una palmada y abren los ojos a la vez: «Falta uno». Te ofrecen un chaleco con la placa «Caja 3. Nuevo». Giro: la que te escribe es una cajera pelirroja de la fila, con el móvil en la mano; es la única que sonríe.",
+   "final_P2": {
+    "A": "Corres hacia la puerta verde entre todos ellos",
+    "B": "Te pones el chaleco y te haces pasar por uno más"
    }
   }
  ]

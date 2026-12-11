@@ -1,0 +1,209 @@
+{
+ "serie": "El súper",
+ "parte": 2,
+ "salida": "super_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   120,
+   80,
+   56
+  ],
+  "piel_s": [
+   92,
+   60,
+   42
+  ],
+  "pelo": [
+   20,
+   18,
+   18
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   110,
+   90,
+   210
+  ],
+  "pantalon": [
+   50,
+   50,
+   60
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   226,
+   190,
+   160
+  ],
+  "piel_s": [
+   196,
+   158,
+   130
+  ],
+  "pelo": [
+   150,
+   90,
+   40
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   40,
+   160,
+   110
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "gorra": [
+   40,
+   160,
+   110
+  ],
+  "malo": true
+ },
+ "cajera": {
+  "sexo": "mujer",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   214,
+   110,
+   40
+  ],
+  "peinado": "largo",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   40,
+   160,
+   110
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "almacen",
+   "modo": "fila",
+   "voz": "[serious] El almacén del súper está lleno de cajeros. Treinta. De pie, quietos, con los ojos cerrados. Y tú acabas de entrar corriendo.",
+   "pills": [
+    [
+     "ALMACÉN",
+     "verde"
+    ]
+   ]
+  },
+  {
+   "tipo": "almacen",
+   "modo": "placa",
+   "voz": "Todos llevan una placa en el chaleco. Y todas dicen lo mismo: «Antes era cliente. Caja tres».",
+   "pills": [
+    [
+     "ANTES ERA CLIENTE",
+     "rojo"
+    ]
+   ],
+   "tension": true
+  },
+  {
+   "tipo": "movil",
+   "fondo": "almacen",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Todos soplaron las velas.",
+    "No toques ningún chaleco.",
+    "Corre a la puerta verde."
+   ],
+   "voz": "Te vibra el móvil. El mismo número: «Todos soplaron las velas. No toques ningún chaleco. Corre a la puerta verde».",
+   "pills": [
+    [
+     "NO TOQUES",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "almacen",
+   "modo": "abren",
+   "tension": true,
+   "voz": "[intense] Detrás de ti, la puerta se cierra de golpe. Se oye una palmada… y los treinta abren los ojos a la vez.",
+   "pills": [
+    [
+     "SE DESPIERTAN",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "almacen",
+   "modo": "chaleco",
+   "tension": true,
+   "voz": "Y dicen todos, con la voz de tu cajero: «Falta uno». El más cercano te ofrece un chaleco verde. En la placa pone: «Caja tres. Nuevo».",
+   "pills": [
+    [
+     "FALTA UNO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "almacen",
+   "modo": "cajera",
+   "voz": "[nervous] Entonces la ves. En la fila hay una cajera con el móvil en la mano. Te está escribiendo ahora mismo. Y es la única que sonríe.",
+   "pills": [
+    [
+     "ELLA TE ESCRIBE",
+     "morado"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: corres hacia la puerta verde, entre todos ellos. O la B: te pones el chaleco y te haces pasar por uno más. Vota con un me gusta en la A o en la B, y dime: ¿tú te lo pondrías? Sígueme.",
+   "A": {
+    "titulo": "Corres a la puerta verde",
+    "imagen": "almacen"
+   },
+   "B": {
+    "titulo": "Te pones el chaleco",
+    "imagen": "chaleco"
+   }
+  }
+ ],
+ "caption": "Huyes al almacén del súper… y está lleno de cajeros con los ojos cerrados. Todos «antes eran clientes». 🛒\nEL SÚPER · Parte 2. ¿A o B? Vota con ❤️ en el comentario A o B. Y dime en comentarios: ¿tú te pondrías el chaleco? Guárdalo para la parte 3 y envíaselo a quien siempre va a la caja que está vacía.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Corres hacia la puerta verde entre todos ellos (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te pones el chaleco y te haces pasar por uno más (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.8
+ }
+}

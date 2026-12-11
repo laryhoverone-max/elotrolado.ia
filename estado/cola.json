@@ -425,6 +425,16 @@
     "A": "18153883216483428",
     "B": "18069897134796069"
    }
+  },
+  {
+   "slug": "super_p2",
+   "serie": "El súper",
+   "parte": 2,
+   "publicar": "2026-12-12 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (35 ❤️ a la Opción A + 1 comentario «A», frente a 7 ❤️ a la B)",
+   "nota": "Hecho por la ejecución de las 18:50 del 11-dic (voz 482 créditos, 61 s). Escena nueva en motor2d: almacen (modo fila|placa|abren|chaleco|cajera) y chaleco; fondo 'almacen'."
   }
  ]
 }

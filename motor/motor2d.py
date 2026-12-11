@@ -8,7 +8,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
 Tipos de escena: cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
-piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas), tarta, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
+piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas), tarta, almacen (modo fila|placa|abren|chaleco|cajera), chaleco, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
 """
 import json, math, os, random, re, subprocess, sys
@@ -374,6 +374,8 @@ def fondo(nom, t):
         img = _super(t, 0.5)
     elif nom == "puente":
         img = _puente(t, 0.5)
+    elif nom == "almacen":
+        img = _almacen(t, 0.5)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -1206,6 +1208,115 @@ def esc_tarta(e, t, k):
     rr = 0.15*ease((k-0.5)/0.4)
     return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
 
+# ======================================================================== escenas: almacén del súper (super_p2)
+def _fondo_almacen(img, t):
+    degradado(img, (236, 230, 216), (206, 198, 182), 0, 1000)
+    d = ImageDraw.Draw(img)
+    for i in range(3):  # ventanas altas con sol
+        x = 120+i*330; d.rounded_rectangle([x, 90, x+180, 230], radius=10, fill=(190, 230, 250))
+        d.line([(x+90, 90), (x+90, 230)], fill=(160, 160, 160), width=6)
+    capa(img, lambda d_: [d_.polygon([(120+i*330, 230), (300+i*330, 230), (420+i*330, 1300), (180+i*330, 1300)], fill=(255, 250, 220, 45)) for i in range(3)], blur=30)
+    d = ImageDraw.Draw(img)
+    # puerta verde de salida al fondo
+    d.rounded_rectangle([450, 560, 630, 960], radius=12, fill=(40, 160, 90))
+    d.rectangle([470, 580, 610, 940], outline=(30, 120, 70), width=6)
+    d.ellipse([588, 760, 604, 776], fill=(230, 230, 230))
+    luz = 0.6+0.4*math.sin(t*3)
+    d.rounded_rectangle([455, 480, 625, 545], radius=10, fill=(int(40*luz+20), int(200*luz+40), int(110*luz+30)))
+    d.text((540, 513), "SALIDA", font=F(FX, 40), fill=(255, 255, 255), anchor="mm")
+    # estanterías metálicas con cajas a los lados (perspectiva)
+    for sx in (-1, 1):
+        xa, xb = (0, 360) if sx < 0 else (W, W-360)
+        for j in range(5):
+            ya = 260+j*190; yb = 520+j*95
+            d.polygon([(xa, ya), (xb, yb), (xb, yb+14), (xa, ya+22)], fill=(230, 120, 40))
+            rg = rnd(j*11+sx+5)
+            for i in range(6):
+                u0, u1 = i/6+0.02, (i+1)/6-0.02
+                x0, x1 = xa+(xb-xa)*u0, xa+(xb-xa)*u1
+                y0, y1 = ya+(yb-ya)*u0, ya+(yb-ya)*u1
+                hh = 150*(1-u0*0.5)
+                col = rg.choice(((196, 150, 100), (180, 134, 86), (210, 166, 112)))
+                d.polygon([(x0, y0), (x1, y1), (x1, y1-hh*0.9), (x0, y0-hh)], fill=col)
+                d.line([((x0+x1)/2, (y0+y1)/2-hh*0.95), ((x0+x1)/2, (y0+y1)/2)], fill=(230, 200, 150), width=4)
+        for u in (0.0, 0.98):
+            x = xa+(xb-xa)*u; d.rectangle([x-10, 200, x+10, 1300], fill=(60, 110, 190))
+    d.polygon([(0, 1000), (W, 1000), (W, H), (0, H)], fill=(196, 196, 192))
+    d.rectangle([0, 990, W, 1010], fill=(170, 168, 160))
+    for sx in (-1, 1):
+        d.polygon([(540+sx*160, 1000), (540+sx*175, 1000), (540+sx*640, H), (540+sx*590, H)], fill=(240, 200, 40))
+
+FILAS_ALM = [(1000, 0.36, (230, 380, 700, 850)), (1200, 0.54, (150, 390, 690, 930)), (1480, 0.78, (230, 850))]
+
+def _placa(d, cx, hy, s, texto=None):
+    u = lambda v: v*s
+    d.rounded_rectangle([cx-u(72), hy+u(170), cx+u(72), hy+u(236)], radius=int(u(10)), fill=(250, 250, 250), outline=(180, 180, 180), width=max(1, int(u(3))))
+    if texto and s > 0.9:
+        for j, l in enumerate(texto):
+            d.text((cx, hy+u(190)+j*u(26)), l, font=F(FX, int(u(17))), fill=(170, 30, 30) if j else (40, 40, 48), anchor="mm")
+
+def _almacen(t, k, modo="fila", abre=0.0, cajera=False, chaleco=0.0):
+    img = Image.new("RGB", (W, H)); _fondo_almacen(img, t)
+    sp = malo(); spc = dict(G.get("cajera", sp), malo=True)
+    n = 0
+    for fy, s, xs in FILAS_ALM:
+        for x in xs:
+            n += 1
+            es_ella = cajera and fy == 1480 and x == 850
+            top = fy-760*s+math.sin(t*0.8+n)*2
+            capa(img, lambda d_: d_.ellipse([x-110*s, fy-25*s, x+110*s, fy+25*s], fill=(80, 70, 60, 80)), blur=8)
+            if es_ella:
+                brillo(img, x, top+300*s, 300*s, (255, 240, 180), 0.5)
+                cuerpo(img, x, top, s, spc, t=t, pose="movil", mira=(0, 0.1), sonrisa=0.75, cierre=parpadeo(t, 2.9))
+            else:
+                ab = abre if abre < 1 else 1
+                cie = 1.0 if ab < 0.5 else parpadeo(t, 3.3+n*0.2, n*0.4)
+                cuerpo(img, x, top, s, sp, t=t, mira=(0, 0.15), sonrisa=0.3 if cie > 0.85 else 0.75, cierre=cie)
+            _placa(ImageDraw.Draw(img), x, top+95*s, s)
+    if chaleco > 0:  # una mano te ofrece un chaleco verde con placa
+        d = ImageDraw.Draw(img)
+        cx, cy = 540+200*(1-chaleco), 1080+math.sin(t*2)*8
+        piel = T(sp.get("piel", (226, 190, 160)))
+        d.line([(980, 1900), (cx+150, cy+120)], fill=(240, 240, 236), width=90)
+        d.ellipse([cx+100, cy+70, cx+200, cy+170], fill=piel)
+        vc = T(sp.get("chaleco", (40, 160, 110)))
+        d.polygon([(cx-170, cy-150), (cx-60, cy-170), (cx, cy-60), (cx+60, cy-170), (cx+170, cy-150), (cx+190, cy+250), (cx-190, cy+250)], fill=vc)
+        d.line([(cx, cy-60), (cx, cy+250)], fill=(30, 120, 80), width=8)
+        d.rounded_rectangle([cx-170, cy+10, cx-20, cy+90], radius=10, fill=(250, 250, 250))
+        d.text((cx-95, cy+35), "CAJA 3", font=F(FX, 26), fill=(40, 40, 48), anchor="mm")
+        d.text((cx-95, cy+68), "NUEVO", font=F(FX, 26), fill=(190, 30, 30), anchor="mm")
+    return img
+
+def esc_almacen(e, t, k):
+    modo = e.get("modo", "fila")
+    if modo == "placa":  # primer plano de un cajero dormido y su placa
+        img = Image.new("RGB", (W, H)); _fondo_almacen(img, t)
+        img = img.filter(ImageFilter.GaussianBlur(10))
+        s = 1.9; cx = 540; top = 330+math.sin(t*0.9)*6
+        cuerpo(img, cx, top, s, malo(), t=t, mira=(0, 0.1), sonrisa=0.3, cierre=1.0)
+        _placa(ImageDraw.Draw(img), cx, top+95*s, s, ("ANTES ERA CLIENTE", "CAJA 3"))
+        img = zoom(img, 1.02+0.25*ease((k-0.25)/0.6), 0.5, 0.4, dx=math.sin(t*1.1)*8)
+    elif modo == "abren":
+        a = 1.0 if k > 0.62 else 0.0
+        img = _almacen(t, k, abre=a)
+        if 0.55 < k < 0.66:  # palmada: destello
+            f = 1-abs(k-0.6)/0.06
+            img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), max(0, f)*0.5)
+        img = zoom(img, 1.04+0.12*ease(k), 0.5, 0.5, dx=math.sin(t*40)*6*ease((k-0.58)/0.04)*(k < 0.75))
+    elif modo == "chaleco":
+        img = _almacen(t, k, abre=1.0, chaleco=ease((k-0.35)/0.3))
+        img = zoom(img, 1.06+0.12*ease(k), 0.5, 0.6, dx=math.sin(t*0.9)*14)
+    elif modo == "cajera":
+        img = _almacen(t, k, abre=1.0, cajera=True)
+        img = zoom(img, 1.0+0.8*ease((k-0.25)/0.55), 0.8, 0.5, dx=math.sin(t*1.2)*8)
+    else:
+        img = _almacen(t, k)
+        img = zoom(img, 1.02+0.2*ease(k), 0.5, 0.42, dx=math.sin(t*0.8)*16)
+    rr = 0.14*ease((k-0.4)/0.4) if e.get("tension") else 0
+    return Image.blend(img, Image.new("RGB", (W, H), (150, 0, 0)), rr) if rr > 0 else img
+
+def esc_chaleco(e, t, k): return esc_almacen(dict(e, modo="chaleco"), t, max(k, 0.8))
+
 # ======================================================================== escenas comunes
 def esc_movil(e, t, k):
     sp = prota()
@@ -1262,7 +1373,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -1344,7 +1455,8 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "bus_carretera": esc_bus_carretera, "bus_interior": esc_bus_interior, "retrovisor": esc_retrovisor,
        "ventana_cabina": esc_ventana_cabina, "reflejo": esc_reflejo, "asiento14": esc_asiento14,
        "puente": esc_puente, "pasajeros": esc_pasajeros, "bajo_agua": esc_bajo_agua,
-       "super": esc_super, "caja": esc_caja, "tarta": esc_tarta, "parada": esc_parada}
+       "super": esc_super, "caja": esc_caja, "tarta": esc_tarta, "parada": esc_parada,
+       "almacen": esc_almacen, "chaleco": esc_chaleco}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
