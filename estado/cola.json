@@ -393,6 +393,16 @@
     "A": "18132609763867773",
     "B": "18114459149261237"
    }
+  },
+  {
+   "slug": "noria_p3",
+   "serie": "La noria",
+   "parte": 3,
+   "publicar": "2026-12-11 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (6 ❤️ a la Opción A, 1 a la B)",
+   "nota": "Hecho por la ejecución de las 11:50 del 11-dic (voz 501 créditos, 67 s). motor2d: esc_noria acepta 'parar' y 'luces'; esc_cabina acepta 'quien': 'doble'."
   }
  ]
 }

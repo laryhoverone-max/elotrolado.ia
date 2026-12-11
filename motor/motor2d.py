@@ -316,13 +316,14 @@ def esc_noria(e, t, k):
     for i in range(3):
         gaviota(d, (t*(90+i*30)+i*400) % (W+300)-150, 360+i*70+math.sin(t*1.5+i)*20, 0.7+i*0.2, t+i)
     suelo_feria(img, t)
-    rot, swing = noria_rot(t, k)
-    luces = k < 0.33 or (0.36 < k < 0.38)  # se apagan (con un parpadeo)
+    par = e.get("parar", 0.28)
+    rot, swing = noria_rot(t, k, par)
+    luces = e.get("luces", k < par+0.05 or (par+0.08 < k < par+0.1))  # se apagan (con un parpadeo)
     top = noria(img, t, 540, 820, 430, rot, swing, luces=luces)
     sac = math.sin(t*35)*8*math.exp(-max(0, k-0.28)*12) if k > 0.28 else 0
     return zoom(img, 1.0+0.25*ease((k-0.3)/0.7), 0.5, 0.22, dx=sac)
 
-def suelo_desde_arriba(img, t, feriante=True, saluda=True, sonr=0.8, sube=0.0):
+def suelo_desde_arriba(img, t, feriante=True, saluda=True, sonr=0.8, sube=0.0, quien=None):
     degradado(img, (210, 172, 118), (196, 158, 104), 0, H)
     d = ImageDraw.Draw(img)
     for x, y, r, c in ((180, 520, 170, (235, 70, 80)), (900, 700, 140, (60, 150, 210)), (300, 1350, 150, (250, 200, 50))):
@@ -338,7 +339,7 @@ def suelo_desde_arriba(img, t, feriante=True, saluda=True, sonr=0.8, sube=0.0):
         d.line([(540+sx*700, H+100), (540+sx*80, 980)], fill=(205, 205, 214), width=14)
     if feriante:
         capa(img, lambda d_: d_.ellipse([440, 1060, 640, 1110], fill=(80, 50, 30, 110)), blur=6)
-        cuerpo(img, 540, 700-sube, 0.48, malo(), pose="saluda" if saluda else "de_pie", t=t, mira=(0, -0.6), sonrisa=sonr)
+        cuerpo(img, 540, 700-sube, 0.48, quien or malo(), pose="saluda" if saluda else "de_pie", t=t, mira=(0, -0.6), sonrisa=sonr)
 
 def marco_cabina(img, t, sp):
     d = ImageDraw.Draw(img)
@@ -355,7 +356,8 @@ def marco_cabina(img, t, sp):
 
 def esc_cabina(e, t, k):
     img = Image.new("RGB", (W, H))
-    suelo_desde_arriba(img, t, sonr=0.8)
+    q = dict(prota(), malo=True) if e.get("quien") == "doble" else None
+    suelo_desde_arriba(img, t, sonr=0.8, quien=q)
     img = zoom(img, 1.0+0.15*ease(k), 0.5, 0.45, dx=math.sin(t*1.8)*18)  # la cabina se balancea
     marco_cabina(img, t, prota())
     return img
