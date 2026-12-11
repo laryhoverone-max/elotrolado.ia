@@ -132,3 +132,13 @@
 - 2026-12-10 15:00 · autobus_p2 (El autobús P2, 2D de día) · media_id 18028718207939871 · comentarios A/B publicados (A: freno de emergencia y huir con ella / B: fingir dormir hasta la última parada). Opción de la P1: B (17 ❤️ frente a 10). Siguiente: super_p1 a las 19:00 (ya en cola).
 - 2026-12-10 15:20 · Adelantado crucero_p3 para el 11-dic 12:00 (voz 416 créditos, 57,6 s; opción B: 1 ❤️ frente a 0).
 - 2026-12-10 19:00 · super_p1 (El súper P1, 2D de día, serie nueva) · media_id 18104232497093023 · comentarios A/B publicados (A: salir corriendo por el almacén / B: soplar las velas y pagar). La siguiente franja (11-dic 12:00) ya tiene crucero_p3 en cola; para las 15:00 toca noria_p3 con los votos que haya entonces.
+
+## Análisis 11-dic-2026 (11:50) — Reels del 10-dic
+- Datos (vistas / tiempo medio / saltos 3 s / ❤️ / comentarios / compartidos / guardados): autobus_p2 (15:00) 1.756 / 30,8 s / **20,3 %** (récord) / 84 / 4 / 0 / 8 · super_p1 (19:00) 1.766 / 28,5 s / 28,6 % / 93 / 4 / 0 / 3 · noria_p2 (12:00) 1.300 / 20,5 s / 32,1 % / 54 / 3 / 0 / 3. autobus_p1 sigue creciendo: 2.370 / 116 ❤️ / 52 comentarios / 12 guardados.
+- Votos: super_p1 → A 35 ❤️, B 7 · autobus_p2 → B 12 ❤️, A 9 (y un comentario «La C rompo una ventana y me tiro» con 11 ❤️) · noria_p2 → A 6 ❤️, B 1.
+- 1) Una parte 2 de una serie fuerte aguanta como una parte 1 (autobus_p2 1.756 vistas frente a crucero_p2 330): priorizar las series que engancharon (autobús, súper) y cerrar pronto las flojas (crucero).
+- 2) autobus_p2 tuvo el mejor arranque de la cuenta (20,3 % de saltos, 30,8 s): empezar con una frase de situación que se entienda sola sirve también en las continuaciones → mantenerlo.
+- 3) La opción de huida física gana de calle cuando es clara (súper A 35 frente a 7; noria A 6 frente a 1) → que la opción A sea siempre una acción física concreta y visual.
+- 4) La gente propone sus propias opciones («La C…», 11 ❤️): en la parte siguiente se puede guiñar a esa idea del público dentro de la historia para premiar los comentarios.
+- 5) Comentarios y compartidos bajan (4 comentarios, 0 compartidos): terminar con una pregunta fácil de contestar en comentarios («¿Tú te la habrías bebido?») además del voto.
+- 2026-12-11 12:00 · crucero_p3 (El crucero P3, 2D de día) · media_id 17936335902165237 · comentarios A/B publicados (A: romper el cristal y nadar hacia la luz / B: coger el timón e intentar subir el barco). Opción de la P2: B (1 ❤️ frente a 0).

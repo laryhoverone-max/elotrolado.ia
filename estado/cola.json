@@ -383,10 +383,16 @@
    "serie": "El crucero",
    "parte": 3,
    "publicar": "2026-12-11 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (1 ❤️ a la B, 0 a la A)",
-   "nota": "Hecho por la ejecución de las 14:50 del 10-dic (voz 416 créditos, 57,6 s). Escenas nuevas en motor2d: puente (vacio|radio|capitan), pasajeros, bajo_agua; fondo 'puente'."
+   "nota": "Hecho por la ejecución de las 14:50 del 10-dic (voz 416 créditos, 57,6 s). Escenas nuevas en motor2d: puente (vacio|radio|capitan), pasajeros, bajo_agua; fondo 'puente'.",
+   "media_id": "17936335902165237",
+   "publicado_a": "2026-12-11 12:00",
+   "comentarios": {
+    "A": "18132609763867773",
+    "B": "18114459149261237"
+   }
   }
  ]
 }

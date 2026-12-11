@@ -388,11 +388,12 @@
    "slug": "crucero",
    "paleta": "dia-mar",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
+   "ultima_parte": 3,
    "estado": "activa",
    "media_ids": {
     "1": "18062085497807129",
-    "2": "18109729265527851"
+    "2": "18109729265527851",
+    "3": "17936335902165237"
    },
    "trama": "Te despiertas en la tumbona de un crucero vacío a mediodía. Número desconocido: 'No mires a la piscina'. Todos los pasajeros están en la piscina con el agua hasta la barbilla, mirándote y sonriendo (caras de malo). En la primera fila, una con tu pelo y tu cara te saluda. Mensaje: 'Esa sí eres tú. La de la cubierta, no'.",
    "protagonista": {
@@ -433,14 +434,14 @@
     "A": "Saltas al mar y nadas lejos del barco",
     "B": "Bajas al comedor a buscar al capitán"
    },
-   "ultima_publicacion": "2026-12-09 15:00",
+   "ultima_publicacion": "2026-12-11 12:00",
    "comentarios_P1": {
     "A": "18434030710155109",
     "B": "17898950994684864"
    },
    "votos_pendientes": {
-    "A": "Te sientas y escuchas al capitán",
-    "B": "Corres al puente de mando a pedir ayuda por radio"
+    "A": "Rompes el cristal y nadas hacia la luz",
+    "B": "Coges el timón e intentas subir el barco"
    },
    "comentarios_P2": {
     "A": "18475756192185161",
@@ -458,7 +459,11 @@
     "B": "Coges el timón e intentas subir el barco"
    },
    "trama_P3": "Puente de mando: el barco navega solo. Guardacostas por radio: 'No estás sola. Hay novecientas personas contigo'. Los pasajeros, empapados en cubierta, levantan la cabeza a la vez. El capitán: 'Aquí abajo no la necesita nadie'. Mensaje: 'Mira bien el cielo. Y no respires'. Giro: un pez cruza por delante del sol; el 'cielo' es la superficie: el barco está hundido contigo dentro.",
-   "nota": "P3 en cola para el 11-dic 12:00."
+   "nota": "P3 en cola para el 11-dic 12:00.",
+   "comentarios_P3": {
+    "A": "18132609763867773",
+    "B": "18114459149261237"
+   }
   },
   {
    "serie": "La noria",
