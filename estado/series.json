@@ -463,7 +463,8 @@
    "comentarios_P3": {
     "A": "18132609763867773",
     "B": "18114459149261237"
-   }
+   },
+   "voto_P3": "B (13 ❤️ a la B; 11 ❤️ + 1 comentario a la A) — leído el 12-dic 11:50"
   },
   {
    "serie": "La noria",
@@ -581,7 +582,8 @@
     "A": "Empujas al hombre fuera de la cabina",
     "B": "Le gritas a Paco que no deje irse al otro tú"
    },
-   "trama_P3": "El hombre no viene a llevarse al otro tú sino a cambiaros de sitio; abajo, en la taquilla, el otro tú ya ha bajado y te saluda."
+   "trama_P3": "El hombre no viene a llevarse al otro tú sino a cambiaros de sitio; abajo, en la taquilla, el otro tú ya ha bajado y te saluda.",
+   "voto_P3": "A (3 ❤️ a la A, 0 a la B) — leído el 12-dic 11:50"
   },
   {
    "serie": "El autobús",
@@ -677,17 +679,19 @@
    "comentarios_P3": {
     "A": "18153883216483428",
     "B": "18069897134796069"
-   }
+   },
+   "voto_P3": "B (7 ❤️ + 2 comentarios «B»; 1 ❤️ + 2 comentarios «A») — leído el 12-dic 11:50"
   },
   {
    "serie": "El súper",
    "slug": "super",
    "paleta": "super-blanco-verde",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18104232497093023"
+    "1": "18104232497093023",
+    "2": "17887301568573646"
    },
    "trama": "Supermercado 24 h de día. Por megafonía: 'Que nadie mire al cliente de la caja 3'; tú estás en la caja 3 (cerrada desde 2019). Todos se giran y miran al suelo. El cajero (cara de malo) sonríe: '¿Ha encontrado todo lo que buscaba?'. En la cinta, una tarta con velas: 'Feliz último día'. Número desconocido: 'No pagues. Sal por el almacén. Ya'. Todos cantan sin levantar la vista, con la voz del cajero.",
    "protagonista": {
@@ -764,15 +768,15 @@
     "A": "Sales corriendo por la puerta del almacén",
     "B": "Soplas las velas y pagas como si nada"
    },
-   "nota": "P2 hecha el 11-dic, en cola para las 12:00 del 12-dic.",
-   "ultima_publicacion": "2026-12-10 19:00",
+   "nota": "P2 publicada el 12-dic a las 12:00.",
+   "ultima_publicacion": "2026-12-12 12:00",
    "comentarios_P1": {
     "A": "18098780462174287",
     "B": "18083140982408489"
    },
    "votos_pendientes": {
-    "A": "Sales corriendo por la puerta del almacén",
-    "B": "Soplas las velas y pagas como si nada"
+    "A": "Corres hacia la puerta verde entre todos ellos",
+    "B": "Te pones el chaleco y te haces pasar por uno más"
    },
    "voto_P1": "A (35 ❤️ + 1 comentario A; 7 ❤️ a la B)",
    "cajera": {
@@ -814,6 +818,10 @@
    "final_P2": {
     "A": "Corres hacia la puerta verde entre todos ellos",
     "B": "Te pones el chaleco y te haces pasar por uno más"
+   },
+   "comentarios_P2": {
+    "A": "18106811195401656",
+    "B": "18144727111712722"
    }
   }
  ]
