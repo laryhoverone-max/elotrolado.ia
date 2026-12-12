@@ -1,0 +1,186 @@
+{
+ "serie": "El crucero",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   176,
+   118,
+   84
+  ],
+  "piel_s": [
+   140,
+   88,
+   62
+  ],
+  "pelo": [
+   34,
+   24,
+   22
+  ],
+  "peinado": "rizos",
+  "chaqueta": [
+   86,
+   98,
+   62
+  ],
+  "camiseta": [
+   88,
+   70,
+   118
+  ],
+  "pantalon": [
+   40,
+   50,
+   86
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   226,
+   190,
+   160
+  ],
+  "piel_s": [
+   196,
+   158,
+   130
+  ],
+  "pelo": [
+   200,
+   200,
+   205
+  ],
+  "peinado": "corto",
+  "gorra": [
+   250,
+   250,
+   252
+  ],
+  "chaqueta": [
+   248,
+   248,
+   250
+  ],
+  "camiseta": [
+   30,
+   40,
+   80
+  ],
+  "pantalon": [
+   248,
+   248,
+   250
+  ]
+ },
+ "luz": "dia",
+ "parte": 4,
+ "salida": "crucero_p4",
+ "escenas": [
+  {
+   "tipo": "puente",
+   "voz": "[serious] Agarras el timón de un barco hundido. Y notas que alguien, desde abajo, tira de él.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "pasajeros",
+   "voz": "Tiras hacia arriba con todas tus fuerzas. El barco cruje. Y los novecientos pasajeros aplauden a la vez.",
+   "cuando": 0.55,
+   "tension": true,
+   "pills": [
+    [
+     "900 PASAJEROS",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "puente",
+   "modo": "capitan",
+   "voz": "El capitán se quita la gorra y te la pone a ti: «Veintiocho años esperando a que alguien cogiera el timón. Ahora es tuyo».",
+   "tension": true,
+   "pills": [
+    [
+     "EL CAPITÁN",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "bajo_agua",
+   "voz": "[intense] El barco sube. La luz se acerca. Y el casco rompe la superficie.",
+   "pills": [
+    [
+     "SUBIENDO",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "cubierta_prota",
+   "voz": "Sol de verdad. Sales a cubierta… y está vacía. Los novecientos y el capitán se alejan en los botes, diciéndote adiós.",
+   "pills": [
+    [
+     "SOLA",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "voz": "Te vibra el móvil. El número desconocido ya tiene nombre: Capitán. «Gracias por quedarte en mi sitio».",
+   "fondo": "puente",
+   "contacto": "Capitán",
+   "mensajes": [
+    "Gracias.",
+    "Por quedarte en mi sitio.",
+    "Ahora el barco es tuyo."
+   ],
+   "pills": [
+    [
+     "CAPITÁN",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "foto",
+   "gorra": true,
+   "fecha": "EMBARQUE · DICIEMBRE 2026",
+   "voz": "[intense] Miras la foto del embarque. La fecha es de hoy. Sales tú, con su gorra. Y el barco empieza a hundirse otra vez… contigo al timón.",
+   "tension": true,
+   "pills": [
+    [
+     "FIN",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "Fin del crucero. Tú eliges la próxima historia. La A: el metro que no para en ninguna estación. O la B: la sala de espera donde llaman a todos menos a ti. Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "Historia nueva: el metro que no para",
+    "imagen": "bus_interior"
+   },
+   "B": {
+    "titulo": "Historia nueva: la sala de espera",
+    "imagen": "comedor"
+   }
+  }
+ ],
+ "caption": "Coges el timón de un barco hundido… y novecientas personas empiezan a aplaudir. 🚢\nEL CRUCERO · Parte 4 · FINAL. Tú eliges la próxima historia: ¿A o B? Vota con ❤️ en el comentario A o B. Y dime en comentarios: ¿tú habrías cogido el timón? Envíaselo a quien quiere hacer un crucero este verano.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Historia nueva: el metro que no para en ninguna estación (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Historia nueva: la sala de espera donde llaman a todos menos a ti (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 1,
+  "momento": 0.8
+ }
+}

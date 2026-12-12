@@ -441,6 +441,16 @@
     "A": "18106811195401656",
     "B": "18144727111712722"
    }
+  },
+  {
+   "slug": "crucero_p4",
+   "serie": "El crucero",
+   "parte": 4,
+   "publicar": "2026-12-12 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (13 ❤️ a la B; 11 ❤️ + 1 comentario a la A)",
+   "nota": "FINAL de El crucero. Hecho por la ejecución de las 11:50 del 12-dic (voz 502 créditos, 67,8 s). Su voto elige la historia NUEVA: A metro que no para / B sala de espera. motor2d: esc_foto acepta 'gorra' y 'fecha'."
   }
  ]
 }

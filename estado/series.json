@@ -459,12 +459,17 @@
     "B": "Coges el timón e intentas subir el barco"
    },
    "trama_P3": "Puente de mando: el barco navega solo. Guardacostas por radio: 'No estás sola. Hay novecientas personas contigo'. Los pasajeros, empapados en cubierta, levantan la cabeza a la vez. El capitán: 'Aquí abajo no la necesita nadie'. Mensaje: 'Mira bien el cielo. Y no respires'. Giro: un pez cruza por delante del sol; el 'cielo' es la superficie: el barco está hundido contigo dentro.",
-   "nota": "P3 en cola para el 11-dic 12:00.",
+   "nota": "P4 (FINAL) en cola para el 12-dic 15:00.",
    "comentarios_P3": {
     "A": "18132609763867773",
     "B": "18114459149261237"
    },
-   "voto_P3": "B (13 ❤️ a la B; 11 ❤️ + 1 comentario a la A) — leído el 12-dic 11:50"
+   "voto_P3": "B (13 ❤️ a la B; 11 ❤️ + 1 comentario a la A) — leído el 12-dic 11:50",
+   "trama_P4": "Coges el timón; los 900 aplauden; el capitán te pone su gorra: «Veintiocho años esperando a que alguien cogiera el timón». El barco sube; en cubierta todos se van en los botes diciéndote adiós. Móvil (Capitán): «Gracias por quedarte en mi sitio». En la foto del embarque de hoy sales tú con su gorra y el barco vuelve a hundirse contigo al timón.",
+   "final_P4": {
+    "A": "Historia nueva: el metro que no para en ninguna estación",
+    "B": "Historia nueva: la sala de espera donde llaman a todos menos a ti"
+   }
   },
   {
    "serie": "La noria",

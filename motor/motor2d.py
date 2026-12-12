@@ -602,7 +602,7 @@ def esc_foto(e, t, k):
                   "peinado": rg.choice(("corto", "largo"))}
             sp["piel_s"] = tuple(max(0, c-30) for c in sp["piel"])
             soy = fila == 2 and i == 3
-            if soy: sp = dict(prota()); yo = (x, yy)
+            if soy: sp = dict(prota(), gorra=(250, 250, 252)) if e.get("gorra") else dict(prota()); yo = (x, yy)
             ropa = rg.choice(CABC)
             if soy: ropa = T(prota().get("chaqueta") or prota().get("camiseta"))
             d.rounded_rectangle([x-r*1.1, yy+r*0.9, x+r*1.1, yy+r*2.6], radius=int(r*0.5), fill=ropa)
@@ -614,7 +614,7 @@ def esc_foto(e, t, k):
         rr = max(10, 85*a+6*math.sin(t*8))
         d.ellipse([yo[0]-rr, yo[1]-rr, yo[0]+rr, yo[1]+rr], outline=(220, 30, 40), width=10)
     fl = F(FX, 54)
-    d.text((W/2, y1+65), "EMBARQUE · AGOSTO 1998", font=fl, fill=(255, 240, 210), anchor="mm")
+    d.text((W/2, y1+65), e.get("fecha", "EMBARQUE · AGOSTO 1998"), font=fl, fill=(255, 240, 210), anchor="mm")
     if k > 0.7:
         a = ease((k-0.7)/0.08)
         capa(img, lambda d_: d_.rectangle([0, 0, W, H], fill=(150, 0, 0, int(60*a))))
