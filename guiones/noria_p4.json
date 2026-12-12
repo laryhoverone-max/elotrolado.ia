@@ -1,0 +1,199 @@
+{
+ "serie": "La noria",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "tarde",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   236,
+   196,
+   166
+  ],
+  "piel_s": [
+   206,
+   160,
+   130
+  ],
+  "pelo": [
+   150,
+   98,
+   52
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   176,
+   40
+  ],
+  "pantalon": [
+   60,
+   90,
+   150
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   220,
+   180,
+   150
+  ],
+  "piel_s": [
+   188,
+   146,
+   118
+  ],
+  "pelo": [
+   40,
+   34,
+   30
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   200,
+   40,
+   48
+  ],
+  "chaleco": [
+   30,
+   40,
+   70
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "gorra": [
+   30,
+   40,
+   70
+  ],
+  "malo": true
+ },
+ "parte": 4,
+ "salida": "noria_p4",
+ "escenas": [
+  {
+   "tipo": "ventana_cabina",
+   "golpes": [
+    0.15,
+    0.55
+   ],
+   "habla": true,
+   "tension": true,
+   "voz": "[intense] Empujas a un hombre fuera de la noria, a cuarenta metros. Y no cae. Se queda pegado al cristal… sonriendo.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "noria",
+   "parar": 0.95,
+   "luces": true,
+   "voz": "La noria arranca sola. En todas las cabinas, la gente se levanta a la vez. Y aplaude. Mirando la tuya.",
+   "pills": [
+    [
+     "APLAUDEN",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "fondo": "noria",
+   "contacto": "Feriante (Paco)",
+   "mensajes": [
+    "¿Lo has empujado?",
+    "Era el único que podía bajarte.",
+    "Ahora la noria no para.",
+    "Te quedan TRES vueltas."
+   ],
+   "voz": "Te vibra el móvil. Paco. «¿Lo has empujado? Era el único que podía bajarte. Ahora la noria no para. Te quedan tres vueltas».",
+   "pills": [
+    [
+     "3 VUELTAS",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "cabina",
+   "quien": "doble",
+   "tension": true,
+   "voz": "[nervous] Miras abajo. El otro tú sigue en la taquilla. Te saluda con las llaves de tu casa.",
+   "pills": [
+    [
+     "TUS LLAVES",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "fondo": "noria",
+   "contacto": "Mi número",
+   "mensajes": [
+    "Gracias por el sitio.",
+    "Ya voy para tu casa.",
+    "Paco nunca existió."
+   ],
+   "voz": "Otro mensaje. Pero ya no pone Paco. Pone tu número. «Gracias por el sitio. Ya voy para tu casa. Paco nunca existió».",
+   "pills": [
+    [
+     "ERES TÚ",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "cara",
+   "fondo": "noria",
+   "tension": true,
+   "voz": "Te has estado escribiendo tú. Desde abajo. Y la cabina empieza a subir otra vez."
+  },
+  {
+   "tipo": "ventana_cabina",
+   "mira": "lado",
+   "gira": 0.0,
+   "habla": true,
+   "golpes": [
+    0.4,
+    0.5,
+    0.6
+   ],
+   "tension": true,
+   "voz": "El hombre golpea el cristal. «Ábreme otra vez. Aún puedo bajarte. Pero esta vez, me debes algo».",
+   "pills": [
+    [
+     "ME DEBES ALGO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: le abres otra vez al hombre. O la B: llamas a tu propio número. Vota con un me gusta en la A o en la B, y sígueme para la parte cinco.",
+   "A": {
+    "titulo": "Le abres otra vez al hombre",
+    "imagen": "ventana_cabina"
+   },
+   "B": {
+    "titulo": "Llamas a tu propio número",
+    "imagen": "cabina"
+   }
+  }
+ ],
+ "caption": "Empujas a un hombre fuera de la noria… y te llega un mensaje desde TU propio número. 🎡\nLA NORIA · Parte 4. ¿A o B? Vota con ❤️ en el comentario A o B. Y dime en comentarios: ¿tú le volverías a abrir? Guárdalo para la parte 5 y envíaselo a quien te deja siempre las llaves.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Le abres otra vez al hombre (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Llamas a tu propio número (dale ❤️ para votar)",
+ "miniatura": {
+  "tipo": "ventana_cabina",
+  "momento": 0.6
+ }
+}
