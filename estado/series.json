@@ -388,12 +388,13 @@
    "slug": "crucero",
    "paleta": "dia-mar",
    "estilo": "2d-dia",
-   "ultima_parte": 3,
-   "estado": "activa",
+   "ultima_parte": 4,
+   "estado": "terminada",
    "media_ids": {
     "1": "18062085497807129",
     "2": "18109729265527851",
-    "3": "17936335902165237"
+    "3": "17936335902165237",
+    "4": "18438462148144883"
    },
    "trama": "Te despiertas en la tumbona de un crucero vacío a mediodía. Número desconocido: 'No mires a la piscina'. Todos los pasajeros están en la piscina con el agua hasta la barbilla, mirándote y sonriendo (caras de malo). En la primera fila, una con tu pelo y tu cara te saluda. Mensaje: 'Esa sí eres tú. La de la cubierta, no'.",
    "protagonista": {
@@ -434,7 +435,7 @@
     "A": "Saltas al mar y nadas lejos del barco",
     "B": "Bajas al comedor a buscar al capitán"
    },
-   "ultima_publicacion": "2026-12-11 12:00",
+   "ultima_publicacion": "2026-12-12 15:00",
    "comentarios_P1": {
     "A": "18434030710155109",
     "B": "17898950994684864"
@@ -459,7 +460,7 @@
     "B": "Coges el timón e intentas subir el barco"
    },
    "trama_P3": "Puente de mando: el barco navega solo. Guardacostas por radio: 'No estás sola. Hay novecientas personas contigo'. Los pasajeros, empapados en cubierta, levantan la cabeza a la vez. El capitán: 'Aquí abajo no la necesita nadie'. Mensaje: 'Mira bien el cielo. Y no respires'. Giro: un pez cruza por delante del sol; el 'cielo' es la superficie: el barco está hundido contigo dentro.",
-   "nota": "P4 (FINAL) en cola para el 12-dic 15:00.",
+   "nota": "Serie TERMINADA en la P4. Su voto A/B decide la próxima historia nueva (A metro que no para / B sala de espera).",
    "comentarios_P3": {
     "A": "18132609763867773",
     "B": "18114459149261237"
@@ -469,6 +470,10 @@
    "final_P4": {
     "A": "Historia nueva: el metro que no para en ninguna estación",
     "B": "Historia nueva: la sala de espera donde llaman a todos menos a ti"
+   },
+   "comentarios_P4": {
+    "A": "17929412874440349",
+    "B": "18120232607601697"
    }
   },
   {
