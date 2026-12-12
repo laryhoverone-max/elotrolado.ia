@@ -463,10 +463,16 @@
    "serie": "La noria",
    "parte": 4,
    "publicar": "2026-12-12 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "A (3 ❤️ a la A, 0 a la B)",
-   "nota": "Hecho por la ejecución de las 14:50 del 12-dic tras publicar crucero_p4 (voz 464 créditos, 63,4 s; vídeo 65,3 s). Solo escenas existentes. Opciones: A le abres otra vez al hombre / B llamas a tu propio número."
+   "nota": "Hecho por la ejecución de las 14:50 del 12-dic tras publicar crucero_p4 (voz 464 créditos, 63,4 s; vídeo 65,3 s). Solo escenas existentes. Opciones: A le abres otra vez al hombre / B llamas a tu propio número.",
+   "media_id": "18102759815649727",
+   "publicado_a": "2026-12-12 19:00",
+   "comentarios": {
+    "A": "18185434105440488",
+    "B": "17930544348200772"
+   }
   }
  ]
 }
