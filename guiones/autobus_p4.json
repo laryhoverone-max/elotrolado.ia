@@ -1,0 +1,167 @@
+{
+ "serie": "El autobús",
+ "parte": 4,
+ "salida": "autobus_p4",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   244,
+   214,
+   192
+  ],
+  "piel_s": [
+   214,
+   176,
+   152
+  ],
+  "pelo": [
+   196,
+   84,
+   40
+  ],
+  "peinado": "largo",
+  "chaqueta": null,
+  "camiseta": [
+   40,
+   170,
+   160
+  ],
+  "pantalon": [
+   70,
+   60,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   200,
+   150,
+   112
+  ],
+  "piel_s": [
+   168,
+   120,
+   88
+  ],
+  "pelo": [
+   60,
+   56,
+   54
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   236,
+   236,
+   230
+  ],
+  "chaleco": [
+   40,
+   70,
+   130
+  ],
+  "pantalon": [
+   40,
+   50,
+   70
+  ],
+  "gorra": [
+   40,
+   70,
+   130
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "movil",
+   "fondo": "bus",
+   "contacto": "Tú, esta mañana",
+   "mensajes": [
+    "Asiento 14. No estoy dormida.",
+    "Cuando pare, corre."
+   ],
+   "voz": "[serious] Acabas de mandarte un mensaje a ti misma. «Asiento catorce. No estoy dormida. Cuando pare, corre».",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "parada",
+   "voz": "En la parada, la otra tú coge la botella de agua. Se le ilumina el móvil. Lo lee. Y sube.",
+   "pills": [
+    [
+     "ESTA MAÑANA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "bus_interior",
+   "dormidos": true,
+   "tension": true,
+   "voz": "El conductor cuenta cabezas. «Doce. Trece. Catorce»… «Quince». Pero en este autobús nunca hubo asiento quince.",
+   "pills": [
+    [
+     "LÍNEA 7",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "asiento14",
+   "abre": 0.2,
+   "mano": true,
+   "tension": true,
+   "voz": "[nervous] La del catorce te agarra la muñeca, helada. «Yo te escribí a ti hace veinte años. Y a mí me escribió otra. Siempre somos la misma»."
+  },
+  {
+   "tipo": "retrovisor",
+   "voz": "[serious] El conductor te mira por el retrovisor. Sonríe. «¿Quién ha mandado un mensaje?»",
+   "pills": [
+    [
+     "TE HA VISTO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "bus_interior",
+   "frena": false,
+   "abren": 0.15,
+   "tension": true,
+   "voz": "[intense] Todos abren los ojos a la vez, pero no te miran a ti. Miran a la nueva. Y le dicen con la voz del conductor: «Bébetela». Ella abre la botella.",
+   "pills": [
+    [
+     "BÉBETELA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: te levantas y le gritas que no beba. O la B: le cambias la botella y te la bebes tú. Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "Te levantas y le gritas que no beba",
+    "imagen": "bus_interior"
+   },
+   "B": {
+    "titulo": "Le cambias la botella y te la bebes tú",
+    "imagen": "parada"
+   }
+  }
+ ],
+ "caption": "Te escribiste a ti misma «Cuando pare, corre»… y ahora el conductor ha contado quince. 🚌\nEL AUTOBÚS · Parte 4. ¿A o B? Vota con ❤️ en el comentario A o B. Y dime en comentarios: ¿tú te salvarías a ti misma? Guárdalo para la parte 5 y envíaselo a quien siempre se duerme en el autobús.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Te levantas y le gritas que no beba (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le cambias la botella y te la bebes tú (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.6
+ }
+}

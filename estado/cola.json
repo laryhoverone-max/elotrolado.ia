@@ -473,6 +473,16 @@
     "A": "18185434105440488",
     "B": "17930544348200772"
    }
+  },
+  {
+   "slug": "autobus_p4",
+   "serie": "El autobús",
+   "parte": 4,
+   "publicar": "2026-12-13 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (7 ❤️ + 2 comentarios «B»; 1 ❤️ + 2 comentarios «A»)",
+   "nota": "Hecho por la ejecución de las 18:50 del 12-dic tras publicar noria_p4 (voz 442 créditos, 61 s; vídeo 62,7 s). Solo escenas existentes. Opciones: A te levantas y le gritas que no beba / B le cambias la botella y te la bebes tú."
   }
  ]
 }
