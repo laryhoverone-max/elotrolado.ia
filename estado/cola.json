@@ -524,7 +524,7 @@
    "estado": "pendiente",
    "estilo": "2d-dia",
    "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
-   "nota": "EN PREPARACIÓN en el chat con el dueño (13-dic 18:30). Si a la hora no están el mp4 y el jpg, avisa al dueño."
+   "nota": "Hecho en el chat con el dueño el 13-dic (voz 451 créditos, 62,2 s). Escenas nuevas en motor2d: metro_anden, metro_vagon (+billetes), revisor, pantalla."
   },
   {
    "slug": "playa_p1",
@@ -534,7 +534,7 @@
    "estado": "pendiente",
    "estilo": "2d-dia",
    "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
-   "nota": "EN PREPARACIÓN en el chat con el dueño (13-dic 18:30). Si a la hora no están el mp4 y el jpg, avisa al dueño."
+   "nota": "Hecho en el chat con el dueño el 13-dic (voz 445 créditos, 60,9 s). Escenas nuevas en motor2d: playa, playa_orilla (+giro), socorrista, ola."
   },
   {
    "slug": "peluqueria_p1",
@@ -544,7 +544,7 @@
    "estado": "pendiente",
    "estilo": "2d-dia",
    "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
-   "nota": "EN PREPARACIÓN en el chat con el dueño (13-dic 18:30). Si a la hora no están el mp4 y el jpg, avisa al dueño."
+   "nota": "Hecho en el chat con el dueño el 13-dic (voz 444 créditos, 60,7 s). Escenas nuevas en motor2d: pelu (+giro), pelu_prota (+levanta), peluquero."
   }
  ]
 }

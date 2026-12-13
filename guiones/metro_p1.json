@@ -1,0 +1,177 @@
+{
+ "serie": "El metro",
+ "parte": 1,
+ "salida": "metro_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   24,
+   20,
+   22
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   70,
+   110,
+   170
+  ],
+  "camiseta": [
+   240,
+   110,
+   90
+  ],
+  "pantalon": [
+   60,
+   60,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   198,
+   172
+  ],
+  "piel_s": [
+   202,
+   164,
+   140
+  ],
+  "pelo": [
+   130,
+   130,
+   135
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   200,
+   40,
+   50
+  ],
+  "gorra": [
+   200,
+   40,
+   50
+  ],
+  "pantalon": [
+   40,
+   40,
+   48
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "metro_anden",
+   "voz": "[serious] El metro lleva veinte minutos sin parar en ninguna estación. Y nadie se ha dado cuenta. Menos tú.",
+   "pills": [
+    [
+     "08:10 · LÍNEA 3",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "metro_vagon",
+   "voz": "Todos miran el móvil, con el mismo billete amarillo en la mano. Tú no tienes billete. Esta mañana te colaste.",
+   "pills": [
+    [
+     "SIN PARAR",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "revisor",
+   "voz": "Por el pasillo viene el revisor. Sonríe. «Billete, por favor. El que no tiene billete… ya no se baja».",
+   "tension": true,
+   "pills": [
+    [
+     "EL REVISOR",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "voz": "Te vibra el móvil: «Vagón cuatro. Yo tampoco tengo billete. En la próxima, la puerta se abre un segundo. Corre».",
+   "fondo": "metro",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Vagón 4.",
+    "Yo tampoco tengo billete.",
+    "En la próxima, la puerta se abre UN segundo.",
+    "Corre."
+   ],
+   "pills": [
+    [
+     "VAGÓN 4",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "metro_vagon",
+   "voz": "[intense] Entonces todos levantan el billete a la vez y te miran. Todos menos una. Y dicen, con la voz del revisor: «Solo ida».",
+   "modo": "billetes",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«SOLO IDA»",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "pantalla",
+   "voz": "Por fin, el metro empieza a frenar. Y en la pantalla, la próxima estación dice: «Tu casa».",
+   "cuando": 0.5,
+   "tension": true,
+   "pills": [
+    [
+     "PRÓXIMA: TU CASA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: cuando se abra la puerta, saltas al andén y corres. O la B: le quitas el billete al de al lado y se lo enseñas al revisor. ¿Tú te habrías colado? Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "Saltas al andén y corres",
+    "imagen": "pantalla"
+   },
+   "B": {
+    "titulo": "Le quitas el billete a otro",
+    "imagen": "metro_vagon"
+   }
+  }
+ ],
+ "caption": "El metro lleva veinte minutos sin parar en ninguna estación… y tú eres la única que no tiene billete. 🚇\nEL METRO · Parte 1. ¿A o B? Vota con ❤️ en el comentario A o B. ¿Tú te habrías colado? Guárdalo para la parte 2 y envíaselo a quien se cuele en el metro.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Cuando se abra la puerta, saltas al andén y corres (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le quitas el billete al de al lado y se lo enseñas al revisor (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.75
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "serie": "La playa",
+ "parte": 1,
+ "salida": "playa_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   246,
+   214,
+   190
+  ],
+  "piel_s": [
+   216,
+   178,
+   152
+  ],
+  "pelo": [
+   230,
+   190,
+   100
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   250,
+   150,
+   50
+  ],
+  "pantalon": [
+   40,
+   120,
+   200
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   24,
+   20,
+   20
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   220,
+   40,
+   40
+  ],
+  "pantalon": [
+   250,
+   200,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "playa_orilla",
+   "voz": "[serious] El mar se ha retirado de golpe. Y toda la playa se levanta y camina hacia el agua. Todos menos tú.",
+   "pills": [
+    [
+     "13:00 · BANDERA VERDE",
+     "verde"
+    ]
+   ]
+  },
+  {
+   "tipo": "playa",
+   "voz": "Tú llevabas los cascos puestos. No oíste el silbato. Las toallas se han quedado vacías… con las chanclas al lado.",
+   "pills": [
+    [
+     "NO OÍSTE EL SILBATO",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "socorrista",
+   "voz": "En la torre, el socorrista baja los prismáticos. Te mira. Y sonríe: «¿Tú no has oído el silbato?»",
+   "baja": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "EL SOCORRISTA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "voz": "Te vibra el móvil: «Toalla roja. Yo tampoco lo oí. Cuando vuelva a pitar, tápate los oídos y corre a las dunas».",
+   "fondo": "playa",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Toalla roja.",
+    "Yo tampoco lo oí.",
+    "Cuando vuelva a pitar, tápate los oídos.",
+    "Y corre a las dunas."
+   ],
+   "pills": [
+    [
+     "TOALLA ROJA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "playa_orilla",
+   "voz": "[intense] En la orilla, todos se paran. Se giran a la vez, chorreando. Y te dicen, con la voz del socorrista: «Al agua».",
+   "modo": "giro",
+   "cuando": 0.28,
+   "tension": true,
+   "pills": [
+    [
+     "«AL AGUA»",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "ola",
+   "voz": "Detrás de ellos, el mar vuelve. Una ola enorme. Y el socorrista se lleva el silbato a la boca.",
+   "tension": true,
+   "pills": [
+    [
+     "EL MAR VUELVE",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "¿Qué haces? La A: te tapas los oídos y corres a las dunas. O la B: te pones los cascos a tope y caminas con ellos, fingiendo. ¿Tú habrías oído el silbato? Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "Te tapas los oídos y corres",
+    "imagen": "playa"
+   },
+   "B": {
+    "titulo": "Cascos a tope y vas con ellos",
+    "imagen": "playa_orilla"
+   }
+  }
+ ],
+ "caption": "El mar se retira de golpe y toda la playa camina hacia el agua… menos tú, que llevabas los cascos y no oíste el silbato. 🏖️\nLA PLAYA · Parte 1. ¿A o B? Vota con ❤️ en el comentario A o B. ¿Tú lo habrías oído? Guárdalo para la parte 2 y envíaselo a quien vaya a la playa con cascos.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Te tapas los oídos y corres a las dunas (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te pones los cascos a tope y caminas con ellos, fingiendo (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.7
+ }
+}

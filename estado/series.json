@@ -858,6 +858,245 @@
    },
    "voto_P2": "A (8 ❤️ + 1 comentario «La A»; 0 a la B)",
    "trama_P3": "Huyes por la puerta verde, pero no es una salida sino la entrada: vuelves al súper y en la caja 3 cobras tú, con el chaleco «Caja 3. Nuevo» (tu otro tú, cara de malo)."
+  },
+  {
+   "serie": "El metro",
+   "slug": "metro",
+   "paleta": "metro-gris-amarillo",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Metro de la Línea 3 a las 08:10. Lleva veinte minutos sin parar en ninguna estación y nadie se da cuenta. Todos miran el móvil con el mismo billete amarillo; tú te colaste (no tienes billete). El revisor (cara de malo): «El que no tiene billete… ya no se baja». Mensaje: «Vagón 4. Yo tampoco tengo billete. En la próxima, la puerta se abre un segundo. Corre». Giro de grupo: todos levantan el billete a la vez y dicen con la voz del revisor «Solo ida» (menos una pelirroja, que tiene miedo). La pantalla: próxima estación «TU CASA».",
+   "protagonista": {
+    "sexo": "mujer",
+    "piel": [
+     200,
+     150,
+     110
+    ],
+    "piel_s": [
+     170,
+     122,
+     88
+    ],
+    "pelo": [
+     24,
+     20,
+     22
+    ],
+    "peinado": "largo",
+    "chaqueta": [
+     70,
+     110,
+     170
+    ],
+    "camiseta": [
+     240,
+     110,
+     90
+    ],
+    "pantalon": [
+     60,
+     60,
+     70
+    ]
+   },
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     232,
+     198,
+     172
+    ],
+    "piel_s": [
+     202,
+     164,
+     140
+    ],
+    "pelo": [
+     130,
+     130,
+     135
+    ],
+    "peinado": "corto",
+    "camiseta": [
+     240,
+     240,
+     236
+    ],
+    "chaleco": [
+     200,
+     40,
+     50
+    ],
+    "gorra": [
+     200,
+     40,
+     50
+    ],
+    "pantalon": [
+     40,
+     40,
+     48
+    ],
+    "malo": true
+   },
+   "final_P1": {
+    "A": "Cuando se abra la puerta, saltas al andén y corres",
+    "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
+   },
+   "nota": "Serie nueva pedida por el dueño el 13-dic. P1 en cola para el 14-dic."
+  },
+  {
+   "serie": "La playa",
+   "slug": "playa",
+   "paleta": "playa-arena-turquesa",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Playa a las 13:00. El mar se retira de golpe y toda la playa camina hacia el agua menos tú: llevabas cascos y no oíste el silbato. El socorrista (cara de malo) baja los prismáticos: «¿Tú no has oído el silbato?». Mensaje: «Toalla roja. Yo tampoco lo oí. Cuando vuelva a pitar, tápate los oídos y corre a las dunas». Giro de grupo: todos se giran a la vez en la orilla, chorreando, y dicen con la voz del socorrista «Al agua» (uno sigue de espaldas). Detrás viene una ola enorme y el socorrista se lleva el silbato a la boca.",
+   "protagonista": {
+    "sexo": "hombre",
+    "piel": [
+     246,
+     214,
+     190
+    ],
+    "piel_s": [
+     216,
+     178,
+     152
+    ],
+    "pelo": [
+     230,
+     190,
+     100
+    ],
+    "peinado": "corto",
+    "chaqueta": null,
+    "camiseta": [
+     250,
+     150,
+     50
+    ],
+    "pantalon": [
+     40,
+     120,
+     200
+    ]
+   },
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     150,
+     100,
+     70
+    ],
+    "piel_s": [
+     120,
+     76,
+     52
+    ],
+    "pelo": [
+     24,
+     20,
+     20
+    ],
+    "peinado": "corto",
+    "camiseta": [
+     220,
+     40,
+     40
+    ],
+    "pantalon": [
+     250,
+     200,
+     50
+    ],
+    "malo": true
+   },
+   "final_P1": {
+    "A": "Te tapas los oídos y corres a las dunas",
+    "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
+   },
+   "nota": "Serie nueva pedida por el dueño el 13-dic. P1 en cola para el 14-dic."
+  },
+  {
+   "serie": "La peluquería",
+   "slug": "peluqueria",
+   "paleta": "pelu-rosa-dorado",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Peluquería a las 17:30. Todos los clientes se miran al espejo sin parpadear. Tú te sientas de espaldas al espejo (la única silla libre); cartel: «Mírese siempre al espejo». El peluquero (cara de malo, tijeras): «Siéntese bien, cariño. Aquí todo el mundo se mira». Mensaje: «Silla 3. Yo tampoco me miro. Mira de reojo: los del espejo no somos nosotros». Giro: los clientes no se mueven pero sus reflejos giran la cabeza a la vez y dicen con la voz del peluquero «Mírate» (el de la silla 3 no). Tu reflejo se levanta de la silla; tú no te has movido.",
+   "protagonista": {
+    "sexo": "mujer",
+    "piel": [
+     110,
+     72,
+     50
+    ],
+    "piel_s": [
+     86,
+     54,
+     38
+    ],
+    "pelo": [
+     20,
+     16,
+     16
+    ],
+    "peinado": "rizos",
+    "chaqueta": null,
+    "camiseta": [
+     150,
+     200,
+     60
+    ],
+    "pantalon": [
+     60,
+     50,
+     90
+    ]
+   },
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     240,
+     208,
+     186
+    ],
+    "piel_s": [
+     210,
+     172,
+     150
+    ],
+    "pelo": [
+     60,
+     40,
+     30
+    ],
+    "peinado": "corto",
+    "camiseta": [
+     30,
+     30,
+     34
+    ],
+    "pantalon": [
+     30,
+     30,
+     34
+    ],
+    "malo": true
+   },
+   "final_P1": {
+    "A": "Rompes el espejo con el secador y corres a la calle",
+    "B": "Te giras, te miras y finges ser como ellos"
+   },
+   "nota": "Serie nueva pedida por el dueño el 13-dic. P1 en cola para el 14-dic."
   }
  ]
 }

@@ -1,4 +1,4 @@
-> **📅 PEDIDO DEL DUEÑO (13-dic, 18:25): «hace falta que hagas 3 historias nuevas».** Mañana 14-dic: **12:00 metro_p1 (El metro) · 15:00 playa_p1 (La playa) · 19:00 peluqueria_p1 (La peluquería)**, todas parte 1 con el molde de El autobús. Las hace el chat con el dueño y ya están en cola.json: no hagas otros vídeos para esas franjas. El autobús y El súper siguen después.
+> **📅 PEDIDO DEL DUEÑO (13-dic, 18:25): «hace falta que hagas 3 historias nuevas».** Mañana 14-dic: **12:00 metro_p1 (El metro) · 15:00 playa_p1 (La playa) · 19:00 peluqueria_p1 (La peluquería)**, todas parte 1 con el molde de El autobús. Ya están hechas (vídeo, miniatura y guion) y en cola.json: solo hay que publicarlas a su hora. El autobús y El súper siguen después. Las 3 series nuevas están en series.json (metro, playa, peluqueria) y sus escenas en motor2d.py.
 >
 # Contexto del proyecto @elotrolado.ia (léelo entero antes de hacer nada)
 
