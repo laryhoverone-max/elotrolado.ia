@@ -8,7 +8,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
 Tipos de escena: cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
-piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas), tarta, almacen (modo fila|placa|abren|chaleco|cajera), chaleco, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
+piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas, quien: prota, placa: [l1, l2]), tarta, almacen (modo fila|placa|abren|chaleco|cajera), chaleco, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
 """
 import json, math, os, random, re, subprocess, sys
@@ -1172,8 +1172,14 @@ def esc_caja(e, t, k):
     luz = 0.5+0.5*math.sin(t*8)
     d.rounded_rectangle([380, 140, 700, 260], radius=20, fill=(30, 40, 50))
     d.text((540, 200), "CAJA 3", font=F(FX, 70), fill=(255, 80, 80) if luz > 0.5 else (200, 60, 60), anchor="mm")
-    cuerpo(img, 540, 330, 1.45, malo(), t=t, mira=(0, 0.1), sonrisa=(0.5+0.5*abs(math.sin(t*8))) if e.get("habla") and k > 0.35 else 0.85,
+    sp_c = malo()
+    if e.get("quien") == "prota":  # tu otro tú, con el chaleco y la gorra del súper (cara de malo)
+        m = G.get("malo", {})
+        sp_c = dict(prota(), chaleco=m.get("chaleco", (40, 160, 110)), gorra=m.get("gorra"), malo=True)
+    cuerpo(img, 540, 330, 1.45, sp_c, t=t, mira=(0, 0.1), sonrisa=(0.5+0.5*abs(math.sin(t*8))) if e.get("habla") and k > 0.35 else 0.85,
            cierre=parpadeo(t, 3.1))
+    if e.get("placa"):
+        _placa(ImageDraw.Draw(img), 540, 330+95*1.45, 1.45, tuple(e["placa"]))
     d = ImageDraw.Draw(img)
     d.rectangle([0, 1250, W, H], fill=(70, 74, 82))  # mostrador
     d.rectangle([0, 1250, W, 1290], fill=(120, 124, 132))

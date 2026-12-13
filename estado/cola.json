@@ -489,6 +489,16 @@
     "A": "18225364780353905",
     "B": "17942002296127566"
    }
+  },
+  {
+   "slug": "super_p3",
+   "serie": "El súper",
+   "parte": 3,
+   "publicar": "2026-12-13 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (8 ❤️ a la Opción A + 1 comentario «La A», 0 a la B)",
+   "nota": "Hecho por la ejecución de las 11:50 del 13-dic (voz 464 créditos, 61,8 s; vídeo 63,7 s). motor2d: esc_caja acepta 'quien': 'prota' (tu otro tú con chaleco, cara de malo) y 'placa'. Opciones: A corres a la calle sin mirarte a los ojos / B le arrancas el chaleco a tu otro tú."
   }
  ]
 }
