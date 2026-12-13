@@ -505,6 +505,16 @@
     "A": "17981836767168631",
     "B": "17993227947089783"
    }
+  },
+  {
+   "slug": "noria_p5",
+   "serie": "La noria",
+   "parte": 5,
+   "publicar": "2026-12-13 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (sin votos en la P4: 0 ❤️ en A y B; elegida por Claude)",
+   "nota": "FINAL de La noria. Hecho por la ejecución de las 14:50 del 13-dic tras publicar super_p3 (voz 475 créditos, 59,6 s; vídeo 61,4 s). motor2d: esc_movil acepta 'llamada': true (pantalla de llamada en curso). Su voto elige la historia que irá DESPUÉS del metro: A sala de espera / B tu antiguo colegio."
   }
  ]
 }

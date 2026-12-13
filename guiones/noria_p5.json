@@ -1,0 +1,193 @@
+{
+ "serie": "La noria",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "tarde",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   236,
+   196,
+   166
+  ],
+  "piel_s": [
+   206,
+   160,
+   130
+  ],
+  "pelo": [
+   150,
+   98,
+   52
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   176,
+   40
+  ],
+  "pantalon": [
+   60,
+   90,
+   150
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   220,
+   180,
+   150
+  ],
+  "piel_s": [
+   188,
+   146,
+   118
+  ],
+  "pelo": [
+   40,
+   34,
+   30
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   200,
+   40,
+   48
+  ],
+  "chaleco": [
+   30,
+   40,
+   70
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "gorra": [
+   30,
+   40,
+   70
+  ],
+  "malo": true
+ },
+ "parte": 5,
+ "salida": "noria_p5",
+ "escenas": [
+  {
+   "tipo": "cabina",
+   "quien": "doble",
+   "tension": true,
+   "voz": "[intense] Llamas a tu propio número. Y abajo, en la taquilla, suena tu móvil.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "llamada": true,
+   "fondo": "noria",
+   "contacto": "Mi número",
+   "dura": 14,
+   "voz": "El otro tú lo coge. Y oyes tu propia voz: «Por fin llamas. Yo también estuve ahí arriba. Hace un año».",
+   "pills": [
+    [
+     "TU PROPIA VOZ",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "cara",
+   "fondo": "noria",
+   "tension": true,
+   "voz": "[nervous] «Empujé al hombre. Llamé a mi número. Y alguien con mi cara me quitó el sitio».",
+   "pills": [
+    [
+     "HACE UN AÑO",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "noria",
+   "parar": 0.95,
+   "luces": true,
+   "tension": true,
+   "voz": "La noria da otra vuelta. En todas las cabinas, la gente se gira hacia ti a la vez. Todos tienen tu cara. Todos llamaron.",
+   "pills": [
+    [
+     "TODOS SON TÚ",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "ventana_cabina",
+   "habla": true,
+   "golpes": [
+    0.2,
+    0.3
+   ],
+   "tension": true,
+   "voz": "El hombre vuelve al cristal. «Nadie baja de la noria. Solo cambia el que espera abajo».",
+   "pills": [
+    [
+     "NADIE BAJA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "cabina",
+   "quien": "doble",
+   "voz": "Tu otro tú cuelga. Coge tus llaves. Y se va andando a tu casa, sin mirar atrás.",
+   "pills": [
+    [
+     "SE VA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "fondo": "noria",
+   "contacto": "Feriante (Paco)",
+   "mensajes": [
+    "Siguiente vuelta:",
+    "ahora saludas TÚ desde abajo."
+   ],
+   "voz": "[serious] Un último mensaje. «Siguiente vuelta: ahora saludas tú desde abajo». Y en tu mano hay una gorra de feriante.",
+   "pills": [
+    [
+     "FIN",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "Fin de la noria. ¿Tú habrías llamado? Dímelo en comentarios. Y elige la próxima historia. La A: la sala de espera donde llaman a todos menos a ti. O la B: encerrado de noche en tu antiguo colegio. Vota con un me gusta, y sígueme.",
+   "A": {
+    "titulo": "Historia nueva: la sala de espera",
+    "imagen": "asiento14"
+   },
+   "B": {
+    "titulo": "Historia nueva: tu antiguo colegio",
+    "imagen": "almacen"
+   }
+  }
+ ],
+ "caption": "Llamas a tu propio número… y lo coge alguien con tu cara desde abajo. 🎡\nLA NORIA · Parte 5 · FINAL. Tú eliges la próxima historia: ¿A o B? Vota con ❤️ en el comentario A o B. Y dime en comentarios: ¿tú habrías llamado? Envíaselo a quien siempre quiere subir a la noria.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Historia nueva: la sala de espera donde llaman a todos menos a ti (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Historia nueva: encerrado de noche en tu antiguo colegio (dale ❤️ para votar)",
+ "miniatura": {
+  "tipo": "noria",
+  "momento": 0.6
+ }
+}

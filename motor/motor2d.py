@@ -1345,6 +1345,25 @@ def esc_movil(e, t, k):
     escr = any(a-0.1 < k < a for a in tiempos)
     d.text((x0+160, y0+140), "escribiendo…" if escr else "en línea", font=F(FB, 26), fill=(40, 160, 90))
     y = y0+250
+    if e.get("llamada"):  # pantalla de llamada en curso (noria_p5)
+        d.rounded_rectangle([x0, y0, x1, y1], radius=66, fill=(34, 44, 64))
+        cx = (x0+x1)/2
+        for j in range(3):  # ondas de voz
+            rr = 150+((t*120+j*60) % 180)
+            al = int(120*(1-(rr-150)/180))
+            d.ellipse([cx-rr, y0+420-rr, cx+rr, y0+420+rr], outline=(90+al//2, 200, 140), width=4)
+        d.ellipse([cx-130, y0+290, cx+130, y0+550], fill=(150, 156, 170))
+        cara(img, cx, y0+420, 105, sp, miedo=0.0, sonrisa=0.9, cierre=parpadeo(t, 2.9))
+        d = ImageDraw.Draw(img)
+        d.text((cx, y0+640), nm, font=F(FX, 46), fill=(255, 255, 255), anchor="mm")
+        seg = int(k*e.get("dura", 14))
+        d.text((cx, y0+710), f"00:{seg:02d}", font=F(FB, 36), fill=(170, 220, 190), anchor="mm")
+        for i, ic in enumerate(("silencio", "altavoz", "teclado")):
+            bx = x0+110+i*180
+            d.ellipse([bx-45, y0+760, bx+45, y0+850], fill=(60, 72, 96))
+        d.ellipse([cx-50, y0+865, cx+50, y0+955], fill=(230, 60, 60))
+        d.rounded_rectangle([cx-30, y0+902, cx+30, y0+918], radius=8, fill=(255, 255, 255))
+        msgs = []
     for a, txt in zip(tiempos, msgs):
         if k < a-0.1: break
         f = F(FB, 34)
