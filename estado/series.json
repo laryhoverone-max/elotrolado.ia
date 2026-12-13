@@ -715,11 +715,12 @@
    "slug": "super",
    "paleta": "super-blanco-verde",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
+   "ultima_parte": 3,
    "estado": "activa",
    "media_ids": {
     "1": "18104232497093023",
-    "2": "17887301568573646"
+    "2": "17887301568573646",
+    "3": "18121382423014073"
    },
    "trama": "Supermercado 24 h de día. Por megafonía: 'Que nadie mire al cliente de la caja 3'; tú estás en la caja 3 (cerrada desde 2019). Todos se giran y miran al suelo. El cajero (cara de malo) sonríe: '¿Ha encontrado todo lo que buscaba?'. En la cinta, una tarta con velas: 'Feliz último día'. Número desconocido: 'No pagues. Sal por el almacén. Ya'. Todos cantan sin levantar la vista, con la voz del cajero.",
    "protagonista": {
@@ -796,15 +797,15 @@
     "A": "Sales corriendo por la puerta del almacén",
     "B": "Soplas las velas y pagas como si nada"
    },
-   "nota": "P2 publicada el 12-dic a las 12:00.",
-   "ultima_publicacion": "2026-12-12 12:00",
+   "nota": "P3 publicada el 13-dic a las 15:00.",
+   "ultima_publicacion": "2026-12-13 15:00",
    "comentarios_P1": {
     "A": "18098780462174287",
     "B": "18083140982408489"
    },
    "votos_pendientes": {
-    "A": "Corres hacia la puerta verde entre todos ellos",
-    "B": "Te pones el chaleco y te haces pasar por uno más"
+    "A": "Corres a la puerta de la calle sin mirarte a los ojos",
+    "B": "Vas a la caja 3 y le arrancas el chaleco a tu otro tú"
    },
    "voto_P1": "A (35 ❤️ + 1 comentario A; 7 ❤️ a la B)",
    "cajera": {
@@ -850,7 +851,13 @@
    "comentarios_P2": {
     "A": "18106811195401656",
     "B": "18144727111712722"
-   }
+   },
+   "comentarios_P3": {
+    "A": "17981836767168631",
+    "B": "17993227947089783"
+   },
+   "voto_P2": "A (8 ❤️ + 1 comentario «La A»; 0 a la B)",
+   "trama_P3": "Huyes por la puerta verde, pero no es una salida sino la entrada: vuelves al súper y en la caja 3 cobras tú, con el chaleco «Caja 3. Nuevo» (tu otro tú, cara de malo)."
   }
  ]
 }
