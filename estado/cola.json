@@ -515,6 +515,36 @@
    "estilo": "2d-dia",
    "opcion_elegida": "B (sin votos en la P4: 0 ❤️ en A y B; elegida por Claude)",
    "nota": "FINAL de La noria. Hecho por la ejecución de las 14:50 del 13-dic tras publicar super_p3 (voz 475 créditos, 59,6 s; vídeo 61,4 s). motor2d: esc_movil acepta 'llamada': true (pantalla de llamada en curso). Su voto elige la historia que irá DESPUÉS del metro: A sala de espera / B tu antiguo colegio."
+  },
+  {
+   "slug": "metro_p1",
+   "serie": "El metro",
+   "parte": 1,
+   "publicar": "2026-12-14 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
+   "nota": "EN PREPARACIÓN en el chat con el dueño (13-dic 18:30). Si a la hora no están el mp4 y el jpg, avisa al dueño."
+  },
+  {
+   "slug": "playa_p1",
+   "serie": "La playa",
+   "parte": 1,
+   "publicar": "2026-12-14 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
+   "nota": "EN PREPARACIÓN en el chat con el dueño (13-dic 18:30). Si a la hora no están el mp4 y el jpg, avisa al dueño."
+  },
+  {
+   "slug": "peluqueria_p1",
+   "serie": "La peluquería",
+   "parte": 1,
+   "publicar": "2026-12-14 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
+   "nota": "EN PREPARACIÓN en el chat con el dueño (13-dic 18:30). Si a la hora no están el mp4 y el jpg, avisa al dueño."
   }
  ]
 }
