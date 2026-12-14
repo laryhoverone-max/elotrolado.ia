@@ -539,10 +539,16 @@
    "serie": "La playa",
    "parte": 1,
    "publicar": "2026-12-14 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
-   "nota": "Hecho en el chat con el dueño el 13-dic (voz 445 créditos, 60,9 s). Escenas nuevas en motor2d: playa, playa_orilla (+giro), socorrista, ola."
+   "nota": "Hecho en el chat con el dueño el 13-dic (voz 445 créditos, 60,9 s). Escenas nuevas en motor2d: playa, playa_orilla (+giro), socorrista, ola.",
+   "media_id": "17997082026075615",
+   "publicado_a": "2026-12-14 15:00",
+   "comentarios": {
+    "A": "17945931762388694",
+    "B": "17946690705380807"
+   }
   },
   {
    "slug": "peluqueria_p1",

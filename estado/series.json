@@ -974,9 +974,11 @@
    "slug": "playa",
    "paleta": "playa-arena-turquesa",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "17997082026075615"
+   },
    "trama": "Playa a las 13:00. El mar se retira de golpe y toda la playa camina hacia el agua menos tú: llevabas cascos y no oíste el silbato. El socorrista (cara de malo) baja los prismáticos: «¿Tú no has oído el silbato?». Mensaje: «Toalla roja. Yo tampoco lo oí. Cuando vuelva a pitar, tápate los oídos y corre a las dunas». Giro de grupo: todos se giran a la vez en la orilla, chorreando, y dicen con la voz del socorrista «Al agua» (uno sigue de espaldas). Detrás viene una ola enorme y el socorrista se lleva el silbato a la boca.",
    "protagonista": {
     "sexo": "hombre",
@@ -1042,7 +1044,18 @@
     "A": "Te tapas los oídos y corres a las dunas",
     "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
    },
-   "nota": "Serie nueva pedida por el dueño el 13-dic. P1 en cola para el 14-dic."
+   "nota": "Serie nueva pedida por el dueño el 13-dic. P1 publicada el 14-dic a las 15:00.",
+   "comentarios": {
+    "1": {
+     "A": "17945931762388694",
+     "B": "17946690705380807"
+    }
+   },
+   "opciones_final": {
+    "A": "Te tapas los oídos y corres a las dunas",
+    "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
+   },
+   "ultima_publicacion": "2026-12-14 15:00"
   },
   {
    "serie": "La peluquería",
