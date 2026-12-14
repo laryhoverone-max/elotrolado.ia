@@ -1,1136 +1,1149 @@
 {
- "_nota": "Una entrada por serie. media_ids = id de Instagram de cada parte publicada (para leer votos). 'votos_pendientes' = opciones del último final.",
- "series": [
-  {
-   "serie": "La última llamada",
-   "slug": "llamada",
-   "paleta": "carmesi",
-   "ultima_parte": 4,
-   "estado": "activa",
-   "media_ids": {
-    "1": "18136745242768905",
-    "2": "18003435354105579",
-    "3": "17982466715925322",
-    "4": "18114149567224676"
-   },
-   "trama": "Su madre murió hace 2 años y le llama a las 3:17: 'no duermas en tu cuarto'. Mensajes: 'Está debajo de tu cama. Y sabe que lo sabes.' Algo araña la madera bajo la cama.",
-   "final_P1": {
-    "A": "Mirar debajo de la cama",
-    "B": "Devolverle la llamada a mamá"
-   },
-   "ultima_publicacion": "2026-12-04 21:00",
-   "voto_P1": "Devolverle la llamada a mamá (B 3 me gusta, A 0)",
-   "final_P2": {
-    "A": "Aguantar quieto hasta las 3:33",
-    "B": "Soltarse y huir del cuarto"
-   },
-   "final_P3": {
-    "A": "Creer a la madre del pasillo",
-    "B": "Creer a la voz de mi cuarto"
-   },
-   "comentarios_P3": {
-    "A": "18193931923409305",
-    "B": "17986018592907803"
-   },
-   "voto_P3": "Creer a la voz de mi cuarto (B 2 me gusta, A 0)",
-   "final_P4": {
-    "A": "Abrir la puerta y despedirte de mamá",
-    "B": "Quedarte con la voz de debajo de la cama"
-   },
-   "comentarios_P4": {
-    "A": "18142393474727261",
-    "B": "18110876008976680"
-   },
-   "votos_pendientes": {
-    "A": "Abrir la puerta y despedirte de mamá",
-    "B": "Quedarte con la voz de debajo de la cama"
-   }
-  },
-  {
-   "serie": "El vecino de enfrente",
-   "slug": "vecino",
-   "paleta": "hielo",
-   "ultima_parte": 2,
-   "estado": "activa",
-   "media_ids": {
-    "1": "18086245772351346",
-    "2": "18155945572531845"
-   },
-   "trama": "Chica (pelo largo castaño). Cada noche a las 3:17 el vecino del 2B de enfrente enciende la luz y la mira. El portero dice que ese piso lleva vacío 10 años. Esta noche la luz se enciende sin nadie… y en el reflejo del cristal él está detrás de ella.",
-   "final_P1": {
-    "A": "Girarse y mirarle a la cara",
-    "B": "No moverse y apagar la luz"
-   },
-   "ultima_publicacion": "2026-12-01 18:00",
-   "voto_P1": "Girarse y mirarle (A 4 me gusta; B 1 me gusta + 2 comentarios)",
-   "final_P2": {
-    "A": "Cruzar al 2B a buscarse",
-    "B": "Llamar al portero para que suba"
-   },
-   "comentarios_P2": {
-    "A": "18124584335605676",
-    "B": "18154866640553200"
-   }
-  },
-  {
-   "serie": "Turno de noche",
-   "slug": "turno",
-   "paleta": "esmeralda",
-   "ultima_parte": 3,
-   "estado": "activa",
-   "media_ids": {
-    "1": "17961483639329672",
-    "2": "18140918641650403",
-    "3": "17919376806509663"
-   },
-   "trama": "Vigilante nocturno en hospital abandonado. La habitación 9 está cerrada desde 1998; 3 avisos al timbre desde la 9. En cámara alguien sentado en la cama le mira. Por su radio una voz de niña: '¿Ya vienes, verdad?'",
-   "final_P1": {
-    "A": "Entrar en la habitación 9",
-    "B": "Huir y cerrar el hospital con llave"
-   },
-   "ultima_publicacion": "2026-12-04 10:07",
-   "voto_P1": "Entrar en la habitación 9 (sin votos, elegida por Claude)",
-   "final_P2": {
-    "A": "Quedarme y esperar a la niña",
-    "B": "Rebobinar la grabación de 1998"
-   },
-   "comentarios_P2": {
-    "A": "17889167772625216",
-    "B": "18658289614017750"
-   },
-   "voto_P2": "Rebobinar la grabación de 1998 (sin votos, elegida por Claude)",
-   "final_P3": {
-    "A": "Abrir la puerta y dejar entrar a la niña",
-    "B": "No abrir y seguir viendo la cinta hasta el final"
-   },
-   "comentarios_P3": {
-    "A": "17896479900535394",
-    "B": "17996156631115341"
-   }
-  },
-  {
-   "serie": "Somos dos",
-   "slug": "somosdos",
-   "paleta": "ambar",
-   "ultima_parte": 3,
-   "estado": "activa",
-   "media_ids": {
-    "1": "18123129659050611",
-    "2": "18061520660571321",
-    "3": "18114156374185751"
-   },
-   "trama": "Chico que vive solo; la app de la alarma dice 2 personas en casa, luego 3, dos en su dormitorio (donde está él a oscuras). Notificación: 'Distancia: 1 metro'.",
-   "final_P1": {
-    "A": "Encender la luz",
-    "B": "Correr hacia la puerta de la calle"
-   },
-   "ultima_publicacion": "2026-12-05 00:00",
-   "voto_P1": "Encender la luz (empate 1-1, elegida por Claude)",
-   "final_P2": {
-    "A": "Levantar la manta de la cama",
-    "B": "Abrir la puerta del dormitorio"
-   },
-   "comentarios_P2": {
-    "A": "18497084536129691",
-    "B": "18353405956269271"
-   },
-   "voto_P2": "Abrir la puerta del dormitorio (B, 1 comentario de @elmong0.tv; 0 ❤️ en A y B)",
-   "final_P3": {
-    "A": "Coger la mano del tú del pasillo",
-    "B": "Girarte y mirar a lo de la cama"
-   },
-   "comentarios_P3": {
-    "A": "18114027926184720",
-    "B": "18012678477006836"
-   },
-   "votos_pendientes": {
-    "A": "Coger la mano del tú del pasillo",
-    "B": "Girarte y mirar a lo de la cama"
-   }
-  },
-  {
-   "serie": "El último refugio",
-   "slug": "refugio",
-   "paleta": "noche",
-   "ultima_parte": 5,
-   "estado": "terminada",
-   "media_ids": {
-    "4": "18123878518989440",
-    "5": "18113770855922477"
-   },
-   "trama": "Ver CONTEXTO.md. P4 (opción B): la voz de la trampilla dice 'Soy tú, dentro de tres días', acierta lo del perro Lucas; la radio dice 'No le abras, el de la trampilla no soy yo'.",
-   "final_P4": {
-    "A": "Creer a la trampilla (abrir)",
-    "B": "Creer a la radio (no abrir)"
-   },
-   "ultima_publicacion": "2026-12-05 15:00",
-   "comentarios_P4": {
-    "A": "18140459332716454",
-    "B": "17920888254259927"
-   },
-   "voto_P4": "Abrir la trampilla (A; sin votos, elegida por Claude)",
-   "final_P5": {
-    "A": "Historia nueva: un crucero vacío en mitad del mar",
-    "B": "Historia nueva: encerrado de noche en tu antiguo colegio"
-   },
-   "nota_P5": "refugio_p5 = FINAL (en cola para el 5-dic 15:00). Al abrir, el de fuera es él mismo 3 días después: baja y se encierra; el protagonista queda fuera, en una ciudad vacía con las sombras, y acaba llamando a la trampilla ('Ábreme. Soy tú'). Cuando se publique, poner estado 'terminada'. El voto de la P5 decide la serie NUEVA.",
-   "protagonista": {
-    "sexo": "hombre",
-    "edad": "adulto",
-    "piel": "clara",
-    "pelo": [
-     52,
-     34,
-     72
-    ],
-    "peinado": "corto",
-    "camiseta": [
-     30,
-     38,
-     72
-    ],
-    "chaqueta": [
-     150,
-     78,
-     36
-    ]
-   },
-   "comentarios_P5": {
-    "A": "18118683059162296",
-    "B": "18134496163699844"
-   },
-   "votos_pendientes": {
-    "A": "Historia nueva: un crucero vacío en mitad del mar",
-    "B": "Historia nueva: encerrado de noche en tu antiguo colegio"
-   },
-   "nota": "Serie TERMINADA en la P5. Su voto A/B decide la próxima historia nueva (A crucero / B colegio)."
-  },
-  {
-   "serie": "Piso 13",
-   "slug": "piso13",
-   "paleta": "noche",
-   "ultima_parte": 3,
-   "estado": "activa",
-   "media_ids": {
-    "2": "17905679361378854",
-    "3": "18619934113065871"
-   },
-   "trama": "Ver CONTEXTO.md. P2 (opción A): en el piso 13 todos tienen su cara; uno lleva su ropa y su reloj: 'Llegas tarde. Hoy te toca a ti quedarte.' El ascensor se cierra. P3 (B): se sienta; los platos tienen fechas (las noches que volvió a casa en el ascensor); el suyo es de hoy pero de hace un año: lleva un año sentado ahí. Escribe a Laura (su pareja): '¿Quién eres? Este número es de mi pareja. Y él está aquí, conmigo, en el sofá.' El ascensor se abre: 'A las doce baja uno. Solo uno.'",
-   "final_P2": {
-    "A": "Correr al ascensor antes de que cierre",
-    "B": "Sentarme a la mesa con ellos"
-   },
-   "ultima_publicacion": "2026-12-05 21:00",
-   "voto_P1": "A (1 voto razonado, ver CONTEXTO.md)",
-   "comentarios_P2": {
-    "A": "17914564959592501",
-    "B": "18505469407111267"
-   },
-   "voto_P2": "Sentarme a la mesa con ellos (B; sin votos, elegida por Claude)",
-   "protagonista": {
-    "sexo": "hombre",
-    "edad": "adulto",
-    "piel": "media",
-    "pelo": [
-     24,
-     20,
-     18
-    ],
-    "peinado": "corto",
-    "camiseta": [
-     112,
-     112,
-     118
-    ],
-    "manga": "larga",
-    "pantalon": [
-     38,
-     40,
-     48
-    ],
-    "zapatos": [
-     30,
-     28,
-     26
-    ],
-    "chaqueta": [
-     165,
-     135,
-     95
-    ]
-   },
-   "final_P3": {
-    "A": "Correr al ascensor y bajar a recuperar tu vida",
-    "B": "Quedarte y pedirle a Laura que mire a quien tiene al lado"
-   },
-   "comentarios_P3": {
-    "A": "18114206441097303",
-    "B": "18112688816645702"
-   },
-   "votos_pendientes": {
-    "A": "Correr al ascensor y bajar a recuperar tu vida",
-    "B": "Quedarte y pedirle a Laura que mire a quien tiene al lado"
-   }
-  },
-  {
-   "serie": "El ascensor",
-   "slug": "ascensor",
-   "paleta": "noche",
-   "estilo": "tu-eevee (aprobado 3-dic)",
-   "ultima_parte": 0,
-   "estado": "activa",
-   "media_ids": {},
-   "trama": "Vuelves a casa a las 3:00; en el ascensor aparece el botón -4 y una nota: 'si se para en el -4, no salgas y no dejes entrar a nadie'. Carmen, la vecina muerta en verano, te escribe 'bajo contigo'. En el -4 se abre un pasillo idéntico al tuyo: alguien con tu ropa camina por tu salón y Carmen se acerca saludando. Cuenta atrás de 10 s.",
-   "protagonista": {
-    "sexo": "hombre",
-    "edad": "joven",
-    "piel": "clara",
-    "pelo": [
-     40,
-     32,
-     28
-    ],
-    "peinado": "corto",
-    "camiseta": [
-     34,
-     36,
-     42
-    ],
-    "pantalon": [
-     45,
-     52,
-     70
-    ],
-    "zapatos": [
-     235,
-     235,
-     230
-    ],
-    "chaqueta": [
-     40,
-     62,
-     95
-    ]
-   },
-   "final_P1": {
-    "A": {
-     "titulo": "Sales corriendo a tu casa, a ver quién hay dentro",
-     "imagen": 10,
-     "aparece": 0.18
+  "_nota": "Una entrada por serie. media_ids = id de Instagram de cada parte publicada (para leer votos). 'votos_pendientes' = opciones del último final.",
+  "series": [
+    {
+      "serie": "La última llamada",
+      "slug": "llamada",
+      "paleta": "carmesi",
+      "ultima_parte": 4,
+      "estado": "activa",
+      "media_ids": {
+        "1": "18136745242768905",
+        "2": "18003435354105579",
+        "3": "17982466715925322",
+        "4": "18114149567224676"
+      },
+      "trama": "Su madre murió hace 2 años y le llama a las 3:17: 'no duermas en tu cuarto'. Mensajes: 'Está debajo de tu cama. Y sabe que lo sabes.' Algo araña la madera bajo la cama.",
+      "final_P1": {
+        "A": "Mirar debajo de la cama",
+        "B": "Devolverle la llamada a mamá"
+      },
+      "ultima_publicacion": "2026-12-04 21:00",
+      "voto_P1": "Devolverle la llamada a mamá (B 3 me gusta, A 0)",
+      "final_P2": {
+        "A": "Aguantar quieto hasta las 3:33",
+        "B": "Soltarse y huir del cuarto"
+      },
+      "final_P3": {
+        "A": "Creer a la madre del pasillo",
+        "B": "Creer a la voz de mi cuarto"
+      },
+      "comentarios_P3": {
+        "A": "18193931923409305",
+        "B": "17986018592907803"
+      },
+      "voto_P3": "Creer a la voz de mi cuarto (B 2 me gusta, A 0)",
+      "final_P4": {
+        "A": "Abrir la puerta y despedirte de mamá",
+        "B": "Quedarte con la voz de debajo de la cama"
+      },
+      "comentarios_P4": {
+        "A": "18142393474727261",
+        "B": "18110876008976680"
+      },
+      "votos_pendientes": {
+        "A": "Abrir la puerta y despedirte de mamá",
+        "B": "Quedarte con la voz de debajo de la cama"
+      }
     },
-    "B": {
-     "titulo": "Te quedas y sujetas las puertas para que Carmen no entre",
-     "imagen": 11,
-     "aparece": 0.5
+    {
+      "serie": "El vecino de enfrente",
+      "slug": "vecino",
+      "paleta": "hielo",
+      "ultima_parte": 2,
+      "estado": "activa",
+      "media_ids": {
+        "1": "18086245772351346",
+        "2": "18155945572531845"
+      },
+      "trama": "Chica (pelo largo castaño). Cada noche a las 3:17 el vecino del 2B de enfrente enciende la luz y la mira. El portero dice que ese piso lleva vacío 10 años. Esta noche la luz se enciende sin nadie… y en el reflejo del cristal él está detrás de ella.",
+      "final_P1": {
+        "A": "Girarse y mirarle a la cara",
+        "B": "No moverse y apagar la luz"
+      },
+      "ultima_publicacion": "2026-12-01 18:00",
+      "voto_P1": "Girarse y mirarle (A 4 me gusta; B 1 me gusta + 2 comentarios)",
+      "final_P2": {
+        "A": "Cruzar al 2B a buscarse",
+        "B": "Llamar al portero para que suba"
+      },
+      "comentarios_P2": {
+        "A": "18124584335605676",
+        "B": "18154866640553200"
+      }
+    },
+    {
+      "serie": "Turno de noche",
+      "slug": "turno",
+      "paleta": "esmeralda",
+      "ultima_parte": 3,
+      "estado": "activa",
+      "media_ids": {
+        "1": "17961483639329672",
+        "2": "18140918641650403",
+        "3": "17919376806509663"
+      },
+      "trama": "Vigilante nocturno en hospital abandonado. La habitación 9 está cerrada desde 1998; 3 avisos al timbre desde la 9. En cámara alguien sentado en la cama le mira. Por su radio una voz de niña: '¿Ya vienes, verdad?'",
+      "final_P1": {
+        "A": "Entrar en la habitación 9",
+        "B": "Huir y cerrar el hospital con llave"
+      },
+      "ultima_publicacion": "2026-12-04 10:07",
+      "voto_P1": "Entrar en la habitación 9 (sin votos, elegida por Claude)",
+      "final_P2": {
+        "A": "Quedarme y esperar a la niña",
+        "B": "Rebobinar la grabación de 1998"
+      },
+      "comentarios_P2": {
+        "A": "17889167772625216",
+        "B": "18658289614017750"
+      },
+      "voto_P2": "Rebobinar la grabación de 1998 (sin votos, elegida por Claude)",
+      "final_P3": {
+        "A": "Abrir la puerta y dejar entrar a la niña",
+        "B": "No abrir y seguir viendo la cinta hasta el final"
+      },
+      "comentarios_P3": {
+        "A": "17896479900535394",
+        "B": "17996156631115341"
+      }
+    },
+    {
+      "serie": "Somos dos",
+      "slug": "somosdos",
+      "paleta": "ambar",
+      "ultima_parte": 3,
+      "estado": "activa",
+      "media_ids": {
+        "1": "18123129659050611",
+        "2": "18061520660571321",
+        "3": "18114156374185751"
+      },
+      "trama": "Chico que vive solo; la app de la alarma dice 2 personas en casa, luego 3, dos en su dormitorio (donde está él a oscuras). Notificación: 'Distancia: 1 metro'.",
+      "final_P1": {
+        "A": "Encender la luz",
+        "B": "Correr hacia la puerta de la calle"
+      },
+      "ultima_publicacion": "2026-12-05 00:00",
+      "voto_P1": "Encender la luz (empate 1-1, elegida por Claude)",
+      "final_P2": {
+        "A": "Levantar la manta de la cama",
+        "B": "Abrir la puerta del dormitorio"
+      },
+      "comentarios_P2": {
+        "A": "18497084536129691",
+        "B": "18353405956269271"
+      },
+      "voto_P2": "Abrir la puerta del dormitorio (B, 1 comentario de @elmong0.tv; 0 ❤️ en A y B)",
+      "final_P3": {
+        "A": "Coger la mano del tú del pasillo",
+        "B": "Girarte y mirar a lo de la cama"
+      },
+      "comentarios_P3": {
+        "A": "18114027926184720",
+        "B": "18012678477006836"
+      },
+      "votos_pendientes": {
+        "A": "Coger la mano del tú del pasillo",
+        "B": "Girarte y mirar a lo de la cama"
+      }
+    },
+    {
+      "serie": "El último refugio",
+      "slug": "refugio",
+      "paleta": "noche",
+      "ultima_parte": 5,
+      "estado": "terminada",
+      "media_ids": {
+        "4": "18123878518989440",
+        "5": "18113770855922477"
+      },
+      "trama": "Ver CONTEXTO.md. P4 (opción B): la voz de la trampilla dice 'Soy tú, dentro de tres días', acierta lo del perro Lucas; la radio dice 'No le abras, el de la trampilla no soy yo'.",
+      "final_P4": {
+        "A": "Creer a la trampilla (abrir)",
+        "B": "Creer a la radio (no abrir)"
+      },
+      "ultima_publicacion": "2026-12-05 15:00",
+      "comentarios_P4": {
+        "A": "18140459332716454",
+        "B": "17920888254259927"
+      },
+      "voto_P4": "Abrir la trampilla (A; sin votos, elegida por Claude)",
+      "final_P5": {
+        "A": "Historia nueva: un crucero vacío en mitad del mar",
+        "B": "Historia nueva: encerrado de noche en tu antiguo colegio"
+      },
+      "nota_P5": "refugio_p5 = FINAL (en cola para el 5-dic 15:00). Al abrir, el de fuera es él mismo 3 días después: baja y se encierra; el protagonista queda fuera, en una ciudad vacía con las sombras, y acaba llamando a la trampilla ('Ábreme. Soy tú'). Cuando se publique, poner estado 'terminada'. El voto de la P5 decide la serie NUEVA.",
+      "protagonista": {
+        "sexo": "hombre",
+        "edad": "adulto",
+        "piel": "clara",
+        "pelo": [
+          52,
+          34,
+          72
+        ],
+        "peinado": "corto",
+        "camiseta": [
+          30,
+          38,
+          72
+        ],
+        "chaqueta": [
+          150,
+          78,
+          36
+        ]
+      },
+      "comentarios_P5": {
+        "A": "18118683059162296",
+        "B": "18134496163699844"
+      },
+      "votos_pendientes": {
+        "A": "Historia nueva: un crucero vacío en mitad del mar",
+        "B": "Historia nueva: encerrado de noche en tu antiguo colegio"
+      },
+      "nota": "Serie TERMINADA en la P5. Su voto A/B decide la próxima historia nueva (A crucero / B colegio)."
+    },
+    {
+      "serie": "Piso 13",
+      "slug": "piso13",
+      "paleta": "noche",
+      "ultima_parte": 3,
+      "estado": "activa",
+      "media_ids": {
+        "2": "17905679361378854",
+        "3": "18619934113065871"
+      },
+      "trama": "Ver CONTEXTO.md. P2 (opción A): en el piso 13 todos tienen su cara; uno lleva su ropa y su reloj: 'Llegas tarde. Hoy te toca a ti quedarte.' El ascensor se cierra. P3 (B): se sienta; los platos tienen fechas (las noches que volvió a casa en el ascensor); el suyo es de hoy pero de hace un año: lleva un año sentado ahí. Escribe a Laura (su pareja): '¿Quién eres? Este número es de mi pareja. Y él está aquí, conmigo, en el sofá.' El ascensor se abre: 'A las doce baja uno. Solo uno.'",
+      "final_P2": {
+        "A": "Correr al ascensor antes de que cierre",
+        "B": "Sentarme a la mesa con ellos"
+      },
+      "ultima_publicacion": "2026-12-05 21:00",
+      "voto_P1": "A (1 voto razonado, ver CONTEXTO.md)",
+      "comentarios_P2": {
+        "A": "17914564959592501",
+        "B": "18505469407111267"
+      },
+      "voto_P2": "Sentarme a la mesa con ellos (B; sin votos, elegida por Claude)",
+      "protagonista": {
+        "sexo": "hombre",
+        "edad": "adulto",
+        "piel": "media",
+        "pelo": [
+          24,
+          20,
+          18
+        ],
+        "peinado": "corto",
+        "camiseta": [
+          112,
+          112,
+          118
+        ],
+        "manga": "larga",
+        "pantalon": [
+          38,
+          40,
+          48
+        ],
+        "zapatos": [
+          30,
+          28,
+          26
+        ],
+        "chaqueta": [
+          165,
+          135,
+          95
+        ]
+      },
+      "final_P3": {
+        "A": "Correr al ascensor y bajar a recuperar tu vida",
+        "B": "Quedarte y pedirle a Laura que mire a quien tiene al lado"
+      },
+      "comentarios_P3": {
+        "A": "18114206441097303",
+        "B": "18112688816645702"
+      },
+      "votos_pendientes": {
+        "A": "Correr al ascensor y bajar a recuperar tu vida",
+        "B": "Quedarte y pedirle a Laura que mire a quien tiene al lado"
+      }
+    },
+    {
+      "serie": "El ascensor",
+      "slug": "ascensor",
+      "paleta": "noche",
+      "estilo": "tu-eevee (aprobado 3-dic)",
+      "ultima_parte": 0,
+      "estado": "activa",
+      "media_ids": {},
+      "trama": "Vuelves a casa a las 3:00; en el ascensor aparece el botón -4 y una nota: 'si se para en el -4, no salgas y no dejes entrar a nadie'. Carmen, la vecina muerta en verano, te escribe 'bajo contigo'. En el -4 se abre un pasillo idéntico al tuyo: alguien con tu ropa camina por tu salón y Carmen se acerca saludando. Cuenta atrás de 10 s.",
+      "protagonista": {
+        "sexo": "hombre",
+        "edad": "joven",
+        "piel": "clara",
+        "pelo": [
+          40,
+          32,
+          28
+        ],
+        "peinado": "corto",
+        "camiseta": [
+          34,
+          36,
+          42
+        ],
+        "pantalon": [
+          45,
+          52,
+          70
+        ],
+        "zapatos": [
+          235,
+          235,
+          230
+        ],
+        "chaqueta": [
+          40,
+          62,
+          95
+        ]
+      },
+      "final_P1": {
+        "A": {
+          "titulo": "Sales corriendo a tu casa, a ver quién hay dentro",
+          "imagen": 10,
+          "aparece": 0.18
+        },
+        "B": {
+          "titulo": "Te quedas y sujetas las puertas para que Carmen no entre",
+          "imagen": 11,
+          "aparece": 0.5
+        }
+      }
+    },
+    {
+      "serie": "La acampada",
+      "slug": "acampada",
+      "paleta": "violeta",
+      "estilo": "tu-eevee",
+      "ultima_parte": 1,
+      "estado": "activa",
+      "media_ids": {
+        "1": "18100751426676027"
+      },
+      "trama": "De acampada en el bosque a las 3:00. El saco de Leo (su mejor amigo) está vacío. Leo le escribe: 'No salgas de la tienda. Lo que hay fuera no soy yo'. Entre los árboles, un Leo con sudadera roja que no parpadea la llama. Mensaje: 'Estoy en el coche, a 2 km. No le mires a los ojos'. El Leo del bosque sabe lo de los mensajes, su risa sigue sonando con la boca cerrada, dice que el del coche no es él y levanta el móvil de Leo con la conversación abierta. P2 (A): llega al coche; el Leo del coche dice que lleva allí desde las 12 y que no escribió nada (perdió el móvil en el bosque). Los mensajes venían del número de la protagonista, enviados mientras dormía. Se enciende la farola: el Leo del bosque grita '¡No subas! ¡Mírale las manos!'; el del coche tiene tierra bajo las uñas. Nuevo mensaje desde su propio número: 'No subas a ese coche. Yo subí.'",
+      "protagonista": {
+        "sexo": "mujer",
+        "edad": "joven",
+        "piel": "morena",
+        "pelo": [
+          30,
+          22,
+          18
+        ],
+        "peinado": "rizos",
+        "camiseta": [
+          70,
+          60,
+          90
+        ],
+        "pantalon": [
+          35,
+          45,
+          80
+        ],
+        "zapatos": [
+          40,
+          40,
+          44
+        ],
+        "chaqueta": [
+          78,
+          88,
+          52
+        ],
+        "pierna": "larga"
+      },
+      "final_P1": {
+        "A": "Correr 2 km a oscuras hasta el coche",
+        "B": "Quedarse con el Leo del bosque"
+      },
+      "ultima_publicacion": "2026-12-04 15:00",
+      "comentarios_P1": {
+        "A": "18109609655006280",
+        "B": "17971659957207467"
+      },
+      "voto_P1": "Correr 2 km hasta el coche (A 7 me gusta + 1 comentario, B 0)",
+      "final_P2": {
+        "A": "Subir al coche con este Leo y arrancar",
+        "B": "Ir hacia el Leo de la farola"
+      }
+    },
+    {
+      "serie": "El crucero",
+      "slug": "crucero",
+      "paleta": "dia-mar",
+      "estilo": "2d-dia",
+      "ultima_parte": 4,
+      "estado": "terminada",
+      "media_ids": {
+        "1": "18062085497807129",
+        "2": "18109729265527851",
+        "3": "17936335902165237",
+        "4": "18438462148144883"
+      },
+      "trama": "Te despiertas en la tumbona de un crucero vacío a mediodía. Número desconocido: 'No mires a la piscina'. Todos los pasajeros están en la piscina con el agua hasta la barbilla, mirándote y sonriendo (caras de malo). En la primera fila, una con tu pelo y tu cara te saluda. Mensaje: 'Esa sí eres tú. La de la cubierta, no'.",
+      "protagonista": {
+        "sexo": "mujer",
+        "piel": [
+          176,
+          118,
+          84
+        ],
+        "piel_s": [
+          140,
+          88,
+          62
+        ],
+        "pelo": [
+          34,
+          24,
+          22
+        ],
+        "peinado": "rizos",
+        "chaqueta": [
+          86,
+          98,
+          62
+        ],
+        "camiseta": [
+          88,
+          70,
+          118
+        ],
+        "pantalon": [
+          40,
+          50,
+          86
+        ]
+      },
+      "final_P1": {
+        "A": "Saltas al mar y nadas lejos del barco",
+        "B": "Bajas al comedor a buscar al capitán"
+      },
+      "ultima_publicacion": "2026-12-12 15:00",
+      "comentarios_P1": {
+        "A": "18434030710155109",
+        "B": "17898950994684864"
+      },
+      "votos_pendientes": {
+        "A": "Rompes el cristal y nadas hacia la luz",
+        "B": "Coges el timón e intentas subir el barco"
+      },
+      "comentarios_P2": {
+        "A": "18475756192185161",
+        "B": "18120227081276028"
+      },
+      "voto_P1": "B (1 ❤️ a la B, 0 a la A)",
+      "final_P2": {
+        "A": "Te sientas y escuchas al capitán",
+        "B": "Corres al puente de mando a pedir ayuda por radio"
+      },
+      "trama_P2": "Bajas al comedor: la cena sigue caliente; el capitán te espera; en la foto del embarque de agosto de 1998 (año del hundimiento) sales tú.",
+      "voto_P2": "B (1 ❤️ a la B, 0 a la A)",
+      "final_P3": {
+        "A": "Rompes el cristal y nadas hacia la luz",
+        "B": "Coges el timón e intentas subir el barco"
+      },
+      "trama_P3": "Puente de mando: el barco navega solo. Guardacostas por radio: 'No estás sola. Hay novecientas personas contigo'. Los pasajeros, empapados en cubierta, levantan la cabeza a la vez. El capitán: 'Aquí abajo no la necesita nadie'. Mensaje: 'Mira bien el cielo. Y no respires'. Giro: un pez cruza por delante del sol; el 'cielo' es la superficie: el barco está hundido contigo dentro.",
+      "nota": "Serie TERMINADA en la P4. Su voto A/B decide la próxima historia nueva (A metro que no para / B sala de espera).",
+      "comentarios_P3": {
+        "A": "18132609763867773",
+        "B": "18114459149261237"
+      },
+      "voto_P3": "B (13 ❤️ a la B; 11 ❤️ + 1 comentario a la A) — leído el 12-dic 11:50",
+      "trama_P4": "Coges el timón; los 900 aplauden; el capitán te pone su gorra: «Veintiocho años esperando a que alguien cogiera el timón». El barco sube; en cubierta todos se van en los botes diciéndote adiós. Móvil (Capitán): «Gracias por quedarte en mi sitio». En la foto del embarque de hoy sales tú con su gorra y el barco vuelve a hundirse contigo al timón.",
+      "final_P4": {
+        "A": "Historia nueva: el metro que no para en ninguna estación",
+        "B": "Historia nueva: la sala de espera donde llaman a todos menos a ti"
+      },
+      "comentarios_P4": {
+        "A": "17929412874440349",
+        "B": "18120232607601697"
+      }
+    },
+    {
+      "serie": "La noria",
+      "slug": "noria",
+      "paleta": "dia-tarde-feria",
+      "estilo": "2d-dia",
+      "ultima_parte": 5,
+      "estado": "cerrada",
+      "media_ids": {
+        "1": "18135895220497475",
+        "2": "18110030345324764",
+        "3": "18383993623300789",
+        "4": "18102759815649727",
+        "5": "18117988907144036"
+      },
+      "trama": "Feria al atardecer. La noria se para contigo arriba del todo y se apaga la música. El 'feriante' te saluda desde abajo (cara de malo). Mensaje de Paco, el feriante de verdad: 'Me han encerrado en la caseta. El que te saluda no trabaja aquí'. El hombre sube por los hierros sonriendo. Otro mensaje: 'Ya casi estoy'… y el que sube lleva el móvil del feriante en la mano.",
+      "protagonista": {
+        "sexo": "hombre",
+        "piel": [
+          236,
+          196,
+          166
+        ],
+        "piel_s": [
+          206,
+          160,
+          130
+        ],
+        "pelo": [
+          150,
+          98,
+          52
+        ],
+        "peinado": "corto",
+        "chaqueta": null,
+        "camiseta": [
+          240,
+          176,
+          40
+        ],
+        "pantalon": [
+          60,
+          90,
+          150
+        ]
+      },
+      "malo": {
+        "sexo": "hombre",
+        "piel": [
+          220,
+          180,
+          150
+        ],
+        "piel_s": [
+          188,
+          146,
+          118
+        ],
+        "pelo": [
+          40,
+          34,
+          30
+        ],
+        "peinado": "corto",
+        "camiseta": [
+          200,
+          40,
+          48
+        ],
+        "chaleco": [
+          30,
+          40,
+          70
+        ],
+        "pantalon": [
+          50,
+          50,
+          58
+        ],
+        "gorra": [
+          30,
+          40,
+          70
+        ],
+        "malo": true
+      },
+      "final_P1": {
+        "A": "Saltas a la cabina de abajo antes de que llegue",
+        "B": "Cierras la puerta de la cabina y te agarras fuerte"
+      },
+      "ultima_publicacion": "2026-12-13 19:00",
+      "comentarios_P1": {
+        "A": "17932064946433452",
+        "B": "18089143457707225"
+      },
+      "votos_pendientes": {
+        "A": "Historia nueva: sala de espera",
+        "B": "Historia nueva: tu antiguo colegio"
+      },
+      "voto_P1": "B (6 ❤️ a la B + 2 comentarios «B»; 4 ❤️ a la A)",
+      "final_P2": {
+        "A": "Abres la puerta y dejas entrar al hombre",
+        "B": "Te giras y miras quién va sentado a tu lado"
+      },
+      "trama_P2": "Cierras la cabina; el hombre pega la cara al cristal y mira el asiento vacío de tu lado. Paco: 'En tu cabina subieron dos. No te gires'. En el reflejo: alguien con tu cara y tu camiseta, cogiéndote de la mano. El de fuera: 'Ábreme. No vengo a por ti. Vengo a por él'.",
+      "nota": "P5 (FINAL) publicada el 13-dic a las 19:00. Serie cerrada; su voto elige la historia siguiente.",
+      "comentarios_P2": {
+        "A": "18083263199737388",
+        "B": "18162018148511347"
+      },
+      "comentarios_P3": {
+        "A": "18008125332031924",
+        "B": "18156937732539283"
+      },
+      "voto_P2": "A (6 ❤️ a la A, 1 a la B)",
+      "final_P3": {
+        "A": "Empujas al hombre fuera de la cabina",
+        "B": "Le gritas a Paco que no deje irse al otro tú"
+      },
+      "trama_P3": "El hombre no viene a llevarse al otro tú sino a cambiaros de sitio; abajo, en la taquilla, el otro tú ya ha bajado y te saluda.",
+      "voto_P3": "A (3 ❤️ a la A, 0 a la B)",
+      "comentarios_P4": {
+        "A": "18185434105440488",
+        "B": "17930544348200772"
+      },
+      "final_P4": {
+        "A": "Le abres otra vez al hombre",
+        "B": "Llamas a tu propio número"
+      },
+      "comentarios_P5": {
+        "A": "18119904473464050",
+        "B": "18137519179789681"
+      },
+      "voto_P4": "B (sin votos; elegida por Claude)",
+      "final_P5": {
+        "A": "Historia nueva: la sala de espera",
+        "B": "Historia nueva: tu antiguo colegio"
+      }
+    },
+    {
+      "serie": "El autobús",
+      "slug": "autobus",
+      "paleta": "desierto-mediodia",
+      "estilo": "2d-dia",
+      "ultima_parte": 4,
+      "estado": "activa",
+      "media_ids": {
+        "1": "18122453113798882",
+        "2": "18028718207939871",
+        "3": "18144156946541317",
+        "4": "18655343449002445"
+      },
+      "trama": "Mediodía, autobús de la Línea 7 cruzando el desierto. Todos los pasajeros se duermen a la vez menos tú: no te bebiste la botella de agua que el conductor (cara de malo) os dio al subir. Él te mira por el retrovisor: «¿Tú no te has bebido el agua?». Mensaje de número desconocido: «Asiento 14. No estoy dormida. Cuando pare, corre». Giro: el bus frena en seco, todos se giran y abren los ojos a la vez menos la del asiento 14 (rubia, sigue dormida) y te dicen con la voz del conductor: «Bébetela».",
+      "protagonista": {
+        "sexo": "mujer",
+        "piel": [
+          244,
+          214,
+          192
+        ],
+        "piel_s": [
+          214,
+          176,
+          152
+        ],
+        "pelo": [
+          196,
+          84,
+          40
+        ],
+        "peinado": "largo",
+        "chaqueta": null,
+        "camiseta": [
+          40,
+          170,
+          160
+        ],
+        "pantalon": [
+          70,
+          60,
+          110
+        ]
+      },
+      "final_P1": {
+        "A": "Rompes la ventanilla de emergencia y saltas al desierto",
+        "B": "Finges que bebes y despiertas a la chica del asiento 14"
+      },
+      "nota": "P4 publicada el 13-dic a las 12:00.",
+      "ultima_publicacion": "2026-12-13 12:00",
+      "comentarios_P1": {
+        "A": "17929840413203427",
+        "B": "17961842598269806"
+      },
+      "votos_pendientes": {
+        "A": "Te levantas y le gritas que no beba",
+        "B": "Le cambias la botella y te la bebes tú"
+      },
+      "voto_P1": "B (17 ❤️ + 6 comentarios B; 10 ❤️ + 4 comentarios A)",
+      "final_P2": {
+        "A": "Tiras del freno de emergencia y huyes con ella",
+        "B": "Te sientas a su lado y finges dormir hasta la última parada"
+      },
+      "trama_P2": "Finges que bebes; todos vuelven a dormirse. La del asiento 14 (rubia) se despierta y te agarra con la mano helada: 'Yo tampoco me la bebí. Hace veinte años'. Su mensaje se envió el 9-dic-2006. Todos dicen con la voz del conductor: 'Catorce. Vuelve a dormirte'.",
+      "chica14": {
+        "piel": [
+          236,
+          200,
+          176
+        ],
+        "pelo": [
+          230,
+          200,
+          120
+        ],
+        "peinado": "largo",
+        "camiseta": [
+          230,
+          120,
+          150
+        ]
+      },
+      "comentarios_P2": {
+        "A": "18118180592071184",
+        "B": "18498123811104047"
+      },
+      "voto_P2": "B (12 ❤️ a la B; 9 ❤️ + 1 comentario a la A; comentario «La C rompo una ventana» con 11 ❤️)",
+      "trama_P3": "Finges dormir junto a la del 14. El conductor cuenta cabezas y se para delante de ti. La ventanilla del fondo está rota y fuera hay alguien de pie: «Ese quiso saltar». Última parada: en la parada estás tú, esta mañana, y el conductor te da la botella. Todos: «Ya sube otra. Ahora la catorce eres tú».",
+      "final_P3": {
+        "A": "Bajas corriendo y le tiras la botella de la mano",
+        "B": "Te quedas y le escribes: «Asiento 14. Cuando pare, corre»"
+      },
+      "comentarios_P3": {
+        "A": "18153883216483428",
+        "B": "18069897134796069"
+      },
+      "voto_P3": "B (7 ❤️ + 2 comentarios «B»; 1 ❤️ + 2 comentarios «A») — leído el 12-dic 11:50",
+      "comentarios_P4": {
+        "A": "18225364780353905",
+        "B": "17942002296127566"
+      },
+      "final_P4": {
+        "A": "Te levantas y le gritas que no beba",
+        "B": "Le cambias la botella y te la bebes tú"
+      }
+    },
+    {
+      "serie": "El súper",
+      "slug": "super",
+      "paleta": "super-blanco-verde",
+      "estilo": "2d-dia",
+      "ultima_parte": 3,
+      "estado": "activa",
+      "media_ids": {
+        "1": "18104232497093023",
+        "2": "17887301568573646",
+        "3": "18121382423014073"
+      },
+      "trama": "Supermercado 24 h de día. Por megafonía: 'Que nadie mire al cliente de la caja 3'; tú estás en la caja 3 (cerrada desde 2019). Todos se giran y miran al suelo. El cajero (cara de malo) sonríe: '¿Ha encontrado todo lo que buscaba?'. En la cinta, una tarta con velas: 'Feliz último día'. Número desconocido: 'No pagues. Sal por el almacén. Ya'. Todos cantan sin levantar la vista, con la voz del cajero.",
+      "protagonista": {
+        "sexo": "hombre",
+        "piel": [
+          120,
+          80,
+          56
+        ],
+        "piel_s": [
+          92,
+          60,
+          42
+        ],
+        "pelo": [
+          20,
+          18,
+          18
+        ],
+        "peinado": "rizos",
+        "chaqueta": null,
+        "camiseta": [
+          110,
+          90,
+          210
+        ],
+        "pantalon": [
+          50,
+          50,
+          60
+        ]
+      },
+      "malo": {
+        "sexo": "hombre",
+        "piel": [
+          226,
+          190,
+          160
+        ],
+        "piel_s": [
+          196,
+          158,
+          130
+        ],
+        "pelo": [
+          150,
+          90,
+          40
+        ],
+        "peinado": "corto",
+        "camiseta": [
+          240,
+          240,
+          236
+        ],
+        "chaleco": [
+          40,
+          160,
+          110
+        ],
+        "pantalon": [
+          50,
+          50,
+          58
+        ],
+        "gorra": [
+          40,
+          160,
+          110
+        ],
+        "malo": true
+      },
+      "final_P1": {
+        "A": "Sales corriendo por la puerta del almacén",
+        "B": "Soplas las velas y pagas como si nada"
+      },
+      "nota": "P3 publicada el 13-dic a las 15:00.",
+      "ultima_publicacion": "2026-12-13 15:00",
+      "comentarios_P1": {
+        "A": "18098780462174287",
+        "B": "18083140982408489"
+      },
+      "votos_pendientes": {
+        "A": "Corres a la puerta de la calle sin mirarte a los ojos",
+        "B": "Vas a la caja 3 y le arrancas el chaleco a tu otro tú"
+      },
+      "voto_P1": "A (35 ❤️ + 1 comentario A; 7 ❤️ a la B)",
+      "cajera": {
+        "sexo": "mujer",
+        "piel": [
+          200,
+          150,
+          110
+        ],
+        "piel_s": [
+          170,
+          122,
+          88
+        ],
+        "pelo": [
+          214,
+          110,
+          40
+        ],
+        "peinado": "largo",
+        "camiseta": [
+          240,
+          240,
+          236
+        ],
+        "chaleco": [
+          40,
+          160,
+          110
+        ],
+        "pantalon": [
+          50,
+          50,
+          58
+        ],
+        "malo": true
+      },
+      "trama_P2": "Huyes al almacén: está lleno de treinta cajeros iguales, de pie, con los ojos cerrados; sus placas dicen «Antes era cliente. Caja 3». Mensaje: «Todos soplaron las velas. No toques ningún chaleco. Corre a la puerta verde». La puerta se cierra, una palmada y abren los ojos a la vez: «Falta uno». Te ofrecen un chaleco con la placa «Caja 3. Nuevo». Giro: la que te escribe es una cajera pelirroja de la fila, con el móvil en la mano; es la única que sonríe.",
+      "final_P2": {
+        "A": "Corres hacia la puerta verde entre todos ellos",
+        "B": "Te pones el chaleco y te haces pasar por uno más"
+      },
+      "comentarios_P2": {
+        "A": "18106811195401656",
+        "B": "18144727111712722"
+      },
+      "comentarios_P3": {
+        "A": "17981836767168631",
+        "B": "17993227947089783"
+      },
+      "voto_P2": "A (8 ❤️ + 1 comentario «La A»; 0 a la B)",
+      "trama_P3": "Huyes por la puerta verde, pero no es una salida sino la entrada: vuelves al súper y en la caja 3 cobras tú, con el chaleco «Caja 3. Nuevo» (tu otro tú, cara de malo)."
+    },
+    {
+      "serie": "El metro",
+      "slug": "metro",
+      "paleta": "metro-gris-amarillo",
+      "estilo": "2d-dia",
+      "ultima_parte": 1,
+      "estado": "activa",
+      "media_ids": {
+        "1": "18095720174238678"
+      },
+      "trama": "Metro de la Línea 3 a las 08:10. Lleva veinte minutos sin parar en ninguna estación y nadie se da cuenta. Todos miran el móvil con el mismo billete amarillo; tú te colaste (no tienes billete). El revisor (cara de malo): «El que no tiene billete… ya no se baja». Mensaje: «Vagón 4. Yo tampoco tengo billete. En la próxima, la puerta se abre un segundo. Corre». Giro de grupo: todos levantan el billete a la vez y dicen con la voz del revisor «Solo ida» (menos una pelirroja, que tiene miedo). La pantalla: próxima estación «TU CASA».",
+      "protagonista": {
+        "sexo": "mujer",
+        "piel": [
+          200,
+          150,
+          110
+        ],
+        "piel_s": [
+          170,
+          122,
+          88
+        ],
+        "pelo": [
+          24,
+          20,
+          22
+        ],
+        "peinado": "largo",
+        "chaqueta": [
+          70,
+          110,
+          170
+        ],
+        "camiseta": [
+          240,
+          110,
+          90
+        ],
+        "pantalon": [
+          60,
+          60,
+          70
+        ]
+      },
+      "malo": {
+        "sexo": "hombre",
+        "piel": [
+          232,
+          198,
+          172
+        ],
+        "piel_s": [
+          202,
+          164,
+          140
+        ],
+        "pelo": [
+          130,
+          130,
+          135
+        ],
+        "peinado": "corto",
+        "camiseta": [
+          240,
+          240,
+          236
+        ],
+        "chaleco": [
+          200,
+          40,
+          50
+        ],
+        "gorra": [
+          200,
+          40,
+          50
+        ],
+        "pantalon": [
+          40,
+          40,
+          48
+        ],
+        "malo": true
+      },
+      "final_P1": {
+        "A": "Cuando se abra la puerta, saltas al andén y corres",
+        "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
+      },
+      "nota": "P1 publicada el 14-dic 12:05 (tras dos fallos de Instagram a las 12:00).",
+      "ultima_publicacion": "2026-12-14 12:00",
+      "comentarios_P1": {
+        "A": "18132013936895441",
+        "B": "18118218431158639"
+      },
+      "votos_pendientes": {
+        "A": "Cuando se abra la puerta, saltas al andén y corres",
+        "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
+      }
+    },
+    {
+      "serie": "La playa",
+      "slug": "playa",
+      "paleta": "playa-arena-turquesa",
+      "estilo": "2d-dia",
+      "ultima_parte": 1,
+      "estado": "activa",
+      "media_ids": {
+        "1": "17997082026075615"
+      },
+      "trama": "Playa a las 13:00. El mar se retira de golpe y toda la playa camina hacia el agua menos tú: llevabas cascos y no oíste el silbato. El socorrista (cara de malo) baja los prismáticos: «¿Tú no has oído el silbato?». Mensaje: «Toalla roja. Yo tampoco lo oí. Cuando vuelva a pitar, tápate los oídos y corre a las dunas». Giro de grupo: todos se giran a la vez en la orilla, chorreando, y dicen con la voz del socorrista «Al agua» (uno sigue de espaldas). Detrás viene una ola enorme y el socorrista se lleva el silbato a la boca.",
+      "protagonista": {
+        "sexo": "hombre",
+        "piel": [
+          246,
+          214,
+          190
+        ],
+        "piel_s": [
+          216,
+          178,
+          152
+        ],
+        "pelo": [
+          230,
+          190,
+          100
+        ],
+        "peinado": "corto",
+        "chaqueta": null,
+        "camiseta": [
+          250,
+          150,
+          50
+        ],
+        "pantalon": [
+          40,
+          120,
+          200
+        ]
+      },
+      "malo": {
+        "sexo": "hombre",
+        "piel": [
+          150,
+          100,
+          70
+        ],
+        "piel_s": [
+          120,
+          76,
+          52
+        ],
+        "pelo": [
+          24,
+          20,
+          20
+        ],
+        "peinado": "corto",
+        "camiseta": [
+          220,
+          40,
+          40
+        ],
+        "pantalon": [
+          250,
+          200,
+          50
+        ],
+        "malo": true
+      },
+      "final_P1": {
+        "A": "Te tapas los oídos y corres a las dunas",
+        "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
+      },
+      "nota": "Serie nueva pedida por el dueño el 13-dic. P1 publicada el 14-dic a las 15:00.",
+      "comentarios": {
+        "1": {
+          "A": "17945931762388694",
+          "B": "17946690705380807"
+        }
+      },
+      "opciones_final": {
+        "A": "Te tapas los oídos y corres a las dunas",
+        "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
+      },
+      "ultima_publicacion": "2026-12-14 15:00"
+    },
+    {
+      "serie": "La peluquería",
+      "slug": "peluqueria",
+      "paleta": "pelu-rosa-dorado",
+      "estilo": "2d-dia",
+      "ultima_parte": 1,
+      "estado": "activa",
+      "media_ids": {
+        "1": "18018903845976875"
+      },
+      "trama": "Peluquería a las 17:30. Todos los clientes se miran al espejo sin parpadear. Tú te sientas de espaldas al espejo (la única silla libre); cartel: «Mírese siempre al espejo». El peluquero (cara de malo, tijeras): «Siéntese bien, cariño. Aquí todo el mundo se mira». Mensaje: «Silla 3. Yo tampoco me miro. Mira de reojo: los del espejo no somos nosotros». Giro: los clientes no se mueven pero sus reflejos giran la cabeza a la vez y dicen con la voz del peluquero «Mírate» (el de la silla 3 no). Tu reflejo se levanta de la silla; tú no te has movido.",
+      "protagonista": {
+        "sexo": "mujer",
+        "piel": [
+          110,
+          72,
+          50
+        ],
+        "piel_s": [
+          86,
+          54,
+          38
+        ],
+        "pelo": [
+          20,
+          16,
+          16
+        ],
+        "peinado": "rizos",
+        "chaqueta": null,
+        "camiseta": [
+          150,
+          200,
+          60
+        ],
+        "pantalon": [
+          60,
+          50,
+          90
+        ]
+      },
+      "malo": {
+        "sexo": "hombre",
+        "piel": [
+          240,
+          208,
+          186
+        ],
+        "piel_s": [
+          210,
+          172,
+          150
+        ],
+        "pelo": [
+          60,
+          40,
+          30
+        ],
+        "peinado": "corto",
+        "camiseta": [
+          30,
+          30,
+          34
+        ],
+        "pantalon": [
+          30,
+          30,
+          34
+        ],
+        "malo": true
+      },
+      "final_P1": {
+        "A": "Rompes el espejo con el secador y corres a la calle",
+        "B": "Te giras, te miras y finges ser como ellos"
+      },
+      "nota": "Serie nueva pedida por el dueño el 13-dic. P1 publicada el 14-dic a las 19:00.",
+      "comentarios": {
+        "1": {
+          "A": "18117214046076862",
+          "B": "17923312686522114"
+        }
+      },
+      "opciones_final": {
+        "A": "Rompes el espejo con el secador y corres a la calle",
+        "B": "Te giras, te miras y finges ser como ellos"
+      },
+      "ultima_publicacion": "2026-12-14 19:00"
     }
-   }
-  },
-  {
-   "serie": "La acampada",
-   "slug": "acampada",
-   "paleta": "violeta",
-   "estilo": "tu-eevee",
-   "ultima_parte": 1,
-   "estado": "activa",
-   "media_ids": {
-    "1": "18100751426676027"
-   },
-   "trama": "De acampada en el bosque a las 3:00. El saco de Leo (su mejor amigo) está vacío. Leo le escribe: 'No salgas de la tienda. Lo que hay fuera no soy yo'. Entre los árboles, un Leo con sudadera roja que no parpadea la llama. Mensaje: 'Estoy en el coche, a 2 km. No le mires a los ojos'. El Leo del bosque sabe lo de los mensajes, su risa sigue sonando con la boca cerrada, dice que el del coche no es él y levanta el móvil de Leo con la conversación abierta. P2 (A): llega al coche; el Leo del coche dice que lleva allí desde las 12 y que no escribió nada (perdió el móvil en el bosque). Los mensajes venían del número de la protagonista, enviados mientras dormía. Se enciende la farola: el Leo del bosque grita '¡No subas! ¡Mírale las manos!'; el del coche tiene tierra bajo las uñas. Nuevo mensaje desde su propio número: 'No subas a ese coche. Yo subí.'",
-   "protagonista": {
-    "sexo": "mujer",
-    "edad": "joven",
-    "piel": "morena",
-    "pelo": [
-     30,
-     22,
-     18
-    ],
-    "peinado": "rizos",
-    "camiseta": [
-     70,
-     60,
-     90
-    ],
-    "pantalon": [
-     35,
-     45,
-     80
-    ],
-    "zapatos": [
-     40,
-     40,
-     44
-    ],
-    "chaqueta": [
-     78,
-     88,
-     52
-    ],
-    "pierna": "larga"
-   },
-   "final_P1": {
-    "A": "Correr 2 km a oscuras hasta el coche",
-    "B": "Quedarse con el Leo del bosque"
-   },
-   "ultima_publicacion": "2026-12-04 15:00",
-   "comentarios_P1": {
-    "A": "18109609655006280",
-    "B": "17971659957207467"
-   },
-   "voto_P1": "Correr 2 km hasta el coche (A 7 me gusta + 1 comentario, B 0)",
-   "final_P2": {
-    "A": "Subir al coche con este Leo y arrancar",
-    "B": "Ir hacia el Leo de la farola"
-   }
-  },
-  {
-   "serie": "El crucero",
-   "slug": "crucero",
-   "paleta": "dia-mar",
-   "estilo": "2d-dia",
-   "ultima_parte": 4,
-   "estado": "terminada",
-   "media_ids": {
-    "1": "18062085497807129",
-    "2": "18109729265527851",
-    "3": "17936335902165237",
-    "4": "18438462148144883"
-   },
-   "trama": "Te despiertas en la tumbona de un crucero vacío a mediodía. Número desconocido: 'No mires a la piscina'. Todos los pasajeros están en la piscina con el agua hasta la barbilla, mirándote y sonriendo (caras de malo). En la primera fila, una con tu pelo y tu cara te saluda. Mensaje: 'Esa sí eres tú. La de la cubierta, no'.",
-   "protagonista": {
-    "sexo": "mujer",
-    "piel": [
-     176,
-     118,
-     84
-    ],
-    "piel_s": [
-     140,
-     88,
-     62
-    ],
-    "pelo": [
-     34,
-     24,
-     22
-    ],
-    "peinado": "rizos",
-    "chaqueta": [
-     86,
-     98,
-     62
-    ],
-    "camiseta": [
-     88,
-     70,
-     118
-    ],
-    "pantalon": [
-     40,
-     50,
-     86
-    ]
-   },
-   "final_P1": {
-    "A": "Saltas al mar y nadas lejos del barco",
-    "B": "Bajas al comedor a buscar al capitán"
-   },
-   "ultima_publicacion": "2026-12-12 15:00",
-   "comentarios_P1": {
-    "A": "18434030710155109",
-    "B": "17898950994684864"
-   },
-   "votos_pendientes": {
-    "A": "Rompes el cristal y nadas hacia la luz",
-    "B": "Coges el timón e intentas subir el barco"
-   },
-   "comentarios_P2": {
-    "A": "18475756192185161",
-    "B": "18120227081276028"
-   },
-   "voto_P1": "B (1 ❤️ a la B, 0 a la A)",
-   "final_P2": {
-    "A": "Te sientas y escuchas al capitán",
-    "B": "Corres al puente de mando a pedir ayuda por radio"
-   },
-   "trama_P2": "Bajas al comedor: la cena sigue caliente; el capitán te espera; en la foto del embarque de agosto de 1998 (año del hundimiento) sales tú.",
-   "voto_P2": "B (1 ❤️ a la B, 0 a la A)",
-   "final_P3": {
-    "A": "Rompes el cristal y nadas hacia la luz",
-    "B": "Coges el timón e intentas subir el barco"
-   },
-   "trama_P3": "Puente de mando: el barco navega solo. Guardacostas por radio: 'No estás sola. Hay novecientas personas contigo'. Los pasajeros, empapados en cubierta, levantan la cabeza a la vez. El capitán: 'Aquí abajo no la necesita nadie'. Mensaje: 'Mira bien el cielo. Y no respires'. Giro: un pez cruza por delante del sol; el 'cielo' es la superficie: el barco está hundido contigo dentro.",
-   "nota": "Serie TERMINADA en la P4. Su voto A/B decide la próxima historia nueva (A metro que no para / B sala de espera).",
-   "comentarios_P3": {
-    "A": "18132609763867773",
-    "B": "18114459149261237"
-   },
-   "voto_P3": "B (13 ❤️ a la B; 11 ❤️ + 1 comentario a la A) — leído el 12-dic 11:50",
-   "trama_P4": "Coges el timón; los 900 aplauden; el capitán te pone su gorra: «Veintiocho años esperando a que alguien cogiera el timón». El barco sube; en cubierta todos se van en los botes diciéndote adiós. Móvil (Capitán): «Gracias por quedarte en mi sitio». En la foto del embarque de hoy sales tú con su gorra y el barco vuelve a hundirse contigo al timón.",
-   "final_P4": {
-    "A": "Historia nueva: el metro que no para en ninguna estación",
-    "B": "Historia nueva: la sala de espera donde llaman a todos menos a ti"
-   },
-   "comentarios_P4": {
-    "A": "17929412874440349",
-    "B": "18120232607601697"
-   }
-  },
-  {
-   "serie": "La noria",
-   "slug": "noria",
-   "paleta": "dia-tarde-feria",
-   "estilo": "2d-dia",
-   "ultima_parte": 5,
-   "estado": "cerrada",
-   "media_ids": {
-    "1": "18135895220497475",
-    "2": "18110030345324764",
-    "3": "18383993623300789",
-    "4": "18102759815649727",
-    "5": "18117988907144036"
-   },
-   "trama": "Feria al atardecer. La noria se para contigo arriba del todo y se apaga la música. El 'feriante' te saluda desde abajo (cara de malo). Mensaje de Paco, el feriante de verdad: 'Me han encerrado en la caseta. El que te saluda no trabaja aquí'. El hombre sube por los hierros sonriendo. Otro mensaje: 'Ya casi estoy'… y el que sube lleva el móvil del feriante en la mano.",
-   "protagonista": {
-    "sexo": "hombre",
-    "piel": [
-     236,
-     196,
-     166
-    ],
-    "piel_s": [
-     206,
-     160,
-     130
-    ],
-    "pelo": [
-     150,
-     98,
-     52
-    ],
-    "peinado": "corto",
-    "chaqueta": null,
-    "camiseta": [
-     240,
-     176,
-     40
-    ],
-    "pantalon": [
-     60,
-     90,
-     150
-    ]
-   },
-   "malo": {
-    "sexo": "hombre",
-    "piel": [
-     220,
-     180,
-     150
-    ],
-    "piel_s": [
-     188,
-     146,
-     118
-    ],
-    "pelo": [
-     40,
-     34,
-     30
-    ],
-    "peinado": "corto",
-    "camiseta": [
-     200,
-     40,
-     48
-    ],
-    "chaleco": [
-     30,
-     40,
-     70
-    ],
-    "pantalon": [
-     50,
-     50,
-     58
-    ],
-    "gorra": [
-     30,
-     40,
-     70
-    ],
-    "malo": true
-   },
-   "final_P1": {
-    "A": "Saltas a la cabina de abajo antes de que llegue",
-    "B": "Cierras la puerta de la cabina y te agarras fuerte"
-   },
-   "ultima_publicacion": "2026-12-13 19:00",
-   "comentarios_P1": {
-    "A": "17932064946433452",
-    "B": "18089143457707225"
-   },
-   "votos_pendientes": {
-    "A": "Historia nueva: sala de espera",
-    "B": "Historia nueva: tu antiguo colegio"
-   },
-   "voto_P1": "B (6 ❤️ a la B + 2 comentarios «B»; 4 ❤️ a la A)",
-   "final_P2": {
-    "A": "Abres la puerta y dejas entrar al hombre",
-    "B": "Te giras y miras quién va sentado a tu lado"
-   },
-   "trama_P2": "Cierras la cabina; el hombre pega la cara al cristal y mira el asiento vacío de tu lado. Paco: 'En tu cabina subieron dos. No te gires'. En el reflejo: alguien con tu cara y tu camiseta, cogiéndote de la mano. El de fuera: 'Ábreme. No vengo a por ti. Vengo a por él'.",
-   "nota": "P5 (FINAL) publicada el 13-dic a las 19:00. Serie cerrada; su voto elige la historia siguiente.",
-   "comentarios_P2": {
-    "A": "18083263199737388",
-    "B": "18162018148511347"
-   },
-   "comentarios_P3": {
-    "A": "18008125332031924",
-    "B": "18156937732539283"
-   },
-   "voto_P2": "A (6 ❤️ a la A, 1 a la B)",
-   "final_P3": {
-    "A": "Empujas al hombre fuera de la cabina",
-    "B": "Le gritas a Paco que no deje irse al otro tú"
-   },
-   "trama_P3": "El hombre no viene a llevarse al otro tú sino a cambiaros de sitio; abajo, en la taquilla, el otro tú ya ha bajado y te saluda.",
-   "voto_P3": "A (3 ❤️ a la A, 0 a la B)",
-   "comentarios_P4": {
-    "A": "18185434105440488",
-    "B": "17930544348200772"
-   },
-   "final_P4": {
-    "A": "Le abres otra vez al hombre",
-    "B": "Llamas a tu propio número"
-   },
-   "comentarios_P5": {
-    "A": "18119904473464050",
-    "B": "18137519179789681"
-   },
-   "voto_P4": "B (sin votos; elegida por Claude)",
-   "final_P5": {
-    "A": "Historia nueva: la sala de espera",
-    "B": "Historia nueva: tu antiguo colegio"
-   }
-  },
-  {
-   "serie": "El autobús",
-   "slug": "autobus",
-   "paleta": "desierto-mediodia",
-   "estilo": "2d-dia",
-   "ultima_parte": 4,
-   "estado": "activa",
-   "media_ids": {
-    "1": "18122453113798882",
-    "2": "18028718207939871",
-    "3": "18144156946541317",
-    "4": "18655343449002445"
-   },
-   "trama": "Mediodía, autobús de la Línea 7 cruzando el desierto. Todos los pasajeros se duermen a la vez menos tú: no te bebiste la botella de agua que el conductor (cara de malo) os dio al subir. Él te mira por el retrovisor: «¿Tú no te has bebido el agua?». Mensaje de número desconocido: «Asiento 14. No estoy dormida. Cuando pare, corre». Giro: el bus frena en seco, todos se giran y abren los ojos a la vez menos la del asiento 14 (rubia, sigue dormida) y te dicen con la voz del conductor: «Bébetela».",
-   "protagonista": {
-    "sexo": "mujer",
-    "piel": [
-     244,
-     214,
-     192
-    ],
-    "piel_s": [
-     214,
-     176,
-     152
-    ],
-    "pelo": [
-     196,
-     84,
-     40
-    ],
-    "peinado": "largo",
-    "chaqueta": null,
-    "camiseta": [
-     40,
-     170,
-     160
-    ],
-    "pantalon": [
-     70,
-     60,
-     110
-    ]
-   },
-   "final_P1": {
-    "A": "Rompes la ventanilla de emergencia y saltas al desierto",
-    "B": "Finges que bebes y despiertas a la chica del asiento 14"
-   },
-   "nota": "P4 publicada el 13-dic a las 12:00.",
-   "ultima_publicacion": "2026-12-13 12:00",
-   "comentarios_P1": {
-    "A": "17929840413203427",
-    "B": "17961842598269806"
-   },
-   "votos_pendientes": {
-    "A": "Te levantas y le gritas que no beba",
-    "B": "Le cambias la botella y te la bebes tú"
-   },
-   "voto_P1": "B (17 ❤️ + 6 comentarios B; 10 ❤️ + 4 comentarios A)",
-   "final_P2": {
-    "A": "Tiras del freno de emergencia y huyes con ella",
-    "B": "Te sientas a su lado y finges dormir hasta la última parada"
-   },
-   "trama_P2": "Finges que bebes; todos vuelven a dormirse. La del asiento 14 (rubia) se despierta y te agarra con la mano helada: 'Yo tampoco me la bebí. Hace veinte años'. Su mensaje se envió el 9-dic-2006. Todos dicen con la voz del conductor: 'Catorce. Vuelve a dormirte'.",
-   "chica14": {
-    "piel": [
-     236,
-     200,
-     176
-    ],
-    "pelo": [
-     230,
-     200,
-     120
-    ],
-    "peinado": "largo",
-    "camiseta": [
-     230,
-     120,
-     150
-    ]
-   },
-   "comentarios_P2": {
-    "A": "18118180592071184",
-    "B": "18498123811104047"
-   },
-   "voto_P2": "B (12 ❤️ a la B; 9 ❤️ + 1 comentario a la A; comentario «La C rompo una ventana» con 11 ❤️)",
-   "trama_P3": "Finges dormir junto a la del 14. El conductor cuenta cabezas y se para delante de ti. La ventanilla del fondo está rota y fuera hay alguien de pie: «Ese quiso saltar». Última parada: en la parada estás tú, esta mañana, y el conductor te da la botella. Todos: «Ya sube otra. Ahora la catorce eres tú».",
-   "final_P3": {
-    "A": "Bajas corriendo y le tiras la botella de la mano",
-    "B": "Te quedas y le escribes: «Asiento 14. Cuando pare, corre»"
-   },
-   "comentarios_P3": {
-    "A": "18153883216483428",
-    "B": "18069897134796069"
-   },
-   "voto_P3": "B (7 ❤️ + 2 comentarios «B»; 1 ❤️ + 2 comentarios «A») — leído el 12-dic 11:50",
-   "comentarios_P4": {
-    "A": "18225364780353905",
-    "B": "17942002296127566"
-   },
-   "final_P4": {
-    "A": "Te levantas y le gritas que no beba",
-    "B": "Le cambias la botella y te la bebes tú"
-   }
-  },
-  {
-   "serie": "El súper",
-   "slug": "super",
-   "paleta": "super-blanco-verde",
-   "estilo": "2d-dia",
-   "ultima_parte": 3,
-   "estado": "activa",
-   "media_ids": {
-    "1": "18104232497093023",
-    "2": "17887301568573646",
-    "3": "18121382423014073"
-   },
-   "trama": "Supermercado 24 h de día. Por megafonía: 'Que nadie mire al cliente de la caja 3'; tú estás en la caja 3 (cerrada desde 2019). Todos se giran y miran al suelo. El cajero (cara de malo) sonríe: '¿Ha encontrado todo lo que buscaba?'. En la cinta, una tarta con velas: 'Feliz último día'. Número desconocido: 'No pagues. Sal por el almacén. Ya'. Todos cantan sin levantar la vista, con la voz del cajero.",
-   "protagonista": {
-    "sexo": "hombre",
-    "piel": [
-     120,
-     80,
-     56
-    ],
-    "piel_s": [
-     92,
-     60,
-     42
-    ],
-    "pelo": [
-     20,
-     18,
-     18
-    ],
-    "peinado": "rizos",
-    "chaqueta": null,
-    "camiseta": [
-     110,
-     90,
-     210
-    ],
-    "pantalon": [
-     50,
-     50,
-     60
-    ]
-   },
-   "malo": {
-    "sexo": "hombre",
-    "piel": [
-     226,
-     190,
-     160
-    ],
-    "piel_s": [
-     196,
-     158,
-     130
-    ],
-    "pelo": [
-     150,
-     90,
-     40
-    ],
-    "peinado": "corto",
-    "camiseta": [
-     240,
-     240,
-     236
-    ],
-    "chaleco": [
-     40,
-     160,
-     110
-    ],
-    "pantalon": [
-     50,
-     50,
-     58
-    ],
-    "gorra": [
-     40,
-     160,
-     110
-    ],
-    "malo": true
-   },
-   "final_P1": {
-    "A": "Sales corriendo por la puerta del almacén",
-    "B": "Soplas las velas y pagas como si nada"
-   },
-   "nota": "P3 publicada el 13-dic a las 15:00.",
-   "ultima_publicacion": "2026-12-13 15:00",
-   "comentarios_P1": {
-    "A": "18098780462174287",
-    "B": "18083140982408489"
-   },
-   "votos_pendientes": {
-    "A": "Corres a la puerta de la calle sin mirarte a los ojos",
-    "B": "Vas a la caja 3 y le arrancas el chaleco a tu otro tú"
-   },
-   "voto_P1": "A (35 ❤️ + 1 comentario A; 7 ❤️ a la B)",
-   "cajera": {
-    "sexo": "mujer",
-    "piel": [
-     200,
-     150,
-     110
-    ],
-    "piel_s": [
-     170,
-     122,
-     88
-    ],
-    "pelo": [
-     214,
-     110,
-     40
-    ],
-    "peinado": "largo",
-    "camiseta": [
-     240,
-     240,
-     236
-    ],
-    "chaleco": [
-     40,
-     160,
-     110
-    ],
-    "pantalon": [
-     50,
-     50,
-     58
-    ],
-    "malo": true
-   },
-   "trama_P2": "Huyes al almacén: está lleno de treinta cajeros iguales, de pie, con los ojos cerrados; sus placas dicen «Antes era cliente. Caja 3». Mensaje: «Todos soplaron las velas. No toques ningún chaleco. Corre a la puerta verde». La puerta se cierra, una palmada y abren los ojos a la vez: «Falta uno». Te ofrecen un chaleco con la placa «Caja 3. Nuevo». Giro: la que te escribe es una cajera pelirroja de la fila, con el móvil en la mano; es la única que sonríe.",
-   "final_P2": {
-    "A": "Corres hacia la puerta verde entre todos ellos",
-    "B": "Te pones el chaleco y te haces pasar por uno más"
-   },
-   "comentarios_P2": {
-    "A": "18106811195401656",
-    "B": "18144727111712722"
-   },
-   "comentarios_P3": {
-    "A": "17981836767168631",
-    "B": "17993227947089783"
-   },
-   "voto_P2": "A (8 ❤️ + 1 comentario «La A»; 0 a la B)",
-   "trama_P3": "Huyes por la puerta verde, pero no es una salida sino la entrada: vuelves al súper y en la caja 3 cobras tú, con el chaleco «Caja 3. Nuevo» (tu otro tú, cara de malo)."
-  },
-  {
-   "serie": "El metro",
-   "slug": "metro",
-   "paleta": "metro-gris-amarillo",
-   "estilo": "2d-dia",
-   "ultima_parte": 1,
-   "estado": "activa",
-   "media_ids": {
-    "1": "18095720174238678"
-   },
-   "trama": "Metro de la Línea 3 a las 08:10. Lleva veinte minutos sin parar en ninguna estación y nadie se da cuenta. Todos miran el móvil con el mismo billete amarillo; tú te colaste (no tienes billete). El revisor (cara de malo): «El que no tiene billete… ya no se baja». Mensaje: «Vagón 4. Yo tampoco tengo billete. En la próxima, la puerta se abre un segundo. Corre». Giro de grupo: todos levantan el billete a la vez y dicen con la voz del revisor «Solo ida» (menos una pelirroja, que tiene miedo). La pantalla: próxima estación «TU CASA».",
-   "protagonista": {
-    "sexo": "mujer",
-    "piel": [
-     200,
-     150,
-     110
-    ],
-    "piel_s": [
-     170,
-     122,
-     88
-    ],
-    "pelo": [
-     24,
-     20,
-     22
-    ],
-    "peinado": "largo",
-    "chaqueta": [
-     70,
-     110,
-     170
-    ],
-    "camiseta": [
-     240,
-     110,
-     90
-    ],
-    "pantalon": [
-     60,
-     60,
-     70
-    ]
-   },
-   "malo": {
-    "sexo": "hombre",
-    "piel": [
-     232,
-     198,
-     172
-    ],
-    "piel_s": [
-     202,
-     164,
-     140
-    ],
-    "pelo": [
-     130,
-     130,
-     135
-    ],
-    "peinado": "corto",
-    "camiseta": [
-     240,
-     240,
-     236
-    ],
-    "chaleco": [
-     200,
-     40,
-     50
-    ],
-    "gorra": [
-     200,
-     40,
-     50
-    ],
-    "pantalon": [
-     40,
-     40,
-     48
-    ],
-    "malo": true
-   },
-   "final_P1": {
-    "A": "Cuando se abra la puerta, saltas al andén y corres",
-    "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
-   },
-   "nota": "P1 publicada el 14-dic 12:05 (tras dos fallos de Instagram a las 12:00).",
-   "ultima_publicacion": "2026-12-14 12:00",
-   "comentarios_P1": {
-    "A": "18132013936895441",
-    "B": "18118218431158639"
-   },
-   "votos_pendientes": {
-    "A": "Cuando se abra la puerta, saltas al andén y corres",
-    "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
-   }
-  },
-  {
-   "serie": "La playa",
-   "slug": "playa",
-   "paleta": "playa-arena-turquesa",
-   "estilo": "2d-dia",
-   "ultima_parte": 1,
-   "estado": "activa",
-   "media_ids": {
-    "1": "17997082026075615"
-   },
-   "trama": "Playa a las 13:00. El mar se retira de golpe y toda la playa camina hacia el agua menos tú: llevabas cascos y no oíste el silbato. El socorrista (cara de malo) baja los prismáticos: «¿Tú no has oído el silbato?». Mensaje: «Toalla roja. Yo tampoco lo oí. Cuando vuelva a pitar, tápate los oídos y corre a las dunas». Giro de grupo: todos se giran a la vez en la orilla, chorreando, y dicen con la voz del socorrista «Al agua» (uno sigue de espaldas). Detrás viene una ola enorme y el socorrista se lleva el silbato a la boca.",
-   "protagonista": {
-    "sexo": "hombre",
-    "piel": [
-     246,
-     214,
-     190
-    ],
-    "piel_s": [
-     216,
-     178,
-     152
-    ],
-    "pelo": [
-     230,
-     190,
-     100
-    ],
-    "peinado": "corto",
-    "chaqueta": null,
-    "camiseta": [
-     250,
-     150,
-     50
-    ],
-    "pantalon": [
-     40,
-     120,
-     200
-    ]
-   },
-   "malo": {
-    "sexo": "hombre",
-    "piel": [
-     150,
-     100,
-     70
-    ],
-    "piel_s": [
-     120,
-     76,
-     52
-    ],
-    "pelo": [
-     24,
-     20,
-     20
-    ],
-    "peinado": "corto",
-    "camiseta": [
-     220,
-     40,
-     40
-    ],
-    "pantalon": [
-     250,
-     200,
-     50
-    ],
-    "malo": true
-   },
-   "final_P1": {
-    "A": "Te tapas los oídos y corres a las dunas",
-    "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
-   },
-   "nota": "Serie nueva pedida por el dueño el 13-dic. P1 publicada el 14-dic a las 15:00.",
-   "comentarios": {
-    "1": {
-     "A": "17945931762388694",
-     "B": "17946690705380807"
-    }
-   },
-   "opciones_final": {
-    "A": "Te tapas los oídos y corres a las dunas",
-    "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
-   },
-   "ultima_publicacion": "2026-12-14 15:00"
-  },
-  {
-   "serie": "La peluquería",
-   "slug": "peluqueria",
-   "paleta": "pelu-rosa-dorado",
-   "estilo": "2d-dia",
-   "ultima_parte": 0,
-   "estado": "activa",
-   "media_ids": {},
-   "trama": "Peluquería a las 17:30. Todos los clientes se miran al espejo sin parpadear. Tú te sientas de espaldas al espejo (la única silla libre); cartel: «Mírese siempre al espejo». El peluquero (cara de malo, tijeras): «Siéntese bien, cariño. Aquí todo el mundo se mira». Mensaje: «Silla 3. Yo tampoco me miro. Mira de reojo: los del espejo no somos nosotros». Giro: los clientes no se mueven pero sus reflejos giran la cabeza a la vez y dicen con la voz del peluquero «Mírate» (el de la silla 3 no). Tu reflejo se levanta de la silla; tú no te has movido.",
-   "protagonista": {
-    "sexo": "mujer",
-    "piel": [
-     110,
-     72,
-     50
-    ],
-    "piel_s": [
-     86,
-     54,
-     38
-    ],
-    "pelo": [
-     20,
-     16,
-     16
-    ],
-    "peinado": "rizos",
-    "chaqueta": null,
-    "camiseta": [
-     150,
-     200,
-     60
-    ],
-    "pantalon": [
-     60,
-     50,
-     90
-    ]
-   },
-   "malo": {
-    "sexo": "hombre",
-    "piel": [
-     240,
-     208,
-     186
-    ],
-    "piel_s": [
-     210,
-     172,
-     150
-    ],
-    "pelo": [
-     60,
-     40,
-     30
-    ],
-    "peinado": "corto",
-    "camiseta": [
-     30,
-     30,
-     34
-    ],
-    "pantalon": [
-     30,
-     30,
-     34
-    ],
-    "malo": true
-   },
-   "final_P1": {
-    "A": "Rompes el espejo con el secador y corres a la calle",
-    "B": "Te giras, te miras y finges ser como ellos"
-   },
-   "nota": "Serie nueva pedida por el dueño el 13-dic. P1 en cola para el 14-dic."
-  }
- ]
+  ]
 }
