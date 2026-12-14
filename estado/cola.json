@@ -526,7 +526,7 @@
       "estado": "pendiente",
       "estilo": "2d-dia",
       "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
-      "nota": "Hecho en el chat con el dueño el 13-dic (voz 451 créditos, 62,2 s). Escenas nuevas en motor2d: metro_anden, metro_vagon (+billetes), revisor, pantalla."
+      "nota": "Hecho en el chat con el dueño el 13-dic (voz 451 créditos, 62,2 s). Escenas nuevas en motor2d: metro_anden, metro_vagon (+billetes), revisor, pantalla. · 14-dic 12:00: create_video_post falló 2 veces («Instagram could not process the video», container status ERROR) aunque el mp4/jpg responden 200 y tienen el mismo formato que los vídeos publicados antes (h264 High 1080x1920, aac, moov al principio). get_data no muestra ningún Reel del 14-dic: NO se publicó. Sigue 'pendiente': la próxima ejecución lo reintenta (antes comprobar con get_data que no apareció)."
     },
     {
       "slug": "playa_p1",
