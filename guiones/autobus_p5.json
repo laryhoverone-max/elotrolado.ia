@@ -1,0 +1,167 @@
+{
+ "serie": "El autobús",
+ "parte": 5,
+ "salida": "autobus_p5",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   244,
+   214,
+   192
+  ],
+  "piel_s": [
+   214,
+   176,
+   152
+  ],
+  "pelo": [
+   196,
+   84,
+   40
+  ],
+  "peinado": "largo",
+  "chaqueta": null,
+  "camiseta": [
+   40,
+   170,
+   160
+  ],
+  "pantalon": [
+   70,
+   60,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   200,
+   150,
+   112
+  ],
+  "piel_s": [
+   168,
+   120,
+   88
+  ],
+  "pelo": [
+   60,
+   56,
+   54
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   236,
+   236,
+   230
+  ],
+  "chaleco": [
+   40,
+   70,
+   130
+  ],
+  "pantalon": [
+   40,
+   50,
+   70
+  ],
+  "gorra": [
+   40,
+   70,
+   130
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "bus_interior",
+   "frena": false,
+   "abren": 0.0,
+   "tension": true,
+   "voz": "[excited] ¡Habéis escogido la A! [intense] Te levantas y gritas: «¡No te la bebas!». La botella se le cae de la mano. El agua corre por el pasillo.",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ]
+  },
+  {
+   "tipo": "retrovisor",
+   "voz": "[serious] El conductor deja de sonreír. Y por primera vez en veinte años, frena sin que nadie se lo pida.",
+   "pills": [
+    [
+     "FRENA",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "bus_interior",
+   "frena": true,
+   "abren": 0.3,
+   "voz": "Todos parpadean a la vez. Bostezan. Se miran entre ellos, como si despertaran de una siesta muy larga. Y esta vez nadie dice «Bébetela».",
+   "pills": [
+    [
+     "DESPIERTAN",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "asiento14",
+   "abre": 0.1,
+   "mano": true,
+   "voz": "[nervous] La del catorce te suelta la muñeca. Está llorando. «Ya está. Ya no somos la misma». Y se levanta por primera vez."
+  },
+  {
+   "tipo": "bus_carretera",
+   "voz": "Las puertas se abren en mitad del desierto. Bajáis todos. El autobús se va solo… y el asiento del conductor está vacío.",
+   "pills": [
+    [
+     "LÍNEA 7",
+     "azul"
+    ]
+   ]
+  },
+  {
+   "tipo": "movil",
+   "fondo": "bus",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Asiento 15.",
+    "Ahora te toca a ti."
+   ],
+   "tension": true,
+   "voz": "[serious] Esa noche te vibra el móvil. Número desconocido. «Asiento quince. Ahora te toca a ti».",
+   "pills": [
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ]
+  },
+  {
+   "tipo": "eleccion",
+   "voz": "Aquí termina El autobús. Tú eliges la próxima historia. La A: la sala de espera donde llaman a todos menos a ti. O la B: el ascensor que para en un piso que no existe. Vota con un me gusta en la A o en la B, y sígueme.",
+   "A": {
+    "titulo": "La sala de espera donde llaman a todos menos a ti",
+    "imagen": "bus_interior"
+   },
+   "B": {
+    "titulo": "El ascensor que para en un piso que no existe",
+    "imagen": "retrovisor"
+   }
+  }
+ ],
+ "caption": "Le gritaste «¡No te la bebas!»… y el conductor frenó por primera vez en veinte años. 🚌\nEL AUTOBÚS · Parte 5 · FINAL. Tú eliges la próxima historia: ¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo y envíaselo a quien siempre se duerme en el autobús.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Historia nueva: la sala de espera donde llaman a todos menos a ti (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Historia nueva: el ascensor que para en un piso que no existe (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.6
+ }
+}

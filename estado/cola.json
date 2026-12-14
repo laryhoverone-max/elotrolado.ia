@@ -565,6 +565,16 @@
         "A": "18117214046076862",
         "B": "17923312686522114"
       }
+    },
+    {
+      "slug": "autobus_p5",
+      "serie": "El autobús",
+      "parte": 5,
+      "publicar": "2026-12-15 12:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "opcion_elegida": "A (12 ❤️ a la Opción A + 1 comentario «A», frente a 1 ❤️ a la B)",
+      "nota": "FINAL de El autobús. Hecho por la ejecución de las 18:50 del 14-dic tras publicar peluqueria_p1 (voz 492 créditos, 65,6 s; vídeo 67,4 s). Solo escenas existentes. Su voto elige una historia NUEVA: A la sala de espera donde llaman a todos menos a ti / B el ascensor que para en un piso que no existe."
     }
   ]
 }
