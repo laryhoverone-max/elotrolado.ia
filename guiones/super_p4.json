@@ -1,0 +1,219 @@
+{
+ "serie": "El súper",
+ "parte": 4,
+ "salida": "super_p4",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   120,
+   80,
+   56
+  ],
+  "piel_s": [
+   92,
+   60,
+   42
+  ],
+  "pelo": [
+   20,
+   18,
+   18
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   110,
+   90,
+   210
+  ],
+  "pantalon": [
+   50,
+   50,
+   60
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   226,
+   190,
+   160
+  ],
+  "piel_s": [
+   196,
+   158,
+   130
+  ],
+  "pelo": [
+   150,
+   90,
+   40
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   40,
+   160,
+   110
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "gorra": [
+   40,
+   160,
+   110
+  ],
+  "malo": true
+ },
+ "cajera": {
+  "sexo": "mujer",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   214,
+   110,
+   40
+  ],
+  "peinado": "largo",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   40,
+   160,
+   110
+  ],
+  "pantalon": [
+   50,
+   50,
+   58
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "super",
+   "modo": "espaldas",
+   "tension": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [intense] Corres hacia la calle con los ojos clavados en el suelo. No te miras. Ni una sola vez."
+  },
+  {
+   "tipo": "super",
+   "modo": "cantan",
+   "tension": true,
+   "pills": [
+    [
+     "CON TU VOZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] A tu espalda, todo el súper canta «Cumpleaños feliz». Con tu voz."
+  },
+  {
+   "tipo": "caja",
+   "altavoz": true,
+   "espaldas": true,
+   "pills": [
+    [
+     "PUERTAS CERRADAS",
+     "rojo"
+    ]
+   ],
+   "voz": "La megafonía: «Cliente de la caja tres, no olvide su tarta». Y las puertas automáticas no se abren."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "super",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "No mires el cristal de la puerta.",
+    "Cierra los ojos y cuenta hasta tres."
+   ],
+   "pills": [
+    [
+     "NO MIRES",
+     "morado"
+    ]
+   ],
+   "voz": "Te escribe la pelirroja: «No mires el cristal de la puerta. Cierra los ojos y cuenta hasta tres»."
+  },
+  {
+   "tipo": "cara",
+   "fondo": "super",
+   "tension": true,
+   "voz": "[nervous] Cierras los ojos. Uno. Dos. Un aliento frío en la nuca. Huele a velas apagadas. Tres."
+  },
+  {
+   "tipo": "tarta",
+   "pills": [
+    [
+     "FUERA",
+     "azul"
+    ]
+   ],
+   "voz": "Las puertas se abren. Sales a la calle. Y detrás de ti, alguien sopla las velas."
+  },
+  {
+   "tipo": "caja",
+   "quien": "prota",
+   "habla": true,
+   "placa": [
+    "CAJA 3",
+    "NUEVO"
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Te giras hacia el escaparate… y el reflejo lleva el chaleco verde. Te sonríe. «Gracias por su visita». Porque el que ha salido a la calle… no eres tú."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Encerrado de noche en tu antiguo colegio",
+    "imagen": "almacen"
+   },
+   "B": {
+    "titulo": "El hotel donde todas las habitaciones son la tuya",
+    "imagen": "pelu"
+   },
+   "voz": "Aquí termina El súper. ¿Tú habrías abierto los ojos? Elige la próxima historia. La A: encerrado de noche en tu antiguo colegio. O la B: el hotel donde todas las habitaciones son la tuya. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Corres a la calle sin mirarte… pero el que sale del súper no eres tú. 🛒\nEL SÚPER · Parte 4 · FINAL. ¿Tú habrías abierto los ojos? Dímelo en comentarios. Y elige la próxima historia: ¿A o B? Vota con ❤️ en el comentario A o B. Envíaselo a quien siempre va a la caja que está vacía.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Historia nueva: encerrado de noche en tu antiguo colegio (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Historia nueva: el hotel donde todas las habitaciones son la tuya (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 6,
+  "momento": 0.7
+ }
+}
