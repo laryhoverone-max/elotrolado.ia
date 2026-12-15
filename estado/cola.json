@@ -587,10 +587,16 @@
    "serie": "El súper",
    "parte": 4,
    "publicar": "2026-12-15 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "A (3 ❤️ a la Opción A + 1 comentario «A», 0 a la B)",
-   "nota": "FINAL de El súper. Hecho por la ejecución de las 11:50 del 15-dic (voz 510 créditos, 69,8 s). Solo escenas existentes. Su voto elige una historia NUEVA: A encerrado de noche en tu antiguo colegio / B el hotel donde todas las habitaciones son la tuya."
+   "nota": "FINAL de El súper. Hecho por la ejecución de las 11:50 del 15-dic (voz 510 créditos, 69,8 s). Solo escenas existentes. Su voto elige una historia NUEVA: A encerrado de noche en tu antiguo colegio / B el hotel donde todas las habitaciones son la tuya.",
+   "media_id": "18148002997614627",
+   "publicado_a": "2026-12-15 15:00",
+   "comentarios": {
+    "A": "18113812049239529",
+    "B": "18138722563707853"
+   }
   }
  ]
 }
