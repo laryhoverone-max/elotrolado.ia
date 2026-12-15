@@ -387,6 +387,8 @@ def fondo(nom, t):
         img = _puente(t, 0.5)
     elif nom == "almacen":
         img = _almacen(t, 0.5)
+    elif nom == "portal":
+        img = _portal(t, 0.5)
     elif nom == "metro":
         img = _metro_vagon(t)
     elif nom == "playa":
@@ -1614,7 +1616,7 @@ def esc_metro_anden(e, t, k):
     for y in range(0, 1150, 64): d.line([(0, y), (W, y)], fill=(222, 214, 192), width=3)
     for x in range(0, W, 64): d.line([(x, 0), (x, 1150)], fill=(222, 214, 192), width=3)
     d.rounded_rectangle([150, 150, 930, 290], radius=26, fill=(200, 40, 50))
-    d.text((540, 220), "ESTACIÓN CENTRAL", font=F(FX, 62), fill=(255, 255, 255), anchor="mm")
+    d.text((540, 220), e.get("cartel", "ESTACIÓN CENTRAL"), font=F(FX, 62), fill=(255, 255, 255), anchor="mm")
     off = (t*3400) % 1240
     for n in range(-1, 2):
         x0 = n*1240+off-600
@@ -1657,7 +1659,7 @@ def esc_pantalla(e, t, k):
         on = math.sin(t*9) > -0.4
         if on:
             brillo(img, 540, 395, 260, (255, 60, 40), 0.35); d = ImageDraw.Draw(img)
-            d.text((540, 395), "TU CASA", font=F(FX, 120), fill=(255, 70, 50), anchor="mm")
+            d.text((540, 395), e.get("texto", "TU CASA"), font=F(FX, 120), fill=(255, 70, 50), anchor="mm")
     for i, (x0, x1) in enumerate(((150, 532), (548, 930))):
         d.rounded_rectangle([x0, 580, x1, 1700], radius=20, fill=(206, 210, 218), outline=(170, 176, 186), width=6)
         img.paste(_tunel(x1-x0-80, 420, t*(1-0.85*fr)+i*0.2, 1-0.9*fr), (x0+40, 660))
@@ -1668,6 +1670,77 @@ def esc_pantalla(e, t, k):
     d.ellipse([515, 520, 565, 570], fill=led)
     img = zoom(img, 1.0+0.28*ease((k-q)/0.3), 0.5, 0.15, dx=math.sin(t*20)*4*(1-fr))
     return rojo(img, e, k, q, 0.16)
+
+
+# ---- el portal de tu casa, en medio de la estación (metro P2)
+FACH = (232, 150, 110); FACH_O = (206, 122, 86)
+VENT_P = (610, 560, 850, 860)   # ventana de "tu casa" (x0, y0, x1, y1)
+def _portal(t, k, abre=0.0, cortina=0.0):
+    img = Image.new("RGB", (W, H)); degradado(img, (248, 242, 224), (232, 224, 204), 0, 1500)
+    d = ImageDraw.Draw(img)
+    for y in range(0, 1500, 64): d.line([(0, y), (W, y)], fill=(222, 214, 192), width=3)
+    for x in range(0, W, 64): d.line([(x, 0), (x, 1500)], fill=(222, 214, 192), width=3)
+    d.rounded_rectangle([60, 60, 420, 150], radius=22, fill=(200, 40, 50))
+    d.text((240, 105), "SALIDA", font=F(FX, 52), fill=(255, 255, 255), anchor="mm")
+    d.rectangle([150, 300, 930, 1500], fill=FACH)
+    for y in range(330, 1500, 46): d.line([(150, y), (930, y)], fill=FACH_O, width=3)
+    d.rectangle([120, 270, 960, 310], fill=(170, 100, 70))
+    for i, (x0, y0) in enumerate(((230, 360), (610, 360), (230, 560), (610, 560))):
+        if (x0, y0) == VENT_P[:2]: continue
+        d.rounded_rectangle([x0, y0+20, x0+240, y0+180], radius=14, fill=(150, 200, 235), outline=(255, 255, 255), width=10)
+        d.line([(x0+120, y0+20), (x0+120, y0+180)], fill=(255, 255, 255), width=8)
+    # tu ventana: luz encendida, alguien dentro
+    x0, y0, x1, y1 = VENT_P
+    d.rounded_rectangle([x0, y0+20, x1, y0+180], radius=14, fill=(255, 226, 150))
+    tmp = img.copy()
+    cuerpo(tmp, (x0+x1)/2-30*(1-cortina), y0+40, 0.42, dict(prota()), pose="saluda", t=t, mira=(0, 0.2), sonrisa=0.9, miedo=0.0, cierre=parpadeo(t, 3.1))
+    td = ImageDraw.Draw(tmp)
+    hx = (x0+x1)/2+40; td.rounded_rectangle([hx-10, y0+40, hx+40, y0+76], radius=5, fill=METRO_AM)  # billete amarillo
+    if cortina > 0.02:
+        m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([x0+10, y0+30, x1-10, y0+170], radius=10, fill=int(255*cortina))
+        img.paste(tmp, (0, 0), m); d = ImageDraw.Draw(img)
+    cw = (x1-x0)*(0.5-0.42*cortina)
+    d.rectangle([x0+8, y0+28, x0+8+cw*0.5, y0+172], fill=(250, 250, 244)); d.rectangle([x1-8-cw*0.5, y0+28, x1-8, y0+172], fill=(250, 250, 244))
+    d.rounded_rectangle([x0, y0+20, x1, y0+180], radius=14, outline=(255, 255, 255), width=10)
+    # portal
+    d.rounded_rectangle([380, 900, 700, 1500], radius=30, fill=(120, 74, 44))
+    d.rounded_rectangle([395, 915, 685, 1500], radius=24, fill=(40, 32, 30))
+    d.rounded_rectangle([340, 820, 740, 890], radius=16, fill=(60, 64, 74))
+    d.text((540, 855), "Nº 14", font=F(FX, 44), fill=(255, 255, 255), anchor="mm")
+    if abre < 1:
+        ww = 290*(1-abre)
+        d.rectangle([395, 915, 395+ww, 1500], fill=(150, 92, 56))
+        if ww > 40: d.ellipse([395+ww-40, 1200, 395+ww-16, 1224], fill=(240, 200, 60))
+    # suelo del andén
+    d.rectangle([0, 1500, W, H], fill=(168, 168, 176)); d.rectangle([0, 1515, W, 1545], fill=METRO_AM)
+    for i in range(30): d.ellipse([20+i*36, 1522, 34+i*36, 1536], fill=(200, 150, 20))
+    return img
+
+def esc_portal(e, t, k):
+    """modo: llega (te ves de espaldas llegando) | ventana (la otra tú saluda con el billete) | revisor (abre el portal con cara de malo)"""
+    m = e.get("modo", "llega")
+    if m == "ventana":
+        q = e.get("cuando", 0.25)
+        img = _portal(t, k, cortina=ease((k-q)/0.25))
+        cx = (VENT_P[0]+VENT_P[2])/2/W; cy = (VENT_P[1]+100)/H
+        img = zoom(img, 1.1+1.3*ease((k-0.05)/0.6), cx, cy, dx=math.sin(t*0.9)*8)
+        return rojo(img, e, k, q+0.2, 0.16)
+    if m == "revisor":
+        q = e.get("cuando", 0.3); a = ease((k-q)/0.25)
+        img = _portal(t, k, abre=a, cortina=1.0)
+        if a > 0.05:
+            cuerpo(img, 540, 1500-760*0.78, 0.78, malo(), t=t, mira=(0, 0.15), sonrisa=0.3+0.6*ease((k-q-0.2)/0.2), cierre=parpadeo(t, 3.4))
+            d = ImageDraw.Draw(img)
+            kx, ky = 540+0.78*110, 1500-760*0.78+0.78*440
+            d.ellipse([kx-26, ky-10, kx+6, ky+22], outline=(220, 200, 90), width=6); d.rectangle([kx, ky, kx+40, ky+10], fill=(220, 200, 90))
+        espaldas(img, 860+math.sin(t*0.6)*14, 1330, 1.2, prota(), anda=0.0)
+        img = zoom(img, 1.05+0.18*ease((k-q)/0.6), 0.5, 0.55, dy=math.sin(t*14)*3*a)
+        return rojo(img, e, k, q+0.1, 0.16)
+    img = _portal(t, k)
+    ll = ease(k/0.7); s = 1.5-0.55*ll
+    espaldas(img, 540+math.sin(t*0.7)*30, 1300-260*ll, s, prota(), fase=t*8, anda=1.0 if k < 0.7 else 0.0)
+    img = zoom(img, 1.05+0.12*ease(k), 0.5, 0.5, dx=math.sin(t*35)*4*(1-ll))
+    return rojo(img, e, k)
 
 # ======================================================================== escenas: LA PLAYA
 ARENA_P = (246, 224, 164); ARENA_M = (206, 182, 132)
@@ -1908,7 +1981,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "puente": esc_puente, "pasajeros": esc_pasajeros, "bajo_agua": esc_bajo_agua,
        "super": esc_super, "caja": esc_caja, "tarta": esc_tarta, "parada": esc_parada,
        "almacen": esc_almacen, "chaleco": esc_chaleco,
-       "metro_anden": esc_metro_anden, "metro_vagon": esc_metro_vagon, "revisor": esc_revisor, "pantalla": esc_pantalla,
+       "metro_anden": esc_metro_anden, "portal": esc_portal, "metro_vagon": esc_metro_vagon, "revisor": esc_revisor, "pantalla": esc_pantalla,
        "playa": esc_playa, "playa_orilla": esc_playa_orilla, "socorrista": esc_socorrista, "ola": esc_ola,
        "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero}
 

@@ -597,6 +597,16 @@
     "A": "18113812049239529",
     "B": "18138722563707853"
    }
+  },
+  {
+   "slug": "metro_p2",
+   "serie": "El metro",
+   "parte": 2,
+   "publicar": "2026-12-15 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (33 ❤️ + 3 comentarios «A» frente a 3 ❤️ + 5 comentarios «B»)",
+   "nota": "Hecho por la ejecución de las 14:50 del 15-dic tras publicar super_p4 (voz 453 créditos, 59 s; vídeo 60,8 s). Escena nueva en motor2d: portal (modos llega|ventana|revisor); metro_anden acepta 'cartel' y pantalla acepta 'texto'."
   }
  ]
 }

@@ -980,7 +980,7 @@
     "A": "Cuando se abra la puerta, saltas al andén y corres",
     "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
    },
-   "nota": "P1 publicada el 14-dic 12:05 (tras dos fallos de Instagram a las 12:00).",
+   "nota": "P2 en cola para el 15-dic 19:00.",
    "ultima_publicacion": "2026-12-14 12:00",
    "comentarios_P1": {
     "A": "18132013936895441",
@@ -989,6 +989,12 @@
    "votos_pendientes": {
     "A": "Cuando se abra la puerta, saltas al andén y corres",
     "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
+   },
+   "voto_P1": "A (33 ❤️ + 3 comentarios A; B 3 ❤️ + 5 comentarios B)",
+   "trama_P2": "Saltas al andén de la estación «Tu casa». En cada ventana del metro los pasajeros pegan el billete al cristal y sonríen. Arriba de la escalera no hay calle: está tu portal (Nº 14) dentro de la estación. La chica del vagón 4: «No he podido saltar. No entres. Esta mañana tú sí pagaste el billete». En tu ventana, otra tú saluda con el billete amarillo. El revisor (cara de malo) abre el portal con tus llaves: «Bienvenida a casa. Billete, por favor».",
+   "final_P2": {
+    "A": "Das media vuelta y huyes por las vías del metro",
+    "B": "Subes a tu casa y te enfrentas a la otra tú"
    }
   },
   {

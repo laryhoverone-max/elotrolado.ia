@@ -1,0 +1,180 @@
+{
+ "serie": "El metro",
+ "parte": 2,
+ "salida": "metro_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   24,
+   20,
+   22
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   70,
+   110,
+   170
+  ],
+  "camiseta": [
+   240,
+   110,
+   90
+  ],
+  "pantalon": [
+   60,
+   60,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   198,
+   172
+  ],
+  "piel_s": [
+   202,
+   164,
+   140
+  ],
+  "pelo": [
+   130,
+   130,
+   135
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   200,
+   40,
+   50
+  ],
+  "gorra": [
+   200,
+   40,
+   50
+  ],
+  "pantalon": [
+   40,
+   40,
+   48
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "pantalla",
+   "cuando": 0.0,
+   "tension": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [intense] La puerta se abre un segundo. Saltas. Y se cierra a tu espalda, rozándote el pelo."
+  },
+  {
+   "tipo": "metro_anden",
+   "cartel": "TU CASA",
+   "pills": [
+    [
+     "ESTACIÓN: TU CASA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] El metro se va despacio. En cada ventana, los pasajeros pegan el billete amarillo al cristal. Y te sonríen."
+  },
+  {
+   "tipo": "portal",
+   "modo": "llega",
+   "pills": [
+    [
+     "SALIDA",
+     "azul"
+    ]
+   ],
+   "voz": "Subes las escaleras corriendo. Arriba no hay calle. Hay un portal. El tuyo. Tu edificio, metido dentro de la estación."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "portal",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "No he podido saltar.",
+    "No entres.",
+    "Esta mañana tú SÍ pagaste el billete."
+   ],
+   "pills": [
+    [
+     "VAGÓN 4",
+     "morado"
+    ]
+   ],
+   "voz": "Te escribe la chica del vagón cuatro: «No he podido saltar. No entres. Esta mañana tú sí pagaste el billete»."
+  },
+  {
+   "tipo": "portal",
+   "modo": "ventana",
+   "cuando": 0.25,
+   "tension": true,
+   "pills": [
+    [
+     "TU VENTANA",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] En tu ventana se mueve la cortina. Eres tú. Con el billete amarillo en la mano. Y te saluda."
+  },
+  {
+   "tipo": "portal",
+   "modo": "revisor",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "EL REVISOR",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Entonces se abre el portal. Es el revisor. Con tus llaves. «Bienvenida a casa. Billete, por favor»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Huyes por las vías del metro",
+    "imagen": "metro_anden"
+   },
+   "B": {
+    "titulo": "Subes y te enfrentas a la otra tú",
+    "imagen": "portal"
+   },
+   "voz": "¿Qué haces? La A: das media vuelta y huyes por las vías del metro. O la B: subes a tu casa y te enfrentas a la otra tú. ¿Tú entrarías? Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Saltas del metro… y en la salida está tu casa. En tu ventana, otra tú te saluda con el billete amarillo. 🚇\nEL METRO · Parte 2. ¿A o B? Vota con ❤️ en el comentario A o B. ¿Tú entrarías? Dímelo en comentarios. Guárdalo para la parte 3 y envíaselo a quien se cuele en el metro.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Das media vuelta y huyes por las vías del metro (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Subes a tu casa y te enfrentas a la otra tú (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.8
+ }
+}
