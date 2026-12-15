@@ -736,12 +736,13 @@
    "slug": "super",
    "paleta": "super-blanco-verde",
    "estilo": "2d-dia",
-   "ultima_parte": 3,
-   "estado": "activa",
+   "ultima_parte": 4,
+   "estado": "terminada",
    "media_ids": {
     "1": "18104232497093023",
     "2": "17887301568573646",
-    "3": "18121382423014073"
+    "3": "18121382423014073",
+    "4": "18148002997614627"
    },
    "trama": "Supermercado 24 h de día. Por megafonía: 'Que nadie mire al cliente de la caja 3'; tú estás en la caja 3 (cerrada desde 2019). Todos se giran y miran al suelo. El cajero (cara de malo) sonríe: '¿Ha encontrado todo lo que buscaba?'. En la cinta, una tarta con velas: 'Feliz último día'. Número desconocido: 'No pagues. Sal por el almacén. Ya'. Todos cantan sin levantar la vista, con la voz del cajero.",
    "protagonista": {
@@ -818,15 +819,15 @@
     "A": "Sales corriendo por la puerta del almacén",
     "B": "Soplas las velas y pagas como si nada"
    },
-   "nota": "P4 (FINAL) en cola para el 15-dic 15:00. Al publicarla, pasar estado a terminada.",
-   "ultima_publicacion": "2026-12-13 15:00",
+   "nota": "TERMINADA con la P4 (15-dic 15:00). Su voto elige historia nueva: A colegio de noche / B hotel.",
+   "ultima_publicacion": "2026-12-15 15:00",
    "comentarios_P1": {
     "A": "18098780462174287",
     "B": "18083140982408489"
    },
    "votos_pendientes": {
-    "A": "Corres a la puerta de la calle sin mirarte a los ojos",
-    "B": "Vas a la caja 3 y le arrancas el chaleco a tu otro tú"
+    "A": "Historia nueva: encerrado de noche en tu antiguo colegio",
+    "B": "Historia nueva: el hotel donde todas las habitaciones son la tuya"
    },
    "voto_P1": "A (35 ❤️ + 1 comentario A; 7 ❤️ a la B)",
    "cajera": {
@@ -884,6 +885,10 @@
    "final_P4": {
     "A": "Historia nueva: encerrado de noche en tu antiguo colegio",
     "B": "Historia nueva: el hotel donde todas las habitaciones son la tuya"
+   },
+   "comentarios_P4": {
+    "A": "18113812049239529",
+    "B": "18138722563707853"
    }
   },
   {
