@@ -1077,7 +1077,7 @@
         "A": "Te tapas los oídos y corres a las dunas",
         "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
       },
-      "nota": "Serie nueva pedida por el dueño el 13-dic. P1 publicada el 14-dic a las 15:00.",
+      "nota": "P2 en cola para el 16-dic 12:00.",
       "comentarios": {
         "1": {
           "A": "17945931762388694",
@@ -1088,7 +1088,13 @@
         "A": "Te tapas los oídos y corres a las dunas",
         "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
       },
-      "ultima_publicacion": "2026-12-14 15:00"
+      "ultima_publicacion": "2026-12-14 15:00",
+      "voto_P1": "A (22 ❤️ + 5 comentarios A; B 2 ❤️ + 3 comentarios B)",
+      "trama_P2": "Te tapas los oídos y corres a las dunas. La ola cae sin ruido y la playa queda vacía. Arriba, la chica de la toalla roja (pelirroja, algodón en los oídos) te escribe: «No hables. Él no toca el silbato. Lo tocan los cascos. Los tuyos». Tus cascos, apagados, se encienden solos y pitan. Abajo la gente ha vuelto, chorreando, y se gira a la vez hacia las dunas: te han oído.",
+      "final_P2": {
+        "A": "Tiras los cascos lejos y corres al aparcamiento",
+        "B": "Sigues a la chica de la toalla roja a su escondite en las dunas"
+      }
     },
     {
       "serie": "La peluquería",

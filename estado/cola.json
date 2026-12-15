@@ -613,6 +613,16 @@
         "A": "18223587391345870",
         "B": "18121190951021216"
       }
+    },
+    {
+      "slug": "playa_p2",
+      "serie": "La playa",
+      "parte": 2,
+      "publicar": "2026-12-16 12:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "opcion_elegida": "A (22 ❤️ + 5 comentarios «A» frente a 2 ❤️ + 3 comentarios «B»)",
+      "nota": "Hecho por la ejecución de las 18:50 del 15-dic tras publicar metro_p2 (voz 460 créditos, 62 s; vídeo 63,8 s). Escena nueva en motor2d: dunas (modos corre|chica|cascos), pose 'tapa' (se tapa los oídos), personaje 'aliada' en el guion."
     }
   ]
 }

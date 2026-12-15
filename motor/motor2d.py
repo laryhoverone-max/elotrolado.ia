@@ -149,6 +149,8 @@ def cuerpo(img, cx, top, s, sp, fase=0.0, anda=0.0, mira=(0, 0), cierre=0.0, mie
             hx, hy2 = x+u(40), hy+u(20)
         elif pose == "prismaticos":
             hx, hy2 = cx+sx*u(40), hy+u(40)
+        elif pose == "tapa":  # se tapa los oídos
+            hx, hy2 = cx+sx*u(84), hy+u(8)+math.sin(t*9+k)*u(4)
         else:
             sw = math.sin(fase+k*math.pi)*u(28)*anda
             hx, hy2 = x+sx*u(6)+sw*0.3, hy+u(345)-abs(sw)*0.4
@@ -393,6 +395,8 @@ def fondo(nom, t):
         img = _metro_vagon(t)
     elif nom == "playa":
         _playa(img, t)
+    elif nom == "dunas":
+        _dunas(img, t)
     elif nom == "pelu":
         img = _pelu(t, 0.5, peluquero=False)
     elif nom == "mar":
@@ -1417,7 +1421,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -1858,6 +1862,84 @@ def esc_ola(e, t, k):
     img = zoom(img, 1.05+0.1*ease(k), 0.5, 0.4, dx=math.sin(t*30)*8*ease(k), dy=math.sin(t*37)*6*ease(k))
     return rojo(img, e, k, 0.5)
 
+# ======================================================================== escenas: LAS DUNAS (La playa P2)
+def aliada(): return G.get("aliada", {"sexo": "mujer", "piel": (236, 196, 160), "piel_s": (206, 160, 126), "pelo": (180, 60, 30),
+                                     "peinado": "largo", "camiseta": (250, 250, 250), "pantalon": (220, 40, 50)})
+def _dunas(img, t, ola=0.0):
+    cielo(img, t, sol=(200, 220))
+    mar(img, t, 560, 700)
+    d = ImageDraw.Draw(img)
+    if ola > 0:  # la ola, al fondo, sin ruido
+        h = 40+230*ola; top = [(x, 680-h+24*math.sin(x*0.013+t*2)) for x in range(-40, W+81, 40)]
+        d.polygon([(-40, 700)]+top+[(W+80, 700)], fill=(28, 100, 150))
+        for x, y in top:
+            rr = 16+8*math.sin(x+t*5); d.ellipse([x-rr, y-rr, x+rr, y+rr], fill=(240, 250, 255))
+    for j, (y0, col, amp) in enumerate(((760, (232, 206, 146), 60), (930, (240, 216, 156), 90), (1150, (247, 226, 168), 120))):
+        pts = [(x, y0-amp*math.sin(x*0.004+j*1.7)-amp*0.4*math.sin(x*0.011+j)) for x in range(-20, W+41, 20)]
+        d.polygon(pts+[(W+40, H), (-20, H)], fill=col)
+        rg = rnd(40+j)
+        for i in range(7+j*2):  # matas de barrón que se mueven con el viento
+            x = rg.uniform(0, W); y = y0-amp*math.sin(x*0.004+j*1.7)-amp*0.4*math.sin(x*0.011+j)+rg.uniform(10, 60)
+            for b in range(5):
+                a = -math.pi/2+(b-2)*0.28+math.sin(t*2.2+i)*0.12
+                ln = (30+j*18)*rg.uniform(0.8, 1.2)
+                d.line([(x, y), (x+math.cos(a)*ln, y+math.sin(a)*ln)], fill=(120, 150, 70), width=4+j)
+    for i in range(14):  # arena que vuela
+        x = (i*97+t*260) % (W+100)-50; y = 1300+math.sin(i*1.3+t*3)*200
+        d.ellipse([x-4, y-2, x+4, y+2], fill=(255, 240, 200))
+
+def _cascos_cuello(img, cx, hy, r, t, luz=0.0):
+    d = ImageDraw.Draw(img)
+    d.arc([cx-r*1.05, hy+r*0.55, cx+r*1.05, hy+r*1.75], 0, 180, fill=(30, 30, 36), width=int(r*0.16))
+    for sx in (-1, 1):
+        x = cx+sx*r*1.0; y = hy+r*1.15
+        d.rounded_rectangle([x-r*0.22, y-r*0.3, x+r*0.22, y+r*0.3], radius=int(r*0.14), fill=(220, 50, 60))
+        if luz > 0 and math.sin(t*12) > 0:
+            d.ellipse([x-r*0.07, y-r*0.07, x+r*0.07, y+r*0.07], fill=(255, 255, 160))
+    if luz > 0:  # el silbato sale de los cascos: ondas
+        for i in range(3):
+            fr = ((t*1.5+i/3) % 1.0)
+            rr = r*(0.5+fr*1.6); a = int(255*(1-fr))
+            for sx in (-1, 1):
+                x = cx+sx*r*1.0; y = hy+r*1.15
+                d.arc([x-rr, y-rr, x+rr, y+rr], 300 if sx > 0 else 120, 60 if sx > 0 else 240, fill=(255, 250, 200), width=max(3, int(r*0.06*luz)))
+
+def esc_dunas(e, t, k):
+    """modo: corre (subes la duna tapándote los oídos, la ola detrás) | chica (la de la toalla roja) | cascos (tus cascos pitan solos)"""
+    m = e.get("modo", "corre")
+    img = Image.new("RGB", (W, H))
+    if m == "corre":
+        _dunas(img, t, ola=ease(k/0.9))
+        s = 0.95+0.25*ease(k); top = 1880-755*s-40*ease(k)
+        cuerpo(img, 540+math.sin(t*5)*20, top, s, prota(), fase=t*11, anda=1.0, pose="tapa", miedo=0.9, cierre=0.5*(math.sin(t*9) > 0.6), t=t)
+        img = zoom(img, 1.05+0.1*ease(k), 0.5, 0.6, dx=math.sin(t*23)*9, dy=math.sin(t*31)*7)
+        return rojo(img, e, k, 0.4)
+    if m == "chica":
+        _dunas(img, t)
+        d = ImageDraw.Draw(img)
+        toalla(d, 560, 1010, 190, 80, (220, 40, 50), -4)
+        s = 0.62; top = 1060-755*s
+        gesto = k > e.get("cuando", 0.45)
+        cuerpo(img, 560, top, s, aliada(), pose="tapa" if not gesto else "de_pie", mira=(0, 0.2), miedo=0.6, cierre=parpadeo(t, 2.6), t=t)
+        d = ImageDraw.Draw(img); hy = top+95*s; r = 82*s
+        for sx in (-1, 1): d.ellipse([560+sx*r*0.98-10, hy+2, 560+sx*r*0.98+10, hy+22], fill=(255, 255, 255))  # algodón en los oídos
+        if gesto: d.rounded_rectangle([556, hy+r*0.35, 568, hy+r*0.95], radius=5, fill=T(aliada()["piel"]))  # dedo: silencio
+        ll = ease(k/0.6)
+        espaldas(img, 520+math.sin(t*0.8)*20, 1500-200*ll, 1.25-0.35*ll, prota(), fase=t*8, anda=1.0 if k < 0.6 else 0.0)
+        img = zoom(img, 1.05+0.2*ease(k), 0.52, 0.5, dx=math.sin(t*0.7)*12)
+        return rojo(img, e, k)
+    # cascos: primer plano de tu cara, los cascos del cuello se encienden solos
+    _dunas(img, t)
+    img = img.filter(ImageFilter.GaussianBlur(6))
+    q = e.get("cuando", 0.3); luz = ease((k-q)/0.1)
+    sp = prota(); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([290, 1180, 790, H+40], radius=120, fill=T(sp.get("camiseta", (250, 150, 50))))
+    d.rounded_rectangle([470, 1000, 610, 1220], radius=40, fill=T(sp.get("piel_s", (216, 178, 152))))
+    cara(img, 540, 820, 230, sp, miedo=0.3+0.65*luz, mira=(0, 0.6) if luz > 0.3 else (0.6*math.sin(t*1.5), 0), cierre=parpadeo(t, 2.4), t=t)
+    _cascos_cuello(img, 540, 820, 230, t, luz)
+    img = zoom(img, 1.0+0.25*ease((k-q)/0.6), 0.5, 0.62, dx=math.sin(t*40)*6*luz)
+    return rojo(img, e, k, q+0.1, 0.18)
+
 # ======================================================================== escenas: LA PELUQUERÍA
 ROSA = ((250, 208, 218), (238, 176, 196)); ORO = (220, 180, 90)
 def _pared_pelu(img, d, cartel=True):
@@ -1982,7 +2064,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "super": esc_super, "caja": esc_caja, "tarta": esc_tarta, "parada": esc_parada,
        "almacen": esc_almacen, "chaleco": esc_chaleco,
        "metro_anden": esc_metro_anden, "portal": esc_portal, "metro_vagon": esc_metro_vagon, "revisor": esc_revisor, "pantalla": esc_pantalla,
-       "playa": esc_playa, "playa_orilla": esc_playa_orilla, "socorrista": esc_socorrista, "ola": esc_ola,
+       "playa": esc_playa, "dunas": esc_dunas, "playa_orilla": esc_playa_orilla, "socorrista": esc_socorrista, "ola": esc_ola,
        "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero}
 
 # ======================================================================== textos (ABAJO)
