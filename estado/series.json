@@ -1176,7 +1176,7 @@
         "A": "Rompes el espejo con el secador y corres a la calle",
         "B": "Te giras, te miras y finges ser como ellos"
       },
-      "nota": "Serie nueva pedida por el dueño el 13-dic. P1 publicada el 14-dic a las 19:00.",
+      "nota": "P2 en cola para el 16-dic 15:00.",
       "comentarios": {
         "1": {
           "A": "18117214046076862",
@@ -1187,7 +1187,13 @@
         "A": "Rompes el espejo con el secador y corres a la calle",
         "B": "Te giras, te miras y finges ser como ellos"
       },
-      "ultima_publicacion": "2026-12-14 19:00"
+      "ultima_publicacion": "2026-12-14 19:00",
+      "voto_P1": "B (10 ❤️ frente a 8 ❤️ a la A)",
+      "trama_P2": "Te giras y finges mirarte sin parpadear; tu reflejo vuelve a sentarse. El peluquero: «Ahora, no parpadees nunca». La silla 3: «Yo llevo tres años sin parpadear». Todos los reflejos se giran hacia ti menos el de la silla 3. Giro: «Los de fuera son los de verdad. Tú y yo somos los reflejos». Las letras de tu móvil están del revés; la otra tú se levanta, coge tu bolso y te dice adiós.",
+      "final_P2": {
+        "A": "Golpeas el cristal desde dentro hasta romperlo",
+        "B": "Llamas a tu propio móvil para que la otra tú vuelva"
+      }
     }
   ]
 }

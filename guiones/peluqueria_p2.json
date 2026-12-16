@@ -1,0 +1,171 @@
+{
+ "serie": "La peluquería",
+ "parte": 2,
+ "salida": "peluqueria_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   110,
+   72,
+   50
+  ],
+  "piel_s": [
+   86,
+   54,
+   38
+  ],
+  "pelo": [
+   20,
+   16,
+   16
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   150,
+   200,
+   60
+  ],
+  "pantalon": [
+   60,
+   50,
+   90
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   208,
+   186
+  ],
+  "piel_s": [
+   210,
+   172,
+   150
+  ],
+  "pelo": [
+   60,
+   40,
+   30
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   30,
+   30,
+   34
+  ],
+  "pantalon": [
+   30,
+   30,
+   34
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "pelu_prota",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Te giras hacia el espejo sin parpadear. Tu reflejo vuelve a sentarse, despacio. Como si nada."
+  },
+  {
+   "tipo": "peluquero",
+   "tension": true,
+   "pills": [
+    [
+     "EL PELUQUERO",
+     "rojo"
+    ]
+   ],
+   "voz": "El peluquero te pone las tijeras en el cuello. «¿Ves, cariño? Ya te miras. Ahora, no parpadees nunca»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "pelu",
+   "contacto": "Silla 3",
+   "mensajes": [
+    "Bien hecho.",
+    "No parpadees.",
+    "Yo llevo tres años sin parpadear."
+   ],
+   "pills": [
+    [
+     "SILLA 3",
+     "morado"
+    ]
+   ],
+   "voz": "Te escribe la silla tres: «Bien hecho. No parpadees. Yo llevo tres años sin parpadear»."
+  },
+  {
+   "tipo": "pelu",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "TRES AÑOS",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Te lloran los ojos. Todos los reflejos se giran hacia ti a la vez. Todos menos el de la silla tres, que te mira con miedo."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "pelu",
+   "contacto": "Silla 3",
+   "mensajes": [
+    "¿Aún no lo has entendido?",
+    "Los de fuera son los de verdad.",
+    "Tú y yo somos los reflejos."
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "SILLA 3",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Otro mensaje: «¿Aún no lo has entendido? Los de fuera son los de verdad. Tú y yo somos los reflejos»."
+  },
+  {
+   "tipo": "pelu_prota",
+   "modo": "levanta",
+   "cuando": 0.2,
+   "tension": true,
+   "pills": [
+    [
+     "LA OTRA TÚ",
+     "rojo"
+    ]
+   ],
+   "voz": "Miras el móvil: las letras están del revés. Y al otro lado del cristal, la otra tú se levanta, coge tu bolso… y te dice adiós."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Rompes el cristal desde dentro",
+    "imagen": "pelu_prota"
+   },
+   "B": {
+    "titulo": "Llamas a tu propio móvil",
+    "imagen": "pelu"
+   },
+   "voz": "¿Qué haces? La A: golpeas el cristal desde dentro hasta romperlo. O la B: llamas a tu propio móvil para que la otra tú vuelva. ¿Tú habrías parpadeado? Dímelo en comentarios, vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Finges mirarte al espejo como los demás… y descubres que tú eres el reflejo. ✂️\nLA PELUQUERÍA · Parte 2. ¿A o B? Vota con ❤️ en el comentario A o B. ¿Tú habrías parpadeado? Dímelo en comentarios. Guárdalo para la parte 3 y envíaselo a quien tenga cita en la peluquería.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Golpeas el cristal desde dentro hasta romperlo (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Llamas a tu propio móvil para que la otra tú vuelva (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.7
+ }
+}
