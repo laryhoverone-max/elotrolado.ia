@@ -1423,7 +1423,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -2191,6 +2191,95 @@ def esc_casa(e, t, k):
     img = zoom(img, 1.05+0.35*ease((k-q)/0.5), 0.5, 0.4, dx=math.sin(t*40)*8*golpe+math.sin(t*0.8)*10)
     return rojo(img, e, k, q+0.1, 0.16)
 
+# ======================================================================== escenas: LA CASETA (La playa P3)
+MADERA = ((176, 120, 72), (150, 98, 56), (120, 78, 44))
+def _cascos_colgados(d, x, y, r, col, tag=None, swing=0.0):
+    x2 = x+swing*r*0.4
+    d.line([(x, y-r*1.2), (x2, y-r*0.75)], fill=(90, 70, 50), width=3)
+    d.ellipse([x-7, y-r*1.2-7, x+7, y-r*1.2+7], fill=(80, 80, 86))
+    d.arc([x2-r, y-r*0.8, x2+r, y+r*0.9], 190, 350, fill=(30, 30, 36), width=max(4, int(r*0.16)))
+    for sx in (-1, 1):
+        d.rounded_rectangle([x2+sx*r*0.92-r*0.22, y-r*0.05, x2+sx*r*0.92+r*0.22, y+r*0.5], radius=int(r*0.15), fill=col)
+    if tag:
+        d.line([(x2+r*0.92, y+r*0.5), (x2+r*1.0, y+r*0.85)], fill=(120, 120, 120), width=2)
+        d.rectangle([x2+r*0.7, y+r*0.85, x2+r*1.35, y+r*1.15], fill=tag)
+
+def _caseta(img, t, puerta=True):
+    d = ImageDraw.Draw(img)
+    for i in range(0, W, 90):  # tablones
+        d.rectangle([i, 0, i+90, H], fill=MADERA[(i//90) % 2])
+        d.line([(i, 0), (i, H)], fill=MADERA[2], width=5)
+        for j in range(3): d.ellipse([i+40, 200+j*560+(i % 7)*20, i+50, 210+j*560+(i % 7)*20], fill=MADERA[2])
+    if puerta:  # una rendija de luz en la puerta
+        a = 0.7+0.3*math.sin(t*2)
+        d.polygon([(900, 0), (960, 0), (1080, H), (880, H)], fill=(int(255*a), int(240*a), int(190*a)))
+    d.rectangle([0, 1500, W, H], fill=(214, 186, 130))
+    for i in range(30):  # arena en el suelo
+        x = (i*137) % W; y = 1520+(i*53) % 380; d.ellipse([x-6, y-3, x+6, y+3], fill=(236, 214, 160))
+    rg = rnd(77)
+    cols = [(220, 50, 60), (40, 40, 46), (60, 130, 220), (250, 200, 50), (240, 240, 240), (120, 200, 120)]
+    for fila, (y, r) in enumerate(((260, 44), (520, 50), (800, 56), (1110, 62))):
+        n = 8-fila
+        for i in range(n):
+            x = W*(i+0.5)/n+rg.uniform(-20, 20)
+            _cascos_colgados(d, x, y, r, rg.choice(cols), tag=(248, 244, 230), swing=math.sin(t*1.3+i+fila))
+
+def esc_caseta(e, t, k):
+    """modo: entra (la caseta llena de cascos colgados) | etiquetas (lees las etiquetas) | chica (se quita el algodón: agua de mar; silbato)"""
+    m = e.get("modo", "entra")
+    img = Image.new("RGB", (W, H)); _caseta(img, t)
+    if m == "entra":
+        ll = ease(k/0.7)
+        espaldas(img, 540+math.sin(t*0.8)*18, 1300-180*ll, 1.2-0.3*ll, prota(), fase=t*7, anda=1.0 if k < 0.7 else 0.0)
+        img = zoom(img, 1.0+0.18*ease(k), 0.5, 0.4, dx=math.sin(t*0.6)*14)
+        return rojo(img, e, k)
+    if m == "etiquetas":
+        img = zoom(img, 1.35, 0.5, 0.45).filter(ImageFilter.GaussianBlur(5))
+        d = ImageDraw.Draw(img)
+        lineas = e.get("etiquetas", ["AGOSTO 2019 · NO OYÓ EL SILBATO"])
+        for i, txt in enumerate(lineas):
+            q = 0.08+i*(0.8/len(lineas)); a = ease((k-q)/0.08)
+            if a <= 0: continue
+            ult = i == len(lineas)-1
+            y = 420+i*300; x = 540+(1-a)*800*(1 if i % 2 else -1)+math.sin(t*1.5+i)*6
+            ang = (-3, 2, -2, 3)[i % 4]
+            card = Image.new("RGBA", (820, 210), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
+            cd.rounded_rectangle([0, 0, 819, 209], radius=14, fill=(250, 246, 232, 255), outline=(150, 120, 80, 255), width=5)
+            cd.ellipse([24, 90, 54, 120], fill=(120, 90, 60, 255))
+            col = (200, 20, 40, 255) if ult else (40, 40, 50, 255)
+            f = F(FX, 52 if len(txt) < 22 else 42)
+            cd.text((440, 105), txt, font=f, fill=col, anchor="mm")
+            card = card.rotate(ang, expand=True, resample=Image.BICUBIC)
+            img.paste(card, (int(x-card.width/2), int(y-card.height/2)), card)
+        img = zoom(img, 1.0+0.08*ease(k), 0.5, 0.5, dx=math.sin(t*0.7)*8)
+        return rojo(img, e, k, 0.7, 0.18)
+    # chica: la de la toalla roja, de frente; se quita el algodón y le sale agua de mar
+    q = e.get("cuando", 0.25); q2 = e.get("silbato", 0.7)
+    vuelta = ease((k-q)/0.12); sil = ease((k-q2)/0.15)
+    sp = dict(aliada(), malo=True) if vuelta > 0.5 else aliada()
+    s = 1.0; top = 1720-755*s; cx = 540
+    cuerpo(img, cx, top, s, sp, pose="de_pie", mira=(0, 0.2), miedo=0.5*(1-vuelta),
+           sonrisa=(0.3+0.6*vuelta) if vuelta > 0.5 else None, cierre=parpadeo(t, 2.8), t=t)
+    d = ImageDraw.Draw(img); hy = top+95*s; r = 82*s
+    for sx in (-1, 1):
+        ox = cx+sx*r*0.98
+        if vuelta < 0.5:
+            d.ellipse([ox-12, hy+2, ox+12, hy+26], fill=(255, 255, 255))
+        else:  # agua de mar saliendo de los oídos
+            for j in range(6):
+                fr = (t*1.6+j/6) % 1.0
+                gy = hy+14+fr*700; gx = ox+sx*(10+fr*40)
+                d.ellipse([gx-7, gy-13, gx+7, gy+13], fill=(120, 200, 240))
+            d.line([(ox, hy+10), (ox+sx*18, hy+60)], fill=(120, 200, 240), width=8)
+    # silbato amarillo colgado del cuello; al final se lo acerca a la boca
+    by = hy+r*1.9-(r*1.45)*sil; bx = cx+r*0.15
+    d.line([(cx-r*0.35, hy+r*1.0), (bx, by), (cx+r*0.35, hy+r*1.0)], fill=(250, 200, 40), width=4)
+    d.rounded_rectangle([bx-r*0.05, by-r*0.12, bx+r*0.4, by+r*0.12], radius=8, fill=(250, 200, 40))
+    d.ellipse([bx+r*0.2, by-r*0.16, bx+r*0.5, by+r*0.16], fill=(250, 200, 40))
+    golpe = max(0, 1-abs(k-q-0.03)/0.05)
+    img = zoom(img, 1.15+0.45*ease(k), 0.5, 0.36, dx=math.sin(t*40)*10*golpe+math.sin(t*0.7)*10)
+    return rojo(img, e, k, q, 0.18)
+
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -2203,7 +2292,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "metro_anden": esc_metro_anden, "portal": esc_portal, "metro_vagon": esc_metro_vagon, "revisor": esc_revisor, "pantalla": esc_pantalla,
        "playa": esc_playa, "dunas": esc_dunas, "playa_orilla": esc_playa_orilla, "socorrista": esc_socorrista, "ola": esc_ola,
        "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero,
-       "casa": esc_casa}
+       "casa": esc_casa, "caseta": esc_caseta}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

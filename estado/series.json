@@ -1089,7 +1089,7 @@
     "A": "Te tapas los oídos y corres a las dunas",
     "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
    },
-   "nota": "P2 publicada el 16-dic 12:00.",
+   "nota": "P3 en cola para el 17-dic 12:00. La P4 debería cerrar la serie.",
    "comentarios": {
     "1": {
      "A": "17945931762388694",
@@ -1110,6 +1110,12 @@
    "final_P2": {
     "A": "Tiras los cascos lejos y corres al aparcamiento",
     "B": "Sigues a la chica de la toalla roja a su escondite en las dunas"
+   },
+   "voto_P2": "B (15 ❤️ frente a 1 ❤️ a la A)",
+   "trama_P3": "Sigues a la chica de la toalla roja a su escondite: una caseta de madera en las dunas llena de cascos colgados, cada uno con una etiqueta («Agosto 2019 · No oyó el silbato»). La última, mojada: «Hoy · Camiseta naranja». La chica se quita el algodón y le sale agua de mar; con la voz del socorrista: «Tú tampoco lo oíste, ¿verdad?». Toda la playa, chorreando, se gira hacia la caseta. Ella lleva el silbato del socorrista y se lo acerca a la boca.",
+   "final_P3": {
+    "A": "Rompes la ventana de atrás y corres al aparcamiento",
+    "B": "Le arrancas el silbato a la chica y pitas tú"
    }
   },
   {

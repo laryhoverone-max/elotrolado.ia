@@ -1,0 +1,198 @@
+{
+ "serie": "La playa",
+ "parte": 3,
+ "salida": "playa_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   246,
+   214,
+   190
+  ],
+  "piel_s": [
+   216,
+   178,
+   152
+  ],
+  "pelo": [
+   230,
+   190,
+   100
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   250,
+   150,
+   50
+  ],
+  "pantalon": [
+   40,
+   120,
+   200
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   24,
+   20,
+   20
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   220,
+   40,
+   40
+  ],
+  "pantalon": [
+   250,
+   200,
+   50
+  ],
+  "malo": true
+ },
+ "aliada": {
+  "sexo": "mujer",
+  "piel": [
+   236,
+   196,
+   160
+  ],
+  "piel_s": [
+   206,
+   160,
+   126
+  ],
+  "pelo": [
+   180,
+   60,
+   30
+  ],
+  "peinado": "largo",
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   220,
+   40,
+   50
+  ]
+ },
+ "escenas": [
+  {
+   "tipo": "dunas",
+   "modo": "chica",
+   "cuando": 0.5,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Sigues a la toalla roja duna arriba. Detrás, toda la playa empieza a subir."
+  },
+  {
+   "tipo": "caseta",
+   "modo": "entra",
+   "pills": [
+    [
+     "SU ESCONDITE",
+     "morado"
+    ]
+   ],
+   "voz": "Su escondite es una caseta de madera. Dentro, colgados de las paredes, hay cascos. Cientos. Todos con una etiqueta."
+  },
+  {
+   "tipo": "caseta",
+   "modo": "etiquetas",
+   "tension": true,
+   "etiquetas": [
+    "AGOSTO 2019 · NO OYÓ EL SILBATO",
+    "HOY · CAMISETA NARANJA"
+   ],
+   "pills": [
+    [
+     "NO OYÓ EL SILBATO",
+     "rojo"
+    ]
+   ],
+   "voz": "Lees una: «Agosto de 2019. No oyó el silbato». La última aún está mojada: «Hoy. Camiseta naranja». [nervous] La tuya."
+  },
+  {
+   "tipo": "caseta",
+   "modo": "chica",
+   "cuando": 0.3,
+   "silbato": 2.0,
+   "tension": true,
+   "pills": [
+    [
+     "AGUA DE MAR",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] La chica se quita el algodón de los oídos… y le sale agua de mar. Sonríe. Y dice, con la voz del socorrista: «Tú tampoco lo oíste, ¿verdad?»"
+  },
+  {
+   "tipo": "playa_orilla",
+   "modo": "giro",
+   "cuando": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Por la rendija ves la playa entera, chorreando. Se giran a la vez hacia la caseta."
+  },
+  {
+   "tipo": "caseta",
+   "modo": "chica",
+   "cuando": -0.5,
+   "silbato": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "EL SILBATO",
+     "naranja"
+    ]
+   ],
+   "voz": "De su cuello cuelga el silbato amarillo del socorrista. Se lo acerca a la boca. Despacio."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Rompes la ventana y corres",
+    "imagen": "dunas"
+   },
+   "B": {
+    "titulo": "Le arrancas el silbato y pitas tú",
+    "imagen": "caseta"
+   },
+   "voz": "¿Qué haces? La A: rompes la ventana y corres al aparcamiento. O la B: le arrancas el silbato y pitas tú. ¿Tú pitarías? Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Sigues a la chica de la toalla roja hasta su escondite… y está lleno de cascos de gente que no oyó el silbato. El último lleva tu camiseta. 🏖️\nLA PLAYA · Parte 3. ¿A o B? Vota con ❤️ en el comentario A o B. ¿Tú te atreverías a pitar? Dímelo en comentarios. Guárdalo para la parte 4 y envíaselo a quien vaya a la playa con cascos.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Rompes la ventana de atrás y corres al aparcamiento (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le arrancas el silbato a la chica y pitas tú (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.95
+ }
+}
