@@ -896,11 +896,12 @@
    "slug": "metro",
    "paleta": "metro-gris-amarillo",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
+   "ultima_parte": 3,
    "estado": "activa",
    "media_ids": {
     "1": "18095720174238678",
-    "2": "18421220023092462"
+    "2": "18421220023092462",
+    "3": "18046845902845640"
    },
    "trama": "Metro de la Línea 3 a las 08:10. Lleva veinte minutos sin parar en ninguna estación y nadie se da cuenta. Todos miran el móvil con el mismo billete amarillo; tú te colaste (no tienes billete). El revisor (cara de malo): «El que no tiene billete… ya no se baja». Mensaje: «Vagón 4. Yo tampoco tengo billete. En la próxima, la puerta se abre un segundo. Corre». Giro de grupo: todos levantan el billete a la vez y dicen con la voz del revisor «Solo ida» (menos una pelirroja, que tiene miedo). La pantalla: próxima estación «TU CASA».",
    "protagonista": {
@@ -981,15 +982,15 @@
     "A": "Cuando se abra la puerta, saltas al andén y corres",
     "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
    },
-   "nota": "P3 en cola para el 16-dic 19:00. La P4 o P5 debería cerrar la serie.",
-   "ultima_publicacion": "2026-12-15 19:00",
+   "nota": "P3 publicada el 16-dic 19:00. La P4 o P5 debería cerrar la serie.",
+   "ultima_publicacion": "2026-12-16 19:00",
    "comentarios_P1": {
     "A": "18132013936895441",
     "B": "18118218431158639"
    },
    "votos_pendientes": {
-    "A": "Das media vuelta y huyes por las vías del metro",
-    "B": "Subes a tu casa y te enfrentas a la otra tú"
+    "A": "Coges el billete y te quedas en tu casa",
+    "B": "Agarras a la pelirroja y saltáis por la ventana"
    },
    "voto_P1": "A (33 ❤️ + 3 comentarios A; B 3 ❤️ + 5 comentarios B)",
    "trama_P2": "Saltas al andén de la estación «Tu casa». En cada ventana del metro los pasajeros pegan el billete al cristal y sonríen. Arriba de la escalera no hay calle: está tu portal (Nº 14) dentro de la estación. La chica del vagón 4: «No he podido saltar. No entres. Esta mañana tú sí pagaste el billete». En tu ventana, otra tú saluda con el billete amarillo. El revisor (cara de malo) abre el portal con tus llaves: «Bienvenida a casa. Billete, por favor».",
@@ -1004,8 +1005,12 @@
    "voto_P2": "B (4 ❤️ frente a 2 ❤️ a la A)",
    "trama_P3": "Subes a tu casa: la otra tú, en tu silla con tu café y el billete amarillo: «Llegas tarde. Yo sí pagué. Esta casa es mía». La chica del vagón 4: «Estoy en tu escalera. No cojas su billete. Cuenta cuántas sois». En el pasillo, una fila de siete chicas con tu ropa se gira a la vez (tu cara, cara de malo) y dicen con la voz del revisor «Billete, por favor»; la última es la pelirroja, que no está en tu escalera. La otra tú te ofrece el billete: «Cógelo y te quedas. Si no, sube él». Suenan pasos.",
    "final_P3": {
-    "A": "Coges el billete y te quedas",
+    "A": "Coges el billete y te quedas en tu casa",
     "B": "Agarras a la pelirroja y saltáis por la ventana"
+   },
+   "comentarios_P3": {
+    "A": "18137865983506531",
+    "B": "18125927815989806"
    }
   },
   {

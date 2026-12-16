@@ -651,10 +651,16 @@
    "serie": "El metro",
    "parte": 3,
    "publicar": "2026-12-16 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (4 ❤️ a la Opción B frente a 2 ❤️ a la A)",
-   "nota": "Hecho por la ejecución de las 14:50 del 16-dic tras publicar peluqueria_p2 (voz 471 créditos, 61,3 s; vídeo 63,1 s). Escena nueva en motor2d: casa (modos entra|otra|fila|caras|billete) y fondo 'casa'. Giro: una fila de siete 'tús' en el pasillo se gira a la vez y dice «Billete, por favor»; la última es la pelirroja del metro (la que decía estar en tu escalera). Opciones: A coges el billete y te quedas / B agarras a la pelirroja y saltáis por la ventana."
+   "nota": "Hecho por la ejecución de las 14:50 del 16-dic tras publicar peluqueria_p2 (voz 471 créditos, 61,3 s; vídeo 63,1 s). Escena nueva en motor2d: casa (modos entra|otra|fila|caras|billete) y fondo 'casa'. Giro: una fila de siete 'tús' en el pasillo se gira a la vez y dice «Billete, por favor»; la última es la pelirroja del metro (la que decía estar en tu escalera). Opciones: A coges el billete y te quedas / B agarras a la pelirroja y saltáis por la ventana.",
+   "media_id": "18046845902845640",
+   "publicado_a": "2026-12-16 19:00",
+   "comentarios": {
+    "A": "18137865983506531",
+    "B": "18125927815989806"
+   }
   }
  ]
 }
