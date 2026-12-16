@@ -1007,10 +1007,11 @@
       "slug": "playa",
       "paleta": "playa-arena-turquesa",
       "estilo": "2d-dia",
-      "ultima_parte": 1,
+      "ultima_parte": 2,
       "estado": "activa",
       "media_ids": {
-        "1": "17997082026075615"
+        "1": "17997082026075615",
+        "2": "18155834332561200"
       },
       "trama": "Playa a las 13:00. El mar se retira de golpe y toda la playa camina hacia el agua menos tú: llevabas cascos y no oíste el silbato. El socorrista (cara de malo) baja los prismáticos: «¿Tú no has oído el silbato?». Mensaje: «Toalla roja. Yo tampoco lo oí. Cuando vuelva a pitar, tápate los oídos y corre a las dunas». Giro de grupo: todos se giran a la vez en la orilla, chorreando, y dicen con la voz del socorrista «Al agua» (uno sigue de espaldas). Detrás viene una ola enorme y el socorrista se lleva el silbato a la boca.",
       "protagonista": {
@@ -1077,18 +1078,22 @@
         "A": "Te tapas los oídos y corres a las dunas",
         "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
       },
-      "nota": "P2 en cola para el 16-dic 12:00.",
+      "nota": "P2 publicada el 16-dic 12:00.",
       "comentarios": {
         "1": {
           "A": "17945931762388694",
           "B": "17946690705380807"
+        },
+        "2": {
+          "A": "18127743241730469",
+          "B": "18218617513363021"
         }
       },
       "opciones_final": {
-        "A": "Te tapas los oídos y corres a las dunas",
-        "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
+        "A": "Tiras los cascos lejos y corres al aparcamiento",
+        "B": "Sigues a la chica de la toalla roja a su escondite en las dunas"
       },
-      "ultima_publicacion": "2026-12-14 15:00",
+      "ultima_publicacion": "2026-12-16 12:00",
       "voto_P1": "A (22 ❤️ + 5 comentarios A; B 2 ❤️ + 3 comentarios B)",
       "trama_P2": "Te tapas los oídos y corres a las dunas. La ola cae sin ruido y la playa queda vacía. Arriba, la chica de la toalla roja (pelirroja, algodón en los oídos) te escribe: «No hables. Él no toca el silbato. Lo tocan los cascos. Los tuyos». Tus cascos, apagados, se encienden solos y pitan. Abajo la gente ha vuelto, chorreando, y se gira a la vez hacia las dunas: te han oído.",
       "final_P2": {
