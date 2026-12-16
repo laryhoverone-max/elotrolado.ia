@@ -981,7 +981,7 @@
     "A": "Cuando se abra la puerta, saltas al andén y corres",
     "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
    },
-   "nota": "P2 publicada el 15-dic 19:00.",
+   "nota": "P3 en cola para el 16-dic 19:00. La P4 o P5 debería cerrar la serie.",
    "ultima_publicacion": "2026-12-15 19:00",
    "comentarios_P1": {
     "A": "18132013936895441",
@@ -1000,6 +1000,12 @@
    "comentarios_P2": {
     "A": "18223587391345870",
     "B": "18121190951021216"
+   },
+   "voto_P2": "B (4 ❤️ frente a 2 ❤️ a la A)",
+   "trama_P3": "Subes a tu casa: la otra tú, en tu silla con tu café y el billete amarillo: «Llegas tarde. Yo sí pagué. Esta casa es mía». La chica del vagón 4: «Estoy en tu escalera. No cojas su billete. Cuenta cuántas sois». En el pasillo, una fila de siete chicas con tu ropa se gira a la vez (tu cara, cara de malo) y dicen con la voz del revisor «Billete, por favor»; la última es la pelirroja, que no está en tu escalera. La otra tú te ofrece el billete: «Cógelo y te quedas. Si no, sube él». Suenan pasos.",
+   "final_P3": {
+    "A": "Coges el billete y te quedas",
+    "B": "Agarras a la pelirroja y saltáis por la ventana"
    }
   },
   {

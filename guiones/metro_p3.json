@@ -1,0 +1,183 @@
+{
+ "serie": "El metro",
+ "parte": 3,
+ "salida": "metro_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   24,
+   20,
+   22
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   70,
+   110,
+   170
+  ],
+  "camiseta": [
+   240,
+   110,
+   90
+  ],
+  "pantalon": [
+   60,
+   60,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   198,
+   172
+  ],
+  "piel_s": [
+   202,
+   164,
+   140
+  ],
+  "pelo": [
+   130,
+   130,
+   135
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   200,
+   40,
+   50
+  ],
+  "gorra": [
+   200,
+   40,
+   50
+  ],
+  "pantalon": [
+   40,
+   40,
+   48
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "casa",
+   "modo": "entra",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Subes a tu casa. La puerta está abierta. Huele a tu café. Y en tu silla, de espaldas, estás tú."
+  },
+  {
+   "tipo": "casa",
+   "modo": "otra",
+   "cuando": 0.25,
+   "tension": true,
+   "pills": [
+    [
+     "LA OTRA TÚ",
+     "rojo"
+    ]
+   ],
+   "voz": "Se gira despacio. Tu cara. Y el billete amarillo en la mano. «Llegas tarde. Yo sí pagué. Esta casa es mía»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "casa",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Estoy en tu escalera.",
+    "No cojas su billete.",
+    "Cuenta cuántas sois."
+   ],
+   "pills": [
+    [
+     "VAGÓN 4",
+     "morado"
+    ]
+   ],
+   "voz": "Te escribe la chica del vagón cuatro: «Estoy en tu escalera. No cojas su billete. Y cuenta cuántas sois»."
+  },
+  {
+   "tipo": "casa",
+   "modo": "fila",
+   "cuando": 0.62,
+   "tension": true,
+   "pills": [
+    [
+     "EL PASILLO",
+     "rojo"
+    ]
+   ],
+   "voz": "Miras al pasillo. Hay una fila de chicas de espaldas, con tu ropa. Una. Tres. Siete. [intense] Y se giran a la vez."
+  },
+  {
+   "tipo": "casa",
+   "modo": "caras",
+   "cuando": 0.45,
+   "tension": true,
+   "pills": [
+    [
+     "SOLO IDA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Todas tienen tu cara. Y dicen con la voz del revisor: «Billete, por favor». Todas menos la última: la pelirroja del metro. La que no está en tu escalera."
+  },
+  {
+   "tipo": "casa",
+   "modo": "billete",
+   "cuando": 0.4,
+   "tension": true,
+   "pills": [
+    [
+     "PASOS EN LA ESCALERA",
+     "rojo"
+    ]
+   ],
+   "voz": "La otra tú te ofrece el billete: «Cógelo y te quedas. Si no, sube él». Y en la escalera suenan pasos."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Coges el billete y te quedas",
+    "imagen": "casa"
+   },
+   "B": {
+    "titulo": "Saltas por la ventana con la pelirroja",
+    "imagen": "metro_anden"
+   },
+   "voz": "¿Qué haces? La A: coges el billete y te quedas. O la B: agarras a la pelirroja y saltáis por la ventana. ¿Tú lo cogerías? Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Subes a tu casa… y en tu silla, con el billete amarillo, estás tú. Y en el pasillo hay siete más. 🚇\nEL METRO · Parte 3. ¿A o B? Vota con ❤️ en el comentario A o B. ¿Tú cogerías el billete? Dímelo en comentarios. Guárdalo para la parte 4 y envíaselo a quien se cuele en el metro.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Coges el billete y te quedas en tu casa (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Agarras a la pelirroja y saltáis por la ventana (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.75
+ }
+}

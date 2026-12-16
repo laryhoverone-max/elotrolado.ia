@@ -399,6 +399,8 @@ def fondo(nom, t):
         _dunas(img, t)
     elif nom == "pelu":
         img = _pelu(t, 0.5, peluquero=False)
+    elif nom == "casa":
+        img = _salon(t, 0.5)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -1421,7 +1423,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -2054,6 +2056,141 @@ def esc_peluquero(e, t, k):
     img = zoom(img, 1.0+0.25*ease((k-0.3)/0.6), 0.5, 0.3)
     return rojo(img, e, k, 0.5)
 
+# ======================================================================== escenas: TU CASA (metro P3)
+PARED_C = ((250, 236, 206), (236, 214, 178)); SUELO_C = (196, 140, 96); SUELO_CO = (176, 122, 80)
+def _pelirroja():
+    return {"sexo": "mujer", "piel": (240, 205, 180), "piel_s": (210, 172, 148), "pelo": (214, 92, 40), "peinado": "largo",
+            "camiseta": (90, 170, 120), "pantalon": (50, 60, 90)}
+
+def _salon(t, k, mesa=True):
+    img = Image.new("RGB", (W, H)); degradado(img, PARED_C[0], PARED_C[1], 0, 1250)
+    d = ImageDraw.Draw(img)
+    for x in range(40, W, 90): d.line([(x, 0), (x, 1250)], fill=(244, 226, 192), width=18)  # papel pintado de rayas
+    d.rectangle([0, 1250, W, H], fill=SUELO_C)
+    for i in range(12): d.line([(i*100-200, H), (540+(i*100-600)*0.35, 1250)], fill=SUELO_CO, width=5)
+    d.rectangle([0, 1235, W, 1262], fill=(255, 250, 240))
+    # ventana con cortinas (da a la estación: se ve el andén y el metro)
+    d.rounded_rectangle([660, 200, 1000, 700], radius=16, fill=(190, 196, 206))
+    d.rectangle([680, 520, 980, 680], fill=(168, 168, 176)); d.rectangle([680, 500, 980, 520], fill=METRO_AM)
+    d.rounded_rectangle([680+((t*60) % 300)-150, 330, 980+((t*60) % 300)-150, 500], radius=20, fill=METRO_AZ)
+    d.rounded_rectangle([660, 200, 1000, 700], radius=16, outline=(255, 255, 255), width=14)
+    d.line([(830, 200), (830, 700)], fill=(255, 255, 255), width=10)
+    for sx, x in ((-1, 640), (1, 1020)):
+        d.polygon([(x, 170), (x+sx*-90, 170), (x+sx*-60+math.sin(t*1.5)*8, 740), (x+sx*10, 740)], fill=(220, 80, 90))
+    d.rectangle([620, 160, 1040, 182], fill=(120, 80, 50))
+    # fotos en la pared: en todas sale ella con el billete
+    for i, (x, y) in enumerate(((90, 260), (300, 230), (150, 520), (380, 500))):
+        d.rectangle([x, y, x+170, y+200], fill=(120, 80, 50)); d.rectangle([x+14, y+14, x+156, y+186], fill=(200, 226, 240))
+        sp = prota(); d.rounded_rectangle([x+45, y+130, x+125, y+186], radius=20, fill=T(sp.get("chaqueta") or sp.get("camiseta")))
+        d.ellipse([x+60, y+60, x+110, y+130], fill=T(sp["piel"])); d.chord([x+56, y+52, x+114, y+110], 180, 360, fill=T(sp["pelo"]))
+        d.rectangle([x+112, y+120, x+146, y+140], fill=METRO_AM)
+    # lámpara
+    d.line([(540, 0), (540, 120)], fill=(60, 60, 60), width=5)
+    d.polygon([(480, 120), (600, 120), (630, 190), (450, 190)], fill=(250, 200, 90))
+    brillo(img, 540, 200, 260, (255, 230, 160), 0.18); d = ImageDraw.Draw(img)
+    if mesa:
+        d.ellipse([200, 1180, 880, 1300], fill=(150, 98, 60)); d.ellipse([200, 1160, 880, 1280], fill=(184, 124, 78))
+        for x in (300, 780): d.rectangle([x-14, 1260, x+14, 1560], fill=(130, 84, 50))
+        # dos tazas de café con humo
+        for j, x in enumerate((420, 660)):
+            d.rounded_rectangle([x-36, 1150, x+36, 1215], radius=12, fill=(255, 255, 255)); d.arc([x+22, 1162, x+60, 1200], 270, 90, fill=(255, 255, 255), width=8)
+            for h in range(3):
+                yy = 1130-((t*40+h*30+j*15) % 90)
+                d.ellipse([x-8+math.sin(t*3+h)*10, yy-8, x+8+math.sin(t*3+h)*10, yy+8], fill=(255, 255, 255))
+    return img
+
+def _pasillo_casa(t):
+    img = Image.new("RGB", (W, H)); degradado(img, PARED_C[0], PARED_C[1], 0, H)
+    d = ImageDraw.Draw(img)
+    vx, vy = 540, 760  # punto de fuga
+    d.polygon([(0, H), (W, H), (vx+150, vy+170), (vx-150, vy+170)], fill=SUELO_C)
+    d.polygon([(0, 0), (0, H), (vx-150, vy+170), (vx-150, vy-260)], fill=(240, 222, 186))
+    d.polygon([(W, 0), (W, H), (vx+150, vy+170), (vx+150, vy-260)], fill=(230, 210, 172))
+    d.polygon([(0, 0), (W, 0), (vx+150, vy-260), (vx-150, vy-260)], fill=(255, 248, 232))
+    d.rectangle([vx-150, vy-260, vx+150, vy+170], fill=(214, 190, 150))
+    d.rounded_rectangle([vx-60, vy-180, vx+60, vy+170], radius=8, fill=(120, 74, 44))
+    for i in range(4):  # puertas laterales
+        f = 0.25+i*0.2; xl = vx-150-(vx-150)*(1-f); 
+    for j in range(5):  # plafones
+        f = (j+1)/6; y = vy-260-(vy-260)*(1-f)**1.6
+        d.ellipse([vx-60*(2-f), y-6, vx+60*(2-f), y+16], fill=(255, 240, 190))
+    return img
+
+def esc_casa(e, t, k):
+    """modo: entra (la otra tú de espaldas en tu silla) | otra (se gira, cara de malo, billete) | fila (pasillo: fila de dobles de espaldas que se giran) | caras (todas con tu cara menos la pelirroja) | billete (te ofrece el billete)"""
+    m = e.get("modo", "entra"); q = e.get("cuando", 0.3)
+    sp = prota(); doble = dict(sp, malo=True)
+    if m in ("fila", "caras"):
+        img = _pasillo_casa(t)
+        g = 1.0 if m == "caras" else ease((k-q)/0.06)
+        n = 7
+        for i in range(n-1, -1, -1):  # de la última (al fondo) a la primera
+            f = i/(n-1); s = 0.95-0.72*f; x = 540+(1 if i % 2 else -1)*(40+120*(1-f))*0.9
+            feet = 1850-f*(1850-960)
+            hy = feet-650*s; top = hy-95*s
+            ultima = (i == n-1)
+            if ultima and m == "caras":
+                cuerpo(img, x, top, s, _pelirroja(), mira=(0, 0), miedo=1.0, cierre=parpadeo(t, 1.7), t=t)
+            elif g < 0.5:
+                espaldas(img, x, hy, s, sp if not ultima else _pelirroja(), anda=0.0)
+            else:
+                cuerpo(img, x, top, s, doble if not ultima else _pelirroja(), mira=(0, 0.1), sonrisa=0.55 if not ultima else None,
+                       miedo=1.0 if ultima else 0.2, cierre=0.0, t=t)
+                if not ultima:
+                    d = ImageDraw.Draw(img); bx, by = x+98*s, top+95*s+345*s
+                    d.rounded_rectangle([bx-10*s, by-60*s, bx+60*s, by-20*s], radius=int(6*s)+1, fill=METRO_AM)
+        golpe = max(0, 1-abs(k-q-0.03)/0.05) if m == "fila" else 0
+        if m == "caras":
+            img = zoom(img, 1.05+0.9*ease((k-q)/0.45), 0.5, 0.36, dx=math.sin(t*0.9)*8)
+        else:
+            img = zoom(img, 1.05+0.1*ease(k)+0.06*golpe, 0.5, 0.55, dx=math.sin(t*40)*10*golpe+math.sin(t*0.7)*10)
+        return rojo(img, e, k, q, 0.16)
+    img = _salon(t, k)
+    if m == "entra":
+        # la otra tú, sentada de espaldas a ti en tu silla
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([420, 1180, 660, 1560], radius=30, fill=(110, 70, 44))
+        d.rounded_rectangle([450, 1250, 630, 1430], radius=50, fill=T(sp.get("chaqueta") or sp.get("camiseta")))
+        nuca(img, 540, 1200+math.sin(t*1.6)*3, 92, sp)
+        # marco de la puerta en primer plano (entras tú)
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 0, 70, H], fill=(150, 96, 60)); d.rectangle([W-70, 0, W, H], fill=(150, 96, 60))
+        d.polygon([(70, 0), (260-200*ease(k/0.5), 80), (260-200*ease(k/0.5), H-60), (70, H)], fill=(170, 110, 70))
+        img = zoom(img, 1.0+0.3*ease(k), 0.5, 0.62, dx=math.sin(t*1.8)*8, dy=math.sin(t*3.6)*5)
+        return rojo(img, e, k)
+    # otra / billete: la otra tú, de frente, con cara de malo y el billete
+    a = ease((k-q)/0.2) if m == "otra" else 1.0
+    s = 0.95; top = 1560-755*s
+    if a < 0.5:
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([420, 1180, 660, 1560], radius=30, fill=(110, 70, 44))
+        d.rounded_rectangle([450, 1250, 630, 1430], radius=50, fill=T(sp.get("chaqueta") or sp.get("camiseta")))
+        nuca(img, 540+a*30, 1200, 92, sp)
+    else:
+        ofrece = m == "billete"
+        cuerpo(img, 540, top, s, doble, mira=(0, 0.15), sonrisa=0.4+0.5*ease((k-q-0.15)/0.2) if not ofrece else 0.8,
+               cierre=parpadeo(t, 3.3), t=t, pose="saluda" if not ofrece else "de_pie")
+        d = ImageDraw.Draw(img)
+        if ofrece:  # el billete, cada vez más cerca
+            bs = 1+2.2*ease(k/0.7); bx, by = 540+150*s, top+95*s+150*s
+            d.rounded_rectangle([bx-60*bs, by-30*bs, bx+60*bs, by+30*bs], radius=int(8*bs), fill=METRO_AM)
+            d.text((bx, by), "SOLO IDA", font=F(FX, int(18*bs)), fill=(120, 60, 0), anchor="mm")
+        else:
+            hx = 540+98*s+70*s; hy2 = top+95*s-60*s
+            d.rounded_rectangle([hx-20, hy2-60, hx+70, hy2-20], radius=6, fill=METRO_AM)
+    if m == "billete":
+        # sombra que sube por la escalera (la puerta, a la derecha)
+        d = ImageDraw.Draw(img)
+        d.rectangle([W-70, 0, W, H], fill=(150, 96, 60))
+        if k > q:
+            sh = ease((k-q)/0.5)
+            capa(img, lambda d_: d_.ellipse([W-260, 1250-40*sh, W+60, 1900], fill=(20, 10, 10, int(140*sh))))
+        img = zoom(img, 1.08+0.25*ease(k), 0.5, 0.45, dx=math.sin(t*1.1)*8)
+        return rojo(img, e, k, q, 0.16)
+    golpe = max(0, 1-abs(k-q-0.12)/0.06)
+    img = zoom(img, 1.05+0.35*ease((k-q)/0.5), 0.5, 0.4, dx=math.sin(t*40)*8*golpe+math.sin(t*0.8)*10)
+    return rojo(img, e, k, q+0.1, 0.16)
+
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -2065,7 +2202,8 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "almacen": esc_almacen, "chaleco": esc_chaleco,
        "metro_anden": esc_metro_anden, "portal": esc_portal, "metro_vagon": esc_metro_vagon, "revisor": esc_revisor, "pantalla": esc_pantalla,
        "playa": esc_playa, "dunas": esc_dunas, "playa_orilla": esc_playa_orilla, "socorrista": esc_socorrista, "ola": esc_ola,
-       "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero}
+       "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero,
+       "casa": esc_casa}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
