@@ -1,0 +1,194 @@
+{
+ "serie": "El metro",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   24,
+   20,
+   22
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   70,
+   110,
+   170
+  ],
+  "camiseta": [
+   240,
+   110,
+   90
+  ],
+  "pantalon": [
+   60,
+   60,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   198,
+   172
+  ],
+  "piel_s": [
+   202,
+   164,
+   140
+  ],
+  "pelo": [
+   130,
+   130,
+   135
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   200,
+   40,
+   50
+  ],
+  "gorra": [
+   200,
+   40,
+   50
+  ],
+  "pantalon": [
+   40,
+   40,
+   48
+  ],
+  "malo": true
+ },
+ "parte": 4,
+ "salida": "metro_p4",
+ "escenas": [
+  {
+   "tipo": "casa",
+   "modo": "billete",
+   "cuando": 0.4,
+   "tension": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Coges el billete. Está caliente. Y los pasos de la escalera se paran."
+  },
+  {
+   "tipo": "casa",
+   "modo": "otra",
+   "cuando": 0.2,
+   "pills": [
+    [
+     "LA OTRA TÚ",
+     "rojo"
+    ]
+   ],
+   "voz": "La otra tú se levanta de tu silla y sonríe: «Gracias. Ya era hora». Y se va. Sin billete."
+  },
+  {
+   "tipo": "pantalla",
+   "texto": "NINGUNA",
+   "cuando": 0.55,
+   "tension": true,
+   "pills": [
+    [
+     "PRÓXIMA ESTACIÓN",
+     "rojo"
+    ]
+   ],
+   "voz": "Tu tele se enciende sola: «Próxima estación…». [intense] Ninguna."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "casa",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Mira por la ventana.",
+    "Yo cogí ese billete hace 3 años.",
+    "Esta era MI casa."
+   ],
+   "pills": [
+    [
+     "VAGÓN 4",
+     "morado"
+    ]
+   ],
+   "voz": "Te escribe la chica del vagón cuatro: «Mira por la ventana. Yo cogí ese billete hace tres años. Esta era mi casa»."
+  },
+  {
+   "tipo": "metro_anden",
+   "cartel": "TU CASA",
+   "tension": true,
+   "pills": [
+    [
+     "VAGÓN 4",
+     "rojo"
+    ]
+   ],
+   "voz": "Pasan andenes, cada vez más rápido. Tu casa no está en un edificio. Tu casa es el vagón cuatro."
+  },
+  {
+   "tipo": "metro_vagon",
+   "modo": "billetes",
+   "cuando": 0.45,
+   "tension": true,
+   "pills": [
+    [
+     "SOLO IDA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] En tu sofá hay gente. Levantan el billete a la vez y dicen con tu voz: «Solo ida». Todos menos la pelirroja."
+  },
+  {
+   "tipo": "revisor",
+   "tension": true,
+   "pills": [
+    [
+     "EL REVISOR",
+     "rojo"
+    ]
+   ],
+   "voz": "Entra el revisor y se sienta a tu lado: «Ya tiene billete. Ahora no se baja nunca»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Rompes el billete delante del revisor",
+    "imagen": "casa"
+   },
+   "B": {
+    "titulo": "Le das tu billete a la pelirroja",
+    "imagen": "metro_anden"
+   },
+   "voz": "¿Qué haces? La A: rompes el billete delante del revisor. O la B: se lo das a la pelirroja para que ella se baje. ¿Tú lo romperías? Vota con un me gusta en la A o en la B, y sígueme para ver el final."
+  }
+ ],
+ "caption": "Coges el billete y te quedas en tu casa… pero tu casa ya no está en tu calle. Es el vagón 4. 🚇\nEL METRO · Parte 4. ¿A o B? Vota con ❤️ en el comentario A o B. Escribe 🎫 si tú también lo habrías cogido. Guárdalo para el FINAL y envíaselo a quien se cuele en el metro.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Rompes el billete en pedazos delante del revisor (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le das tu billete a la pelirroja para que ella se baje (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 5,
+  "momento": 0.75
+ }
+}
