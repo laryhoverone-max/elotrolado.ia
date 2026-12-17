@@ -2225,7 +2225,7 @@ def _caseta(img, t, puerta=True):
             _cascos_colgados(d, x, y, r, rg.choice(cols), tag=(248, 244, 230), swing=math.sin(t*1.3+i+fila))
 
 def esc_caseta(e, t, k):
-    """modo: entra (la caseta llena de cascos colgados) | etiquetas (lees las etiquetas) | chica (se quita el algodón: agua de mar; silbato)"""
+    """modo: entra (la caseta llena de cascos colgados) | etiquetas (lees las etiquetas) | pita (tú, pitando con el silbato) | chica (se quita el algodón: agua de mar; silbato)"""
     m = e.get("modo", "entra")
     img = Image.new("RGB", (W, H)); _caseta(img, t)
     if m == "entra":
@@ -2253,6 +2253,25 @@ def esc_caseta(e, t, k):
             img.paste(card, (int(x-card.width/2), int(y-card.height/2)), card)
         img = zoom(img, 1.0+0.08*ease(k), 0.5, 0.5, dx=math.sin(t*0.7)*8)
         return rojo(img, e, k, 0.7, 0.18)
+    if m == "pita":  # primer plano: tú, con el silbato amarillo en la boca, pitando con todas tus fuerzas
+        img = zoom(img, 1.3, 0.5, 0.45).filter(ImageFilter.GaussianBlur(6))
+        q = e.get("cuando", 0.25); p = ease((k-q)/0.08)
+        sp = prota(); d = ImageDraw.Draw(img)
+        d.rounded_rectangle([290, 1180, 790, H+40], radius=120, fill=T(sp.get("camiseta", (250, 150, 50))))
+        d.rounded_rectangle([470, 1000, 610, 1220], radius=40, fill=T(sp.get("piel_s", (216, 178, 152))))
+        cx, cy, r = 540, 820, 230
+        cara(img, cx, cy, r, sp, miedo=0.9 if p < 0.5 else 0.6, mira=(0, 0) if p > 0.5 else (math.sin(t*2)*0.6, 0),
+             cierre=0.9 if p > 0.5 else parpadeo(t, 2.2), gotas=p, t=t)
+        d = ImageDraw.Draw(img)
+        by = cy+r*0.6+(1-p)*r*1.4; bx = cx-r*0.05
+        d.rounded_rectangle([bx-r*0.1, by-r*0.11, bx+r*0.55, by+r*0.11], radius=12, fill=(250, 200, 40))
+        d.ellipse([bx+r*0.3, by-r*0.18, bx+r*0.7, by+r*0.18], fill=(250, 200, 40)); d.ellipse([bx+r*0.44, by-r*0.05, bx+r*0.56, by+r*0.05], fill=(150, 110, 20))
+        if p > 0.5:  # ondas del pitido
+            for i in range(4):
+                fr = (t*1.8+i/4) % 1.0; rr = r*(1.1+fr*2.2); a = 1-fr
+                d.ellipse([cx-rr, cy-rr, cx+rr, cy+rr], outline=(255, 250, 200), width=max(3, int(14*a)))
+        img = zoom(img, 1.0+0.2*ease(k), 0.5, 0.45, dx=math.sin(t*45)*14*p, dy=math.cos(t*39)*10*p)
+        return rojo(img, e, k, q, 0.16)
     # chica: la de la toalla roja, de frente; se quita el algodón y le sale agua de mar
     q = e.get("cuando", 0.25); q2 = e.get("silbato", 0.7)
     vuelta = ease((k-q)/0.12); sil = ease((k-q2)/0.15)
@@ -2418,13 +2437,22 @@ def _init(g, tm, fin):
     global G, TM, FIN
     G.clear(); G.update(g); TM[:] = tm; FIN = fin
 
+def _con(e, fn):
+    """Una escena puede cambiar a quién dibujan prota() y malo(): "protagonista" / "malo" en la propia escena."""
+    cambia = {c: e[c] for c in ("protagonista", "malo") if c in e}
+    if not cambia: return fn()
+    viejo = {c: G.get(c) for c in cambia}
+    G.update(cambia)
+    try: return fn()
+    finally: G.update(viejo)
+
 def frame(t):
     for i, (t0, t1, s0, s1) in enumerate(TM):
         if t1 is None or t < t1: break
     e = G["escenas"][i]
     t1 = TM[i][1] if TM[i][1] is not None else FIN
     k = min(1.0, max(0.0, (t-t0)/max(0.01, t1-t0)))
-    img = esc_eleccion(e, t, k, FIN) if e["tipo"] == "eleccion" else ESC[e["tipo"]](e, t, k)
+    img = esc_eleccion(e, t, k, FIN) if e["tipo"] == "eleccion" else _con(e, lambda: ESC[e["tipo"]](e, t, k))
     lt = t-t0
     if i > 0 and lt < 0.22:
         img = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, lt/0.22)
@@ -2469,7 +2497,7 @@ def miniatura(g, out):
     _init(g, [], 0)
     m = g.get("miniatura", {})
     e = g["escenas"][m["escena"]] if "escena" in m else next((x for x in g["escenas"] if x["tipo"] == m.get("tipo")), g["escenas"][0])
-    img = ESC[e["tipo"]](e, 2.0, m.get("momento", 0.7))
+    img = _con(e, lambda: ESC[e["tipo"]](e, 2.0, m.get("momento", 0.7)))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     for y in range(900, H, 4):
         ld.rectangle([0, y, W, y+4], fill=(6, 6, 14, int(225*((y-900)/(H-900))**0.9)))

@@ -1,0 +1,258 @@
+{
+ "serie": "La playa",
+ "parte": 4,
+ "salida": "playa_p4",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   246,
+   214,
+   190
+  ],
+  "piel_s": [
+   216,
+   178,
+   152
+  ],
+  "pelo": [
+   230,
+   190,
+   100
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   250,
+   150,
+   50
+  ],
+  "pantalon": [
+   40,
+   120,
+   200
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   24,
+   20,
+   20
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   220,
+   40,
+   40
+  ],
+  "pantalon": [
+   250,
+   200,
+   50
+  ],
+  "malo": true
+ },
+ "aliada": {
+  "sexo": "mujer",
+  "piel": [
+   236,
+   196,
+   160
+  ],
+  "piel_s": [
+   206,
+   160,
+   126
+  ],
+  "pelo": [
+   180,
+   60,
+   30
+  ],
+  "peinado": "largo",
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   220,
+   40,
+   50
+  ]
+ },
+ "escenas": [
+  {
+   "tipo": "caseta",
+   "modo": "pita",
+   "cuando": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ],
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Le arrancas el silbato de la boca… y pitas. Con todas tus fuerzas."
+  },
+  {
+   "tipo": "playa_orilla",
+   "modo": "giro",
+   "cuando": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "SE GIRAN",
+     "rojo"
+    ]
+   ],
+   "voz": "Abajo, toda la playa se gira hacia ti, a la vez… y sonríe. Como si llevara años esperándolo."
+  },
+  {
+   "tipo": "socorrista",
+   "baja": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "EL SOCORRISTA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] El socorrista baja los prismáticos. Por primera vez, parece contento. Baja de la silla y viene hacia ti."
+  },
+  {
+   "tipo": "caseta",
+   "modo": "etiquetas",
+   "tension": true,
+   "etiquetas": [
+    "AGOSTO 2019 · NO OYÓ EL SILBATO",
+    "CAMISETA ROJA"
+   ],
+   "pills": [
+    [
+     "LA PRIMERA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Miras otra vez la primera etiqueta. «Agosto de 2019. No oyó el silbato». Debajo, en pequeño: «Camiseta roja». [nervous] La suya."
+  },
+  {
+   "tipo": "socorrista",
+   "baja": 0.45,
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     246,
+     214,
+     190
+    ],
+    "piel_s": [
+     216,
+     178,
+     152
+    ],
+    "pelo": [
+     230,
+     190,
+     100
+    ],
+    "peinado": "corto",
+    "chaqueta": null,
+    "camiseta": [
+     220,
+     40,
+     40
+    ],
+    "pantalon": [
+     250,
+     200,
+     50
+    ]
+   },
+   "pills": [
+    [
+     "TE TOCA",
+     "naranja"
+    ]
+   ],
+   "voz": "[intense] Se quita la camiseta roja y te la pone. «El que pita, vigila. Llevo desde 2019 esperando». Se mete en el mar. Y no sale."
+  },
+  {
+   "tipo": "playa",
+   "protagonista": {
+    "sexo": "hombre",
+    "piel": [
+     200,
+     150,
+     110
+    ],
+    "piel_s": [
+     170,
+     122,
+     88
+    ],
+    "pelo": [
+     30,
+     24,
+     22
+    ],
+    "peinado": "corto",
+    "chaqueta": null,
+    "camiseta": [
+     80,
+     190,
+     120
+    ],
+    "pantalon": [
+     60,
+     60,
+     70
+    ]
+   },
+   "tension": true,
+   "pills": [
+    [
+     "UN AÑO DESPUÉS",
+     "morado"
+    ]
+   ],
+   "voz": "[serious] Un año después. Estás en la silla. El mar se retira y todos caminan hacia el agua. Todos menos un chico con cascos. Te llevas el silbato a la boca."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "El gimnasio: nadie puede bajarse de la cinta",
+    "imagen": "socorrista"
+   },
+   "B": {
+    "titulo": "El cine: la película eres tú",
+    "imagen": "playa_orilla"
+   },
+   "voz": "Aquí termina La playa. Tú eliges la próxima historia. La A: el gimnasio donde nadie puede bajarse de la cinta. O la B: el cine donde la película eres tú. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Le arrancas el silbato a la chica y pitas tú… y toda la playa se gira hacia ti, sonriendo. Como si llevaran años esperándolo. 🏖️\nLA PLAYA · Parte 4 · FINAL. Tú eliges la próxima historia: ¿A o B? Vota con ❤️ en el comentario A o B. Escribe 🔊 si tú también habrías pitado. Guárdalo y envíaselo a quien vaya a la playa con cascos.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · El gimnasio: nadie puede bajarse de la cinta (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · El cine: la película eres tú (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 1,
+  "momento": 0.8
+ }
+}

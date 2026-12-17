@@ -1100,7 +1100,7 @@
         "A": "Te tapas los oídos y corres a las dunas",
         "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
       },
-      "nota": "P3 publicada el 17-dic 12:00. La P4 debería cerrar la serie (o P5 si sigue siendo la mejor).",
+      "nota": "P4 (FINAL) hecha y en cola para el 18-dic 12:00. Al publicarla, marcar la serie como terminada; sus votos eligen la próxima historia nueva (A gimnasio / B cine).",
       "comentarios": {
         "1": {
           "A": "17945931762388694",
@@ -1131,6 +1131,12 @@
       "final_P3": {
         "A": "Rompes la ventana de atrás y corres al aparcamiento",
         "B": "Le arrancas el silbato a la chica y pitas tú"
+      },
+      "voto_P3": "B (elegida por Claude, sin votos a las 19:15 del 17-dic)",
+      "trama_P4": "FINAL. Pitas con el silbato; toda la playa se gira y sonríe. El socorrista baja contento. La primera etiqueta (agosto 2019, camiseta roja) era la suya: te pone su camiseta («El que pita, vigila») y se mete en el mar. Un año después, tú en la silla, y un chico con cascos no oye el silbato.",
+      "final_P4": {
+        "A": "El gimnasio: nadie puede bajarse de la cinta",
+        "B": "El cine: la película eres tú"
       }
     },
     {
