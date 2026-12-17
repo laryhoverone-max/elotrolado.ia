@@ -1200,7 +1200,7 @@
     "A": "Rompes el espejo con el secador y corres a la calle",
     "B": "Te giras, te miras y finges ser como ellos"
    },
-   "nota": "P2 publicada el 16-dic 15:00.",
+   "nota": "P3 en cola para el 17-dic 15:00. La P4 debería cerrar la serie.",
    "comentarios": {
     "1": {
      "A": "18117214046076862",
@@ -1222,7 +1222,12 @@
     "A": "Golpeas el cristal desde dentro hasta romperlo",
     "B": "Llamas a tu propio móvil para que la otra tú vuelva"
    },
-   "voto_P2": "A (5 ❤️ + 1 comentario «Aaaaa»; B 4 ❤️)"
+   "voto_P2": "A (5 ❤️ + 1 comentario «Aaaaa»; B 4 ❤️)",
+   "trama_P3": "Golpeas el cristal desde dentro; a la tercera se raja. El peluquero: «Si alguien sale del espejo… alguien tiene que entrar». El cristal estalla y caes fuera, en la peluquería de verdad. Todos los reflejos se giran a la vez: «Te toca a ti». Mensaje de la silla 3: «El espejo roto solo tiene un hueco. Y no es para mí»… pero el número es el tuyo. Entra la otra tú con tu bolso (cara de malo): «Gracias por romperlo. Ahora, siéntate en mi sitio».",
+   "final_P3": {
+    "A": "Coges un trozo de espejo y te defiendes",
+    "B": "La miras a los ojos sin parpadear para volver a cambiaros"
+   }
   }
  ]
 }

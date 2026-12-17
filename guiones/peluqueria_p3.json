@@ -1,0 +1,167 @@
+{
+ "serie": "La peluquería",
+ "parte": 3,
+ "salida": "peluqueria_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   110,
+   72,
+   50
+  ],
+  "piel_s": [
+   86,
+   54,
+   38
+  ],
+  "pelo": [
+   20,
+   16,
+   16
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   150,
+   200,
+   60
+  ],
+  "pantalon": [
+   60,
+   50,
+   90
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   208,
+   186
+  ],
+  "piel_s": [
+   210,
+   172,
+   150
+  ],
+  "pelo": [
+   60,
+   40,
+   30
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   30,
+   30,
+   34
+  ],
+  "pantalon": [
+   30,
+   30,
+   34
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "espejo",
+   "modo": "grietas",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Golpeas el cristal desde dentro. Una vez. Dos. A la tercera, el espejo se raja de arriba abajo."
+  },
+  {
+   "tipo": "peluquero",
+   "tension": true,
+   "pills": [
+    [
+     "EL PELUQUERO",
+     "rojo"
+    ]
+   ],
+   "voz": "Fuera, el peluquero suelta las tijeras. «No, cariño. Si alguien sale del espejo… alguien tiene que entrar»."
+  },
+  {
+   "tipo": "espejo",
+   "modo": "rompe",
+   "cuando": 0.12,
+   "tension": true,
+   "pills": [
+    [
+     "¡CRAC!",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] El cristal estalla. Caes al suelo de la peluquería. Hueles a laca. Te tocas la cara. Es tu cara. Estás fuera."
+  },
+  {
+   "tipo": "pelu",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "Y todos los reflejos se giran hacia ti a la vez. Con una sola voz, la del peluquero: «Te toca a ti»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "pelu",
+   "contacto": "Silla 3",
+   "mensajes": [
+    "Corre.",
+    "El espejo roto solo tiene un hueco.",
+    "Y no es para mí."
+   ],
+   "pills": [
+    [
+     "SILLA 3",
+     "morado"
+    ]
+   ],
+   "voz": "Te vibra el móvil. «Corre. El espejo roto solo tiene un hueco. Y no es para mí». Miras quién te escribe… es tu propio número."
+  },
+  {
+   "tipo": "espejo",
+   "modo": "otra",
+   "cuando": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "LA OTRA TÚ",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Suena la campanilla de la puerta. Entra la otra tú, con tu bolso. Sonríe. «Gracias por romperlo. Ahora, siéntate en mi sitio»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Te defiendes con un trozo de espejo",
+    "imagen": "pelu"
+   },
+   "B": {
+    "titulo": "La miras sin parpadear para cambiaros",
+    "imagen": "pelu_prota"
+   },
+   "voz": "¿Qué haces? La A: coges un trozo de espejo y te defiendes. O la B: la miras a los ojos sin parpadear, para volver a cambiaros. Escribe un martillo si tú también lo habrías roto, vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Rompes el espejo desde dentro y por fin sales… pero el espejo roto necesita a alguien dentro. Y la otra tú acaba de volver. ✂️\nLA PELUQUERÍA · Parte 3. ¿A o B? Vota con ❤️ en el comentario A o B. Escribe 🔨 si tú también lo habrías roto. Guárdalo para la parte 4 y envíaselo a quien tenga cita en la peluquería.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Coges un trozo de espejo y te defiendes (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · La miras a los ojos sin parpadear para volver a cambiaros (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.4
+ }
+}

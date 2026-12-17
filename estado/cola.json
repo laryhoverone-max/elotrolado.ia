@@ -677,6 +677,13 @@
     "A": "18227777929344109",
     "B": "18136604824830104"
    }
+  },
+  {
+   "slug": "peluqueria_p3",
+   "serie": "La peluquería",
+   "parte": 3,
+   "publicar": "2026-12-17 15:00",
+   "estado": "pendiente"
   }
  ]
 }
