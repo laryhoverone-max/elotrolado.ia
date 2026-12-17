@@ -683,7 +683,13 @@
    "serie": "La peluquería",
    "parte": 3,
    "publicar": "2026-12-17 15:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "18157702471535420",
+   "publicado_a": "2026-12-17 15:00",
+   "comentarios": {
+    "A": "17870747634694066",
+    "B": "18112051852950659"
+   }
   }
  ]
 }

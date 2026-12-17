@@ -1129,11 +1129,12 @@
    "slug": "peluqueria",
    "paleta": "pelu-rosa-dorado",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
+   "ultima_parte": 3,
    "estado": "activa",
    "media_ids": {
     "1": "18018903845976875",
-    "2": "18604333207068749"
+    "2": "18604333207068749",
+    "3": "18157702471535420"
    },
    "trama": "Peluquería a las 17:30. Todos los clientes se miran al espejo sin parpadear. Tú te sientas de espaldas al espejo (la única silla libre); cartel: «Mírese siempre al espejo». El peluquero (cara de malo, tijeras): «Siéntese bien, cariño. Aquí todo el mundo se mira». Mensaje: «Silla 3. Yo tampoco me miro. Mira de reojo: los del espejo no somos nosotros». Giro: los clientes no se mueven pero sus reflejos giran la cabeza a la vez y dicen con la voz del peluquero «Mírate» (el de la silla 3 no). Tu reflejo se levanta de la silla; tú no te has movido.",
    "protagonista": {
@@ -1200,7 +1201,7 @@
     "A": "Rompes el espejo con el secador y corres a la calle",
     "B": "Te giras, te miras y finges ser como ellos"
    },
-   "nota": "P3 en cola para el 17-dic 15:00. La P4 debería cerrar la serie.",
+   "nota": "P3 publicada el 17-dic 15:00. La P4 debería cerrar la serie.",
    "comentarios": {
     "1": {
      "A": "18117214046076862",
@@ -1209,13 +1210,17 @@
     "2": {
      "A": "18352684588254290",
      "B": "18392617372229634"
+    },
+    "3": {
+     "A": "17870747634694066",
+     "B": "18112051852950659"
     }
    },
    "opciones_final": {
-    "A": "Golpeas el cristal desde dentro hasta romperlo",
-    "B": "Llamas a tu propio móvil para que la otra tú vuelva"
+    "A": "Coges un trozo de espejo y te defiendes",
+    "B": "La miras a los ojos sin parpadear para volver a cambiaros"
    },
-   "ultima_publicacion": "2026-12-16 15:00",
+   "ultima_publicacion": "2026-12-17 15:00",
    "voto_P1": "B (10 ❤️ frente a 8 ❤️ a la A)",
    "trama_P2": "Te giras y finges mirarte sin parpadear; tu reflejo vuelve a sentarse. El peluquero: «Ahora, no parpadees nunca». La silla 3: «Yo llevo tres años sin parpadear». Todos los reflejos se giran hacia ti menos el de la silla 3. Giro: «Los de fuera son los de verdad. Tú y yo somos los reflejos». Las letras de tu móvil están del revés; la otra tú se levanta, coge tu bolso y te dice adiós.",
    "final_P2": {
