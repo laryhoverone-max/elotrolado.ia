@@ -1011,18 +1011,20 @@
    "comentarios_P3": {
     "A": "18137865983506531",
     "B": "18125927815989806"
-   }
+   },
+   "voto_P3": "A (2 ❤️ frente a 0)"
   },
   {
    "serie": "La playa",
    "slug": "playa",
    "paleta": "playa-arena-turquesa",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
+   "ultima_parte": 3,
    "estado": "activa",
    "media_ids": {
     "1": "17997082026075615",
-    "2": "18155834332561200"
+    "2": "18155834332561200",
+    "3": "18121563602012389"
    },
    "trama": "Playa a las 13:00. El mar se retira de golpe y toda la playa camina hacia el agua menos tú: llevabas cascos y no oíste el silbato. El socorrista (cara de malo) baja los prismáticos: «¿Tú no has oído el silbato?». Mensaje: «Toalla roja. Yo tampoco lo oí. Cuando vuelva a pitar, tápate los oídos y corre a las dunas». Giro de grupo: todos se giran a la vez en la orilla, chorreando, y dicen con la voz del socorrista «Al agua» (uno sigue de espaldas). Detrás viene una ola enorme y el socorrista se lleva el silbato a la boca.",
    "protagonista": {
@@ -1089,7 +1091,7 @@
     "A": "Te tapas los oídos y corres a las dunas",
     "B": "Te pones los cascos a tope y caminas con ellos, fingiendo"
    },
-   "nota": "P3 en cola para el 17-dic 12:00. La P4 debería cerrar la serie.",
+   "nota": "P3 publicada el 17-dic 12:00. La P4 debería cerrar la serie (o P5 si sigue siendo la mejor).",
    "comentarios": {
     "1": {
      "A": "17945931762388694",
@@ -1098,13 +1100,17 @@
     "2": {
      "A": "18127743241730469",
      "B": "18218617513363021"
+    },
+    "3": {
+     "A": "18227777929344109",
+     "B": "18136604824830104"
     }
    },
    "opciones_final": {
-    "A": "Tiras los cascos lejos y corres al aparcamiento",
-    "B": "Sigues a la chica de la toalla roja a su escondite en las dunas"
+    "A": "Rompes la ventana de atrás y corres al aparcamiento",
+    "B": "Le arrancas el silbato a la chica y pitas tú"
    },
-   "ultima_publicacion": "2026-12-16 12:00",
+   "ultima_publicacion": "2026-12-17 12:00",
    "voto_P1": "A (22 ❤️ + 5 comentarios A; B 2 ❤️ + 3 comentarios B)",
    "trama_P2": "Te tapas los oídos y corres a las dunas. La ola cae sin ruido y la playa queda vacía. Arriba, la chica de la toalla roja (pelirroja, algodón en los oídos) te escribe: «No hables. Él no toca el silbato. Lo tocan los cascos. Los tuyos». Tus cascos, apagados, se encienden solos y pitan. Abajo la gente ha vuelto, chorreando, y se gira a la vez hacia las dunas: te han oído.",
    "final_P2": {
@@ -1215,7 +1221,8 @@
    "final_P2": {
     "A": "Golpeas el cristal desde dentro hasta romperlo",
     "B": "Llamas a tu propio móvil para que la otra tú vuelva"
-   }
+   },
+   "voto_P2": "A (5 ❤️ + 1 comentario «Aaaaa»; B 4 ❤️)"
   }
  ]
 }
