@@ -754,6 +754,16 @@
     "A": "18116204168237346",
     "B": "18107218631040528"
    }
+  },
+  {
+   "slug": "gimnasio_p1",
+   "serie": "El gimnasio",
+   "parte": 1,
+   "publicar": "2026-12-19 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Historia nueva: ganó la A de playa_p4 (El gimnasio, 1 ❤️ frente a 0 a las 19:01 del 18-dic)",
+   "nota": "Hecho por la ejecución de las 18:50 del 18-dic (voz 442 créditos, 58,2 s; vídeo 60,1 s). Escenas nuevas en motor2d: gym (modo giro), consola (modo para|dias), pulsera, monitora, salta."
   }
  ]
 }

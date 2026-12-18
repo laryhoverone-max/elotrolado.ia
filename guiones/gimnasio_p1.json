@@ -1,0 +1,176 @@
+{
+ "serie": "El gimnasio",
+ "parte": 1,
+ "salida": "gimnasio_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   190,
+   150
+  ],
+  "piel_s": [
+   200,
+   156,
+   118
+  ],
+  "pelo": [
+   26,
+   24,
+   30
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   40,
+   190,
+   215
+  ],
+  "pantalon": [
+   60,
+   50,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   250,
+   220,
+   200
+  ],
+  "piel_s": [
+   222,
+   184,
+   162
+  ],
+  "pelo": [
+   240,
+   206,
+   110
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   230,
+   50,
+   90
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   36,
+   34,
+   48
+  ],
+  "pulsera": [
+   176,
+   232,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "consola",
+   "modo": "para",
+   "cuando": 0.2,
+   "pills": [
+    [
+     "19:00 · GIMNASIO",
+     "morado"
+    ]
+   ],
+   "voz": "[serious] Pulsas el botón de parar. Tu cinta se para. Las de los demás, no. Nadie puede bajarse."
+  },
+  {
+   "tipo": "pulsera",
+   "pills": [
+    [
+     "TÚ NO TE LA PUSISTE",
+     "naranja"
+    ]
+   ],
+   "voz": "En la entrada regalaban una pulsera. Todos se la pusieron. Tú te la guardaste en el bolsillo."
+  },
+  {
+   "tipo": "monitora",
+   "tension": true,
+   "pills": [
+    [
+     "LA MONITORA",
+     "rojo"
+    ]
+   ],
+   "voz": "La monitora se acerca, sonriendo: «¿Ya te has cansado? Qué raro. Aquí nadie se cansa»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "gym",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Cinta 7. No me mires.",
+    "Llevo corriendo desde el martes.",
+    "La pulsera no te deja parar.",
+    "Tírala."
+   ],
+   "pills": [
+    [
+     "CINTA 7",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil: «Cinta siete. No me mires. Llevo corriendo desde el martes. La pulsera no te deja parar. Tírala»."
+  },
+  {
+   "tipo": "gym",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«SUBE»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Y entonces todos giran la cabeza hacia ti, sin dejar de correr. Y dicen a la vez, con la voz de la monitora: «Sube»."
+  },
+  {
+   "tipo": "consola",
+   "modo": "dias",
+   "cuando": 0.45,
+   "tension": true,
+   "pills": [
+    [
+     "YA LA LLEVAS PUESTA",
+     "rojo"
+    ]
+   ],
+   "voz": "Buscas la pulsera en el bolsillo. No está. La llevas puesta. Y la pantalla de tu cinta dice: «Llevas corriendo cuatro días»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Saltas y corres a la salida",
+    "imagen": "salta"
+   },
+   "B": {
+    "titulo": "Sigues y ayudas a la cinta 7",
+    "imagen": "gym"
+   },
+   "voz": "Tu cinta arranca sola. ¿Qué haces? La A: saltas en marcha y corres a la salida. O la B: sigues corriendo y haces un plan con la cinta siete. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Pulsas el botón de parar y tu cinta se para. Las de los demás, no. Nadie puede bajarse. 🏃\nEL GIMNASIO · Parte 1. ¿A o B? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 2 y envíaselo a quien siempre dice «mañana empiezo el gimnasio».\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Saltas en marcha y corres a la salida (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Sigues corriendo y haces un plan con la cinta 7 (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.7
+ }
+}

@@ -7,7 +7,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
-Tipos de escena: metro_anden, metro_vagon (modo billetes, cuando), revisor, pantalla (cuando), playa, playa_orilla (modo giro, cuando), socorrista (baja), ola, pelu (modo giro, cuando), pelu_prota (modo levanta, cuando), peluquero; fondos metro|playa|pelu;
+Tipos de escena: gym (modo giro, cuando), consola (modo para|dias, cuando), pulsera, monitora, salta, metro_anden, metro_vagon (modo billetes, cuando), revisor, pantalla (cuando), playa, playa_orilla (modo giro, cuando), socorrista (baja), ola, pelu (modo giro, cuando), pelu_prota (modo levanta, cuando), peluquero; fondos metro|playa|pelu;
 cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
 piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas, quien: prota, placa: [l1, l2]), tarta, almacen (modo fila|placa|abren|chaleco|cajera), chaleco, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
@@ -29,6 +29,7 @@ FK = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 G = {}
 COL = {"naranja": (230, 140, 40), "azul": (50, 120, 210), "rojo": (205, 60, 60), "verde": (50, 160, 100), "morado": (130, 80, 200)}
 CEJA = (28, 20, 18)
+LIMA = (176, 232, 50)
 
 def T(v): return tuple(int(c) for c in v)
 def rnd(s): return random.Random(s)
@@ -60,7 +61,9 @@ def cara(img, cx, cy, r, sp, miedo=0.4, mira=(0, 0), cierre=0.0, gotas=0.0, t=0.
     malo = sp.get("malo", False)
     piel, piel_s = T(sp.get("piel", (176, 118, 84))), T(sp.get("piel_s", (140, 88, 62)))
     d = ImageDraw.Draw(img)
-    if sp.get("peinado") == "largo": pelo(d, cx, cy, r, dict(sp, gorra=None), detras=True)
+    if sp.get("peinado") == "largo": 
+        pelo(d, cx, cy, r, dict(sp, gorra=None), detras=True)
+        d.rounded_rectangle([cx-r*0.34, cy+r*0.6, cx+r*0.34, cy+r*1.42], radius=int(r*0.1), fill=piel_s)  # cuello por delante de la melena (que no parezca barba)
     for sx in (-1, 1):
         d.ellipse([cx+sx*r*0.98-r*0.16, cy-r*0.05, cx+sx*r*0.98+r*0.16, cy+r*0.3], fill=piel_s)
     d.ellipse([cx-r, cy-r*1.08, cx+r, cy+r*1.02], fill=piel)
@@ -149,6 +152,13 @@ def cuerpo(img, cx, top, s, sp, fase=0.0, anda=0.0, mira=(0, 0), cierre=0.0, mie
             hx, hy2 = x+u(40), hy+u(20)
         elif pose == "prismaticos":
             hx, hy2 = cx+sx*u(40), hy+u(40)
+        elif pose == "corre":  # brazos doblados que suben y bajan (gimnasio)
+            hx, hy2 = x-sx*u(26), hy+u(235)+math.sin(fase+k*math.pi)*u(62)
+        elif pose == "bolsillo" and sx == 1:  # de enseñar la pulsera a guardarla en el bolsillo
+            b_ = sp.get("guarda", 0.0)
+            hx, hy2 = x+u(60)*(1-b_)-u(40)*b_, hy+u(130)+u(245)*b_
+            if b_ < 0.9:
+                d.ellipse([hx-u(46), hy2-u(72), hx+u(46), hy2-u(6)], outline=LIMA, width=max(3, int(u(16))))
         elif pose == "tapa":  # se tapa los oídos
             hx, hy2 = cx+sx*u(84), hy+u(8)+math.sin(t*9+k)*u(4)
         else:
@@ -157,6 +167,9 @@ def cuerpo(img, cx, top, s, sp, fase=0.0, anda=0.0, mira=(0, 0), cierre=0.0, mie
         d.line([sh, (hx, hy2)], fill=manga, width=int(u(40)))
         d.ellipse([x-u(20), hy+u(120), x+u(20), hy+u(160)], fill=manga)
         d.ellipse([hx-u(24), hy2-u(24), hx+u(24), hy2+u(24)], fill=piel)
+        if sp.get("pulsera") and sx == 1:
+            px, py = hx+(sh[0]-hx)*0.2, hy2+(sh[1]-hy2)*0.2
+            d.rounded_rectangle([px-u(25), py-u(11), px+u(25), py+u(11)], radius=int(u(9)), fill=T(sp["pulsera"]))
         if pose == "tijeras" and sx == 1:
             ab = 0.22+0.22*math.sin(t*9)
             for sg in (-1, 1):
@@ -403,6 +416,8 @@ def fondo(nom, t):
         img = _salon(t, 0.5)
     elif nom == "bano":
         img = _bano(t)
+    elif nom == "gym":
+        img = _gym(t)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -1425,7 +1440,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -2639,6 +2654,161 @@ def esc_noticia(e, t, k):
     img = zoom(img, 1.0+0.1*ease(k/q)+0.12*b+0.04*golpe, 0.5, 0.45 if b <= 0 else 0.45+0.03*b, dx=math.sin(t*42)*10*golpe)
     return rojo(img, e, k, q, 0.12)
 
+# ======================================================================== escenas: EL GIMNASIO
+VIO, VIO_O, CORAL = (122, 92, 214), (92, 66, 176), (255, 120, 80)
+PASO = 8.5   # todos corren al MISMO ritmo
+def _siete():
+    return {"sexo": "mujer", "piel": (240, 205, 180), "piel_s": (210, 172, 148), "pelo": (176, 178, 186), "peinado": "largo",
+            "camiseta": (255, 120, 80), "pantalon": (50, 60, 90)}
+
+def _pared_gym(img, t, y1=1010):
+    degradado(img, (206, 190, 250), (176, 154, 238), 0, y1)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 120], fill=(240, 236, 252))
+    for i in range(4): d.rounded_rectangle([40+i*265, 44, 245+i*265, 76], radius=14, fill=(255, 255, 255))
+    for i in range(3):  # ventanales con la ciudad de día
+        x0 = 40+i*345
+        v = Image.new("RGB", (310, 470)); degradado(v, (110, 190, 245), (206, 236, 252), 0, 470)
+        dv = ImageDraw.Draw(v); rg = rnd(40+i)
+        nx = (t*14+i*140) % 460-90
+        for dx, dy, rr in ((0, 0, 26), (30, -12, 32), (62, 0, 26)): dv.ellipse([nx+dx-rr, 100+dy-rr, nx+dx+rr, 100+dy+rr], fill=(255, 255, 255))
+        x = -10
+        while x < 310:
+            w = rg.randint(50, 90); h = rg.randint(120, 260); c = rg.choice([(240, 196, 150), (236, 160, 130), (160, 190, 220), (250, 220, 170)])
+            dv.rectangle([x, 470-h, x+w, 470], fill=c)
+            for yy in range(470-h+16, 460, 34):
+                for xx in range(x+10, x+w-12, 22): dv.rectangle([xx, yy, xx+10, yy+16], fill=(255, 250, 225))
+            x += w+6
+        img.paste(v, (x0, 250)); d.rectangle([x0, 250, x0+310, 720], outline=(250, 250, 255), width=12)
+    d.rounded_rectangle([190, 140, 890, 232], radius=20, fill=VIO_O)
+    d.text((540, 186), "NO PARES NUNCA", font=F(FX, 62), fill=LIMA, anchor="mm")
+    d.rectangle([0, y1-24, W, y1], fill=LIMA)
+
+def _suelo_gym(d, y0=1010):
+    d.rectangle([0, y0, W, H], fill=(96, 100, 124))
+    for j in range(7):
+        y = y0+(j/7)**1.6*(H-y0); d.line([(0, y), (W, y)], fill=(86, 90, 112), width=4)
+    for i in range(-8, 9): d.line([(540+i*80, y0), (540+i*260, H)], fill=(86, 90, 112), width=4)
+
+def corredor(img, x, pie, s, sp, t, num, mira=(0, 0), sonr=None, miedo=0.1, cierre=0.0, corre=True, vel=1.0):
+    """Alguien corriendo en su cinta, de frente. pie = y de los pies."""
+    u = lambda v: v*s; d = ImageDraw.Draw(img)
+    d.polygon([(x-u(120), pie-u(70)), (x+u(120), pie-u(70)), (x+u(165), pie+u(60)), (x-u(165), pie+u(60))], fill=(44, 46, 58))
+    for j in range(5):  # la banda se mueve hacia atrás
+        f = ((j/5)+(t*1.9*vel if corre else 0)) % 1.0
+        y = pie+u(56)-f*u(120); w = u(148)-f*u(36)
+        d.line([(x-w, y), (x+w, y)], fill=(74, 78, 94), width=max(2, int(u(7))))
+    for sx in (-1, 1): d.polygon([(x+sx*u(120), pie-u(70)), (x+sx*u(142), pie-u(70)), (x+sx*u(196), pie+u(60)), (x+sx*u(165), pie+u(60))], fill=(232, 234, 242))
+    cuerpo(img, x, pie-u(755), s, sp, fase=t*PASO, anda=1.0 if corre else 0.0, pose="corre" if corre else "de_pie", mira=mira, sonrisa=sonr, miedo=miedo, cierre=cierre, t=t)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([x-u(196), pie+u(56), x+u(196), pie+u(112)], radius=int(u(20)), fill=(232, 234, 242))
+    for sx in (-1, 1): d.line([(x+sx*u(178), pie+u(80)), (x+sx*u(150), pie-u(330))], fill=(214, 217, 228), width=max(3, int(u(24))))
+    d.rounded_rectangle([x-u(172), pie-u(370), x+u(172), pie-u(262)], radius=int(u(26)), fill=(240, 242, 248))
+    d.rounded_rectangle([x-u(60), pie-u(356), x+u(60), pie-u(276)], radius=int(u(14)), fill=VIO_O)
+    d.text((x, pie-u(316)), str(num), font=F(FX, max(10, int(u(66)))), fill=LIMA, anchor="mm")
+
+def _gym(t, giro=0.0, siete=True):
+    img = Image.new("RGB", (W, H)); _pared_gym(img, t); d = ImageDraw.Draw(img); _suelo_gym(d)
+    for fila, (xs, pie, s, n0) in enumerate((((140, 407, 673, 940), 1080, 0.56, 1), ((190, 540, 890), 1330, 0.82, 5))):
+        for i, x in enumerate(xs):
+            n = n0+i; sp = dict(gente(41, n), pulsera=LIMA)
+            if n == 7:
+                if not siete: continue
+                sp = dict(_siete(), pulsera=LIMA)
+            if giro > 0.5 and n != 7:
+                corredor(img, x, pie, s, dict(sp, malo=True), t, n, mira=((540-x)/900, 0.1), sonr=0.4+0.55*giro)
+            else:
+                asus = n == 7 and giro > 0.5
+                corredor(img, x, pie, s, sp, t, n, mira=(0.7*math.sin(t*4), 0.1) if asus else (-0.8, 0), miedo=0.95 if asus else 0.1,
+                         cierre=0.0 if n != 7 else parpadeo(t, 1.9))
+    return img
+
+def esc_gym(e, t, k):
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.3); a = ease((k-q)/0.05); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = zoom(_gym(t, giro=a), 1.06+0.2*ease(k)+0.05*golpe, 0.5, 0.42, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*12)
+        return rojo(img, e, k, q, 0.14)
+    return rojo(zoom(_gym(t), 1.04+0.16*ease(k), 0.3+0.5*ease(k), 0.45, dy=math.sin(t*PASO*2)*3), e, k)
+
+def esc_consola(e, t, k):
+    """Tu cinta vista por ti. modo 'para': pulsas STOP y la tuya se para (las demás no). modo 'dias': la pantalla marca DÍAS y llevas la pulsera."""
+    dias = e.get("modo") == "dias"; q = e.get("cuando", 0.16); a = ease((k-q)/0.05)
+    img = _gym(t, giro=1.0 if dias else 0.0).filter(ImageFilter.GaussianBlur(5 if dias else 2.5))
+    img.paste(img.crop((0, 130, W, H)), (0, 0)); d = ImageDraw.Draw(img)
+    vib = 0 if (not dias and a > 0.9) else math.sin(t*38)*4
+    y = 730+vib
+    for sx in (-1, 1): d.line([(540+sx*430, y+200), (540+sx*560, H)], fill=(214, 217, 228), width=70)
+    d.rounded_rectangle([50, y, 1030, y+620], radius=70, fill=(240, 242, 248)); d.rounded_rectangle([50, y+560, 1030, y+620], radius=40, fill=(206, 210, 224))
+    d.rounded_rectangle([110, y+50, 970, y+300], radius=36, fill=(34, 26, 70))
+    if dias:
+        d.text((540, y+96), "LLEVAS CORRIENDO", font=F(FX, 46), fill=(200, 190, 240), anchor="mm")
+        n = min(4, 1+int(ease(k/max(0.01, q))*3.01))
+        d.text((540, y+200), f"{n} DÍAS" if n > 1 else "1 DÍA", font=F(FX, int(130+10*math.sin(t*9))), fill=(255, 90, 80), anchor="mm")
+    else:
+        v = 8.0*(1-ease((k-q)/0.12))
+        d.text((330, y+110), "VELOCIDAD", font=F(FB, 38), fill=(200, 190, 240), anchor="mm")
+        d.text((330, y+205), f"{v:.1f}".replace(".", ","), font=F(FX, 120), fill=LIMA if v > 0.05 else (255, 90, 80), anchor="mm")
+        d.text((740, y+110), "ESTADO", font=F(FB, 38), fill=(200, 190, 240), anchor="mm")
+        d.text((740, y+205), "PARADA" if a > 0.5 else "EN MARCHA", font=F(FX, 64), fill=(255, 90, 80) if a > 0.5 else LIMA, anchor="mm")
+    bx, by = 540, y+430; pul = a*10 if not dias else 0
+    d.ellipse([bx-110, by-96, bx+110, by+110], fill=(150, 20, 34)); d.ellipse([bx-104, by-104+pul, bx+104, by+92+pul], fill=(230, 46, 58))
+    d.text((bx, by-6+pul), "STOP", font=F(FX, 66), fill=(255, 255, 255), anchor="mm")
+    # tu mano
+    sp = prota(); piel, ps = T(sp["piel"]), T(sp["piel_s"])
+    if dias:
+        sube = ease(k/0.15); hx, hy = 830, 1330+500*(1-sube)+math.sin(t*9)*6; tx, ty = hx, hy
+        d.line([(hx+150, H+260), (hx+20, hy+130)], fill=piel, width=150)
+        pxx, pyy = hx+52, hy+250
+        g = 0.5+0.5*math.sin(t*10)
+        brillo(img, pxx, pyy, 230, LIMA, 0.5*g*ease((k-q)/0.1)); d = ImageDraw.Draw(img)
+        d.line([(pxx-92, pyy+22), (pxx+92, pyy-22)], fill=LIMA, width=66); d.line([(pxx-92, pyy+40), (pxx+92, pyy-4)], fill=(120, 170, 20), width=10)
+        for j in range(4):
+            fx = hx-72+j*46; d.line([(fx, hy+20), (fx-6, hy-110+abs(j-1.5)*18)], fill=piel, width=42); d.ellipse([fx-27, hy-131+abs(j-1.5)*18, fx+15, hy-89+abs(j-1.5)*18], fill=piel)
+        d.rounded_rectangle([hx-96, hy-10, hx+92, hy+150], radius=60, fill=piel); d.line([(hx-80, hy+90), (hx-140, hy+10)], fill=piel, width=44); d.ellipse([hx-162, hy-12, hx-118, hy+32], fill=piel)
+    else:
+        ida = ease(k/q) if k < q else 1-0.45*ease((k-q-0.12)/0.2)
+        tx, ty = bx+26+260*(1-ida), by+10+560*(1-ida)+pul
+        d.line([(tx+360, ty+760), (tx+120, ty+250)], fill=piel, width=150)
+        d.rounded_rectangle([tx+6, ty+130, tx+210, ty+320], radius=70, fill=piel)
+        for j in range(3): d.ellipse([tx+60+j*46, ty+118+j*14, tx+116+j*46, ty+186+j*14], fill=ps)
+        d.line([(tx+46, ty+190), (tx, ty)], fill=piel, width=56); d.ellipse([tx-28, ty-28, tx+28, ty+28], fill=piel)
+        d.ellipse([tx-16, ty-22, tx+14, ty+6], fill=(250, 226, 214))
+    golpe = max(0, 1-abs(k-q-0.02)/0.05)
+    img = zoom(img, 1.02+0.12*ease(k)+0.04*golpe, 0.5, 0.5, dx=math.sin(t*42)*9*golpe)
+    return rojo(img, e, k, q, 0.14)
+
+def esc_pulsera(e, t, k):
+    """La entrada: pulseras gratis. Todos se la ponen; tú te la guardas en el bolsillo."""
+    img = Image.new("RGB", (W, H)); _pared_gym(img, t, 1080); d = ImageDraw.Draw(img); _suelo_gym(d, 1080)
+    for i, x0 in enumerate((1180, 1480)):  # otros que ya la llevan pasan por detrás
+        x = x0-((t*110) % 1500); s2 = 0.72
+        cuerpo(img, x, 1190-755*s2, s2, dict(gente(41, i+2), pulsera=LIMA), fase=t*7+i, anda=1.0, mira=(-0.6, 0), miedo=0.0, t=t, cierre=parpadeo(t, 2.9, i))
+    s = 0.95; cuerpo(img, 250, 1330-755*s, s, malo(), t=t, mira=(0.8, 0.1), sonrisa=0.6, cierre=parpadeo(t, 3.1)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([-30, 960, 520, 1420], radius=30, fill=VIO); d.rounded_rectangle([-40, 925, 540, 985], radius=24, fill=(250, 250, 255))
+    d.rounded_rectangle([30, 1040, 490, 1220], radius=22, fill=(255, 255, 255))
+    d.text((260, 1095), "PULSERA GRATIS", font=F(FX, 46), fill=VIO_O, anchor="mm"); d.text((260, 1165), "Póntela al entrar", font=F(FB, 42), fill=(230, 70, 70), anchor="mm")
+    d.chord([330, 800, 510, 990], 0, 180, fill=(200, 225, 240))
+    for j in range(5): d.ellipse([336+j*30, 856-abs(j-2)*-8, 386+j*30, 900-abs(j-2)*-8], outline=LIMA, width=12)
+    g = ease((k-0.55)/0.25); s = 1.25
+    cuerpo(img, 780, 1640-755*s, s, dict(prota(), guarda=g), pose="bolsillo", t=t, mira=(0.5, 0.6) if k > 0.3 else (-0.8, 0), miedo=0.15, cierre=parpadeo(t, 2.4))
+    return rojo(zoom(img, 1.02+0.16*ease(k), 0.4+0.5*ease(k), 0.5, dy=math.sin(t*1.1)*6), e, k)
+
+def esc_monitora(e, t, k):
+    img = _gym(t).filter(ImageFilter.GaussianBlur(7))
+    s = 1.0+0.5*ease(k/0.7); anda = 1.0 if k < 0.7 else 0.0
+    cuerpo(img, 540, 1710-755*s, s, dict(malo(), pulsera=None), fase=t*6.5, anda=anda, mira=(0, 0.15), sonrisa=0.25+0.7*ease((k-0.35)/0.2), cierre=parpadeo(t, 3.2), t=t)
+    return rojo(zoom(img, 1.0+0.22*ease((k-0.35)/0.55), 0.5, 0.33), e, k, 0.5)
+
+def esc_salta(e, t, k):
+    """Tú saltas de la cinta hacia la salida."""
+    img = Image.new("RGB", (W, H)); _pared_gym(img, t); d = ImageDraw.Draw(img); _suelo_gym(d)
+    d.rounded_rectangle([640, 560, 1000, 1150], radius=20, fill=(236, 250, 255), outline=(60, 170, 100), width=18)
+    d.rounded_rectangle([690, 640, 950, 725], radius=16, fill=(60, 170, 100)); d.text((820, 682), "SALIDA", font=F(FX, 54), fill=(255, 255, 255), anchor="mm")
+    corredor(img, 200, 1300, 0.85, dict(gente(41, 6), pulsera=LIMA, malo=True), t, 6, mira=(1, 0), sonr=0.9)
+    sp = dict(prota(), pulsera=LIMA); sal = abs(math.sin(t*4))*70
+    cuerpo(img, 570+40*math.sin(t*2), 560-sal, 0.95, sp, fase=t*12, anda=1.0, pose="corre", mira=(1, 0), miedo=0.9, t=t)
+    return zoom(img, 1.05, 0.5, 0.45)
+
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -2652,7 +2822,8 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "playa": esc_playa, "dunas": esc_dunas, "playa_orilla": esc_playa_orilla, "socorrista": esc_socorrista, "ola": esc_ola,
        "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero,
        "casa": esc_casa, "caseta": esc_caseta, "espejo": esc_espejo, "bano": esc_bano, "carnet": esc_carnet,
-       "regalo": esc_regalo, "puerta_sale": esc_puerta_sale, "puerta_tu": esc_puerta_tu, "puerta_entra": esc_puerta_entra, "noticia": esc_noticia}
+       "regalo": esc_regalo, "puerta_sale": esc_puerta_sale, "puerta_tu": esc_puerta_tu, "puerta_entra": esc_puerta_entra, "noticia": esc_noticia,
+       "gym": esc_gym, "consola": esc_consola, "pulsera": esc_pulsera, "monitora": esc_monitora, "salta": esc_salta}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

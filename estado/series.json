@@ -1280,6 +1280,92 @@
     "A": "Rompes el espejo y la dejas salir",
     "B": "Tapas el espejo y te quedas con su vida"
    }
+  },
+  {
+   "serie": "El gimnasio",
+   "slug": "gimnasio",
+   "paleta": "gym-violeta-lima",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Gimnasio a las 19:00. Pulsas STOP y tu cinta se para; las de los demás no: nadie puede bajarse. En la entrada regalaban una pulsera; todos se la pusieron y tú la guardaste en el bolsillo. La monitora (cara de mala): «Aquí nadie se cansa». Mensaje: «Cinta 7. Llevo corriendo desde el martes. La pulsera no te deja parar. Tírala». Giro de grupo: todos se giran sin dejar de correr y dicen con la voz de la monitora «Sube». Giro final: la pulsera ya la llevas puesta y la pantalla marca «Llevas corriendo 4 días». Tu cinta arranca sola.",
+   "protagonista": {
+    "sexo": "hombre",
+    "piel": [
+     232,
+     190,
+     150
+    ],
+    "piel_s": [
+     200,
+     156,
+     118
+    ],
+    "pelo": [
+     26,
+     24,
+     30
+    ],
+    "peinado": "corto",
+    "chaqueta": null,
+    "camiseta": [
+     40,
+     190,
+     215
+    ],
+    "pantalon": [
+     60,
+     50,
+     110
+    ]
+   },
+   "malo": {
+    "sexo": "mujer",
+    "piel": [
+     250,
+     220,
+     200
+    ],
+    "piel_s": [
+     222,
+     184,
+     162
+    ],
+    "pelo": [
+     240,
+     206,
+     110
+    ],
+    "peinado": "largo",
+    "chaqueta": [
+     230,
+     50,
+     90
+    ],
+    "camiseta": [
+     250,
+     250,
+     250
+    ],
+    "pantalon": [
+     36,
+     34,
+     48
+    ],
+    "pulsera": [
+     176,
+     232,
+     50
+    ],
+    "malo": true
+   },
+   "aliada": "Cinta 7: mujer de pelo gris, camiseta coral (función _siete en motor2d)",
+   "final_P1": {
+    "A": "Saltas en marcha y corres a la salida",
+    "B": "Sigues corriendo y haces un plan con la cinta 7"
+   },
+   "nota": "P1 en cola para el 19-dic 12:00. Al publicarla, poner ultima_parte 1, media_id y comentarios."
   }
  ]
 }
