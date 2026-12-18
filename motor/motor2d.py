@@ -401,6 +401,8 @@ def fondo(nom, t):
         img = _pelu(t, 0.5, peluquero=False)
     elif nom == "casa":
         img = _salon(t, 0.5)
+    elif nom == "bano":
+        img = _bano(t)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -1423,7 +1425,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -1449,13 +1451,13 @@ def esc_eleccion(e, t, k, t_fin=None):
         capa(img, lambda d_: d_.rectangle([0, 0, W, H], fill=(8, 10, 20, int(228*a))))
         d = ImageDraw.Draw(img)
         z = 1+0.04*math.sin(t*4)
-        d.text((W/2, 760), "CONTINUARÁ", font=F(FX, int(96*z)), fill=(255, 255, 255), anchor="mm")
+        d.text((W/2, 760), "FIN" if G.get("final") else "CONTINUARÁ", font=F(FX, int(96*z)), fill=(255, 255, 255), anchor="mm")
         d.text((W/2, 870), f"{G['serie'].upper()} · PARTE {G['parte']}", font=F(FB, 44), fill=(200, 205, 220), anchor="mm")
         for j, (l, c) in enumerate((("A", (240, 140, 40)), ("B", (60, 130, 230)))):
             x = W/2+(j*2-1)*130; rr = 80+6*math.sin(t*5+j*1.5)
             d.ellipse([x-rr, 1060-rr, x+rr, 1060+rr], fill=c)
             d.text((x, 1060), l, font=F(FX, 90), fill=(255, 255, 255), anchor="mm")
-        d.text((W/2, 1230), f"La parte {G['parte']+1} la decides tú", font=F(FB, 44), fill=(220, 224, 235), anchor="mm")
+        d.text((W/2, 1230), "La última decisión es tuya" if G.get("final") else f"La parte {G['parte']+1} la decides tú", font=F(FB, 44), fill=(220, 224, 235), anchor="mm")
     return img
 
 def esc_parada(e, t, k):
@@ -2314,6 +2316,7 @@ def _grietas(d, cx, cy, n, semilla=3, largo=900, ancho=6):
 def esc_espejo(e, t, k):
     """modo: grietas (desde DENTRO del espejo: golpeas y el cristal se raja) | rompe (estalla; caes fuera) | otra (la otra tú vuelve con tu bolso, cara de malo)"""
     m = e.get("modo", "grietas")
+    if m in ("trozo", "traga"): return _espejo_trozo(e, t, k)
     if m == "grietas":
         img = _pelu(t, k).transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(4))
         capa(img, lambda d_: d_.rectangle([0, 0, W, H], fill=(170, 210, 230, 70)))
@@ -2373,6 +2376,126 @@ def esc_espejo(e, t, k):
     img = zoom(img, 1.0+0.3*ease((k-q)/0.6), 0.5, 0.55, dx=math.sin(t*0.9)*10)
     return rojo(img, e, k, q, 0.18)
 
+def _bolso(d, bx, by, s=1.0):
+    d.arc([bx-55*s, by-90*s, bx+55*s, by+20*s], 180, 360, fill=(120, 40, 70), width=int(10*s))
+    d.rounded_rectangle([bx-75*s, by-20*s, bx+75*s, by+110*s], radius=int(20*s), fill=(200, 60, 110))
+    d.rectangle([bx-12*s, by+10*s, bx+12*s, by+34*s], fill=ORO)
+
+def _trozo(img, cx, cy, s, sp, t, traga=False, k=0.0):
+    """Tu mano con un trozo de espejo en punta; dentro se refleja sp."""
+    pts = [(cx-150*s, cy-330*s), (cx+60*s, cy-400*s), (cx+190*s, cy-120*s), (cx+120*s, cy+230*s), (cx-60*s, cy+330*s), (cx-190*s, cy+60*s)]
+    R = Image.new("RGB", (W, H), (190, 222, 236)); degradado(R, (214, 236, 246), (150, 196, 216))
+    if traga: cuerpo(R, cx, cy-300*s, 0.62*s, sp, pose="de_pie", miedo=1.0, t=t, mira=(math.sin(t*9), 0))
+    else: cara(R, cx, cy-30*s, 165*s, sp, miedo=0.9, sonrisa=None, mira=(0, 0), cierre=0.0, gotas=0.6, t=t)
+    capa(R, lambda d_: d_.polygon([(cx-120*s, cy-330*s), (cx-40*s, cy-360*s), (cx-120*s, cy+120*s), (cx-190*s, cy+40*s)], fill=(255, 255, 255, 90)))
+    mk = Image.new("L", (W, H), 0); ImageDraw.Draw(mk).polygon(pts, fill=255)
+    img.paste(R, (0, 0), mk)
+    d = ImageDraw.Draw(img); d.line(pts+[pts[0]], fill=(255, 255, 255), width=int(12*s), joint="curve")
+    p = prota(); piel, ps, cami = T(p["piel"]), T(p["piel_s"]), T(p.get("camiseta", (150, 200, 60)))
+    y = cy+330*s
+    d.polygon([(cx-110*s, y+150*s), (cx+110*s, y+150*s), (cx+260*s, H+200), (cx-60*s, H+200)], fill=cami)
+    d.rounded_rectangle([cx-150*s, y-90*s, cx+150*s, y+170*s], radius=int(70*s), fill=piel)
+    for j in range(1, 4): d.line([(cx-150*s+j*75*s, y-80*s), (cx-150*s+j*75*s, y+30*s)], fill=ps, width=int(8*s))
+    d.rounded_rectangle([cx-140*s, y+30*s, cx+60*s, y+95*s], radius=int(32*s), fill=ps)
+
+def _espejo_trozo(e, t, k):
+    m = e["modo"]; q = e.get("cuando", 0.5)
+    img = Image.new("RGB", (W, H)); d = ImageDraw.Draw(img)
+    _pared_pelu(img, d); d = ImageDraw.Draw(img); _suelo_pelu(d, 1150)
+    if m == "trozo":  # apuntas a la otra tú, que se ríe hasta que se ve
+        v = ease((k-q)/0.12); sp = prota(); top = 1450-755*1.05
+        cuerpo(img, 330+math.sin(t*1.2)*8, top, 1.05, dict(sp, malo=True) if v < 0.5 else sp, mira=(0.8, 0.2), sonrisa=0.6+0.3*abs(math.sin(t*7)) if v < 0.5 else None,
+               miedo=0.95 if v > 0.5 else 0.0, t=t)
+        _bolso(ImageDraw.Draw(img), 490, top+550, 1.05)
+        a = ease(k/0.25)
+        _trozo(img, 770, 780+(1-a)*900+math.sin(t*2.2)*10, 0.95, sp, t)
+        fl = max(0, 1-abs(k-q)/0.06)
+        if fl: capa(img, lambda d_: d_.rectangle([0, 0, W, H], fill=(255, 255, 255, int(190*fl))))
+        img = zoom(img, 1.02+0.1*ease(k)+0.08*v, 0.55, 0.4, dx=math.sin(t*45)*12*fl)
+        return rojo(img, e, k, q, 0.13)
+    # traga: un remolino se la lleva dentro del trozo; el bolso cae al suelo
+    a = ease((k-q)/0.3); cx, cy = 600, 700
+    if a < 0.98:
+        z = 1.05*(1-0.92*a); x = 250+(cx-250)*a; y = (1450-755*1.05)*(1-a)+cy*a
+        for j in range(5):
+            rr = 420*(1-a)+70*j+30*math.sin(t*8+j)
+            d.arc([cx-rr, cy-rr, cx+rr, cy+rr], int(t*400+j*70) % 360, int(t*400+j*70) % 360+110, fill=(255, 255, 255), width=10)
+        cuerpo(img, x+math.sin(t*18)*30*a, y, z, prota(), miedo=1.0, mira=(1, 0), t=t)
+    d = ImageDraw.Draw(img); b = ease((k-q-0.1)/0.15)
+    _bolso(d, 240, 800+(1290-800)*b*b-40*abs(math.sin(b*math.pi))*0.5, 1.3)
+    _trozo(img, cx+60, cy+60+math.sin(t*(30 if k < 0.75 else 2))*6, 1.15, prota(), t, traga=a > 0.9)
+    return rojo(zoom(img, 1.02+0.16*ease((k-0.35)/0.6), 0.62, 0.42), e, k, q, 0.13)
+
+def _bano(t, puerta=True):
+    """Tu baño de día: azulejo turquesa, lavabo y espejo (sin reflejo)."""
+    img = Image.new("RGB", (W, H)); degradado(img, (206, 240, 236), (160, 218, 214)); d = ImageDraw.Draw(img)
+    for x in range(0, W+1, 120): d.line([(x, 0), (x, 1300)], fill=(240, 252, 250), width=5)
+    for y in range(0, 1301, 120): d.line([(0, y), (W, y)], fill=(240, 252, 250), width=5)
+    d.rectangle([0, 1300, W, H], fill=(236, 214, 180))
+    for x in range(-200, W+400, 180): d.line([(x, H), (540+(x-540)*0.6, 1300)], fill=(216, 190, 154), width=5)
+    d.rounded_rectangle([150, 190, 930, 1010], radius=60, fill=(255, 196, 70)); d.rounded_rectangle([178, 218, 902, 982], radius=44, fill=(214, 236, 244))
+    for i in range(3):  # bombillas
+        x = 300+i*240; d.ellipse([x-34, 110, x+34, 178], fill=(255, 250, 214)); brillo(img, x, 144, 120, (255, 244, 190), 0.35)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([90, 1130, 990, 1230], radius=40, fill=(255, 255, 255)); d.pieslice([200, 1040, 880, 1480], 0, 180, fill=(246, 250, 252))
+    d.rectangle([470, 1440, 610, 1720], fill=(232, 238, 242))
+    d.rounded_rectangle([515, 1040, 565, 1150], radius=20, fill=(170, 180, 190)); d.rounded_rectangle([515, 1030, 640, 1066], radius=16, fill=(170, 180, 190))
+    gy = 1070+((t*1.1) % 1)*90; d.ellipse([618, gy, 634, gy+24], fill=(90, 170, 220))
+    d.rounded_rectangle([180, 1030, 250, 1135], radius=12, fill=(255, 120, 120)); d.line([(205, 1040), (190, 960)], fill=(60, 120, 220), width=12); d.line([(225, 1040), (240, 970)], fill=(60, 180, 110), width=12)
+    return img
+
+def esc_bano(e, t, k):
+    """La de verdad, dentro del espejo, golpea llorando. Golpes en k = 0.3 y 0.5."""
+    img = _bano(t); sp = prota()
+    M = Image.new("RGB", (724, 764)); degradado(M, (170, 206, 220), (120, 160, 184)); 
+    golpes = [g for g in (0.36, 0.5) if k > g]; ult = golpes[-1] if golpes else -1
+    g = max(0, 1-abs(k-ult)/0.04) if golpes else 0
+    dm = ImageDraw.Draw(M); oy = (1-ease(k/0.2))*500
+    dm.rounded_rectangle([120, 600+oy, 604, 1200+oy], radius=150, fill=T(sp.get("camiseta", (150, 200, 60))))
+    dm.rounded_rectangle([312, 520+oy, 412, 660+oy], radius=36, fill=T(sp["piel_s"]))
+    cara(M, 362, 370+oy, 190, sp, miedo=1.0, mira=(0, 0.2), cierre=parpadeo(t, 1.6), t=t)
+    dm = ImageDraw.Draw(M)
+    for sx in (-1, 1):  # lágrimas
+        for j in range(3):
+            f = (t*0.8+j/3+0.15*sx) % 1; x = 362+sx*78; y = 420+oy+f*190
+            dm.ellipse([x-9, y-14, x+9, y+14], fill=(90, 180, 240))
+    for sx in (-1, 1):  # puños contra el cristal
+        r = 74+16*g; x = 362+sx*245; y = 560+oy*1.2-60*g
+        dm.rounded_rectangle([x-52, y, x+52, y+900], radius=40, fill=T(sp.get("camiseta", (150, 200, 60))))
+        dm.rounded_rectangle([x-r, y-r*0.8, x+r, y+r*0.8], radius=int(r*0.45), fill=T(sp["piel"]))
+        for j in range(1, 4): dm.line([(x-r+j*r/2, y-r*0.7), (x-r+j*r/2, y-r*0.05)], fill=T(sp["piel_s"]), width=6)
+    if golpes: _grietas(dm, 607, 480, 5*len(golpes), semilla=8, largo=200*len(golpes), ancho=5)
+    capa(M, lambda d_: d_.polygon([(30, 20), (170, 20), (30, 360)], fill=(255, 255, 255, 80)))
+    mk = Image.new("L", M.size, 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, M.width, M.height], radius=44, fill=255)
+    img.paste(M, (178, 218), mk)
+    img = zoom(img, 1.0+0.22*ease(k), 0.5, 0.3, dx=math.sin(t*50)*20*g, dy=math.cos(t*44)*12*g)
+    return rojo(img, e, k, 0.36, 0.13)
+
+def esc_carnet(e, t, k):
+    """Tu mano saca el carnet del bolso: las letras están del revés."""
+    img = _salon(t, 0.5, mesa=False).filter(ImageFilter.GaussianBlur(9)); sp = prota()
+    q = e.get("cuando", 0.4); a = ease((k-0.12)/0.28); v = ease((k-q)/0.15)
+    d = ImageDraw.Draw(img); _bolso(d, 540, 1290, 3.2)
+    C = Image.new("RGB", (860, 540), (236, 246, 250)); dc = ImageDraw.Draw(C); degradado(C, (214, 238, 250), (250, 224, 236), 0, 540)
+    dc.rectangle([0, 0, 860, 96], fill=(40, 120, 190)); dc.text((36, 48), "CARNET DE IDENTIDAD", font=F(FX, 46), fill=(255, 255, 255), anchor="lm")
+    dc.rounded_rectangle([40, 130, 330, 490], radius=24, fill=(255, 255, 255))
+    P = Image.new("RGB", (270, 340), (200, 224, 236)); dp = ImageDraw.Draw(P); dp.rounded_rectangle([20, 270, 250, 500], radius=70, fill=T(sp.get("camiseta", (150, 200, 60))))
+    cara(P, 135, 170, 88, sp, miedo=0.0, sonrisa=0.4, cierre=0.0, t=t); C.paste(P, (50, 140)); dc = ImageDraw.Draw(C)
+    for j, (a1, b1) in enumerate((("NOMBRE", "ERES TÚ"), ("DOMICILIO", "TU CASA"), ("VÁLIDO HASTA", "HOY"))):
+        dc.text((370, 150+j*118), a1, font=F(FB, 30), fill=(90, 110, 130)); dc.text((370, 186+j*118), b1, font=F(FX, 52), fill=(30, 40, 60))
+    C = C.transpose(Image.FLIP_LEFT_RIGHT)
+    mk = Image.new("L", C.size, 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, 859, 539], radius=44, fill=255)
+    ang = 7*math.sin(t*1.4)*(1-0.6*v); C = C.rotate(ang, expand=True, resample=Image.BICUBIC); mk = mk.rotate(ang, expand=True, resample=Image.BICUBIC)
+    y = int(1300-640*a)
+    if a > 0.02:
+        img.paste(C, (540-C.width//2, y-C.height//2+80), mk); d = ImageDraw.Draw(img)
+        for sx in (1,):  # tu mano, por abajo a la derecha
+            x = 540+sx*250; yy = y+330
+            d.polygon([(x-70, yy+60), (x+80, yy+60), (x+260, H+100), (x+20, H+100)], fill=T(sp.get("camiseta", (150, 200, 60))))
+            d.rounded_rectangle([x-95, yy-50, x+95, yy+130], radius=60, fill=T(sp["piel"])); d.rounded_rectangle([x-60, yy-120, x+10, yy+50], radius=34, fill=T(sp["piel_s"]))
+    img = zoom(img, 1.02+0.16*v+0.05*k, 0.5, 0.4, dx=math.sin(t*40)*8*max(0, 1-abs(k-q)/0.08))
+    return rojo(img, e, k, q, 0.12)
+
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -2385,7 +2508,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "metro_anden": esc_metro_anden, "portal": esc_portal, "metro_vagon": esc_metro_vagon, "revisor": esc_revisor, "pantalla": esc_pantalla,
        "playa": esc_playa, "dunas": esc_dunas, "playa_orilla": esc_playa_orilla, "socorrista": esc_socorrista, "ola": esc_ola,
        "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero,
-       "casa": esc_casa, "caseta": esc_caseta, "espejo": esc_espejo}
+       "casa": esc_casa, "caseta": esc_caseta, "espejo": esc_espejo, "bano": esc_bano, "carnet": esc_carnet}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

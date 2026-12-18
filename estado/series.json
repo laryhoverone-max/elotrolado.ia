@@ -1221,7 +1221,7 @@
     "A": "Rompes el espejo con el secador y corres a la calle",
     "B": "Te giras, te miras y finges ser como ellos"
    },
-   "nota": "P3 publicada el 17-dic 15:00. La P4 debería cerrar la serie.",
+   "nota": "P4 (FINAL) hecha y en cola para el 18-dic 15:00. Al publicarla, marcar la serie como terminada.",
    "comentarios": {
     "1": {
      "A": "18117214046076862",
@@ -1252,6 +1252,12 @@
    "final_P3": {
     "A": "Coges un trozo de espejo y te defiendes",
     "B": "La miras a los ojos sin parpadear para volver a cambiaros"
+   },
+   "voto_P3": "A (2 ❤️ frente a 0)",
+   "trama_P4": "FINAL. Apuntas a la otra tú con un trozo de espejo y el cristal se la traga. Los reflejos se giran hacia el peluquero, que te deja salir: «Hoy no te mires en ningún espejo». En casa, tu carnet tiene las letras del revés. La silla 3 (tu número): «La que está del revés eres tú. La de verdad soy yo». En el espejo del baño, ella golpea desde dentro, llorando.",
+   "final_P4": {
+    "A": "Rompes el espejo y la dejas salir",
+    "B": "Tapas el espejo y te quedas con su vida"
    }
   }
  ]

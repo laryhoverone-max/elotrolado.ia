@@ -1,0 +1,185 @@
+{
+ "serie": "La peluquería",
+ "parte": 4,
+ "salida": "peluqueria_p4",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "final": true,
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   110,
+   72,
+   50
+  ],
+  "piel_s": [
+   86,
+   54,
+   38
+  ],
+  "pelo": [
+   20,
+   16,
+   16
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   150,
+   200,
+   60
+  ],
+  "pantalon": [
+   60,
+   50,
+   90
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   208,
+   186
+  ],
+  "piel_s": [
+   210,
+   172,
+   150
+  ],
+  "pelo": [
+   60,
+   40,
+   30
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   30,
+   30,
+   34
+  ],
+  "pantalon": [
+   30,
+   30,
+   34
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "espejo",
+   "modo": "trozo",
+   "cuando": 0.55,
+   "tension": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ],
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Coges un trozo de espejo y apuntas a la otra tú. Se ríe. Hasta que se ve reflejada."
+  },
+  {
+   "tipo": "espejo",
+   "modo": "traga",
+   "cuando": 0.1,
+   "tension": true,
+   "pills": [
+    [
+     "DENTRO",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] El cristal se la traga. Su grito se queda dentro, muy pequeño. Solo queda tu bolso, en el suelo."
+  },
+  {
+   "tipo": "pelu",
+   "modo": "giro",
+   "cuando": 0.25,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "Todos los reflejos se giran a la vez. Pero esta vez no te miran a ti. Miran al peluquero."
+  },
+  {
+   "tipo": "peluquero",
+   "tension": true,
+   "pills": [
+    [
+     "EL PELUQUERO",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Él se acerca y te abre la puerta. «Vete, cariño. Pero hoy no te mires en ningún espejo»."
+  },
+  {
+   "tipo": "carnet",
+   "cuando": 0.4,
+   "tension": true,
+   "pills": [
+    [
+     "EN CASA",
+     "morado"
+    ]
+   ],
+   "voz": "[serious] Llegas a casa. Abres el bolso y sacas tu carnet. Las letras están del revés."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "bano",
+   "contacto": "Silla 3 (tu número)",
+   "mensajes": [
+    "Las letras están bien.",
+    "La que está del revés eres tú.",
+    "La de verdad soy yo."
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "SILLA 3",
+     "morado"
+    ]
+   ],
+   "voz": "Te escribe la silla tres: «Las letras están bien. La que está del revés eres tú. La de verdad soy yo»."
+  },
+  {
+   "tipo": "bano",
+   "tension": true,
+   "pills": [
+    [
+     "DESDE DENTRO",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Y en el espejo del baño, alguien golpea desde dentro. Una vez. Dos. Tiene tu cara. Y está llorando."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Rompes el espejo y la dejas salir",
+    "imagen": "bano"
+   },
+   "B": {
+    "titulo": "Tapas el espejo y te quedas su vida",
+    "imagen": "carnet"
+   },
+   "voz": "La última decisión es tuya. La A: rompes el espejo y la dejas salir. O la B: tapas el espejo y te quedas con su vida. Vota con un me gusta en la A o en la B, y sígueme para la próxima historia."
+  }
+ ],
+ "caption": "Ganas. Vuelves a casa. Abres el bolso… y las letras de tu carnet están del revés. 🪞\nLA PELUQUERÍA · Parte 4 · FINAL. La última decisión es tuya: ¿A o B? Vota con ❤️ en el comentario A o B. Escribe 🪞 si tú te quedarías con su vida. Guárdalo y envíaselo a quien se mire en todos los espejos.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Rompes el espejo y la dejas salir (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Tapas el espejo y te quedas con su vida (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 6,
+  "momento": 0.75
+ }
+}

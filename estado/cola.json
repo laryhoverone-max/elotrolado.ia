@@ -722,6 +722,16 @@
         "A": "18179267044460085",
         "B": "18121933406105410"
       }
+    },
+    {
+      "slug": "peluqueria_p4",
+      "serie": "La peluquería",
+      "parte": 4,
+      "publicar": "2026-12-18 15:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "opcion_elegida": "A (2 ❤️ a la Opción A frente a 0 a la B)",
+      "nota": "Hecho por la ejecución de las 11:50 del 18-dic tras publicar playa_p4 (voz 479 créditos, 60,5 s; vídeo 62,3 s). FINAL de La peluquería. Escenas nuevas en motor2d: espejo modos 'trozo' y 'traga', 'carnet' y 'bano'; con \"final\": true en el guion la tarjeta final dice FIN. Giro: tu carnet está del revés: la de verdad es la que has encerrado. Votación: A rompes el espejo y la dejas salir / B lo tapas y te quedas con su vida (no decide una parte 5)."
     }
   ]
 }
