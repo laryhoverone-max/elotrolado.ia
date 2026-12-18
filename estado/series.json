@@ -1149,12 +1149,13 @@
    "slug": "peluqueria",
    "paleta": "pelu-rosa-dorado",
    "estilo": "2d-dia",
-   "ultima_parte": 3,
-   "estado": "activa",
+   "ultima_parte": 4,
+   "estado": "terminada",
    "media_ids": {
     "1": "18018903845976875",
     "2": "18604333207068749",
-    "3": "18157702471535420"
+    "3": "18157702471535420",
+    "4": "18101998247142176"
    },
    "trama": "Peluquería a las 17:30. Todos los clientes se miran al espejo sin parpadear. Tú te sientas de espaldas al espejo (la única silla libre); cartel: «Mírese siempre al espejo». El peluquero (cara de malo, tijeras): «Siéntese bien, cariño. Aquí todo el mundo se mira». Mensaje: «Silla 3. Yo tampoco me miro. Mira de reojo: los del espejo no somos nosotros». Giro: los clientes no se mueven pero sus reflejos giran la cabeza a la vez y dicen con la voz del peluquero «Mírate» (el de la silla 3 no). Tu reflejo se levanta de la silla; tú no te has movido.",
    "protagonista": {
@@ -1221,7 +1222,7 @@
     "A": "Rompes el espejo con el secador y corres a la calle",
     "B": "Te giras, te miras y finges ser como ellos"
    },
-   "nota": "P4 (FINAL) hecha y en cola para el 18-dic 15:00. Al publicarla, marcar la serie como terminada.",
+   "nota": "TERMINADA. P4 (FINAL) publicada el 18-dic 15:00. Su votación es solo moral (no decide otra parte).",
    "comentarios": {
     "1": {
      "A": "18117214046076862",
@@ -1234,13 +1235,17 @@
     "3": {
      "A": "17870747634694066",
      "B": "18112051852950659"
+    },
+    "4": {
+     "A": "18205476025391637",
+     "B": "17892502866688777"
     }
    },
    "opciones_final": {
-    "A": "Coges un trozo de espejo y te defiendes",
-    "B": "La miras a los ojos sin parpadear para volver a cambiaros"
+    "A": "Rompes el espejo y la dejas salir",
+    "B": "Tapas el espejo y te quedas con su vida"
    },
-   "ultima_publicacion": "2026-12-17 15:00",
+   "ultima_publicacion": "2026-12-18 15:00",
    "voto_P1": "B (10 ❤️ frente a 8 ❤️ a la A)",
    "trama_P2": "Te giras y finges mirarte sin parpadear; tu reflejo vuelve a sentarse. El peluquero: «Ahora, no parpadees nunca». La silla 3: «Yo llevo tres años sin parpadear». Todos los reflejos se giran hacia ti menos el de la silla 3. Giro: «Los de fuera son los de verdad. Tú y yo somos los reflejos». Las letras de tu móvil están del revés; la otra tú se levanta, coge tu bolso y te dice adiós.",
    "final_P2": {
