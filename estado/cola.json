@@ -744,10 +744,16 @@
    "serie": "El metro",
    "parte": 5,
    "publicar": "2026-12-18 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (elegida por Claude: 0 a 0 en la P4 con datos de Windsor de ~12:00 del 18-dic; sin comentarios de gente)",
-   "nota": "Hecho por la ejecución de las 14:50 del 18-dic tras publicar peluqueria_p4 (voz 499 créditos, 65,5 s; vídeo 67,4 s). FINAL de El metro. Escenas nuevas en motor2d: regalo, puerta_sale, puerta_entra, puerta_tu, noticia. Giro: las noticias dicen que ya no falta nadie; tú no estás en la lista porque te colaste. Votación moral: A le gritas al chico que no suba y te quedas / B te callas, él sube y tú te bajas (no decide una parte 6)."
+   "nota": "Hecho por la ejecución de las 14:50 del 18-dic tras publicar peluqueria_p4 (voz 499 créditos, 65,5 s; vídeo 67,4 s). FINAL de El metro. Escenas nuevas en motor2d: regalo, puerta_sale, puerta_entra, puerta_tu, noticia. Giro: las noticias dicen que ya no falta nadie; tú no estás en la lista porque te colaste. Votación moral: A le gritas al chico que no suba y te quedas / B te callas, él sube y tú te bajas (no decide una parte 6).",
+   "media_id": "17910415038354474",
+   "publicado_a": "2026-12-18 19:00",
+   "comentarios": {
+    "A": "18116204168237346",
+    "B": "18107218631040528"
+   }
   }
  ]
 }

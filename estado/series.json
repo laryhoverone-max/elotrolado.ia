@@ -896,13 +896,14 @@
    "slug": "metro",
    "paleta": "metro-gris-amarillo",
    "estilo": "2d-dia",
-   "ultima_parte": 4,
-   "estado": "activa",
+   "ultima_parte": 5,
+   "estado": "terminada",
    "media_ids": {
     "1": "18095720174238678",
     "2": "18421220023092462",
     "3": "18046845902845640",
-    "4": "18119098448112140"
+    "4": "18119098448112140",
+    "5": "17910415038354474"
    },
    "trama": "Metro de la Línea 3 a las 08:10. Lleva veinte minutos sin parar en ninguna estación y nadie se da cuenta. Todos miran el móvil con el mismo billete amarillo; tú te colaste (no tienes billete). El revisor (cara de malo): «El que no tiene billete… ya no se baja». Mensaje: «Vagón 4. Yo tampoco tengo billete. En la próxima, la puerta se abre un segundo. Corre». Giro de grupo: todos levantan el billete a la vez y dicen con la voz del revisor «Solo ida» (menos una pelirroja, que tiene miedo). La pantalla: próxima estación «TU CASA».",
    "protagonista": {
@@ -983,8 +984,8 @@
     "A": "Cuando se abra la puerta, saltas al andén y corres",
     "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
    },
-   "nota": "P5 (FINAL) hecha y en cola para el 18-dic 19:00. Al publicarla, marcar la serie como terminada.",
-   "ultima_publicacion": "2026-12-17 19:00",
+   "nota": "TERMINADA. P5 (FINAL) publicada el 18-dic 19:00. Su votación es solo moral (no decide otra parte).",
+   "ultima_publicacion": "2026-12-18 19:00",
    "comentarios_P1": {
     "A": "18132013936895441",
     "B": "18118218431158639"
@@ -1025,6 +1026,14 @@
    "voto_P4": "B (elegida por Claude: 0 a 0 en la P4 con datos de Windsor de ~12:00 del 18-dic; sin comentarios de gente)",
    "trama_P5": "FINAL. Le das tu billete a la pelirroja; el metro frena, ella baja y la puerta se cierra. El revisor: «Una menos. ¿Y usted… quién es?». Noticias: aparece viva la chica perdida hace 3 años, ya no falta nadie. Ella te escribe: no estás en la lista (te colaste). Todo el vagón: «A ti no te busca nadie». Se abre la puerta y un chico va a colarse: «Si él sube, usted se baja».",
    "final_P5": {
+    "A": "Le gritas que no suba y te quedas para siempre",
+    "B": "Te callas, él sube y tú te bajas"
+   },
+   "comentarios_P5": {
+    "A": "18116204168237346",
+    "B": "18107218631040528"
+   },
+   "opciones_final": {
     "A": "Le gritas que no suba y te quedas para siempre",
     "B": "Te callas, él sube y tú te bajas"
    }
@@ -1148,7 +1157,8 @@
    "final_P4": {
     "A": "El gimnasio: nadie puede bajarse de la cinta",
     "B": "El cine: la película eres tú"
-   }
+   },
+   "voto_P4": "A · El gimnasio (1 ❤️ frente a 0, dato del 18-dic 19:01)"
   },
   {
    "serie": "La peluquería",
