@@ -712,10 +712,16 @@
       "serie": "La playa",
       "parte": 4,
       "publicar": "2026-12-18 12:00",
-      "estado": "pendiente",
+      "estado": "publicado",
       "estilo": "2d-dia",
       "opcion_elegida": "B (elegida por Claude: a las 19:15 del 17-dic no había votos en la P3; ni ❤️ en los comentarios A/B ni comentarios de gente)",
-      "nota": "Hecho por la ejecución de las 18:50 del 17-dic tras publicar metro_p4 (voz 492 créditos, 68,4 s; vídeo 70,2 s). FINAL de La playa. Novedades en motor2d: caseta modo 'pita' (primer plano pitando) y cambio de protagonista/malo por escena (claves 'protagonista' y 'malo' en la escena). Giro: la primera etiqueta («Agosto 2019 · No oyó el silbato») era del socorrista (camiseta roja); te da su camiseta y se mete en el mar; un año después tú eres el socorrista y un chico con cascos no oye tu silbato. Votación de la próxima historia: A el gimnasio (nadie puede bajarse de la cinta) / B el cine (la película eres tú)."
+      "nota": "Hecho por la ejecución de las 18:50 del 17-dic tras publicar metro_p4 (voz 492 créditos, 68,4 s; vídeo 70,2 s). FINAL de La playa. Novedades en motor2d: caseta modo 'pita' (primer plano pitando) y cambio de protagonista/malo por escena (claves 'protagonista' y 'malo' en la escena). Giro: la primera etiqueta («Agosto 2019 · No oyó el silbato») era del socorrista (camiseta roja); te da su camiseta y se mete en el mar; un año después tú eres el socorrista y un chico con cascos no oye tu silbato. Votación de la próxima historia: A el gimnasio (nadie puede bajarse de la cinta) / B el cine (la película eres tú).",
+      "media_id": "17905888527609493",
+      "publicado_a": "2026-12-18 12:00",
+      "comentarios": {
+        "A": "18179267044460085",
+        "B": "18121933406105410"
+      }
     }
   ]
 }
