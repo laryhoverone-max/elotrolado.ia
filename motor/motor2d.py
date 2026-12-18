@@ -1425,7 +1425,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -1577,7 +1577,7 @@ def sentado(img, x, yseat, s, sp, t, mira=(0, 1), billete=0.0, sonr=None, cierre
     spc = dict(sp, malo=True) if malo_ else sp
     cabeza(img, x, yseat-u(345), u(76), spc, mira=mira, cierre=cierre, sonrisa=sonr, miedo=miedo)
 
-def _metro_vagon(t, k=0.5, billetes=0.0, frena=0.0, excepto=3):
+def _metro_vagon(t, k=0.5, billetes=0.0, frena=0.0, excepto=3, vacio=-1):
     img = Image.new("RGB", (W, H)); degradado(img, (238, 240, 244), (214, 218, 226), 0, 1100)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W, 150], fill=(248, 248, 250))
@@ -1597,6 +1597,7 @@ def _metro_vagon(t, k=0.5, billetes=0.0, frena=0.0, excepto=3):
     for x in range(40, W, 180): d.line([(x, 720), (x, 990)], fill=METRO_AZ_O, width=6)
     d.rounded_rectangle([-20, 985, W+20, 1065], radius=26, fill=METRO_AZ_O)
     for i, x in enumerate((120, 330, 540, 750, 960)):
+        if i == vacio: continue   # asiento vacío (la pelirroja ya se bajó)
         sp = gente(7, i)
         if i == excepto or billetes <= 0.5:
             m = (math.sin(t*0.7+i)*0.3, 1) if i != excepto or billetes <= 0.5 else (0.6*math.sin(t*3), 0.6)
@@ -1611,7 +1612,7 @@ def _metro_vagon(t, k=0.5, billetes=0.0, frena=0.0, excepto=3):
 def esc_metro_vagon(e, t, k):
     if e.get("modo") == "billetes":
         q = e.get("cuando", 0.3); a = ease((k-q)/0.05)
-        img = _metro_vagon(t, k, billetes=a)
+        img = _metro_vagon(t, k, billetes=a, excepto=-1 if e.get("todos") else 3, vacio=3 if e.get("todos") else -1)
         golpe = max(0, 1-abs(k-q-0.03)/0.05)
         img = zoom(img, 1.08+0.18*ease(k)+0.05*golpe, 0.5, 0.42, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*12)
         return rojo(img, e, k, q, 0.16)
@@ -1645,7 +1646,7 @@ def esc_metro_anden(e, t, k):
     return rojo(img, e, k)
 
 def esc_revisor(e, t, k):
-    img = _metro_vagon(t, k).filter(ImageFilter.GaussianBlur(7))
+    img = _metro_vagon(t, k, vacio=3 if e.get("vacio") else -1).filter(ImageFilter.GaussianBlur(7))
     s = 1.05+0.45*ease(k/0.7); anda = 1.0 if k < 0.7 else 0.0
     top = 1720-755*s
     cuerpo(img, 540+math.sin(t*1.2)*10, top, s, malo(), fase=t*6.5, anda=anda, mira=(0, 0.15),
@@ -2496,6 +2497,148 @@ def esc_carnet(e, t, k):
     img = zoom(img, 1.02+0.16*v+0.05*k, 0.5, 0.4, dx=math.sin(t*40)*8*max(0, 1-abs(k-q)/0.08))
     return rojo(img, e, k, q, 0.12)
 
+# ======================================================================== escenas: EL METRO P5 (final)
+def esc_regalo(e, t, k):
+    """Primer plano: tu mano pone el billete en la mano de la pelirroja; al cerrarse, el metro frena de golpe."""
+    q = e.get("cuando", 0.5); sp = prota(); pr = _pelirroja()
+    a = ease(k/max(0.05, q*0.75)); golpe = max(0, 1-abs(k-q-0.05)/0.08)
+    img = _metro_vagon(t, k, frena=ease((k-q)/0.1), vacio=3).filter(ImageFilter.GaussianBlur(8))
+    s = 1.75; top = 250
+    cuerpo(img, 540+golpe*40, top, s, pr, t=t, mira=(0, 0.7) if k < q else (0, 0), miedo=0.8, cierre=parpadeo(t, 2.3))
+    d = ImageDraw.Draw(img)
+    # su palma abierta, al final de su brazo
+    px, py = 690+golpe*40, 1000
+    d.ellipse([px-90, py-34, px+130, py+86], fill=T(pr["piel"]))
+    # tu mano con el billete (viene de abajo a la izquierda)
+    hx, hy = -60+(px-110)*a, 1500-(1500-py+30)*a
+    bx, by = hx+110, hy-10
+    d.rounded_rectangle([bx-110, by-58, bx+110, by+58], radius=14, fill=METRO_AM, outline=(200, 150, 20), width=5)
+    d.text((bx+14, by), "SOLO IDA", font=F(FX, 38), fill=(120, 60, 0), anchor="mm")
+    d.line([(hx-1030, hy+1050), (hx-30, hy+50)], fill=T(sp.get("chaqueta") or sp["camiseta"]), width=130)
+    d.ellipse([hx-90, hy-50, hx+60, hy+90], fill=T(sp["piel"]))
+    d.rounded_rectangle([hx-10, hy-34, hx+96, hy+6], radius=20, fill=T(sp["piel"]))
+    if k > q*0.75:  # sus dedos se cierran sobre el billete
+        c = ease((k-q*0.75)/0.1)
+        for j in range(4):
+            fx = px-40+j*44
+            d.rounded_rectangle([fx-20, py+50-110*c, fx+20, py+70], radius=19, fill=T(pr["piel"]), outline=T(pr["piel_s"]), width=3)
+    img = zoom(img, 1.04+0.12*ease(k)+0.06*golpe, 0.5, 0.5, dx=math.sin(t*42)*26*golpe+math.sin(t*0.9)*6)
+    return rojo(img, e, k)
+
+def _puerta(t, abre, fuera=None, sp=None):
+    """La puerta del metro vista desde dentro. fuera(img): dibuja lo que hay en el andén."""
+    x0, x1, y0, y1 = 210, 870, 330, 1560
+    an = Image.new("RGB", (W, H)); degradado(an, (250, 244, 226), (236, 226, 204), 0, 1300)
+    d = ImageDraw.Draw(an)
+    for y in range(0, 1300, 64): d.line([(0, y), (W, y)], fill=(222, 214, 192), width=3)
+    for x in range(0, W, 64): d.line([(x, 0), (x, 1300)], fill=(222, 214, 192), width=3)
+    d.rounded_rectangle([300, 420, 780, 520], radius=22, fill=(50, 160, 100))
+    d.text((540, 470), "SALIDA  >", font=F(FX, 58), fill=(255, 255, 255), anchor="mm")
+    d.rectangle([0, 1300, W, H], fill=(176, 176, 184)); d.rectangle([0, 1490, W, 1520], fill=METRO_AM)
+    brillo(an, 540, 760, 520, (255, 250, 210), 0.35)
+    if fuera: fuera(an)
+    img = Image.new("RGB", (W, H)); degradado(img, (238, 240, 244), (206, 210, 220), 0, H)
+    img.paste(an.crop((x0, y0, x1, y1)), (x0, y0))
+    d = ImageDraw.Draw(img); hw = (x1-x0)/2
+    for sx in (-1, 1):  # las dos hojas
+        hx0 = x0-hw*abre if sx < 0 else 540+hw*abre
+        hoja = [hx0, y0, hx0+hw, y1]
+        d.rectangle([hoja[0], y0, hoja[2], y0+110], fill=(206, 210, 218)); d.rectangle([hoja[0], 1000, hoja[2], y1], fill=(206, 210, 218))
+        for xx in (hoja[0], hoja[2]-50): d.rectangle([xx, y0, xx+50, y1], fill=(206, 210, 218))
+        d.rounded_rectangle([hoja[0]+44, y0+104, hoja[2]-44, 1006], radius=26, outline=(160, 166, 178), width=10)
+        bx = hoja[2]-9 if sx < 0 else hoja[0]
+        d.rectangle([bx, y0, bx+9, y1], fill=(50, 52, 60))
+    # pared del vagón a los lados (tapa las hojas abiertas)
+    for a_, b_ in ((-20, x0), (x1, W+20)):
+        d.rectangle([a_, 0, b_, H], fill=(232, 235, 241))
+        d.rectangle([a_, 1100, b_, H], fill=METRO_AZ)
+    d.rectangle([0, 0, W, y0], fill=(240, 242, 246)); d.rectangle([0, y1, W, H], fill=(150, 154, 162))
+    d.rectangle([0, y1, W, y1+26], fill=METRO_AM)
+    d.rounded_rectangle([x0-16, y0-16, x1+16, y1+10], radius=20, outline=(170, 176, 188), width=16)
+    on = math.sin(t*10) > 0
+    d.ellipse([505, 215, 575, 285], fill=(255, 60, 50) if on else (110, 40, 40))
+    if on: brillo(img, 540, 250, 110, (255, 60, 40), 0.4); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([250, 60, 830, 170], radius=20, fill=(20, 20, 26))
+    d.text((540, 115), "LÍNEA 3", font=F(FX, 60), fill=(255, 150, 40), anchor="mm")
+    for x in (120, 960): d.rounded_rectangle([x-11, 0, x+11, H], radius=10, fill=METRO_AM)
+    return img
+
+def esc_puerta_sale(e, t, k, quien=None):
+    """La pelirroja salta al andén, se gira y te dice adiós; la puerta se cierra en tu cara."""
+    sp = quien or _pelirroja()
+    ab = ease(k/0.1) if k < 0.5 else 1-ease((k-0.66)/0.1)
+    if quien: ab = 1.0
+    def fuera(im):
+        if k < 0.36 and not quien:
+            f = ease((k-0.06)/0.28); s = 1.45-0.5*f; hop = math.sin(min(1, f)*math.pi)*90
+            espaldas(im, 540, 700-30*f-hop, s, sp, fase=t*9, anda=1.0)
+        else:
+            s = 0.95; cuerpo(im, 540, 670-95*s, s, sp, pose="saluda", t=t, mira=(0, 0.1), miedo=0.5 if not quien else 0.3, sonrisa=0.5, cierre=parpadeo(t, 1.9))
+            d = ImageDraw.Draw(im)
+            if not quien:
+                for sx in (-1, 1):  # lágrimas
+                    for j in range(2):
+                        g = (t*0.9+j*0.5+sx*0.1) % 1.0; x = 540+sx*36; y = 700+g*70
+                        d.ellipse([x-7, y-11, x+7, y+11], fill=(90, 170, 240))
+    img = _puerta(t, ab, fuera)
+    cerr = max(0, 1-abs(k-0.76)/0.04)
+    if not quien: espaldas(img, 860+math.sin(t*0.7)*10, 1010, 1.35, _jersey(prota()), anda=0.0)
+    img = zoom(img, 1.03+0.16*ease(k), 0.5, 0.42, dx=math.sin(t*44)*14*cerr, dy=math.sin(t*2)*4)
+    return rojo(img, e, k)
+
+def _jersey(sp): return dict(sp, camiseta=sp.get("chaqueta") or sp["camiseta"])   # de espaldas se ve la chaqueta
+
+def esc_puerta_tu(e, t, k): return esc_puerta_sale(dict(e), t, 0.5, quien=prota())
+
+def _colado():
+    return {"sexo": "hombre", "piel": (246, 214, 190), "piel_s": (216, 178, 152), "pelo": (110, 70, 40), "peinado": "corto",
+            "camiseta": (250, 210, 60), "pantalon": (60, 90, 150)}
+
+def esc_puerta_entra(e, t, k):
+    """La puerta se abre: un chico con mochila corre hacia el vagón para colarse; a un lado, el revisor."""
+    q = e.get("cuando", 0.2); ab = ease((k-q*0.5)/0.1)
+    f = ease((k-q*0.5)/0.6); s = 0.55+0.6*f
+    def fuera(im):
+        feet = 1390+130*f; x = 560+60*math.sin(f*2.4)
+        anda = 1.0 if f < 0.98 else 0.0
+        cuerpo(im, x, feet-755*s, s, _colado(), fase=t*9, anda=anda, t=t, mira=(math.sin(t*2)*0.6, 0.1), miedo=0.3, cierre=parpadeo(t, 2.7))
+        d = ImageDraw.Draw(im); hy = feet-660*s
+        for sx in (-1, 1): d.line([(x+sx*44*s, hy+116*s), (x+sx*50*s, hy+310*s)], fill=(220, 70, 70), width=max(3, int(20*s)))
+    img = _puerta(t, ab, fuera)
+    m = malo(); sube = ease((k-0.55)/0.15)
+    cuerpo(img, 200-260*(1-sube), 640, 1.25, m, t=t, mira=(0.8, 0.0), sonrisa=0.85, cierre=parpadeo(t, 3.3))
+    espaldas(img, 900+math.sin(t*0.7)*10, 1010, 1.35, _jersey(prota()), anda=0.0)
+    img = zoom(img, 1.03+0.13*ease(k), 0.5, 0.45, dx=math.sin(t*1.1)*8)
+    return rojo(img, e, k, q, 0.14)
+
+def esc_noticia(e, t, k):
+    """Pantalla del vagón con las noticias: foto de la pelirroja; luego 'YA NO FALTA NADIE'."""
+    q = e.get("cuando", 0.6); b = ease((k-q)/0.06); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+    img = _metro_vagon(t, k, vacio=3).filter(ImageFilter.GaussianBlur(9)); d = ImageDraw.Draw(img)
+    for x in (300, 780): d.rectangle([x-14, 0, x+14, 260], fill=(90, 94, 104))
+    d.rounded_rectangle([60, 240, 1020, 1200], radius=40, fill=(40, 42, 50))
+    d.rectangle([90, 270, 990, 1170], fill=(24, 60, 120))
+    for j in range(9):
+        x = 90+((j*130+t*60) % 1170)-100
+        d.line([(max(90, min(990, x)), 270), (max(90, min(990, x-160)), 1170)], fill=(34, 76, 146), width=10)
+    d.rectangle([90, 270, 990, 360], fill=(205, 40, 50)); d.text((130, 315), "ÚLTIMA HORA", font=F(FX, 52), fill=(255, 255, 255), anchor="lm")
+    if math.sin(t*6) > -0.3: d.ellipse([930, 297, 966, 333], fill=(255, 255, 255))
+    # foto
+    foto = Image.new("RGB", (400, 440)); degradado(foto, (190, 226, 240), (150, 196, 220), 0, 440)
+    cuerpo(foto, 200, 60, 1.25, _pelirroja(), t=t, mira=(0, 0), miedo=0.2, sonrisa=0.6, cierre=parpadeo(t, 2.5))
+    img.paste(foto, (130, 400)); d = ImageDraw.Draw(img); d.rectangle([130, 400, 530, 840], outline=(255, 255, 255), width=10)
+    for j, (tx, sz, c) in enumerate((("APARECE", 66, (255, 255, 255)), ("VIVA", 110, (255, 214, 40)), ("tras 3 años", 54, (255, 255, 255)), ("Línea 3", 54, (200, 220, 250)))):
+        if k > 0.08+j*0.08: d.text((570, 450+[0, 95, 205, 285][j]), tx, font=F(FX, sz), fill=c, anchor="lm")
+    d.rectangle([90, 900, 990, 1080], fill=(255, 255, 255))
+    if b <= 0: d.text((540, 990), "DESAPARECIDOS: BUSCANDO…", font=F(FX, 50), fill=(60, 64, 80), anchor="mm")
+    else:
+        d.rectangle([90, 900, 990, 1080], fill=(205, 40, 50))
+        d.text((540, 990), "YA NO FALTA NADIE", font=F(FX, int(60+22*b)), fill=(255, 255, 255), anchor="mm")
+    d.rectangle([90, 1100, 990, 1170], fill=(14, 34, 70)); d.text((540, 1135), "08:10 · LÍNEA 3 · EN DIRECTO", font=F(FB, 34), fill=(220, 228, 245), anchor="mm")
+    espaldas(img, 540+math.sin(t*0.6)*12, 1500, 1.5, _jersey(prota()), anda=0.0)
+    img = zoom(img, 1.0+0.1*ease(k/q)+0.12*b+0.04*golpe, 0.5, 0.45 if b <= 0 else 0.45+0.03*b, dx=math.sin(t*42)*10*golpe)
+    return rojo(img, e, k, q, 0.12)
+
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -2508,7 +2651,8 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "metro_anden": esc_metro_anden, "portal": esc_portal, "metro_vagon": esc_metro_vagon, "revisor": esc_revisor, "pantalla": esc_pantalla,
        "playa": esc_playa, "dunas": esc_dunas, "playa_orilla": esc_playa_orilla, "socorrista": esc_socorrista, "ola": esc_ola,
        "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero,
-       "casa": esc_casa, "caseta": esc_caseta, "espejo": esc_espejo, "bano": esc_bano, "carnet": esc_carnet}
+       "casa": esc_casa, "caseta": esc_caseta, "espejo": esc_espejo, "bano": esc_bano, "carnet": esc_carnet,
+       "regalo": esc_regalo, "puerta_sale": esc_puerta_sale, "puerta_tu": esc_puerta_tu, "puerta_entra": esc_puerta_entra, "noticia": esc_noticia}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

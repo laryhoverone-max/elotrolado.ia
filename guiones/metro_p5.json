@@ -1,0 +1,197 @@
+{
+ "serie": "El metro",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   24,
+   20,
+   22
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   70,
+   110,
+   170
+  ],
+  "camiseta": [
+   240,
+   110,
+   90
+  ],
+  "pantalon": [
+   60,
+   60,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   198,
+   172
+  ],
+  "piel_s": [
+   202,
+   164,
+   140
+  ],
+  "pelo": [
+   130,
+   130,
+   135
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   240,
+   240,
+   236
+  ],
+  "chaleco": [
+   200,
+   40,
+   50
+  ],
+  "gorra": [
+   200,
+   40,
+   50
+  ],
+  "pantalon": [
+   40,
+   40,
+   48
+  ],
+  "malo": true
+ },
+ "parte": 5,
+ "salida": "metro_p5",
+ "escenas": [
+  {
+   "tipo": "regalo",
+   "cuando": 0.5,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "azul"
+    ],
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Le pones tu billete en la mano a la pelirroja. Y el metro frena de golpe."
+  },
+  {
+   "tipo": "puerta_sale",
+   "pills": [
+    [
+     "ELLA SE BAJA",
+     "verde"
+    ]
+   ],
+   "voz": "La puerta se abre. Ella salta al andén y te dice adiós, llorando. Y la puerta se cierra en tu cara."
+  },
+  {
+   "tipo": "revisor",
+   "tension": true,
+   "pills": [
+    [
+     "EL REVISOR",
+     "rojo"
+    ]
+   ],
+   "voz": "El revisor sonríe: «Una menos». Luego te mira, muy despacio: «¿Y usted… quién es?».",
+   "vacio": true
+  },
+  {
+   "tipo": "noticia",
+   "cuando": 0.62,
+   "tension": true,
+   "pills": [
+    [
+     "ÚLTIMA HORA",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] En la pantalla salen las noticias: «Aparece viva la chica perdida hace tres años en la línea tres. Ya no falta nadie»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "metro",
+   "contacto": "La pelirroja",
+   "mensajes": [
+    "Les he hablado de ti.",
+    "Han mirado la lista de billetes.",
+    "No estás."
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "NO ESTÁS EN LA LISTA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te escribe ella: «Les he hablado de ti. Han mirado la lista de billetes. No estás». Claro. Aquel día te colaste."
+  },
+  {
+   "tipo": "metro_vagon",
+   "modo": "billetes",
+   "todos": true,
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Todo el vagón levanta el billete y te dice a la vez: «A ti no te busca nadie»."
+  },
+  {
+   "tipo": "puerta_entra",
+   "cuando": 0.2,
+   "tension": true,
+   "pills": [
+    [
+     "UNO SUBE · UNO BAJA",
+     "rojo"
+    ]
+   ],
+   "voz": "Entonces la puerta se abre. Un chico va a subir. Se está colando, como tú. Y el revisor dice: «Si él sube, usted se baja»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Le gritas que no suba",
+    "imagen": "puerta_entra"
+   },
+   "B": {
+    "titulo": "Te callas y te bajas tú",
+    "imagen": "puerta_tu"
+   },
+   "voz": "La última decisión es tuya. La A: le gritas que no suba, y te quedas para siempre. O la B: te callas, y te bajas tú. Vota con un me gusta en la A o en la B, y sígueme para la próxima historia."
+  }
+ ],
+ "caption": "Le regalas tu billete… y en las noticias dicen que ya no falta nadie. Pero tú sigues dentro. 🚇\nEL METRO · Parte 5 · FINAL. La última decisión es tuya: ¿A o B? Vota con ❤️ en el comentario A o B. ¿Tú le gritarías? Guárdalo y envíaselo a quien se cuele en el metro.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Le gritas que no suba y te quedas tú para siempre (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te callas, él sube y tú te bajas (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 6,
+  "momento": 0.75
+ },
+ "final": true
+}

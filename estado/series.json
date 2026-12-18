@@ -983,7 +983,7 @@
     "A": "Cuando se abra la puerta, saltas al andén y corres",
     "B": "Le quitas el billete al de al lado y se lo enseñas al revisor"
    },
-   "nota": "P4 publicada el 17-dic 19:00. La P5 cierra la serie con un final potente.",
+   "nota": "P5 (FINAL) hecha y en cola para el 18-dic 19:00. Al publicarla, marcar la serie como terminada.",
    "ultima_publicacion": "2026-12-17 19:00",
    "comentarios_P1": {
     "A": "18132013936895441",
@@ -1021,6 +1021,12 @@
    "final_P4": {
     "A": "Rompes el billete en pedazos delante del revisor",
     "B": "Le das tu billete a la pelirroja para que ella se baje"
+   },
+   "voto_P4": "B (elegida por Claude: 0 a 0 en la P4 con datos de Windsor de ~12:00 del 18-dic; sin comentarios de gente)",
+   "trama_P5": "FINAL. Le das tu billete a la pelirroja; el metro frena, ella baja y la puerta se cierra. El revisor: «Una menos. ¿Y usted… quién es?». Noticias: aparece viva la chica perdida hace 3 años, ya no falta nadie. Ella te escribe: no estás en la lista (te colaste). Todo el vagón: «A ti no te busca nadie». Se abre la puerta y un chico va a colarse: «Si él sube, usted se baja».",
+   "final_P5": {
+    "A": "Le gritas que no suba y te quedas para siempre",
+    "B": "Te callas, él sube y tú te bajas"
    }
   },
   {
