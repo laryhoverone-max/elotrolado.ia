@@ -776,10 +776,16 @@
    "serie": "La sala de espera",
    "parte": 1,
    "publicar": "2026-12-19 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "Historia nueva elegida por Claude (idea A de la votación de autobus_p5; 0 a 0 en votos)",
-   "nota": "Hecho por la ejecución de las 11:50 del 19-dic (voz 457 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: sala (modos entra|giro), turno (modos saca|vuelta), enfermera, consulta, cambia; fondo «sala»."
+   "nota": "Hecho por la ejecución de las 11:50 del 19-dic (voz 457 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: sala (modos entra|giro), turno (modos saca|vuelta), enfermera, consulta, cambia; fondo «sala».",
+   "media_id": "18149447221593556",
+   "publicado_a": "2026-12-19 15:00",
+   "comentarios": {
+    "A": "17923539474538748",
+    "B": "18105932237453017"
+   }
   }
  ]
 }

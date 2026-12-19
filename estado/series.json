@@ -1385,9 +1385,11 @@
    "slug": "espera",
    "paleta": "sala-menta-naranja",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "18149447221593556"
+   },
    "trama": "Sala de espera a las 17:00. Tu papel de turno no tiene número: pone «No entres». Cada vez que suena el timbre entra alguien en la consulta y en dos horas no ha salido nadie. La enfermera (cara de mala, lista): «Me falta uno. ¿Quién no tiene número?». Mensaje del 23: «Entré hace una hora. Aquí dentro no hay médico. No le enseñes tu papel». Giro de grupo: todos se levantan a la vez y dicen con la voz de la enfermera «Te toca». Giro final: detrás del papel, con tu letra, «Ya has entrado tres veces». La puerta se abre sola.",
    "protagonista": {
     "sexo": "mujer",
@@ -1459,7 +1461,18 @@
     "A": "Entras tú y buscas al 23 para sacarlo",
     "B": "Le das tu papel al chico de al lado y que entre él"
    },
-   "nota": "P1 en cola para el 19-dic 15:00. Al publicarla, poner ultima_parte 1, media_id y comentarios."
+   "nota": "P1 publicada el 19-dic 15:00. La P2 toca a partir del 20-dic 09:00 (18 h).",
+   "comentarios": {
+    "1": {
+     "A": "17923539474538748",
+     "B": "18105932237453017"
+    }
+   },
+   "ultima_publicacion": "2026-12-19 15:00",
+   "opciones_final": {
+    "A": "Entras tú y buscas al 23 para sacarlo",
+    "B": "Le das tu papel al chico de al lado y que entre él"
+   }
   }
  ]
 }
