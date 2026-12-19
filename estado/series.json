@@ -1479,9 +1479,11 @@
    "slug": "cine",
    "paleta": "cine-rojo-azul-crema",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "17918892738482004"
+   },
    "trama": "Cine a las 16:30, sesión 3D. Con las gafas 3D la sala está llena y todos se ríen a la vez; sin ellas no hay nadie, solo palomitas moviéndose solas. El acomodador (cara de malo, linterna): «En mi sala nadie se quita las gafas». Mensaje de la fila 5: «Yo también me las he quitado. Si te ríes con ellos, te quedas. Sal antes de que acabe la película». Giro de grupo: todos se giran a la vez y dicen con la voz del acomodador «Póntelas». Giro final: la pantalla emite la sala en directo y sales tú con las gafas puestas, riéndote; tú no te estás riendo.",
    "protagonista": {
     "sexo": "hombre",
@@ -1558,7 +1560,18 @@
     "A": "Salvas a la chica de la fila 5, que sabe dónde está la salida",
     "B": "Le dices al acomodador dónde se esconde y te deja irte"
    },
-   "nota": "P1 en cola para el 19-dic 19:00. Al publicarla, poner ultima_parte 1, media_id y comentarios."
+   "nota": "P1 publicada el 19-dic 19:00. La P2 toca a partir del 20-dic 13:00 (18 h).",
+   "comentarios": {
+    "1": {
+     "A": "18133820755843624",
+     "B": "17926867686530694"
+    }
+   },
+   "ultima_publicacion": "2026-12-19 19:00",
+   "opciones_final": {
+    "A": "Salvas a la chica de la fila 5, que sabe dónde está la salida",
+    "B": "Le dices al acomodador dónde se esconde y te deja irte"
+   }
   }
  ]
 }

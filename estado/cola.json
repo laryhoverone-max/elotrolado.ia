@@ -792,10 +792,16 @@
    "serie": "El cine",
    "parte": 1,
    "publicar": "2026-12-19 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "Historia nueva elegida por Claude (era la opción B de la votación de playa_p4)",
-   "nota": "Hecho por la ejecución de las 14:50 del 19-dic (voz 490 créditos, 64 s; vídeo 65,8 s). Escenas nuevas en motor2d: gafas, cine (modos alterna|giro), acomodador, pantalla_cine, fila5, delata; fondo «cine»."
+   "nota": "Hecho por la ejecución de las 14:50 del 19-dic (voz 490 créditos, 64 s; vídeo 65,8 s). Escenas nuevas en motor2d: gafas, cine (modos alterna|giro), acomodador, pantalla_cine, fila5, delata; fondo «cine».",
+   "media_id": "17918892738482004",
+   "publicado_a": "2026-12-19 19:00",
+   "comentarios": {
+    "A": "18133820755843624",
+    "B": "17926867686530694"
+   }
   }
  ]
 }
