@@ -802,6 +802,16 @@
     "A": "18133820755843624",
     "B": "17926867686530694"
    }
+  },
+  {
+   "slug": "gimnasio_p2",
+   "serie": "El gimnasio",
+   "parte": 2,
+   "publicar": "2026-12-20 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (16 ❤️ + 1 comentario «B» frente a 3 ❤️ a la A, leído el 19-dic ~18:51)",
+   "nota": "Hecho por la ejecución de las 18:50 del 19-dic (voz 446 créditos, 56,4 s; vídeo 58,3 s). Escenas nuevas en motor2d: mano7, marcos, pulsera_yo, pulsera_siete; modos gym «abre» y monitora «caja»; pose «mano»."
   }
  ]
 }

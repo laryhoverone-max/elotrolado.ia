@@ -1,0 +1,166 @@
+{
+ "serie": "El gimnasio",
+ "parte": 2,
+ "salida": "gimnasio_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   190,
+   150
+  ],
+  "piel_s": [
+   200,
+   156,
+   118
+  ],
+  "pelo": [
+   26,
+   24,
+   30
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   40,
+   190,
+   215
+  ],
+  "pantalon": [
+   60,
+   50,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   250,
+   220,
+   200
+  ],
+  "piel_s": [
+   222,
+   184,
+   162
+  ],
+  "pelo": [
+   240,
+   206,
+   110
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   230,
+   50,
+   90
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   36,
+   34,
+   48
+  ],
+  "pulsera": [
+   176,
+   232,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "mano7",
+   "cuando": 0.78,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Sin dejar de correr, le das la mano a la cinta siete. Está helada. Y no tiene pulso."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "gym",
+   "contacto": "Cinta 7",
+   "mensajes": [
+    "No te asustes.",
+    "A las 20:00 cambian las pulseras.",
+    "Se abren 10 segundos.",
+    "Es el momento de bajarse."
+   ],
+   "pills": [
+    [
+     "CINTA 7",
+     "morado"
+    ]
+   ],
+   "voz": "Te vibra el móvil. Es ella: «No te asustes. A las ocho cambian las pulseras. Se abren diez segundos. Es el momento de bajarse»."
+  },
+  {
+   "tipo": "monitora",
+   "modo": "caja",
+   "tension": true,
+   "pills": [
+    [
+     "LA MONITORA",
+     "rojo"
+    ]
+   ],
+   "voz": "La monitora llega con una caja, sonriendo: «¿Os queréis bajar? Adelante. La última duró diez segundos»."
+  },
+  {
+   "tipo": "gym",
+   "modo": "abre",
+   "cuando": 0.1,
+   "giro": 0.45,
+   "tension": true,
+   "pills": [
+    [
+     "LAS OCHO",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Las ocho. Todas las pulseras se abren a la vez. Y nadie se baja. Te miran y dicen, con la voz de la monitora: «Si paras tú, para tu corazón»."
+  },
+  {
+   "tipo": "marcos",
+   "cuando": 0.72,
+   "tension": true,
+   "pills": [
+    [
+     "SOCIOS PARA SIEMPRE",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Miras la pared. Hay una foto de la cinta siete, con un lazo negro. Murió el martes, corriendo. Y al lado hay otro marco. Con tu cara."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Te pones tú la pulsera",
+    "imagen": "pulsera_yo"
+   },
+   "B": {
+    "titulo": "Se la pones a la cinta 7",
+    "imagen": "pulsera_siete"
+   },
+   "voz": "En la caja queda una sola pulsera. ¿Qué haces? La A: te la pones tú y sigues vivo, corriendo. O la B: se la pones a la siete, que sabe cómo apagar las cintas. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Le das la mano a la cinta 7 sin dejar de correr… y no tiene pulso. 🏃\nEL GIMNASIO · Parte 2. Queda una sola pulsera: ¿para ti o para ella? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 3 y envíaselo a la persona a la que tú le darías la pulsera.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Te pones tú la última pulsera y sigues vivo, corriendo (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Se la pones a la cinta 7, que sabe cómo apagar las cintas (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 0,
+  "momento": 0.95
+ }
+}

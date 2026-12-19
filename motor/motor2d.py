@@ -7,7 +7,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
-Tipos de escena: gafas (cuando), cine (modo alterna|giro, cuando), acomodador, pantalla_cine (cuando), fila5, delata, sala (modo entra|giro, cuando), turno (modo saca|vuelta, cuando), enfermera, consulta, cambia, gym (modo giro, cuando), consola (modo para|dias, cuando), pulsera, monitora, salta, metro_anden, metro_vagon (modo billetes, cuando), revisor, pantalla (cuando), playa, playa_orilla (modo giro, cuando), socorrista (baja), ola, pelu (modo giro, cuando), pelu_prota (modo levanta, cuando), peluquero; fondos metro|playa|pelu;
+Tipos de escena: gafas (cuando), cine (modo alterna|giro, cuando), acomodador, pantalla_cine (cuando), fila5, delata, sala (modo entra|giro, cuando), turno (modo saca|vuelta, cuando), enfermera, consulta, cambia, gym (modo giro|abre, cuando, giro), mano7 (cuando), marcos (cuando), pulsera_yo, pulsera_siete, consola (modo para|dias, cuando), pulsera, monitora (modo caja), salta, metro_anden, metro_vagon (modo billetes, cuando), revisor, pantalla (cuando), playa, playa_orilla (modo giro, cuando), socorrista (baja), ola, pelu (modo giro, cuando), pelu_prota (modo levanta, cuando), peluquero; fondos metro|playa|pelu;
 cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
 piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas, quien: prota, placa: [l1, l2]), tarta, almacen (modo fila|placa|abren|chaleco|cajera), chaleco, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
@@ -44,7 +44,9 @@ def pelo(d, cx, cy, r, sp, detras=False):
     elif pe == "rizos":
         m2.rizos(d, cx, cy-r*0.15, r, col, tuple(min(255, c+26) for c in col))
     elif pe == "largo" and detras:
-        d.rounded_rectangle([cx-r*1.08, cy-r*0.9, cx+r*1.08, cy+r*1.3], radius=int(r*0.6), fill=col)
+        for sx in (-1, 1):  # dos mechones a los lados, nada debajo de la barbilla (que no parezca barba)
+            xa, xb = sorted((cx+sx*r*0.66, cx+sx*r*1.14))
+            d.rounded_rectangle([xa, cy-r*0.6, xb, cy+r*1.75], radius=int(r*0.22), fill=col)
         d.chord([cx-r*1.05, cy-r*1.22, cx+r*1.05, cy+r*0.35], 180, 360, fill=col)
     else:  # corto
         d.chord([cx-r*1.04, cy-r*1.2, cx+r*1.04, cy+r*0.28], 180, 360, fill=col)
@@ -156,6 +158,8 @@ def cuerpo(img, cx, top, s, sp, fase=0.0, anda=0.0, mira=(0, 0), cierre=0.0, mie
             hx, hy2 = cx+sx*u(40), hy+u(40)
         elif pose == "corre":  # brazos doblados que suben y bajan (gimnasio)
             hx, hy2 = x-sx*u(26), hy+u(235)+math.sin(fase+k*math.pi)*u(62)
+        elif pose == "mano":  # corre dando la mano: sp["mano"] = punto, sp["lado"] = brazo que la da
+            hx, hy2 = sp["mano"] if sx == sp["lado"] else (x-sx*u(26), hy+u(235)+math.sin(fase+k*math.pi)*u(62))
         elif pose == "bolsillo" and sx == 1:  # de enseñar la pulsera a guardarla en el bolsillo
             b_ = sp.get("guarda", 0.0)
             hx, hy2 = x+u(60)*(1-b_)-u(40)*b_, hy+u(130)+u(245)*b_
@@ -1446,7 +1450,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "consulta": 520, "cambia": 560, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "delata": 480, "cine": 760, "acomodador": 420}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "delata": 480, "cine": 760, "acomodador": 420}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -2713,14 +2717,14 @@ def corredor(img, x, pie, s, sp, t, num, mira=(0, 0), sonr=None, miedo=0.1, cier
     d.rounded_rectangle([x-u(60), pie-u(356), x+u(60), pie-u(276)], radius=int(u(14)), fill=VIO_O)
     d.text((x, pie-u(316)), str(num), font=F(FX, max(10, int(u(66)))), fill=LIMA, anchor="mm")
 
-def _gym(t, giro=0.0, siete=True):
+def _gym(t, giro=0.0, siete=True, pulseras=True):
     img = Image.new("RGB", (W, H)); _pared_gym(img, t); d = ImageDraw.Draw(img); _suelo_gym(d)
     for fila, (xs, pie, s, n0) in enumerate((((140, 407, 673, 940), 1080, 0.56, 1), ((190, 540, 890), 1330, 0.82, 5))):
         for i, x in enumerate(xs):
-            n = n0+i; sp = dict(gente(41, n), pulsera=LIMA)
+            n = n0+i; sp = dict(gente(41, n), pulsera=LIMA if pulseras else None)
             if n == 7:
                 if not siete: continue
-                sp = dict(_siete(), pulsera=LIMA)
+                sp = dict(_siete(), pulsera=LIMA if pulseras else None)
             if giro > 0.5 and n != 7:
                 corredor(img, x, pie, s, dict(sp, malo=True), t, n, mira=((540-x)/900, 0.1), sonr=0.4+0.55*giro)
             else:
@@ -2729,7 +2733,24 @@ def _gym(t, giro=0.0, siete=True):
                          cierre=0.0 if n != 7 else parpadeo(t, 1.9))
     return img
 
+def _aro(img, x, y, r, t, i=0):
+    """Pulsera suelta que cae girando."""
+    a = abs(math.cos(t*7+i)); d = ImageDraw.Draw(img)
+    d.ellipse([x-r, y-r*(0.25+0.7*a), x+r, y+r*(0.25+0.7*a)], outline=(120, 170, 20), width=max(4, int(r*0.42)))
+    d.ellipse([x-r, y-r*(0.25+0.7*a)-r*0.1, x+r, y+r*(0.25+0.7*a)-r*0.1], outline=LIMA, width=max(3, int(r*0.34)))
+
 def esc_gym(e, t, k):
+    if e.get("modo") == "abre":  # dan las ocho, se abren todas las pulseras y todos te miran
+        q = e.get("cuando", 0.12); q2 = e.get("giro", 0.5); a = ease((k-q2)/0.05); ab = k > q
+        img = _gym(t, giro=a, pulseras=not ab); d = ImageDraw.Draw(img)
+        d.rounded_rectangle([330, 250, 750, 420], radius=30, fill=(30, 24, 50), outline=(250, 250, 255), width=10)
+        d.text((540, 336), "20:00" if ab else "19:59", font=F(FX, 120), fill=(255, 80, 70) if ab and int(t*3) % 2 == 0 else LIMA, anchor="mm")
+        if ab:
+            for i, (x, pie, s) in enumerate(((140, 1080, 0.56), (407, 1080, 0.56), (673, 1080, 0.56), (940, 1080, 0.56), (190, 1330, 0.82), (540, 1330, 0.82), (890, 1330, 0.82))):
+                f = min(1.0, (k-q)/0.16); y0 = pie-430*s; y = y0+(pie+130*s-y0)*f*f-math.sin(f*math.pi)*90*s
+                _aro(img, x+(75+60*f)*s, y, 40*s, t if f < 1 else 0.0, i)
+        golpe = max(max(0, 1-abs(k-q-0.02)/0.04), max(0, 1-abs(k-q2-0.03)/0.05))
+        return rojo(zoom(img, 1.03+0.2*ease(k)+0.05*golpe, 0.5, 0.40, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*10), e, k, q2, 0.14)
     if e.get("modo") == "giro":
         q = e.get("cuando", 0.3); a = ease((k-q)/0.05); golpe = max(0, 1-abs(k-q-0.03)/0.05)
         img = zoom(_gym(t, giro=a), 1.06+0.2*ease(k)+0.05*golpe, 0.5, 0.42, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*12)
@@ -2803,7 +2824,84 @@ def esc_monitora(e, t, k):
     img = _gym(t).filter(ImageFilter.GaussianBlur(7))
     s = 1.0+0.5*ease(k/0.7); anda = 1.0 if k < 0.7 else 0.0
     cuerpo(img, 540, 1710-755*s, s, dict(malo(), pulsera=None), fase=t*6.5, anda=anda, mira=(0, 0.15), sonrisa=0.25+0.7*ease((k-0.35)/0.2), cierre=parpadeo(t, 3.2), t=t)
+    if e.get("modo") == "caja":  # trae una caja con pulseras nuevas
+        u = lambda v: v*s
+        hy = 1710-660*s-abs(math.sin(t*6.5))*u(10)*anda; d = ImageDraw.Draw(img); y = hy+u(215)
+        for j in range(9): _aro(img, 540+u((j-4)*29), y-u(4+14*(j % 3))+math.sin(t*6.5+j)*u(3), u(30), j*0.21, j)
+        d = ImageDraw.Draw(img); d.rounded_rectangle([540-u(160), y, 540+u(160), y+u(150)], radius=int(u(16)), fill=VIO); d.rounded_rectangle([540-u(172), y-u(6), 540+u(172), y+u(30)], radius=int(u(12)), fill=VIO_O)
+        d.text((540, y+u(92)), "20:00", font=F(FX, int(u(62))), fill=LIMA, anchor="mm")
+        for sx in (-1, 1):
+            d.line([(540+sx*u(104), hy+u(150)), (540+sx*u(168), y+u(80))], fill=T(malo()["chaqueta"]), width=int(u(40))); d.ellipse([540+sx*u(162)-u(26), y+u(56), 540+sx*u(162)+u(26), y+u(108)], fill=T(malo()["piel"]))
     return rojo(zoom(img, 1.0+0.22*ease((k-0.35)/0.55), 0.5, 0.33), e, k, 0.5)
+
+def esc_mano7(e, t, k):
+    """Tú y la cinta 7 corréis de la mano. Su pantalla: 0 pulsaciones. modo 'pulsera': le pones la última pulsera."""
+    pone = e.get("modo") == "pulsera"; q = e.get("cuando", 0.62); rev = 1.0 if pone else ease((k-q)/0.06)
+    img = _gym(t, siete=False).filter(ImageFilter.GaussianBlur(7)); s = 1.2; pie = 1440
+    une = ease(k/0.28) if not pone else 1.0
+    mx, my = 540+math.sin(t*PASO)*8, 905+abs(math.sin(t*PASO))*-16
+    for x, sp, lado, ph in ((262, prota(), 1, 0.0), (818, _siete(), -1, 0.0)):
+        hx = mx-lado*(22+150*(1-une)); hy = my+60*(1-une)
+        yo = lado == 1
+        cuerpo(img, x, pie-755*s, s, dict(sp, mano=(hx, hy), lado=lado, pulsera=None if pone else LIMA), fase=t*PASO, anda=1.0, pose="mano",
+               mira=(0.8*lado, 0.25 if yo else 0.1), miedo=(0.35+0.6*rev) if yo else 0.25, sonrisa=None, cierre=parpadeo(t, 2.3 if yo else 3.4), t=t)
+    if pone:
+        brillo(img, 600, my, 210, LIMA, 0.45+0.2*math.sin(t*8)); d = ImageDraw.Draw(img)
+        d.line([(606, my-38), (622, my+34)], fill=(120, 170, 20), width=40); d.line([(602, my-38), (618, my+34)], fill=LIMA, width=30)
+    d = ImageDraw.Draw(img)
+    for x, num, vivo in ((262, "8", True), (818, "7", False)):  # consolas con las pulsaciones
+        d.rounded_rectangle([x-236, 1085, x+236, 1300], radius=44, fill=(240, 242, 248)); d.rounded_rectangle([x-208, 1108, x+208, 1276], radius=28, fill=(34, 26, 70))
+        pts = []
+        for j in range(60):
+            f = ((j/60)*2.2-t*1.6) % 1.0
+            h = 0 if not vivo else (46 if 0.45 < f < 0.5 else -26 if 0.5 <= f < 0.55 else 0)
+            pts.append((x-190+j*3.1, 1192-h))
+        col = LIMA if vivo else (255, 80, 70)
+        d.line(pts, fill=col, width=7, joint="curve")
+        if vivo: txt = str(148+int(2*math.sin(t*2)))
+        else: txt = "0" if rev > 0.4 else "--"
+        z = 1+(0.12*abs(math.sin(t*6)) if not vivo and rev > 0.4 else 0)
+        d.text((x+112, 1178), txt, font=F(FX, int(84*z)), fill=col, anchor="mm"); d.text((x+112, 1246), "PULSO", font=F(FB, 32), fill=(200, 190, 240), anchor="mm")
+    golpe = max(0, 1-abs(k-q-0.02)/0.05) if not pone else 0
+    return rojo(zoom(img, 1.0+0.06*ease(k)+0.22*(0 if pone else ease((k-q)/0.2)), 0.5+(0.0 if pone else 0.2*ease((k-q)/0.2)), 0.5, dx=math.sin(t*42)*9*golpe, dy=math.sin(t*PASO*2)*3), e, k, q)
+
+def esc_pulsera_siete(e, t, k): return esc_mano7(dict(e, modo="pulsera"), t, k)
+
+def esc_pulsera_yo(e, t, k):
+    """Tú con la última pulsera puesta, corriendo (imagen de la opción A)."""
+    img = _gym(t).filter(ImageFilter.GaussianBlur(6)); s = 1.35
+    hx, hy = 790, 560+math.sin(t*6)*10; brillo(img, hx-10, hy+50, 240, LIMA, 0.5)
+    cuerpo(img, 500, 1640-755*s, s, dict(prota(), mano=(hx, hy), lado=1, pulsera=LIMA), fase=t*PASO, anda=1.0, pose="mano", mira=(0.8, -0.3), miedo=0.5, cierre=parpadeo(t, 2.4), t=t)
+    return zoom(img, 1.04, 0.5, 0.45)
+
+def esc_marcos(e, t, k):
+    """La pared de socios: la foto de la 7 con lazo negro y, al lado, un marco con tu cara."""
+    img = Image.new("RGB", (W, H)); degradado(img, (206, 190, 250), (170, 146, 236), 0, H); d = ImageDraw.Draw(img)
+    q = e.get("cuando", 0.66); p = ease((k-q+0.06)/0.14)
+    for j in range(8): d.rectangle([j*150-40, 0, j*150+20, H], fill=(196, 178, 246))
+    d.rounded_rectangle([140, 200, 940, 310], radius=24, fill=VIO_O); d.text((540, 256), "SOCIOS PARA SIEMPRE", font=F(FX, 60), fill=LIMA, anchor="mm")
+    ver = ease((k-q)/0.05)
+    for i, (x, sp, l1, l2) in enumerate(((290, _siete(), "CINTA 7", "Martes"), (790, prota(), "CINTA 8", "Hoy"))):
+        x0, x1, y0, y1 = x-215, x+215, 370, 890
+        d.rounded_rectangle([x0+14, y0+18, x1+14, y1+18], radius=20, fill=(140, 118, 206)); d.rounded_rectangle([x0, y0, x1, y1], radius=20, fill=(214, 164, 70)); d.rectangle([x0+28, y0+28, x1-28, y1-28], fill=(176, 226, 250))
+        foto = Image.new("RGB", (x1-x0-56, y1-y0-56), (176, 226, 250)); fd = ImageDraw.Draw(foto); cx = foto.width/2
+        if i == 0 or ver > 0.02:
+            fd.rounded_rectangle([cx-165, 350, cx+165, 640], radius=90, fill=T(sp["camiseta"]))
+            fd.rounded_rectangle([cx-40, 300, cx+40, 390], radius=20, fill=T(sp["piel_s"]))
+            cara(foto, cx, 225, 118, sp, t=t, miedo=0.15 if i == 0 else 0.95, mira=(0, 0) if i == 0 else (0.5*math.sin(t*3), 0), cierre=0.0 if i == 0 else parpadeo(t, 2.0))
+            fd = ImageDraw.Draw(foto)
+            if i == 1 and ver < 1: foto = Image.blend(Image.new("RGB", foto.size, (255, 255, 255)), foto, ver)
+            if i == 0: fd.line([(foto.width-150, foto.height+10), (foto.width+10, foto.height-150)], fill=(20, 20, 26), width=56)
+        else: fd.text((cx, foto.height/2), "?", font=F(FX, 220), fill=(120, 180, 220), anchor="mm")
+        img.paste(foto, (x0+28, y0+28)); d = ImageDraw.Draw(img)
+        if i == 0:  # lazo
+            bx, by = x1-40, y0+30
+            for sx in (-1, 1): d.polygon([(bx, by), (bx+sx*74, by-44), (bx+sx*74, by+44)], fill=(20, 20, 26)); d.polygon([(bx, by), (bx+sx*20, by+120), (bx+sx*62, by+106)], fill=(20, 20, 26))
+            d.ellipse([bx-22, by-22, bx+22, by+22], fill=(50, 50, 60))
+        d.rounded_rectangle([x-150, 920, x+150, 1060], radius=20, fill=(250, 250, 255)); d.text((x, 965), l1, font=F(FX, 50), fill=VIO_O, anchor="mm"); d.text((x, 1022), l2, font=F(FB, 42), fill=(210, 60, 60), anchor="mm")
+    golpe = max(0, 1-abs(k-q-0.02)/0.05)
+    img = zoom(img, 1.28+0.1*ease(k)+0.06*golpe, 0.12+0.76*p, 0.34, dx=math.sin(t*42)*9*golpe, dy=math.sin(t*1.3)*6)
+    return rojo(img, e, k, q, 0.14)
 
 def esc_salta(e, t, k):
     """Tú saltas de la cinta hacia la salida."""
@@ -3213,6 +3311,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "casa": esc_casa, "caseta": esc_caseta, "espejo": esc_espejo, "bano": esc_bano, "carnet": esc_carnet,
        "regalo": esc_regalo, "puerta_sale": esc_puerta_sale, "puerta_tu": esc_puerta_tu, "puerta_entra": esc_puerta_entra, "noticia": esc_noticia,
        "gym": esc_gym, "consola": esc_consola, "pulsera": esc_pulsera, "monitora": esc_monitora, "salta": esc_salta,
+       "mano7": esc_mano7, "marcos": esc_marcos, "pulsera_yo": esc_pulsera_yo, "pulsera_siete": esc_pulsera_siete,
        "sala": esc_sala, "turno": esc_turno, "enfermera": esc_enfermera, "consulta": esc_consulta, "cambia": esc_cambia,
        "gafas": esc_gafas, "cine": esc_cine, "acomodador": esc_acomodador, "pantalla_cine": esc_pantalla_cine, "fila5": esc_fila5, "delata": esc_delata}
 
