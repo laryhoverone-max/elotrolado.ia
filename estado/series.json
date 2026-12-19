@@ -1473,6 +1473,92 @@
     "A": "Entras tú y buscas al 23 para sacarlo",
     "B": "Le das tu papel al chico de al lado y que entre él"
    }
+  },
+  {
+   "serie": "El cine",
+   "slug": "cine",
+   "paleta": "cine-rojo-azul-crema",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Cine a las 16:30, sesión 3D. Con las gafas 3D la sala está llena y todos se ríen a la vez; sin ellas no hay nadie, solo palomitas moviéndose solas. El acomodador (cara de malo, linterna): «En mi sala nadie se quita las gafas». Mensaje de la fila 5: «Yo también me las he quitado. Si te ríes con ellos, te quedas. Sal antes de que acabe la película». Giro de grupo: todos se giran a la vez y dicen con la voz del acomodador «Póntelas». Giro final: la pantalla emite la sala en directo y sales tú con las gafas puestas, riéndote; tú no te estás riendo.",
+   "protagonista": {
+    "sexo": "hombre",
+    "piel": [
+     244,
+     208,
+     182
+    ],
+    "piel_s": [
+     214,
+     172,
+     146
+    ],
+    "pelo": [
+     206,
+     92,
+     40
+    ],
+    "peinado": "rizos",
+    "chaqueta": null,
+    "camiseta": [
+     50,
+     170,
+     120
+    ],
+    "pantalon": [
+     196,
+     160,
+     110
+    ]
+   },
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     228,
+     196,
+     172
+    ],
+    "piel_s": [
+     198,
+     162,
+     138
+    ],
+    "pelo": [
+     170,
+     170,
+     176
+    ],
+    "peinado": "corto",
+    "camiseta": [
+     250,
+     244,
+     230
+    ],
+    "chaleco": [
+     30,
+     60,
+     130
+    ],
+    "gorra": [
+     30,
+     60,
+     130
+    ],
+    "pantalon": [
+     30,
+     36,
+     60
+    ],
+    "malo": true
+   },
+   "otros": "La chica de la fila 5: pelo negro largo, camiseta amarilla, sin gafas (función _chica5 en motor2d). Sabe dónde está la salida.",
+   "final_P1": {
+    "A": "Salvas a la chica de la fila 5, que sabe dónde está la salida",
+    "B": "Le dices al acomodador dónde se esconde y te deja irte"
+   },
+   "nota": "P1 en cola para el 19-dic 19:00. Al publicarla, poner ultima_parte 1, media_id y comentarios."
   }
  ]
 }

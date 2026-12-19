@@ -1,0 +1,23 @@
+{
+ "serie": "El cine",
+ "parte": 1,
+ "salida": "cine_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {"sexo": "hombre", "piel": [244, 208, 182], "piel_s": [214, 172, 146], "pelo": [206, 92, 40], "peinado": "rizos", "chaqueta": null, "camiseta": [50, 170, 120], "pantalon": [196, 160, 110]},
+ "malo": {"sexo": "hombre", "piel": [228, 196, 172], "piel_s": [198, 162, 138], "pelo": [170, 170, 176], "peinado": "corto", "camiseta": [250, 244, 230], "chaleco": [30, 60, 130], "gorra": [30, 60, 130], "pantalon": [30, 36, 60], "malo": true},
+ "escenas": [
+  {"tipo": "gafas", "cuando": 0.3, "pills": [["16:30 · SESIÓN 3D", "verde"]], "voz": "[serious] Te quitas las gafas 3D un segundo. Y el cine está vacío."},
+  {"tipo": "cine", "modo": "alterna", "cuando": 0.5, "pills": [["CON GAFAS / SIN GAFAS", "naranja"]], "voz": "Te las pones otra vez: sala llena. Todos se ríen a la vez. Te las quitas: ni una sola persona. Solo butacas. Y las palomitas, moviéndose solas."},
+  {"tipo": "acomodador", "tension": true, "pills": [["EL ACOMODADOR", "rojo"]], "voz": "Una linterna te da en la cara. Es el acomodador, sonriendo: «En mi sala nadie se quita las gafas»."},
+  {"tipo": "movil", "fondo": "cine", "contacto": "Número desconocido", "mensajes": ["Fila 5. Yo también me las he quitado.", "Si te ríes con ellos, te quedas.", "Sal antes de que acabe la película."], "pills": [["FILA 5", "rojo"]], "voz": "[nervous] Te vibra el móvil: «Fila cinco. Yo también me las he quitado. Si te ríes con ellos, te quedas. Sal antes de que acabe la película»."},
+  {"tipo": "cine", "modo": "giro", "cuando": 0.3, "tension": true, "pills": [["«PÓNTELAS»", "rojo"]], "voz": "[intense] La risa se corta. Todos se giran a la vez en sus butacas. Y dicen, con la voz del acomodador: «Póntelas»."},
+  {"tipo": "pantalla_cine", "cuando": 0.45, "tension": true, "pills": [["EN DIRECTO", "rojo"]], "voz": "Miras la pantalla. Ya no hay película. Sale esta sala, en directo. Y sales tú, con las gafas puestas, riéndote con todos. Pero tú no te estás riendo."},
+  {"tipo": "eleccion", "A": {"titulo": "Salvas a la chica de la fila 5", "imagen": "fila5"}, "B": {"titulo": "Le dices dónde se esconde", "imagen": "delata"}, "voz": "La película se acaba. ¿Qué haces? La A: vas a por la chica de la fila cinco, que sabe dónde está la salida. O la B: le dices al acomodador dónde se esconde, y a ti te deja irte. Vota con un me gusta en la A o en la B, y sígueme."}
+ ],
+ "caption": "Te quitas las gafas 3D un segundo. Y el cine está vacío. 🍿\nEL CINE · Parte 1. ¿La salvas o la delatas? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 2 y envíaselo a quien siempre se ríe antes que nadie en el cine.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Vas a por la chica de la fila 5, que sabe dónde está la salida (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le dices al acomodador dónde se esconde y te deja irte (dale ❤️ para votar)",
+ "miniatura": {"escena": 4, "momento": 0.7}
+}
