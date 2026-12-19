@@ -1286,9 +1286,11 @@
    "slug": "gimnasio",
    "paleta": "gym-violeta-lima",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "17880796671585339"
+   },
    "trama": "Gimnasio a las 19:00. Pulsas STOP y tu cinta se para; las de los demás no: nadie puede bajarse. En la entrada regalaban una pulsera; todos se la pusieron y tú la guardaste en el bolsillo. La monitora (cara de mala): «Aquí nadie se cansa». Mensaje: «Cinta 7. Llevo corriendo desde el martes. La pulsera no te deja parar. Tírala». Giro de grupo: todos se giran sin dejar de correr y dicen con la voz de la monitora «Sube». Giro final: la pulsera ya la llevas puesta y la pantalla marca «Llevas corriendo 4 días». Tu cinta arranca sola.",
    "protagonista": {
     "sexo": "hombre",
@@ -1365,7 +1367,99 @@
     "A": "Saltas en marcha y corres a la salida",
     "B": "Sigues corriendo y haces un plan con la cinta 7"
    },
-   "nota": "P1 en cola para el 19-dic 12:00. Al publicarla, poner ultima_parte 1, media_id y comentarios."
+   "nota": "P1 publicada el 19-dic 12:00. La P2 toca a partir del 20-dic 06:00 (18 h).",
+   "comentarios": {
+    "1": {
+     "A": "17953444086067396",
+     "B": "17961402678323757"
+    }
+   },
+   "ultima_publicacion": "2026-12-19 12:00",
+   "opciones_final": {
+    "A": "Saltas en marcha y corres a la salida",
+    "B": "Sigues corriendo y haces un plan con la cinta 7"
+   }
+  },
+  {
+   "serie": "La sala de espera",
+   "slug": "espera",
+   "paleta": "sala-menta-naranja",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "trama": "Sala de espera a las 17:00. Tu papel de turno no tiene número: pone «No entres». Cada vez que suena el timbre entra alguien en la consulta y en dos horas no ha salido nadie. La enfermera (cara de mala, lista): «Me falta uno. ¿Quién no tiene número?». Mensaje del 23: «Entré hace una hora. Aquí dentro no hay médico. No le enseñes tu papel». Giro de grupo: todos se levantan a la vez y dicen con la voz de la enfermera «Te toca». Giro final: detrás del papel, con tu letra, «Ya has entrado tres veces». La puerta se abre sola.",
+   "protagonista": {
+    "sexo": "mujer",
+    "piel": [
+     150,
+     100,
+     70
+    ],
+    "piel_s": [
+     120,
+     76,
+     52
+    ],
+    "pelo": [
+     40,
+     26,
+     30
+    ],
+    "peinado": "rizos",
+    "chaqueta": null,
+    "camiseta": [
+     255,
+     206,
+     50
+    ],
+    "pantalon": [
+     60,
+     90,
+     160
+    ]
+   },
+   "malo": {
+    "sexo": "mujer",
+    "piel": [
+     244,
+     222,
+     208
+    ],
+    "piel_s": [
+     214,
+     186,
+     172
+    ],
+    "pelo": [
+     120,
+     30,
+     50
+    ],
+    "peinado": "largo",
+    "chaqueta": [
+     250,
+     252,
+     252
+    ],
+    "camiseta": [
+     60,
+     170,
+     190
+    ],
+    "pantalon": [
+     235,
+     244,
+     246
+    ],
+    "malo": true
+   },
+   "otros": "El chico de al lado: jersey azul, pelo castaño (función _chico en motor2d)",
+   "final_P1": {
+    "A": "Entras tú y buscas al 23 para sacarlo",
+    "B": "Le das tu papel al chico de al lado y que entre él"
+   },
+   "nota": "P1 en cola para el 19-dic 15:00. Al publicarla, poner ultima_parte 1, media_id y comentarios."
   }
  ]
 }

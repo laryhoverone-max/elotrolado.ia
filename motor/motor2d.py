@@ -7,7 +7,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
-Tipos de escena: gym (modo giro, cuando), consola (modo para|dias, cuando), pulsera, monitora, salta, metro_anden, metro_vagon (modo billetes, cuando), revisor, pantalla (cuando), playa, playa_orilla (modo giro, cuando), socorrista (baja), ola, pelu (modo giro, cuando), pelu_prota (modo levanta, cuando), peluquero; fondos metro|playa|pelu;
+Tipos de escena: sala (modo entra|giro, cuando), turno (modo saca|vuelta, cuando), enfermera, consulta, cambia, gym (modo giro, cuando), consola (modo para|dias, cuando), pulsera, monitora, salta, metro_anden, metro_vagon (modo billetes, cuando), revisor, pantalla (cuando), playa, playa_orilla (modo giro, cuando), socorrista (baja), ola, pelu (modo giro, cuando), pelu_prota (modo levanta, cuando), peluquero; fondos metro|playa|pelu;
 cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
 piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas, quien: prota, placa: [l1, l2]), tarta, almacen (modo fila|placa|abren|chaleco|cajera), chaleco, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
@@ -416,6 +416,8 @@ def fondo(nom, t):
         img = _salon(t, 0.5)
     elif nom == "bano":
         img = _bano(t)
+    elif nom == "sala":
+        img = _puesto_sala(t)
     elif nom == "gym":
         img = _gym(t)
     elif nom == "mar":
@@ -1440,7 +1442,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "consulta": 520, "cambia": 560, "sala": 560, "turno": 560, "enfermera": 420}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -2809,6 +2811,189 @@ def esc_salta(e, t, k):
     cuerpo(img, 570+40*math.sin(t*2), 560-sal, 0.95, sp, fase=t*12, anda=1.0, pose="corre", mira=(1, 0), miedo=0.9, t=t)
     return zoom(img, 1.05, 0.5, 0.45)
 
+# ======================================================================== escenas: LA SALA DE ESPERA
+MENTA, MENTA_O, NARA = (190, 238, 222), (70, 178, 156), (250, 138, 62)
+
+def _puerta_consulta(img, d, t, abre=0.0, x0=400, x1=680, y0=440, y1=1010):
+    d.rectangle([x0-22, y0-22, x1+22, y1], fill=(250, 252, 250))
+    v = Image.new("RGB", (x1-x0, y1-y0)); degradado(v, (34, 60, 74), (14, 26, 38), 0, y1-y0)
+    dv = ImageDraw.Draw(v); cx = (x1-x0)/2  # pasillo que se pierde
+    for j in range(5):
+        q = ((j/5+t*0.05) % 1.0)**1.5; w = cx*(0.15+0.85*q); h = (y1-y0)*0.5
+        dv.rectangle([cx-w, h-h*(0.15+0.85*q), cx+w, h+h*(0.15+0.85*q)], outline=(60, 110, 120), width=3)
+    img.paste(v, (x0, y0)); d = ImageDraw.Draw(img)
+    if abre < 0.98:
+        xa = x0+(x1-x0)*(1-0.82*abre); sk = 34*abre
+        d.polygon([(x0, y0), (xa, y0-sk), (xa, y1+sk), (x0, y1)], fill=MENTA_O, outline=(44, 140, 120))
+        if abre < 0.5:
+            d.rounded_rectangle([x0+40, y0+70, xa-40, y0+150], radius=12, fill=(255, 255, 255))
+            if abre < 0.05: d.text(((x0+xa)/2, y0+110), "CONSULTA", font=F(FX, 34), fill=MENTA_O, anchor="mm")
+        d.ellipse([xa-50, y0+300, xa-20, y0+330], fill=(250, 220, 110))
+
+def _pared_sala(img, t, turno="23", abre=0.0, y1=1010, puerta=True):
+    degradado(img, (214, 248, 236), MENTA, 0, y1); d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 96], fill=(246, 252, 250))
+    for x in (90, 620): d.rounded_rectangle([x, 34, x+370, 66], radius=14, fill=(255, 255, 255))
+    d.rectangle([0, 800, W, y1], fill=(150, 220, 200)); d.rectangle([0, 792, W, 806], fill=(250, 252, 250))
+    # ventana de día
+    v = Image.new("RGB", (270, 330)); degradado(v, (110, 196, 248), (212, 240, 252), 0, 330); dv = ImageDraw.Draw(v)
+    nx = (t*16) % 420-90
+    for dx, dy, rr in ((0, 0, 24), (28, -12, 30), (60, 0, 24)): dv.ellipse([nx+dx-rr, 90+dy-rr, nx+dx+rr, 90+dy+rr], fill=(255, 255, 255))
+    b = math.sin(t*1.3)*8
+    dv.rectangle([176, 220, 196, 330], fill=(130, 90, 60)); dv.ellipse([110+b, 110, 260+b, 260], fill=(90, 190, 100)); dv.ellipse([150+b, 90, 236+b, 190], fill=(120, 210, 120))
+    img.paste(v, (50, 300)); d.rectangle([50, 300, 320, 630], outline=(255, 255, 255), width=14); d.line([(185, 300), (185, 630)], fill=(255, 255, 255), width=10)
+    # reloj
+    d.ellipse([790, 290, 990, 490], fill=(255, 255, 255), outline=(60, 80, 90), width=12)
+    for a, l, w in ((t*1.0, 70, 6), (-math.pi/2+0.6, 48, 12), (math.pi/2, 62, 10)): d.line([(890, 390), (890+math.cos(a)*l, 390+math.sin(a)*l)], fill=(230, 70, 60) if w == 6 else (40, 54, 64), width=w)
+    d.rounded_rectangle([760, 540, 1020, 700], radius=16, fill=(255, 255, 255)); d.text((890, 590), "ESPERE", font=F(FX, 46), fill=MENTA_O, anchor="mm"); d.text((890, 648), "SU TURNO", font=F(FX, 40), fill=MENTA_O, anchor="mm")
+    # marcador
+    d.rounded_rectangle([330, 150, 750, 380], radius=28, fill=(30, 36, 48))
+    d.text((540, 196), "TURNO", font=F(FX, 42), fill=(210, 226, 226), anchor="mm")
+    tf = 130 if len(turno) < 4 else 100
+    if math.sin(t*4) > -0.93: d.text((540, 292), turno, font=F(FX, tf), fill=(255, 96, 70), anchor="mm")
+    if puerta: _puerta_consulta(img, d, t, abre)
+
+def _suelo_sala(d, y0=1010):
+    d.rectangle([0, y0, W, H], fill=(244, 234, 214))
+    for j in range(8):
+        y = y0+(j/8)**1.6*(H-y0); d.line([(0, y), (W, y)], fill=(226, 212, 188), width=4)
+    for i in range(-8, 9): d.line([(540+i*80, y0), (540+i*260, H)], fill=(226, 212, 188), width=4)
+
+def _silla(d, x, y, s):
+    u = lambda v: v*s
+    for sx in (-1, 1): d.line([(x+sx*u(84), y+u(40)), (x+sx*u(96), y+u(250))], fill=(150, 160, 170), width=max(3, int(u(14))))
+    d.rounded_rectangle([x-u(112), y-u(270), x+u(112), y+u(20)], radius=int(u(34)), fill=(226, 112, 40))
+    d.rounded_rectangle([x-u(122), y-u(10), x+u(122), y+u(70)], radius=int(u(28)), fill=NARA)
+
+def papelito(img, x, y, w, l1, l2=None, ang=0.0, mano=False):
+    """Un papelito de turno de ancho w, girado ang grados. mano=True: escrito a mano (por detrás)."""
+    h = int(w*0.82); n = int(w*1.6)
+    def dib(p):
+        d = ImageDraw.Draw(p); x0, y0 = (n-w)/2, (n-h)/2
+        d.rectangle([x0, y0, x0+w, y0+h], fill=(255, 252, 236) if not mano else (250, 240, 214))
+        for j in range(9): d.polygon([(x0+j*w/9, y0), (x0+(j+1)*w/9, y0), (x0+(j+0.5)*w/9, y0-w*0.04)], fill=(255, 252, 236) if not mano else (250, 240, 214))
+        if not mano: d.rectangle([x0, y0+h-w*0.07, x0+w, y0+h], fill=MENTA_O); d.text((n/2, y0+h*0.2), "SU TURNO", font=F(FB, int(w*0.085)), fill=(120, 140, 140), anchor="mm")
+        ls = [l for l in (l1, l2) if l]
+        for j, l in enumerate(ls):
+            f = F(FX, int(w*0.2)); 
+            while d.textlength(l, font=f) > w*0.88: f = F(FX, f.size-2)
+            yy = y0+h*(0.54 if len(ls) == 1 else 0.36+0.3*j)
+            d.text((n/2, yy), l, font=f, fill=(206, 40, 46) if not mano else (40, 60, 170), anchor="mm")
+            if mano: d.line([(n/2-w*0.36, yy+w*0.12), (n/2+w*0.36, yy+w*0.105)], fill=(40, 60, 170), width=max(2, int(w*0.012)))
+    _pega(img, x, y, n, dib, ang)
+
+def _puesto_sala(t, giro=0.0, abre=0.0, turno="23", cambia=False):
+    img = Image.new("RGB", (W, H)); _pared_sala(img, t, turno, abre); d = ImageDraw.Draw(img); _suelo_sala(d)
+    for fila, (xs, ys, s, n0) in enumerate((((120, 300, 780, 960), 960, 0.62, 0), ((170, 910), 1225, 0.95, 4))):
+        for i, x in enumerate(xs):
+            sp = gente(77, n0+i); d = ImageDraw.Draw(img); _silla(d, x, ys, s)
+            if giro > 0.02:
+                pie = ys+250*s+30*s; sg = 0.82*s+0.18*s*giro; m = ((540-x)/900, 0.15)
+                cuerpo(img, x, pie-755*s*1.04, s*1.04, dict(sp, malo=True), t=t, mira=m, sonrisa=0.3+0.6*giro, cierre=parpadeo(t, 3.3, n0+i))
+                papelito(img, x-104*s, pie-310*s, int(110*s), str(24+n0+i), ang=6*math.sin(t*3+i))
+            else:
+                sentado(img, x, ys, s, sp, t, mira=(0.3*math.sin(t*0.9+i*2), 0.8), cierre=parpadeo(t, 2.7, n0+i))
+    return img
+
+def esc_sala(e, t, k):
+    """La sala de espera. modo 'giro': se ponen de pie a la vez y te miran. modo 'entra': uno entra en la consulta y no sale."""
+    q = e.get("cuando", 0.3); modo = e.get("modo")
+    if modo == "giro":
+        a = ease((k-q)/0.05); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _puesto_sala(t, giro=a, abre=ease((k-q)/0.15)*0.6, turno="TÚ" if k > q else "24")
+        img = zoom(img, 1.05+0.18*ease(k)+0.05*golpe, 0.5, 0.45, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*10)
+        return rojo(img, e, k, q, 0.14)
+    if modo == "entra":
+        ab = ease((k-0.08)/0.12)*(1-ease((k-0.62)/0.1))
+        img2 = _puesto_sala(t, abre=ab)
+        if k < 0.62:  # entra y la oscuridad se lo traga
+            z = ease((k-0.02)/0.5); s = 0.98-0.36*z; pie = 1500-460*z; sin = img2.copy()
+            espaldas(img2, 540, pie-655*s, s, gente(77, 9), fase=t*7, anda=1.0)
+            img2 = Image.blend(img2, sin, ease((k-0.5)/0.12))
+        return zoom(img2, 1.03+0.16*ease(k), 0.5, 0.42, dy=math.sin(t*1.2)*5)
+    return rojo(zoom(_puesto_sala(t), 1.04+0.14*ease(k), 0.4+0.2*ease(k), 0.45), e, k)
+
+def _mano(img, hx, hy, piel, ps):
+    """Mano que entra por abajo a la derecha y pellizca algo en (hx, hy)."""
+    d = ImageDraw.Draw(img)
+    d.line([(hx+330, hy+800), (hx+120, hy+230)], fill=piel, width=150)
+    d.rounded_rectangle([hx+10, hy+100, hx+220, hy+300], radius=76, fill=piel)
+    for j in range(3): d.ellipse([hx+74+j*46, hy+92+j*14, hx+132+j*46, hy+164+j*14], fill=ps)
+    d.line([(hx+50, hy+170), (hx+8, hy+12)], fill=piel, width=54); d.ellipse([hx-20, hy-16, hx+36, hy+40], fill=piel); d.ellipse([hx-8, hy-10, hx+22, hy+18], fill=(250, 226, 214))
+    d.line([(hx+20, hy+220), (hx-34, hy+66)], fill=ps, width=50); d.ellipse([hx-60, hy+40, hx-8, hy+92], fill=ps)
+
+def esc_turno(e, t, k):
+    """modo 'saca': arrancas el papelito de la máquina y pone «NO ENTRES». modo 'vuelta': le das la vuelta y está tu letra."""
+    sp = prota(); piel, ps = T(sp["piel"]), T(sp["piel_s"]); q = e.get("cuando", 0.2)
+    img = _puesto_sala(t, giro=1.0 if e.get("modo") == "vuelta" else 0.0, abre=0.6 if e.get("modo") == "vuelta" else 0.0, turno="TÚ" if e.get("modo") == "vuelta" else "23").filter(ImageFilter.GaussianBlur(9))
+    d = ImageDraw.Draw(img)
+    if e.get("modo") == "vuelta":
+        a = ease((k-q)/0.12); c = abs(math.cos(a*math.pi)); dorso = a > 0.5
+        x, y = 540+math.sin(t*1.8)*8, 800+math.sin(t*2.3)*10
+        tam = 760
+        big = Image.new("RGB", (W, H), (1, 254, 1))
+        papelito(big, 540, 800, tam, "YA HAS ENTRADO" if dorso else "NO ENTRES", "TRES VECES" if dorso else None, ang=0, mano=dorso)
+        cut = big.crop((100, 440, 980, 1160)); w2 = max(6, int(880*c)); cut = cut.resize((w2, 720), Image.NEAREST)
+        arr = np.asarray(cut).astype(int); m = Image.fromarray(((np.abs(arr-np.array([1, 254, 1])).sum(axis=2) > 30)*255).astype(np.uint8))
+        img.paste(cut, (int(x-w2/2), int(y-360)), m)
+        # dos pulgares
+        d = ImageDraw.Draw(img)
+        for sx in (-1, 1):
+            xx = x+sx*(60+320*c)
+            d.line([(xx+sx*190, y+900), (xx+sx*40, y+400)], fill=piel, width=170)
+            d.ellipse([xx-95+sx*30, y+230, xx+95+sx*30, y+450], fill=piel); d.line([(xx+sx*20, y+330), (xx-sx*16, y+190)], fill=ps, width=64); d.ellipse([xx-sx*16-32, y+158, xx-sx*16+32, y+222], fill=ps)
+        golpe = max(0, 1-abs(k-q-0.1)/0.05)
+        return rojo(zoom(img, 1.0+0.16*ease(k)+0.04*golpe, 0.5, 0.42, dx=math.sin(t*42)*8*golpe), e, k, q, 0.14)
+    # la máquina roja de los números
+    d.rounded_rectangle([505, 900, 575, H], radius=20, fill=(170, 180, 190))
+    d.ellipse([270, 240, 810, 800], fill=(206, 40, 46)); d.ellipse([285, 235, 795, 775], fill=(236, 62, 62)); d.rounded_rectangle([300, 640, 780, 960], radius=60, fill=(236, 62, 62))
+    d.ellipse([400, 330, 680, 610], fill=(255, 255, 255)); d.text((540, 440), "COJA SU", font=F(FX, 46), fill=(206, 40, 46), anchor="mm"); d.text((540, 506), "NÚMERO", font=F(FX, 46), fill=(206, 40, 46), anchor="mm")
+    d.rounded_rectangle([390, 800, 690, 850], radius=22, fill=(90, 14, 20))
+    sal = ease((k-q*0.4)/(q*0.5)); arr_ = ease((k-q)/0.14)
+    tam = int(230+430*arr_); x = 540+math.sin(t*2)*6*arr_; y = 830+tam*0.41*sal+10*arr_-20*arr_
+    img2 = img.copy(); papelito(img2, x, y, tam, "NO ENTRES", ang=(-8+14*arr_)*(1 if arr_ > 0 else 0)+2*math.sin(t*2.6)*arr_)
+    if arr_ < 0.05: img2.paste(img.crop((0, 0, W, 828)), (0, 0))
+    img = img2
+    ida = ease(k/(q*0.55)); hx, hy = x+tam*0.36+(1-ida)*320, y+tam*0.22+(1-ida)*640
+    _mano(img, hx, hy, piel, ps)
+    golpe = max(0, 1-abs(k-q-0.03)/0.05)
+    return zoom(img, 1.02+0.14*ease(k)+0.04*golpe, 0.5, 0.48, dx=math.sin(t*42)*8*golpe)
+
+def _carpeta(img, x, y, s):
+    d = ImageDraw.Draw(img); u = lambda v: v*s
+    d.rounded_rectangle([x-u(78), y-u(96), x+u(78), y+u(96)], radius=int(u(14)), fill=(150, 100, 60)); d.rectangle([x-u(64), y-u(76), x+u(64), y+u(84)], fill=(255, 255, 255))
+    d.rounded_rectangle([x-u(30), y-u(108), x+u(30), y-u(82)], radius=int(u(8)), fill=(170, 180, 190))
+    for j in range(5): d.line([(x-u(50), y-u(54)+j*u(28)), (x+u(50-(j % 2)*24), y-u(54)+j*u(28))], fill=(230, 70, 60) if j < 4 else (150, 170, 180), width=max(2, int(u(8))))
+
+def esc_enfermera(e, t, k):
+    """La enfermera sale de la consulta con su lista y se te acerca."""
+    img = _puesto_sala(t, abre=1.0 if k > 0.05 else k*20).filter(ImageFilter.GaussianBlur(6))
+    s = 0.85+0.65*ease(k/0.6); anda = 1.0 if k < 0.6 else 0.0; pie = 1200+510*ease(k/0.6)
+    m = malo(); cuerpo(img, 540, pie-755*s, s, m, fase=t*6.5, anda=anda, mira=(0, 0.15), sonrisa=0.2+0.75*ease((k-0.35)/0.2), cierre=parpadeo(t, 3.2), t=t)
+    _carpeta(img, 540+10*s, pie-390*s, s); d = ImageDraw.Draw(img)
+    for sx in (-1, 1):
+        hx, hy = 540+sx*80*s+10*s, pie-370*s
+        d.line([(540+sx*98*s, pie-520*s), (540+sx*112*s, pie-400*s), (hx, hy)], fill=T(m["chaqueta"]), width=int(38*s), joint="curve"); d.ellipse([hx-24*s, hy-24*s, hx+24*s, hy+24*s], fill=T(m["piel"]))
+    return rojo(zoom(img, 1.0+0.2*ease((k-0.35)/0.55), 0.5, 0.36), e, k, 0.5)
+
+def esc_consulta(e, t, k):
+    """Tú entras en la consulta (imagen de la opción A)."""
+    img = _puesto_sala(t, giro=1.0, abre=1.0, turno="TÚ")
+    s = 0.86; espaldas(img, 540, 1270-655*s, s, dict(prota(), camiseta=prota().get("chaqueta") or prota()["camiseta"]), fase=t*6, anda=1.0)
+    return zoom(img, 1.12, 0.5, 0.45)
+
+def _chico():
+    return {"sexo": "hombre", "piel": (240, 205, 180), "piel_s": (210, 172, 148), "pelo": (120, 74, 40), "peinado": "corto", "camiseta": (70, 120, 220), "pantalon": (60, 60, 80)}
+
+def esc_cambia(e, t, k):
+    """Le das tu papel al chico de al lado (imagen de la opción B)."""
+    img = Image.new("RGB", (W, H)); _pared_sala(img, t, "TÚ", 0.6); d = ImageDraw.Draw(img); _suelo_sala(d)
+    cuerpo(img, 250, 1420-755*1.15, 1.15, prota(), t=t, mira=(1, 0.2), miedo=0.6, cierre=parpadeo(t, 2.4))
+    cuerpo(img, 830, 1420-755*1.02, 1.02, _chico(), t=t, mira=(-1, 0.3), miedo=0.15, cierre=parpadeo(t, 2.9))
+    sp = prota(); d = ImageDraw.Draw(img); man = T(sp.get("chaqueta") or sp["camiseta"]); hy = 985+math.sin(t*3)*8
+    d.line([(362, 940), (510, hy)], fill=man, width=46); papelito(img, 575, hy-20, 150, "NO ENTRES", ang=8*math.sin(t*3)); d = ImageDraw.Draw(img); d.ellipse([484, hy-28, 540, hy+28], fill=T(sp["piel"]))
+    return zoom(img, 1.04, 0.5, 0.5)
+
 ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -2823,7 +3008,8 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "pelu": esc_pelu, "pelu_prota": esc_pelu_prota, "peluquero": esc_peluquero,
        "casa": esc_casa, "caseta": esc_caseta, "espejo": esc_espejo, "bano": esc_bano, "carnet": esc_carnet,
        "regalo": esc_regalo, "puerta_sale": esc_puerta_sale, "puerta_tu": esc_puerta_tu, "puerta_entra": esc_puerta_entra, "noticia": esc_noticia,
-       "gym": esc_gym, "consola": esc_consola, "pulsera": esc_pulsera, "monitora": esc_monitora, "salta": esc_salta}
+       "gym": esc_gym, "consola": esc_consola, "pulsera": esc_pulsera, "monitora": esc_monitora, "salta": esc_salta,
+       "sala": esc_sala, "turno": esc_turno, "enfermera": esc_enfermera, "consulta": esc_consulta, "cambia": esc_cambia}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

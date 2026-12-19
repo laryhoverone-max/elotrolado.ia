@@ -760,10 +760,26 @@
    "serie": "El gimnasio",
    "parte": 1,
    "publicar": "2026-12-19 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "Historia nueva: ganó la A de playa_p4 (El gimnasio, 1 ❤️ frente a 0 a las 19:01 del 18-dic)",
-   "nota": "Hecho por la ejecución de las 18:50 del 18-dic (voz 442 créditos, 58,2 s; vídeo 60,1 s). Escenas nuevas en motor2d: gym (modo giro), consola (modo para|dias), pulsera, monitora, salta."
+   "nota": "Hecho por la ejecución de las 18:50 del 18-dic (voz 442 créditos, 58,2 s; vídeo 60,1 s). Escenas nuevas en motor2d: gym (modo giro), consola (modo para|dias), pulsera, monitora, salta.",
+   "media_id": "17880796671585339",
+   "publicado_a": "2026-12-19 12:00",
+   "comentarios": {
+    "A": "17953444086067396",
+    "B": "17961402678323757"
+   }
+  },
+  {
+   "slug": "espera_p1",
+   "serie": "La sala de espera",
+   "parte": 1,
+   "publicar": "2026-12-19 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Historia nueva elegida por Claude (idea A de la votación de autobus_p5; 0 a 0 en votos)",
+   "nota": "Hecho por la ejecución de las 11:50 del 19-dic (voz 457 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: sala (modos entra|giro), turno (modos saca|vuelta), enfermera, consulta, cambia; fondo «sala»."
   }
  ]
 }
