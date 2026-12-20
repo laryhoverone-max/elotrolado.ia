@@ -1498,10 +1498,11 @@
    "slug": "cine",
    "paleta": "cine-rojo-azul-crema",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "17918892738482004"
+    "1": "17918892738482004",
+    "2": "17924821080524413"
    },
    "trama": "Cine a las 16:30, sesión 3D. Con las gafas 3D la sala está llena y todos se ríen a la vez; sin ellas no hay nadie, solo palomitas moviéndose solas. El acomodador (cara de malo, linterna): «En mi sala nadie se quita las gafas». Mensaje de la fila 5: «Yo también me las he quitado. Si te ríes con ellos, te quedas. Sal antes de que acabe la película». Giro de grupo: todos se giran a la vez y dicen con la voz del acomodador «Póntelas». Giro final: la pantalla emite la sala en directo y sales tú con las gafas puestas, riéndote; tú no te estás riendo. P2 (A): te arrastras hasta la fila 5 y le das la mano a la chica; en la pantalla, en directo, sales tú dándole la mano a nadie. Ella no habla, escribe: «Las puertas son de mentira. La salida está dentro de la pantalla». El acomodador, riéndose: «Siempre hay alguien que la cree». Con las gafas puestas, toda la sala os señala: «No la sigas». Giro final, los créditos: Protagonista: tú. Público: todos los que la creyeron. Escrita y dirigida por la chica de la fila 5 (pendiente de explicar en la P3: si ella es la mala o si el acomodador ha trucado los créditos).",
    "protagonista": {
@@ -1579,17 +1580,21 @@
     "A": "Salvas a la chica de la fila 5, que sabe dónde está la salida",
     "B": "Le dices al acomodador dónde se esconde y te deja irte"
    },
-   "nota": "P1 publicada el 19-dic 19:00. P2 en cola para el 20-dic 19:00: al publicarla, poner ultima_parte 2, media_id, comentarios y opciones_final = final_P2. Serie de 4 partes.",
+   "nota": "P2 publicada el 20-dic 19:00. La P3 toca a partir del 21-dic 13:00 (18 h): prevista para el 21-dic 19:00. Serie de 4 partes.",
    "comentarios": {
     "1": {
      "A": "18133820755843624",
      "B": "17926867686530694"
+    },
+    "2": {
+     "A": "18208313272381294",
+     "B": "18175297537473475"
     }
    },
-   "ultima_publicacion": "2026-12-19 19:00",
+   "ultima_publicacion": "2026-12-20 19:00",
    "opciones_final": {
-    "A": "Salvas a la chica de la fila 5, que sabe dónde está la salida",
-    "B": "Le dices al acomodador dónde se esconde y te deja irte"
+    "A": "Saltas con ella a la pantalla: si dice la verdad, salís los dos",
+    "B": "La empujas a ella primero y miras qué le pasa"
    },
    "voto_P1": "A (72 ❤️ + 13 comentarios frente a 7 ❤️ + 1 comentario)",
    "final_P2": {

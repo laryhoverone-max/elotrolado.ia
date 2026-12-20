@@ -840,10 +840,16 @@
    "serie": "El cine",
    "parte": 2,
    "publicar": "2026-12-20 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "A (72 ❤️ + 13 comentarios «A» frente a 7 ❤️ + 1 comentario «B», leído el 20-dic ~14:51, datos en caché de Windsor)",
-   "nota": "Hecho por la ejecución de las 14:50 del 20-dic (voz 468 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: mano5, busca5, senalan, creditos, salta5, empuja5."
+   "nota": "Hecho por la ejecución de las 14:50 del 20-dic (voz 468 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: mano5, busca5, senalan, creditos, salta5, empuja5.",
+   "media_id": "17924821080524413",
+   "publicado_a": "2026-12-20 19:00",
+   "comentarios": {
+    "A": "18208313272381294",
+    "B": "18175297537473475"
+   }
   }
  ]
 }
