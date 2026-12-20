@@ -1,0 +1,168 @@
+{
+ "serie": "El gimnasio",
+ "parte": 3,
+ "salida": "gimnasio_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   190,
+   150
+  ],
+  "piel_s": [
+   200,
+   156,
+   118
+  ],
+  "pelo": [
+   26,
+   24,
+   30
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   40,
+   190,
+   215
+  ],
+  "pantalon": [
+   60,
+   50,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   250,
+   220,
+   200
+  ],
+  "piel_s": [
+   222,
+   184,
+   162
+  ],
+  "pelo": [
+   240,
+   206,
+   110
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   230,
+   50,
+   90
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   36,
+   34,
+   48
+  ],
+  "pulsera": [
+   176,
+   232,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "mano7",
+   "modo": "late",
+   "cuando": 0.62,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Le pones la última pulsera a la cinta siete. Su corazón arranca. Y en tu pantalla, el tuyo marca cero."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "gym",
+   "contacto": "Cinta 7",
+   "mensajes": [
+    "No pares.",
+    "Mientras corras, sigues aquí.",
+    "Hay una palanca detrás del espejo.",
+    "Apaga todas las cintas."
+   ],
+   "pills": [
+    [
+     "CINTA 7",
+     "morado"
+    ]
+   ],
+   "voz": "Ella te escribe: «No pares. Mientras corras, sigues aquí. Hay una palanca detrás del espejo. Apaga todas las cintas»."
+  },
+  {
+   "tipo": "monitora",
+   "modo": "brazo",
+   "cuando": 0.22,
+   "tension": true,
+   "pills": [
+    [
+     "LA MONITORA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] La monitora se sube la manga. Lleva el brazo lleno de pulseras: «Cada una es un corazón. Y todos laten para mí»."
+  },
+  {
+   "tipo": "gym",
+   "modo": "pide",
+   "cuando": 0.2,
+   "tension": true,
+   "pills": [
+    [
+     "«APÁGALO»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Entonces todos giran la cabeza hacia ti. Pero esta vez hablan con su propia voz. Y dicen a la vez: «Apágalo»."
+  },
+  {
+   "tipo": "palanca",
+   "cuando": 0.2,
+   "nota": 0.5,
+   "tension": true,
+   "pills": [
+    [
+     "ES TU LETRA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Rompes el espejo. Ahí está la palanca. Y pegada a ella, una nota. Con tu letra: «Ya la bajaste una vez. No lo repitas»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Bajas la palanca",
+    "imagen": "palanca_baja"
+   },
+   "B": {
+    "titulo": "Te haces monitor",
+    "imagen": "monitor_tu"
+   },
+   "voz": "¿Qué haces? La A: bajas la palanca, y todos se pueden ir, aunque tu corazón se pare. O la B: haces caso a la nota y te haces monitor. Tú vives, y ellos siguen corriendo. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Le das la última pulsera a la cinta 7: su corazón arranca… y el tuyo marca cero. 🏃\nEL GIMNASIO · Parte 3. ¿Los salvas a todos o te salvas tú? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 4, que es el final, y envíaselo a ese amigo que te dejaría corriendo a ti.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Bajas la palanca: todos se pueden ir, aunque tu corazón se pare (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te haces monitor: tú vives y ellos siguen corriendo (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.8
+ }
+}

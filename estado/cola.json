@@ -850,6 +850,16 @@
     "A": "18208313272381294",
     "B": "18175297537473475"
    }
+  },
+  {
+   "slug": "gimnasio_p3",
+   "serie": "El gimnasio",
+   "parte": 3,
+   "publicar": "2026-12-21 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (25 ❤️ frente a 2 ❤️, leído el 20-dic ~18:52, datos en caché de Windsor)",
+   "nota": "Hecho por la ejecución de las 18:50 del 20-dic (voz 442 créditos, 57,5 s; vídeo 59,3 s). Escenas nuevas en motor2d: palanca, palanca_baja, monitor_tu; modos mano7 «late», gym «pide», monitora «brazo»."
   }
  ]
 }
