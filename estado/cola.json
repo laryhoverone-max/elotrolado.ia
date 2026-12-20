@@ -824,10 +824,26 @@
    "serie": "La sala de espera",
    "parte": 2,
    "publicar": "2026-12-20 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (16 ❤️ frente a 9 ❤️ + 1 comentario «La A», leído el 20-dic ~11:51)",
-   "nota": "Hecho por la ejecución de las 11:50 del 20-dic (voz 463 créditos, 61,6 s; vídeo 63,5 s). Escenas nuevas en motor2d: gracias, vuelve, suena, salida; modo sala «papeles» y quien «chico»."
+   "nota": "Hecho por la ejecución de las 11:50 del 20-dic (voz 463 créditos, 61,6 s; vídeo 63,5 s). Escenas nuevas en motor2d: gracias, vuelve, suena, salida; modo sala «papeles» y quien «chico».",
+   "media_id": "18138484528866874",
+   "publicado_a": "2026-12-20 15:00",
+   "comentarios": {
+    "A": "18206207698382844",
+    "B": "17946826974373095"
+   }
+  },
+  {
+   "slug": "cine_p2",
+   "serie": "El cine",
+   "parte": 2,
+   "publicar": "2026-12-20 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (72 ❤️ + 13 comentarios «A» frente a 7 ❤️ + 1 comentario «B», leído el 20-dic ~14:51, datos en caché de Windsor)",
+   "nota": "Hecho por la ejecución de las 14:50 del 20-dic (voz 468 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: mano5, busca5, senalan, creditos, salta5, empuja5."
   }
  ]
 }
