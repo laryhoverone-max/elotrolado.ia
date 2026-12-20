@@ -7,7 +7,7 @@ Los personajes malos o inquietantes llevan cara de malo (cejas en V, ojos entorn
 
 Guion: "estilo": "2d-dia", "protagonista" y opcional "malo" (spec de personaje), "escenas" con "tipo" y "voz".
 Spec de personaje: piel, piel_s, pelo, peinado (rizos|corto|largo), camiseta, chaqueta (o null), chaleco, gorra, pantalon, malo (true).
-Tipos de escena: gafas (cuando), cine (modo alterna|giro, cuando), acomodador, pantalla_cine (cuando), fila5, delata, sala (modo entra|giro, cuando), turno (modo saca|vuelta, cuando), enfermera, consulta, cambia, gym (modo giro|abre, cuando, giro), mano7 (cuando), marcos (cuando), pulsera_yo, pulsera_siete, consola (modo para|dias, cuando), pulsera, monitora (modo caja), salta, metro_anden, metro_vagon (modo billetes, cuando), revisor, pantalla (cuando), playa, playa_orilla (modo giro, cuando), socorrista (baja), ola, pelu (modo giro, cuando), pelu_prota (modo levanta, cuando), peluquero; fondos metro|playa|pelu;
+Tipos de escena: gafas (cuando), cine (modo alterna|giro, cuando), acomodador, pantalla_cine (cuando), fila5, delata, sala (modo entra [+quien: chico]|giro|papeles, cuando), gracias (cuando), vuelve (cuando), suena (cuando), salida, turno (modo saca|vuelta, cuando), enfermera, consulta, cambia, gym (modo giro|abre, cuando, giro), mano7 (cuando), marcos (cuando), pulsera_yo, pulsera_siete, consola (modo para|dias, cuando), pulsera, monitora (modo caja), salta, metro_anden, metro_vagon (modo billetes, cuando), revisor, pantalla (cuando), playa, playa_orilla (modo giro, cuando), socorrista (baja), ola, pelu (modo giro, cuando), pelu_prota (modo levanta, cuando), peluquero; fondos metro|playa|pelu;
 cubierta, cubierta_prota, movil (contacto, mensajes, fondo), cara (fondo: mar|noria|cubierta),
 piscina, piscina_doble, comedor (+pasos), comedor_prota, capitan, foto, bus_carretera, bus_interior (+dormidos), retrovisor, noria, cabina, trepa, trepa_movil, ventana_cabina (cara, aparece, mira: lado, gira, habla, golpes), reflejo, asiento14 (abre, mano), super (modo normal|espaldas|cantan), caja (habla, tarta, altavoz, espaldas, quien: prota, placa: [l1, l2]), tarta, almacen (modo fila|placa|abren|chaleco|cajera), chaleco, puente (modo vacio|radio|capitan), pasajeros (cuando), bajo_agua, eleccion (A/B con titulo e imagen = otro tipo).
 Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala en ESC.
@@ -1450,7 +1450,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "delata": 480, "cine": 760, "acomodador": 420}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "salida": 470, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "delata": 480, "cine": 760, "acomodador": 420}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -2984,7 +2984,7 @@ def papelito(img, x, y, w, l1, l2=None, ang=0.0, mano=False):
             if mano: d.line([(n/2-w*0.36, yy+w*0.12), (n/2+w*0.36, yy+w*0.105)], fill=(40, 60, 170), width=max(2, int(w*0.012)))
     _pega(img, x, y, n, dib, ang)
 
-def _puesto_sala(t, giro=0.0, abre=0.0, turno="23", cambia=False):
+def _puesto_sala(t, giro=0.0, abre=0.0, turno="23", cambia=False, papeles=0.0):
     img = Image.new("RGB", (W, H)); _pared_sala(img, t, turno, abre); d = ImageDraw.Draw(img); _suelo_sala(d)
     for fila, (xs, ys, s, n0) in enumerate((((120, 300, 780, 960), 960, 0.62, 0), ((170, 910), 1225, 0.95, 4))):
         for i, x in enumerate(xs):
@@ -2994,7 +2994,14 @@ def _puesto_sala(t, giro=0.0, abre=0.0, turno="23", cambia=False):
                 cuerpo(img, x, pie-755*s*1.04, s*1.04, dict(sp, malo=True), t=t, mira=m, sonrisa=0.3+0.6*giro, cierre=parpadeo(t, 3.3, n0+i))
                 papelito(img, x-104*s, pie-310*s, int(110*s), str(24+n0+i), ang=6*math.sin(t*3+i))
             else:
-                sentado(img, x, ys, s, sp, t, mira=(0.3*math.sin(t*0.9+i*2), 0.8), cierre=parpadeo(t, 2.7, n0+i))
+                sentado(img, x, ys, s, sp, t, mira=(0.3*math.sin(t*0.9+i*2)*(1-papeles)+papeles*(540-x)/900, 0.8-0.7*papeles), cierre=parpadeo(t, 2.7, n0+i), miedo=0.2+0.6*papeles)
+                if papeles > 0.01:  # todos enseñan a la vez su papelito
+                    d = ImageDraw.Draw(img); hx, hy = x, ys-(70+110*papeles)*s
+                    d.rounded_rectangle([x-72*s, ys-160*s, x+72*s, ys+20*s], radius=int(40*s), fill=T(sp["camiseta"]))
+                    for sx in (-1, 1):
+                        d.line([(x+sx*72*s, ys-215*s), (x+sx*92*s, ys-120*s), (hx+sx*78*s, hy+20*s)], fill=T(sp["camiseta"]), width=int(32*s), joint="curve")
+                    papelito(img, hx, hy, int(190*s), "NO ENTRES", ang=3*math.sin(t*3+i)); d = ImageDraw.Draw(img)
+                    for sx in (-1, 1): d.ellipse([hx+sx*88*s-20*s, hy, hx+sx*88*s+20*s, hy+40*s], fill=T(sp["piel"]))
     return img
 
 def esc_sala(e, t, k):
@@ -3010,9 +3017,12 @@ def esc_sala(e, t, k):
         img2 = _puesto_sala(t, abre=ab)
         if k < 0.62:  # entra y la oscuridad se lo traga
             z = ease((k-0.02)/0.5); s = 0.98-0.36*z; pie = 1500-460*z; sin = img2.copy()
-            espaldas(img2, 540, pie-655*s, s, gente(77, 9), fase=t*7, anda=1.0)
+            espaldas(img2, 540, pie-655*s, s, _chico() if e.get("quien") == "chico" else gente(77, 9), fase=t*7, anda=1.0)
             img2 = Image.blend(img2, sin, ease((k-0.5)/0.12))
         return zoom(img2, 1.03+0.16*ease(k), 0.5, 0.42, dy=math.sin(t*1.2)*5)
+    if modo == "papeles":
+        a = ease((k-q)/0.07); golpe = max(0, 1-abs(k-q-0.04)/0.05)
+        return rojo(zoom(_puesto_sala(t, papeles=a, turno="24"), 1.02+0.07*ease(k)+0.03*golpe, 0.5, 0.5, dx=math.sin(t*40)*8*golpe), e, k, q, 0.12)
     return rojo(zoom(_puesto_sala(t), 1.04+0.14*ease(k), 0.4+0.2*ease(k), 0.45), e, k)
 
 def _mano(img, hx, hy, piel, ps):
@@ -3095,6 +3105,64 @@ def esc_cambia(e, t, k):
     sp = prota(); d = ImageDraw.Draw(img); man = T(sp.get("chaqueta") or sp["camiseta"]); hy = 985+math.sin(t*3)*8
     d.line([(362, 940), (510, hy)], fill=man, width=46); papelito(img, 575, hy-20, 150, "NO ENTRES", ang=8*math.sin(t*3)); d = ImageDraw.Draw(img); d.ellipse([484, hy-28, 540, hy+28], fill=T(sp["piel"]))
     return zoom(img, 1.04, 0.5, 0.5)
+
+def esc_gracias(e, t, k):
+    """Le pones el papel en la mano al chico; al leerlo te sonríe."""
+    q = e.get("cuando", 0.45); a = ease((k-q+0.12)/0.14); g_ = ease((k-q)/0.1)
+    img = Image.new("RGB", (W, H)); _pared_sala(img, t, "TÚ", 0.6); d = ImageDraw.Draw(img); _suelo_sala(d)
+    ent = ease(k/0.14); sp, ch = prota(), _chico()
+    hy = 1010+math.sin(t*3)*8; px = 520+80*a; py = hy-30-20*a; hx = 400+110*ent*(1-0.75*a)
+    cuerpo(img, 250-60*(1-ent), 1500-755*1.2, 1.2, dict(sp, mano=(hx, hy+10), lado=1), t=t, mira=(1, 0.2), miedo=0.4+0.6*g_, cierre=parpadeo(t, 2.4), pose="mano")
+    cuerpo(img, 830, 1500-755*1.1, 1.1, dict(ch, malo=g_ > 0.5, mano=(px+95, hy+20), lado=-1), t=t, mira=(-1, 0.1) if a < 0.5 or g_ > 0.5 else (-0.6, 0.9), miedo=0.2, sonrisa=0.5, cierre=parpadeo(t, 2.9), pose="mano")
+    papelito(img, px, py, 190, "NO ENTRES", ang=6*math.sin(t*3)); d = ImageDraw.Draw(img)
+    for c, q_ in (((hx, hy+10), sp), ((px+95, hy+20), ch)): d.ellipse([c[0]-28, c[1]-28, c[0]+28, c[1]+28], fill=T(q_["piel"]))
+    return zoom(img, 1.03+0.2*ease(k), 0.5+0.22*g_, 0.42)
+
+def esc_vuelve(e, t, k):
+    """El chico se sienta otra vez a tu lado, con la mirada vacía: no te conoce."""
+    q = e.get("cuando", 0.35); a = ease((k-q)/0.12)
+    img = Image.new("RGB", (W, H)); _pared_sala(img, t, "24", 0.0); d = ImageDraw.Draw(img); _suelo_sala(d)
+    for x in (270, 810): _silla(d, x, 1190, 1.45)
+    sentado(img, 270, 1190, 1.45, prota(), t, mira=(0.2+0.8*a, 0.5-0.4*a), miedo=0.3+0.7*a, cierre=parpadeo(t, 2.2))
+    if a > 0: sentado(img, 810+420*(1-a), 1190-50*math.sin(a*math.pi), 1.45, _chico(), t, mira=(0, 0), miedo=0.0, cierre=parpadeo(t, 4.5))
+    return rojo(zoom(img, 1.02+0.16*ease(k), 0.5+0.15*a, 0.45), e, k, q, 0.12)
+
+def esc_suena(e, t, k):
+    """Llamas al 23 y suena un segundo móvil en tu propio bolsillo."""
+    q = e.get("cuando", 0.5); a = ease((k-q)/0.1); sp = prota(); piel = T(sp["piel"]); man = T(sp.get("chaqueta") or sp["camiseta"])
+    img = _puesto_sala(t, turno="24").filter(ImageFilter.GaussianBlur(9))
+    mx, my = 225+math.sin(t*2)*6, 850+math.sin(t*2.4)*8
+    s = 1.75; top = 420; cuerpo(img, 560, top, s, dict(sp, mano=(mx+60, my+180), lado=-1), pose="mano", t=t, mira=(-0.7*(1-a)+0.5*a, 0.3+0.7*a), miedo=0.3+0.7*a, cierre=parpadeo(t, 2.3))
+    d = ImageDraw.Draw(img)
+    # móvil con el que llamas (izquierda)
+    d.rounded_rectangle([mx-120, my-210, mx+120, my+210], radius=34, fill=(26, 28, 36)); d.rounded_rectangle([mx-106, my-196, mx+106, my+196], radius=26, fill=(34, 44, 64))
+    d.text((mx, my-130), "LLAMANDO", font=F(FB, 30), fill=(170, 220, 190), anchor="mm"); d.text((mx, my-30), "23", font=F(FX, 110), fill=(255, 255, 255), anchor="mm")
+    for j in range(3): d.ellipse([mx-46+j*36, my+62, mx-26+j*36, my+82], fill=(90, 220, 140) if int(t*3) % 3 == j else (70, 84, 110))
+    d.ellipse([mx-34, my+112, mx+34, my+180], fill=(230, 60, 60)); d.ellipse([mx+18, my+138, mx+102, my+222], fill=piel)
+    # bolsillo con el otro móvil sonando
+    bx, by = 604, 1035
+    if a > 0:
+        for j in range(3):
+            r_ = 110+((t*230+j*80) % 240); d.arc([bx-r_, by-60-r_, bx+r_, by-60+r_], 200, 340, fill=(255, 120, 60), width=10)
+        v = math.sin(t*75)*9*a; yy = by+60-150*a
+        d.rounded_rectangle([bx-62+v, yy-90, bx+62+v, yy+120], radius=20, fill=(26, 28, 36)); d.rounded_rectangle([bx-52+v, yy-80, bx+52+v, yy+110], radius=14, fill=(90, 230, 150))
+        d.text((bx+v, yy-22), "23", font=F(FX, 66), fill=(16, 50, 34), anchor="mm")
+    osc = tuple(max(0, c-34) for c in T(sp["camiseta"]))
+    d.rounded_rectangle([bx-78, by, bx+78, by+140], radius=24, fill=osc); d.rounded_rectangle([bx-78, by, bx+78, by+22], radius=10, fill=tuple(max(0, c-60) for c in T(sp["camiseta"])))
+    golpe = max(0, 1-abs(k-q-0.04)/0.05)
+    return rojo(zoom(img, 1.0+0.12*ease((k-q)/0.4)+0.03*golpe, 0.45, 0.5, dx=math.sin(t*44)*8*golpe), e, k, q, 0.14)
+
+def esc_salida(e, t, k):
+    """Te vas por la puerta de la calle y los dejas a todos sentados (opción B de espera_p2)."""
+    img = Image.new("RGB", (W, H)); _pared_sala(img, t, "24", puerta=False); d = ImageDraw.Draw(img); _suelo_sala(d)
+    d.rectangle([360, 420, 720, 1010], fill=(250, 252, 250)); v = Image.new("RGB", (316, 570)); degradado(v, (120, 204, 250), (226, 246, 255), 0, 570); dv = ImageDraw.Draw(v)
+    dv.ellipse([210, 40, 290, 120], fill=(255, 226, 90))
+    for j, (c, h) in enumerate((((250, 170, 120), 250), ((250, 214, 120), 320), ((170, 200, 240), 210))): dv.rectangle([j*110, 470-h, j*110+100, 470], fill=c)
+    dv.rectangle([0, 470, 316, 570], fill=(150, 156, 168)); img.paste(v, (382, 440)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([450, 424, 630, 474], radius=12, fill=(40, 170, 90)); d.text((540, 449), "SALIDA", font=F(FX, 32), fill=(255, 255, 255), anchor="mm")
+    for i, x in enumerate((120, 300, 780, 960)): _silla(ImageDraw.Draw(img), x, 960, 0.62); sentado(img, x, 960, 0.62, gente(77, i) if i != 2 else _chico(), t, mira=((540-x)/500, 0), miedo=0.7, cierre=parpadeo(t, 2.7, i))
+    espaldas(img, 540, 1290-655*0.9, 0.9, prota(), fase=t*7, anda=1.0)
+    return zoom(img, 1.1, 0.5, 0.45)
 
 # ======================================================================== escenas: el cine (rojo butaca + azul + crema)
 BUT = (214, 44, 56); BUT_O = (168, 28, 42); BUT_L = (238, 84, 90)
@@ -3312,7 +3380,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "regalo": esc_regalo, "puerta_sale": esc_puerta_sale, "puerta_tu": esc_puerta_tu, "puerta_entra": esc_puerta_entra, "noticia": esc_noticia,
        "gym": esc_gym, "consola": esc_consola, "pulsera": esc_pulsera, "monitora": esc_monitora, "salta": esc_salta,
        "mano7": esc_mano7, "marcos": esc_marcos, "pulsera_yo": esc_pulsera_yo, "pulsera_siete": esc_pulsera_siete,
-       "sala": esc_sala, "turno": esc_turno, "enfermera": esc_enfermera, "consulta": esc_consulta, "cambia": esc_cambia,
+       "sala": esc_sala, "turno": esc_turno, "enfermera": esc_enfermera, "consulta": esc_consulta, "cambia": esc_cambia, "gracias": esc_gracias, "vuelve": esc_vuelve, "suena": esc_suena, "salida": esc_salida,
        "gafas": esc_gafas, "cine": esc_cine, "acomodador": esc_acomodador, "pantalla_cine": esc_pantalla_cine, "fila5": esc_fila5, "delata": esc_delata}
 
 # ======================================================================== textos (ABAJO)

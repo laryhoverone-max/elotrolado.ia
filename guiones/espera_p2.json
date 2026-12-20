@@ -1,0 +1,171 @@
+{
+ "serie": "La sala de espera",
+ "parte": 2,
+ "salida": "espera_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   40,
+   26,
+   30
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   255,
+   206,
+   50
+  ],
+  "pantalon": [
+   60,
+   90,
+   160
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   244,
+   222,
+   208
+  ],
+  "piel_s": [
+   214,
+   186,
+   172
+  ],
+  "pelo": [
+   120,
+   30,
+   50
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   250,
+   252,
+   252
+  ],
+  "camiseta": [
+   60,
+   170,
+   190
+  ],
+  "pantalon": [
+   235,
+   244,
+   246
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "gracias",
+   "cuando": 0.55,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Le pones tu papel en la mano al chico. Lo lee, sonríe y te dice: «Gracias. La última vez entraste tú por mí»."
+  },
+  {
+   "tipo": "sala",
+   "modo": "entra",
+   "quien": "chico",
+   "pills": [
+    [
+     "ENTRA ÉL",
+     "naranja"
+    ]
+   ],
+   "voz": "Cruza la puerta. Se cierra. Pasa un minuto. Y no se oye nada."
+  },
+  {
+   "tipo": "vuelve",
+   "cuando": 0.1,
+   "tension": true,
+   "pills": [
+    [
+     "NO TE CONOCE",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Entonces alguien se sienta a tu lado. Es él. Te mira y te pregunta: «Perdona, ¿llevas mucho esperando?»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "sala",
+   "contacto": "El 23",
+   "mensajes": [
+    "Nadie sale por esa puerta.",
+    "Salen por detrás y se sientan otra vez.",
+    "Y ya no recuerdan nada."
+   ],
+   "pills": [
+    [
+     "EL NÚMERO 23",
+     "morado"
+    ]
+   ],
+   "voz": "Te vibra el móvil. Es el veintitrés: «Salen por detrás y se sientan otra vez. Y ya no recuerdan nada»."
+  },
+  {
+   "tipo": "sala",
+   "modo": "papeles",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Levantas la vista. Toda la sala te enseña su papel a la vez. Y en todos pone lo mismo: «No entres»."
+  },
+  {
+   "tipo": "suena",
+   "cuando": 0.42,
+   "tension": true,
+   "pills": [
+    [
+     "¿QUIÉN ES EL 23?",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Llamas al veintitrés. Da tono. Y empieza a sonar un móvil. En tu bolsillo. El veintitrés eres tú."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Entras por cuarta vez",
+    "imagen": "consulta"
+   },
+   "B": {
+    "titulo": "Te vas y los dejas ahí",
+    "imagen": "salida"
+   },
+   "voz": "La enfermera abre la puerta. ¿Qué haces? La A: entras por cuarta vez, a recuperar tus recuerdos y los del chico. O la B: te escapas a la calle, sin saber quién eres, y los dejas a todos ahí. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Le das tu papel al chico. Lo lee, sonríe y te dice: «Gracias. La última vez entraste tú por mí». 🎟️\nLA SALA DE ESPERA · Parte 2. ¿Entras por cuarta vez o te escapas? Vota con ❤️ en el comentario A o B. Guárdalo para la parte 3 y envíaselo a ese amigo que siempre se olvida de todo.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Entras por cuarta vez a recuperar tus recuerdos y los del chico (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te escapas a la calle sin saber quién eres y los dejas ahí (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.6
+ }
+}
