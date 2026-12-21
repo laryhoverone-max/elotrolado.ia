@@ -1,0 +1,159 @@
+{
+ "serie": "La sala de espera",
+ "parte": 3,
+ "salida": "espera_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   40,
+   26,
+   30
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   255,
+   206,
+   50
+  ],
+  "pantalon": [
+   60,
+   90,
+   160
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   244,
+   222,
+   208
+  ],
+  "piel_s": [
+   214,
+   186,
+   172
+  ],
+  "pelo": [
+   120,
+   30,
+   50
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   250,
+   252,
+   252
+  ],
+  "camiseta": [
+   60,
+   170,
+   190
+  ],
+  "pantalon": [
+   235,
+   244,
+   246
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "calle",
+   "modo": "sale",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Sales corriendo a la calle. Hace sol. Y no sabes ni cómo te llamas."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "calle",
+   "contacto": "El 23",
+   "mensajes": [
+    "Si lees esto, has salido.",
+    "Ya saliste el martes.",
+    "Y volviste tú sola."
+   ],
+   "pills": [
+    [
+     "EL 23 ERES TÚ",
+     "morado"
+    ]
+   ],
+   "voz": "Te vibra el móvil. Es el veintitrés. Eres tú, de antes: «Si lees esto, has salido. Ya saliste el martes. Y volviste tú sola»."
+  },
+  {
+   "tipo": "calle",
+   "modo": "papeles",
+   "cuando": 0.35,
+   "pills": [
+    [
+     "TODOS LLEVAN TURNO",
+     "naranja"
+    ]
+   ],
+   "voz": "[nervous] Miras alrededor. Toda la gente que pasa lleva un papel de turno en la mano. El del quiosco. Una abuela. Un niño."
+  },
+  {
+   "tipo": "calle",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] De golpe, todos se paran a la vez. Se giran hacia ti. Y dicen con la voz de la enfermera: «Se le ha olvidado su turno»."
+  },
+  {
+   "tipo": "placa",
+   "cuando": 0.45,
+   "tension": true,
+   "pills": [
+    [
+     "¿QUIÉN ERES?",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] En tu bolsillo hay una placa. Pone «Enfermera». Y la foto es la tuya. Antes de olvidarlo todo, la enfermera eras tú."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Vuelves con la placa",
+    "imagen": "consulta"
+   },
+   "B": {
+    "titulo": "Tiras la placa y huyes",
+    "imagen": "calle"
+   },
+   "voz": "¿Qué haces? La A: vuelves con la placa, te haces pasar por la enfermera y los sacas a todos por detrás. O la B: tiras la placa y sigues corriendo, a buscar tu casa. Vota con un me gusta en la A o en la B, y dime por qué."
+  }
+ ],
+ "caption": "Sales corriendo de la sala de espera… y toda la calle lleva un papel de turno en la mano. 🎟️\nLA SALA DE ESPERA · Parte 3. Antes: el 23 que te escribía eras tú, y ya no recuerdas nada. ¿Vuelves a entrar con la placa o huyes? Vota con ❤️ en el comentario A o B y dime por qué. La parte 4 es el final: guárdalo y etiqueta a quien elegiría la otra.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Vuelves a entrar con la placa, te haces pasar por la enfermera y los sacas a todos (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Tiras la placa y sigues corriendo a buscar tu casa (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.6
+ }
+}

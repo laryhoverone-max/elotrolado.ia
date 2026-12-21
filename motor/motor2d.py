@@ -424,6 +424,8 @@ def fondo(nom, t):
         img = _bano(t)
     elif nom == "sala":
         img = _puesto_sala(t)
+    elif nom == "calle":
+        img = _calle_sala(t)
     elif nom == "cine":
         img = _cine_frente(t, lleno=0.0, prota_=False)
     elif nom == "gym":
@@ -1450,7 +1452,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "salida": 470, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "salta5": 410, "empuja5": 450, "delata": 480, "cine": 760, "acomodador": 420}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "salida": 470, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "salta5": 410, "empuja5": 450, "delata": 480, "cine": 760, "acomodador": 420, "calle": 520}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -3255,6 +3257,80 @@ def esc_salida(e, t, k):
     espaldas(img, 540, 1290-655*0.9, 0.9, prota(), fase=t*7, anda=1.0)
     return zoom(img, 1.1, 0.5, 0.45)
 
+
+# ---------------------------------------------------------------- la calle de la sala de espera (espera_p3)
+def _calle_sala(t, turno="24", puerta=0.0):
+    """Calle soleada delante del centro de salud: edificios de colores, acera, farmacia con marcador de turno."""
+    img = Image.new("RGB", (W, H)); degradado(img, (110, 196, 248), (220, 244, 255), 0, 760); d = ImageDraw.Draw(img)
+    d.ellipse([820, 90, 960, 230], fill=(255, 230, 100))
+    for j in range(3):
+        cx = (130+j*380+t*14) % (W+300)-150; d.ellipse([cx-90, 170+j*40, cx+90, 230+j*40], fill=(255, 255, 255)); d.ellipse([cx-40, 140+j*40, cx+60, 220+j*40], fill=(255, 255, 255))
+    for x0, x1, h, c in ((-20, 300, 520, (250, 176, 120)), (300, 780, 640, (240, 236, 222)), (780, 1100, 560, (170, 206, 240))):
+        d.rectangle([x0, 900-h, x1, 900], fill=c)
+        for wy in range(900-h+50, 700, 110):
+            for wx in range(x0+40, x1-60, 110): d.rectangle([wx, wy, wx+56, wy+70], fill=(120, 176, 210)); d.rectangle([wx, wy+60, wx+56, wy+70], fill=(255, 255, 255))
+    # centro de salud con la puerta
+    d.rectangle([330, 330, 750, 400], fill=MENTA_O); d.text((540, 365), "CENTRO DE SALUD", font=F(FX, 44), fill=(255, 255, 255), anchor="mm")
+    d.rectangle([450, 640, 630, 900], fill=(250, 252, 250)); ab = int(170*puerta); d.rectangle([455, 645, 455+max(4, 170-ab), 900], fill=(160, 220, 210))
+    if ab > 4: d.rectangle([455+170-ab, 645, 625, 900], fill=(40, 46, 56))
+    # farmacia con el marcador
+    d.rectangle([830, 470, 1050, 520], fill=(40, 170, 90)); d.text((940, 495), "FARMACIA", font=F(FX, 32), fill=(255, 255, 255), anchor="mm")
+    d.rounded_rectangle([850, 540, 1030, 660], radius=18, fill=(30, 36, 48)); d.text((940, 566), "TURNO", font=F(FX, 26), fill=(210, 226, 226), anchor="mm")
+    if math.sin(t*4) > -0.93: d.text((940, 618), turno, font=F(FX, 64 if len(turno) < 4 else 50), fill=(255, 96, 70), anchor="mm")
+    d.rectangle([0, 900, W, 1000], fill=(214, 214, 206))
+    for i in range(12): d.line([(i*100, 900), (i*100-30, 1000)], fill=(190, 190, 182), width=4)
+    d.rectangle([0, 1000, W, H], fill=(120, 126, 136)); d.rectangle([0, 1000, W, 1016], fill=(240, 240, 236))
+    for i in range(6): d.rectangle([((i*240-t*90) % (W+240))-160, 1500, ((i*240-t*90) % (W+240))-40, 1520], fill=(250, 250, 250))
+    return img
+
+def _pasantes(img, t, para=0.0, giro=0.0, papeles=0.0):
+    """Gente que pasa por la acera; para=1 se detienen; giro=1 te miran con cara de malo; papeles: enseñan su papel de turno."""
+    for i, (x0, v, s, y) in enumerate(((140, 60, 0.72, 1090), (420, -50, 0.66, 1060), (700, 70, 0.74, 1100), (950, -60, 0.7, 1075), (260, -40, 0.95, 1300), (840, 45, 0.98, 1320))):
+        sp = gente(91, i)
+        x = x0+v*t*(1-para) - v*2.0
+        x = (x+200) % (W+400)-200 if para < 0.5 else x
+        pie = y+300*s
+        cuerpo(img, x, pie-755*s, s, dict(sp, malo=giro > 0.5), fase=t*6.5, anda=1-para, mira=((540-x)/700*giro+(0.8 if v > 0 else -0.8)*(1-giro), 0.15), sonrisa=0.3+0.6*giro if giro > 0.5 else None, cierre=parpadeo(t, 3.0, i), miedo=0.2, t=t)
+        if papeles > 0.01: papelito(img, x+90*s, pie-430*s-60*papeles*s, int(130*s+40*papeles*s), "NO ENTRES" if giro < 0.5 else "TÚ", ang=5*math.sin(t*3+i))
+
+def esc_calle(e, t, k):
+    """modo 'sale': sales corriendo del centro de salud | 'papeles': toda la calle lleva papel de turno | 'giro': se paran y se giran a la vez."""
+    m = e.get("modo"); q = e.get("cuando", 0.3)
+    if m == "sale":
+        img = _calle_sala(t, "24", puerta=1-ease((k-0.45)/0.15)); _pasantes(img, t)
+        z = ease(k/0.55); s = 0.6+0.75*z; pie = 900+700*z
+        cuerpo(img, 540, pie-755*s, s, prota(), fase=t*9, anda=1.0, mira=(0.6*math.sin(t*2.2), 0.1), miedo=0.8, cierre=parpadeo(t, 2.4), t=t)
+        return zoom(img, 1.02+0.12*ease(k), 0.5, 0.5, dx=math.sin(t*1.3)*8)
+    if m == "papeles":
+        img = _calle_sala(t, "24"); _pasantes(img, t, para=0.0, papeles=ease((k-q)/0.15))
+        return rojo(zoom(img, 1.03+0.12*ease(k), 0.5, 0.55), e, k, q)
+    if m == "giro":
+        a = ease((k-q)/0.06); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _calle_sala(t, "TÚ" if k > q else "24"); _pasantes(img, t, para=ease((k-q+0.15)/0.12), giro=a, papeles=1.0)
+        img = zoom(img, 1.04+0.16*ease(k)+0.05*golpe, 0.5, 0.55, dx=math.sin(t*40)*10*golpe)
+        return rojo(img, e, k, q, 0.14)
+    img = _calle_sala(t); _pasantes(img, t)
+    return zoom(img, 1.06, 0.5, 0.55)
+
+def esc_placa(e, t, k):
+    """Sacas del bolsillo una placa de ENFERMERA con tu foto."""
+    sp = prota(); piel, ps = T(sp["piel"]), T(sp["piel_s"]); q = e.get("cuando", 0.4)
+    img = _calle_sala(t, "TÚ").filter(ImageFilter.GaussianBlur(10)); d = ImageDraw.Draw(img)
+    sal = ease((k-0.05)/0.3); x, y = 540+math.sin(t*1.8)*8, 1500-640*sal+math.sin(t*2.3)*8
+    d.rounded_rectangle([x-330, y-220, x+330, y+220], radius=36, fill=(250, 252, 252)); d.rectangle([x-330, y-220, x+330, y-120], fill=MENTA_O)
+    d.text((x, y-170), "ENFERMERA", font=F(FX, 64), fill=(255, 255, 255), anchor="mm")
+    d.rounded_rectangle([x-300, y-95, x-80, y+190], radius=16, fill=(200, 230, 240))
+    cara = Image.new("RGB", (W, H), (200, 230, 240)); cuerpo(cara, 540, 300, 1.3, dict(sp, malo=False), t=t, mira=(0, 0), miedo=0.1, cierre=parpadeo(t, 3.0))
+    c2 = cara.crop((540-190, 290, 540+190, 290+492)).resize((220, 285))
+    img.paste(c2, (int(x-300), int(y-95))); d = ImageDraw.Draw(img)
+    d.text((x+110, y-40), "PLANTA 2", font=F(FX, 46), fill=(40, 54, 64), anchor="mm")
+    d.text((x+110, y+40), "TURNO: 23", font=F(FX, 46), fill=(206, 40, 46), anchor="mm")
+    d.line([(x-40, y+120), (x+290, y+120)], fill=(170, 180, 190), width=6)
+    for sx in (-1, 1):
+        hx = x+sx*300; d.line([(hx+sx*160, y+700), (hx+sx*20, y+160)], fill=piel, width=170); d.ellipse([hx-90, y+40, hx+90, y+240], fill=piel); d.line([(hx, y+120), (hx-sx*40, y-10)], fill=ps, width=60); d.ellipse([hx-sx*40-30, y-40, hx-sx*40+30, y+20], fill=ps)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.0+0.14*ease((k-q)/0.4)+0.04*golpe, 0.5, 0.45, dx=math.sin(t*42)*8*golpe), e, k, q, 0.14)
+
 # ======================================================================== escenas: el cine (rojo butaca + azul + crema)
 BUT = (214, 44, 56); BUT_O = (168, 28, 42); BUT_L = (238, 84, 90)
 def gafas3d(img, x, y, r):
@@ -3599,7 +3675,7 @@ ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina"
        "mano7": esc_mano7, "marcos": esc_marcos, "pulsera_yo": esc_pulsera_yo, "pulsera_siete": esc_pulsera_siete, "palanca": esc_palanca, "palanca_baja": esc_palanca_baja, "monitor_tu": esc_monitor_tu,
        "sala": esc_sala, "turno": esc_turno, "enfermera": esc_enfermera, "consulta": esc_consulta, "cambia": esc_cambia, "gracias": esc_gracias, "vuelve": esc_vuelve, "suena": esc_suena, "salida": esc_salida,
        "gafas": esc_gafas, "cine": esc_cine, "acomodador": esc_acomodador, "pantalla_cine": esc_pantalla_cine, "fila5": esc_fila5, "delata": esc_delata,
-       "mano5": esc_mano5, "busca5": esc_busca5, "senalan": esc_senalan, "creditos": esc_creditos, "salta5": esc_salta5, "empuja5": esc_empuja5}
+       "mano5": esc_mano5, "busca5": esc_busca5, "senalan": esc_senalan, "creditos": esc_creditos, "salta5": esc_salta5, "empuja5": esc_empuja5, "calle": esc_calle, "placa": esc_placa}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
