@@ -1524,7 +1524,7 @@
     "1": "17918892738482004",
     "2": "17924821080524413"
    },
-   "trama": "Cine a las 16:30, sesión 3D. Con las gafas 3D la sala está llena y todos se ríen a la vez; sin ellas no hay nadie, solo palomitas moviéndose solas. El acomodador (cara de malo, linterna): «En mi sala nadie se quita las gafas». Mensaje de la fila 5: «Yo también me las he quitado. Si te ríes con ellos, te quedas. Sal antes de que acabe la película». Giro de grupo: todos se giran a la vez y dicen con la voz del acomodador «Póntelas». Giro final: la pantalla emite la sala en directo y sales tú con las gafas puestas, riéndote; tú no te estás riendo. P2 (A): te arrastras hasta la fila 5 y le das la mano a la chica; en la pantalla, en directo, sales tú dándole la mano a nadie. Ella no habla, escribe: «Las puertas son de mentira. La salida está dentro de la pantalla». El acomodador, riéndose: «Siempre hay alguien que la cree». Con las gafas puestas, toda la sala os señala: «No la sigas». Giro final, los créditos: Protagonista: tú. Público: todos los que la creyeron. Escrita y dirigida por la chica de la fila 5 (pendiente de explicar en la P3: si ella es la mala o si el acomodador ha trucado los créditos).",
+   "trama": "Cine a las 16:30, sesión 3D. Con las gafas 3D la sala está llena y todos se ríen a la vez; sin ellas no hay nadie, solo palomitas moviéndose solas. El acomodador (cara de malo, linterna): «En mi sala nadie se quita las gafas». Mensaje de la fila 5: «Yo también me las he quitado. Si te ríes con ellos, te quedas. Sal antes de que acabe la película». Giro de grupo: todos se giran a la vez y dicen con la voz del acomodador «Póntelas». Giro final: la pantalla emite la sala en directo y sales tú con las gafas puestas, riéndote; tú no te estás riendo. P2 (A): te arrastras hasta la fila 5 y le das la mano a la chica; en la pantalla, en directo, sales tú dándole la mano a nadie. Ella no habla, escribe: «Las puertas son de mentira. La salida está dentro de la pantalla». El acomodador, riéndose: «Siempre hay alguien que la cree». Con las gafas puestas, toda la sala os señala: «No la sigas». Giro final, los créditos: Protagonista: tú. Público: todos los que la creyeron. Escrita y dirigida por la chica de la fila 5 (pendiente de explicar en la P3: si ella es la mala o si el acomodador ha trucado los créditos). P3 (B): la empujas; atraviesa la pantalla como agua y aparece dentro de la película, riéndose con gafas. Te escribe: «Perdona. Si saltabas tú, salía yo» (mentía: uno entra para que otro salga). El acomodador: «Por fin uno que no se la cree. Llevo cuarenta años esperándote». El público, a la vez y con su voz: «Bienvenido. La sala es tuya». Te da su gorra y su linterna, se sienta en la fila 5 con gafas y se ríe. Créditos: «Acomodador: tú»; una mano de ella aprieta la pantalla desde dentro: «Sácame. Esta vez es verdad». La P4 es el FINAL.",
    "protagonista": {
     "sexo": "hombre",
     "piel": [
@@ -1600,7 +1600,7 @@
     "A": "Salvas a la chica de la fila 5, que sabe dónde está la salida",
     "B": "Le dices al acomodador dónde se esconde y te deja irte"
    },
-   "nota": "P2 publicada el 20-dic 19:00. La P3 toca a partir del 21-dic 13:00 (18 h): prevista para el 21-dic 19:00. Serie de 4 partes.",
+   "nota": "P3 en cola para el 21-dic 19:00: al publicarla, poner ultima_parte 3, media_id, comentarios y opciones_final = final_P3. La P4 es el FINAL.",
    "comentarios": {
     "1": {
      "A": "18133820755843624",
@@ -1620,7 +1620,12 @@
    "final_P2": {
     "A": "Saltas con ella a la pantalla: si dice la verdad, salís los dos",
     "B": "La empujas a ella primero y miras qué le pasa"
-   }
+   },
+   "final_P3": {
+    "A": "La sacas de la pantalla con la linterna, aunque alguien tenga que entrar por ella",
+    "B": "Te quedas de acomodador hasta que otro desconfíe, y te vas"
+   },
+   "voto_P2": "B (23 ❤️ + 1 comentario «B» frente a 3 ❤️)"
   }
  ]
 }

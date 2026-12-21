@@ -882,6 +882,16 @@
     "A": "18105199160382683",
     "B": "17908087281609114"
    }
+  },
+  {
+   "slug": "cine_p3",
+   "serie": "El cine",
+   "parte": 3,
+   "publicar": "2026-12-21 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (23 ❤️ + 1 comentario «B» frente a 3 ❤️, leído el 21-dic ~15:05)",
+   "nota": "Hecho por la ejecución de las 14:50 del 21-dic (voz 449 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: atraviesa, gorra, gorra_tu, creditos2, saca5."
   }
  ]
 }

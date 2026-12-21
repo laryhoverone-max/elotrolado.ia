@@ -1,0 +1,173 @@
+{
+ "serie": "El cine",
+ "parte": 3,
+ "salida": "cine_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   244,
+   208,
+   182
+  ],
+  "piel_s": [
+   214,
+   172,
+   146
+  ],
+  "pelo": [
+   206,
+   92,
+   40
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   50,
+   170,
+   120
+  ],
+  "pantalon": [
+   196,
+   160,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   228,
+   196,
+   172
+  ],
+  "piel_s": [
+   198,
+   162,
+   138
+  ],
+  "pelo": [
+   170,
+   170,
+   176
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   250,
+   244,
+   230
+  ],
+  "chaleco": [
+   30,
+   60,
+   130
+  ],
+  "gorra": [
+   30,
+   60,
+   130
+  ],
+  "pantalon": [
+   30,
+   36,
+   60
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "atraviesa",
+   "cuando": 0.42,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] La empujas a ella primero. Atraviesa la pantalla como agua… y aparece dentro de la película. Con gafas. Riéndose."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "cine",
+   "contacto": "Fila 5",
+   "mensajes": [
+    "Perdona.",
+    "Si saltabas tú, salía yo."
+   ],
+   "pills": [
+    [
+     "TE MINTIÓ",
+     "rojo"
+    ]
+   ],
+   "voz": "Te escribe desde dentro: «Perdona. Si saltabas tú, salía yo». Te mintió."
+  },
+  {
+   "tipo": "acomodador",
+   "tension": true,
+   "pills": [
+    [
+     "EL ACOMODADOR",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Se encienden las luces. El acomodador sonríe: «Por fin uno que no se la cree. Llevo cuarenta años esperándote»."
+  },
+  {
+   "tipo": "cine",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«BIENVENIDO»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Todo el público se gira a la vez y dice, con su voz: «Bienvenido. La sala es tuya»."
+  },
+  {
+   "tipo": "gorra",
+   "cuando": 0.3,
+   "pills": [
+    [
+     "SU GORRA",
+     "azul"
+    ]
+   ],
+   "voz": "[serious] Te pone su gorra y su linterna. Se sienta en la fila cinco, se pone las gafas… y se ríe."
+  },
+  {
+   "tipo": "creditos2",
+   "cuando": 0.5,
+   "tension": true,
+   "pills": [
+    [
+     "LOS CRÉDITOS",
+     "rojo"
+    ]
+   ],
+   "voz": "Salen los créditos. Acomodador: tú. Y detrás, una mano aprieta la pantalla desde dentro: «Sácame. Esta vez es verdad»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "La sacas con la linterna",
+    "imagen": "saca5"
+   },
+   "B": {
+    "titulo": "Te quedas de acomodador",
+    "imagen": "gorra_tu"
+   },
+   "voz": "¿Qué haces? La A: la sacas con la linterna, aunque alguien tenga que entrar por ella. O la B: te quedas de acomodador hasta que otro desconfíe. Vota con un me gusta en la A o en la B, y dime por qué."
+  }
+ ],
+ "caption": "La empujas a ella primero… y aparece dentro de la película, riéndose. 🎬\nEL CINE · Parte 3. Antes: la chica de la fila 5 decía que la salida estaba en la pantalla, y tú no la creíste. ¿La sacas o te quedas de acomodador? Vota con ❤️ en el comentario A o B y dime por qué. La parte 4 es el final: guárdalo y etiqueta a quien elegiría la otra.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · La sacas de la pantalla con la linterna, aunque alguien tenga que entrar por ella (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te quedas de acomodador hasta que otro desconfíe, y te vas (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 0,
+  "momento": 0.9
+ }
+}
