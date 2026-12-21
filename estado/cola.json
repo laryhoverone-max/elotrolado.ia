@@ -898,6 +898,16 @@
     "A": "18127797664729073",
     "B": "18590516341079987"
    }
+  },
+  {
+   "slug": "gimnasio_p4",
+   "serie": "El gimnasio",
+   "parte": 4,
+   "publicar": "2026-12-22 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (27 ❤️ + 3 comentarios «A» frente a 5 ❤️, leído el 21-dic ~19:05)",
+   "nota": "FINAL de El gimnasio. Hecho por la ejecución de las 18:50 del 21-dic (voz 504 créditos, 63,4 s; vídeo 65,3 s). Escenas nuevas en motor2d: bajan, reinicio; palanca_baja con 'cuando', brazo con 'apaga', pulsera con 'siete'. Elección = próxima historia: A El aeropuerto / B La biblioteca."
   }
  ]
 }

@@ -1369,7 +1369,7 @@
     "A": "Saltas en marcha y corres a la salida",
     "B": "Sigues corriendo y haces un plan con la cinta 7"
    },
-   "nota": "P3 publicada el 21-dic 12:00. La P4 es el FINAL (el caption de la P3 ya lo dice); toca a partir del 22-dic 06:00 (18 h).",
+   "nota": "P4 (FINAL) en cola para el 22-dic 12:00: al publicarla, ultima_parte 4, media_id, comentarios, opciones_final = final_P4 y estado \"terminada\". P4 (A): bajas la palanca, todos se van, la monitora: «Eso mismo hiciste la otra vez»; pantalla «Reinicio nº 2»; vuelves a la entrada a las 19:00 y la cinta 7 te da la mano: se acuerda de todo.",
    "comentarios": {
     "1": {
      "A": "17953444086067396",
@@ -1397,6 +1397,11 @@
    "final_P3": {
     "A": "Bajas la palanca: todos se pueden ir, aunque tu corazón se pare",
     "B": "Te haces monitor: tú vives y ellos siguen corriendo"
+   },
+   "voto_P3": "A (27 ❤️ + 3 comentarios «A» frente a 5 ❤️)",
+   "final_P4": {
+    "A": "Historia nueva: El aeropuerto (todos embarcan menos tú)",
+    "B": "Historia nueva: La biblioteca (un libro cuenta lo que haces)"
    }
   },
   {

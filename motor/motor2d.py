@@ -2821,6 +2821,8 @@ def esc_pulsera(e, t, k):
     d.chord([330, 800, 510, 990], 0, 180, fill=(200, 225, 240))
     for j in range(5): d.ellipse([336+j*30, 856-abs(j-2)*-8, 386+j*30, 900-abs(j-2)*-8], outline=LIMA, width=12)
     g = ease((k-0.55)/0.25); s = 1.25
+    if e.get("siete"):
+        s7 = 1.12; cuerpo(img, 560, 1620-755*s7, s7, _siete(), t=t, mira=(0.9, 0.1), miedo=0.0, sonrisa=0.4+0.55*ease((k-0.5)/0.2), cierre=parpadeo(t, 2.8))
     cuerpo(img, 780, 1640-755*s, s, dict(prota(), guarda=g), pose="bolsillo", t=t, mira=(0.5, 0.6) if k > 0.3 else (-0.8, 0), miedo=0.15, cierre=parpadeo(t, 2.4))
     return rojo(zoom(img, 1.02+0.16*ease(k), 0.4+0.5*ease(k), 0.5, dy=math.sin(t*1.1)*6), e, k)
 
@@ -2856,6 +2858,8 @@ def _brazo(e, t, k):
         f = 0.17+j*0.082
         if f > 0.12+0.75*sube: continue
         x, y = P(f); la = max(0, math.sin(t*7-j*0.9)); w = 62+10*la
+        if "apaga" in e and k > e["apaga"]+j*0.05:
+            d.line([(x-62, y-4), (x+62, y+8)], fill=(70, 72, 80), width=40); d.line([(x-62, y-9), (x+62, y+3)], fill=(110, 112, 120), width=32); continue
         if la > 0.5: brillo(img, x, y, 95, LIMA, 0.28*la); d = ImageDraw.Draw(img)
         d.line([(x-w, y-4), (x+w, y+8)], fill=(120, 170, 20), width=40); d.line([(x-w, y-9), (x+w, y+3)], fill=LIMA, width=32)
         d.text((x, y-3), "♥", font=F("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(28+8*la)), fill=(220, 40, 70), anchor="mm")
@@ -2913,9 +2917,14 @@ def esc_palanca(e, t, k):
 
 def esc_palanca_baja(e, t, k):
     """Tu mano baja la palanca (opción A)."""
-    b = 0.42+0.38*math.sin(t*2.2); img = _palanca(t, baja=b, nota=0.0); d = ImageDraw.Draw(img); sp = prota(); piel, ps = T(sp["piel"]), T(sp["piel_s"]); y = 560+440*b
+    b = 0.42+0.38*math.sin(t*2.2)
+    if "cuando" in e: b = 0.04+0.92*ease(k/e["cuando"])
+    img = _palanca(t, baja=b, nota=0.0); d = ImageDraw.Draw(img); sp = prota(); piel, ps = T(sp["piel"]), T(sp["piel_s"]); y = 560+440*b
     d.line([(1300, y+1090), (600, y+30)], fill=piel, width=150); d.rounded_rectangle([400, y-80, 660, y+110], radius=70, fill=piel)
     for j in range(4): d.rounded_rectangle([372, y-76+j*42, 520, y-40+j*42], radius=18, fill=ps if j % 2 else piel, outline=ps, width=4)
+    if "cuando" in e:
+        golpe = max(0, 1-abs(k-e["cuando"]-0.02)/0.05)
+        return rojo(zoom(img, 1.2+0.05*golpe, 0.4, 0.0, dx=math.sin(t*42)*9*golpe), e, k, e["cuando"], 0.12)
     return zoom(img, 1.2, 0.4, 0.0)
 
 def esc_monitor_tu(e, t, k):
@@ -3005,6 +3014,42 @@ def esc_salta(e, t, k):
     sp = dict(prota(), pulsera=LIMA); sal = abs(math.sin(t*4))*70
     cuerpo(img, 570+40*math.sin(t*2), 560-sal, 0.95, sp, fase=t*12, anda=1.0, pose="corre", mira=(1, 0), miedo=0.9, t=t)
     return zoom(img, 1.05, 0.5, 0.45)
+
+# ---- gimnasio P4 (FINAL): bajas la palanca, se bajan todos, reinicio
+def esc_bajan(e, t, k):
+    """Las cintas paradas: todos se bajan y se van hacia la salida; pulseras en el suelo; la cinta 7 te dice adiós."""
+    img = Image.new("RGB", (W, H)); _pared_gym(img, t); d = ImageDraw.Draw(img); _suelo_gym(d)
+    ab = ease(k/0.3)
+    d.rounded_rectangle([760, 520, 1060, 1020], radius=20, fill=(255, 252, 230), outline=(60, 170, 100), width=16)
+    brillo(img, 910, 780, 260, (255, 250, 200), 0.5*ab); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([790, 560, 1030, 640], radius=16, fill=(60, 170, 100)); d.text((910, 600), "SALIDA", font=F(FX, 50), fill=(255, 255, 255), anchor="mm")
+    for i, x in enumerate((140, 407, 673)):  # cintas de atrás, paradas y vacías poco a poco
+        if k < 0.25+i*0.12: corredor(img, x, 1080, 0.56, gente(41, i+1), t, i+1, mira=(0.8, 0), sonr=0.7, miedo=0.0, corre=False)
+        else:
+            f = min(1.0, (k-0.25-i*0.12)/0.4); cuerpo(img, x+(830-x)*f, 1080-755*0.56, 0.56, gente(41, i+1), fase=t*7+i, anda=1.0 if f < 1 else 0.0, mira=(1, 0), miedo=0.0, sonrisa=0.8, t=t)
+    for i, (x, y) in enumerate(((200, 1240), (330, 1300), (720, 1270), (880, 1340), (470, 1380), (610, 1230))):
+        _aro(img, x, y, 34, 0.0, i)
+    s = 1.05; ch = _siete(); cuerpo(img, 520, 1620-755*s, s, ch, t=t, pose="saluda" if k > 0.35 else "de_pie", mira=(0, 0.1), miedo=0.0, sonrisa=0.95, cierre=parpadeo(t, 2.7))
+    return zoom(img, 1.03+0.14*ease(k), 0.5, 0.5, dy=math.sin(t*1.1)*5)
+
+def esc_reinicio(e, t, k):
+    """Tu pantalla se enciende sola: REINICIO Nº 2. Y se apagan las luces."""
+    q = e.get("cuando", 0.25); a = ease((k-q)/0.05); apaga = ease((k-0.72)/0.12)
+    img = _gym(t, pulseras=False).filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([80, 520, 1000, 1180], radius=50, fill=(240, 242, 248))
+    d.rounded_rectangle([130, 570, 950, 1130], radius=36, fill=(34, 26, 70))
+    if k > q:
+        on = int(t*3) % 2 == 0
+        d.text((540, 700), "REINICIO", font=F(FX, 120), fill=(255, 90, 80) if on else LIMA, anchor="mm")
+        d.text((540, 860), "Nº 2", font=F(FX, int(170+12*math.sin(t*8))), fill=(255, 255, 255), anchor="mm")
+        d.text((540, 1020), "Bienvenido de nuevo", font=F(FB, 52), fill=(200, 190, 240), anchor="mm")
+    else:
+        d.text((540, 720), "TU CORAZÓN", font=F(FX, 70), fill=(200, 190, 240), anchor="mm")
+        d.text((540, 900), "0", font=F(FX, 220), fill=(255, 90, 80), anchor="mm")
+    golpe = max(0, 1-abs(k-q-0.02)/0.05)
+    img = zoom(img, 1.02+0.14*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*42)*9*golpe)
+    if apaga > 0: img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.92*apaga)
+    return rojo(img, e, k, q, 0.14)
 
 # ======================================================================== escenas: LA SALA DE ESPERA
 MENTA, MENTA_O, NARA = (190, 238, 222), (70, 178, 156), (250, 138, 62)
@@ -3729,7 +3774,7 @@ def esc_saca5(e, t, k):
 
 def esc_gorra_tu(e, t, k): return esc_gorra(dict(e, cuando=0.0), t, 1.0)
 
-ESC = {"cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
+ESC = {"bajan": esc_bajan, "reinicio": esc_reinicio, "cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
        "comedor": esc_comedor, "comedor_prota": esc_comedor_prota, "capitan": esc_capitan, "foto": esc_foto,

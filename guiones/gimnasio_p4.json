@@ -1,0 +1,175 @@
+{
+ "serie": "El gimnasio",
+ "parte": 4,
+ "salida": "gimnasio_p4",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   190,
+   150
+  ],
+  "piel_s": [
+   200,
+   156,
+   118
+  ],
+  "pelo": [
+   26,
+   24,
+   30
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   40,
+   190,
+   215
+  ],
+  "pantalon": [
+   60,
+   50,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   250,
+   220,
+   200
+  ],
+  "piel_s": [
+   222,
+   184,
+   162
+  ],
+  "pelo": [
+   240,
+   206,
+   110
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   230,
+   50,
+   90
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   36,
+   34,
+   48
+  ],
+  "pulsera": [
+   176,
+   232,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "palanca_baja",
+   "cuando": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ],
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Bajas la palanca. Todas las cintas se paran a la vez. Y tu corazón… también."
+  },
+  {
+   "tipo": "gym",
+   "modo": "abre",
+   "cuando": 0.15,
+   "giro": 0.6,
+   "pills": [
+    [
+     "LIBRES",
+     "morado"
+    ]
+   ],
+   "voz": "Las pulseras se abren todas a la vez y caen al suelo. Por primera vez en días, nadie corre."
+  },
+  {
+   "tipo": "bajan",
+   "pills": [
+    [
+     "CINTA 7",
+     "morado"
+    ]
+   ],
+   "voz": "Se bajan de las cintas y andan hacia la salida, como si se acordaran de andar. La cinta siete te sonríe. Y te dice adiós con la mano."
+  },
+  {
+   "tipo": "monitora",
+   "modo": "brazo",
+   "cuando": 0.2,
+   "apaga": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "LA MONITORA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] La monitora se mira el brazo. Sus pulseras se apagan una a una. Pero sonríe: «Eso mismo hiciste la otra vez»."
+  },
+  {
+   "tipo": "reinicio",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "REINICIO Nº 2",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Tu pantalla se enciende sola: «Reinicio número dos. Bienvenido de nuevo». Y se apagan las luces."
+  },
+  {
+   "tipo": "pulsera",
+   "siete": true,
+   "pills": [
+    [
+     "19:00 · OTRA VEZ",
+     "naranja"
+    ]
+   ],
+   "voz": "[intense] Abres los ojos en la entrada. Siete de la tarde. Pulseras gratis. Pero esta vez, alguien te aprieta la mano. Está caliente. Es la cinta siete. Y se acuerda de todo."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "El aeropuerto: todos embarcan menos tú",
+    "imagen": "bajan"
+   },
+   "B": {
+    "titulo": "La biblioteca: un libro cuenta lo que haces",
+    "imagen": "reinicio"
+   },
+   "voz": "Aquí termina El gimnasio. Tú eliges la próxima historia. La A: el aeropuerto donde todos embarcan menos tú. O la B: la biblioteca donde un libro cuenta lo que haces ahora. Vota con un me gusta en la A o en la B, y dime por qué."
+  }
+ ],
+ "caption": "Bajas la palanca: todas las cintas se paran… y tu corazón también. 🏃\nEL GIMNASIO · Parte 4 · FINAL. Antes: la nota con tu letra decía «Ya la bajaste una vez. No lo repitas». Ahora sabes por qué. Tú eliges la próxima historia: ¿A o B? Vota con ❤️ en el comentario A o B y dime por qué. Guárdalo y etiqueta a quien se habría quedado corriendo.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · El aeropuerto: todos embarcan menos tú (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · La biblioteca: un libro cuenta lo que haces (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.8
+ }
+}
