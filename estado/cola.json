@@ -872,10 +872,16 @@
    "serie": "La sala de espera",
    "parte": 3,
    "publicar": "2026-12-21 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (9 ❤️ frente a 7 ❤️, leído el 21-dic ~11:52)",
-   "nota": "Hecho por la ejecución de las 11:50 del 21-dic (voz 432 créditos, 56,7 s). Escenas nuevas en motor2d: calle (modos sale, papeles, giro) y placa; fondo «calle»."
+   "nota": "Hecho por la ejecución de las 11:50 del 21-dic (voz 432 créditos, 56,7 s). Escenas nuevas en motor2d: calle (modos sale, papeles, giro) y placa; fondo «calle».",
+   "media_id": "18113732387264253",
+   "publicado_a": "2026-12-21 15:00",
+   "comentarios": {
+    "A": "18105199160382683",
+    "B": "17908087281609114"
+   }
   }
  ]
 }

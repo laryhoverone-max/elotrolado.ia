@@ -1404,11 +1404,12 @@
    "slug": "espera",
    "paleta": "sala-menta-naranja",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
+   "ultima_parte": 3,
    "estado": "activa",
    "media_ids": {
     "1": "18149447221593556",
-    "2": "18138484528866874"
+    "2": "18138484528866874",
+    "3": "18113732387264253"
    },
    "trama": "Sala de espera a las 17:00. Tu papel de turno no tiene número: pone «No entres». Cada vez que suena el timbre entra alguien en la consulta y en dos horas no ha salido nadie. La enfermera (cara de mala, lista): «Me falta uno. ¿Quién no tiene número?». Mensaje del 23: «Entré hace una hora. Aquí dentro no hay médico. No le enseñes tu papel». Giro de grupo: todos se levantan a la vez y dicen con la voz de la enfermera «Te toca». Giro final: detrás del papel, con tu letra, «Ya has entrado tres veces». La puerta se abre sola. P2 (B): le das el papel al chico; sonríe: «Gracias. La última vez entraste tú por mí». Entra, y al minuto se sienta a tu lado sin reconocerte. El 23: nadie sale por esa puerta, salen por detrás, se sientan otra vez y no recuerdan nada. Giro de grupo: toda la sala enseña su papel a la vez, todos «No entres». Giro final: llamas al 23 y suena un móvil en tu bolsillo: el 23 eres tú (pendiente de explicar en la P3: los mensajes te los dejaste tú antes de olvidar). P3 (B): sales corriendo a la calle sin saber quién eres. Mensaje del 23 (tú, de antes): «Si lees esto, has salido. Ya saliste el martes. Y volviste tú sola». Toda la gente de la calle lleva papel de turno; se paran a la vez y dicen con la voz de la enfermera «Se le ha olvidado su turno»; la farmacia marca TURNO: TÚ. En tu bolsillo, una placa de ENFERMERA con tu foto: la enfermera eras tú antes de olvidar (la de dentro te robó el puesto; explicar en la P4, que es el FINAL).",
    "protagonista": {
@@ -1481,7 +1482,7 @@
     "A": "Entras tú y buscas al 23 para sacarlo",
     "B": "Le das tu papel al chico de al lado y que entre él"
    },
-   "nota": "P3 en cola para el 21-dic 15:00: al publicarla, poner ultima_parte 3, media_id, comentarios y opciones_final = final_P3. La P4 es el FINAL.",
+   "nota": "P3 publicada el 21-dic 15:00. La P4 es el FINAL (explicar que la enfermera de dentro te robó el puesto).",
    "comentarios": {
     "1": {
      "A": "17923539474538748",
@@ -1490,12 +1491,16 @@
     "2": {
      "A": "18206207698382844",
      "B": "17946826974373095"
+    },
+    "3": {
+     "A": "18105199160382683",
+     "B": "17908087281609114"
     }
    },
-   "ultima_publicacion": "2026-12-20 15:00",
+   "ultima_publicacion": "2026-12-21 15:00",
    "opciones_final": {
-    "A": "Entras por cuarta vez a recuperar tus recuerdos y los del chico",
-    "B": "Te escapas a la calle sin saber quién eres y los dejas ahí"
+    "A": "Vuelves a entrar con la placa, te haces pasar por la enfermera y los sacas a todos",
+    "B": "Tiras la placa y sigues corriendo a buscar tu casa"
    },
    "final_P2": {
     "A": "Entras por cuarta vez a recuperar tus recuerdos y los del chico",
