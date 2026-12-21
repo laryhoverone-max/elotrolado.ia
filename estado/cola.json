@@ -888,10 +888,16 @@
    "serie": "El cine",
    "parte": 3,
    "publicar": "2026-12-21 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "opcion_elegida": "B (23 ❤️ + 1 comentario «B» frente a 3 ❤️, leído el 21-dic ~15:05)",
-   "nota": "Hecho por la ejecución de las 14:50 del 21-dic (voz 449 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: atraviesa, gorra, gorra_tu, creditos2, saca5."
+   "nota": "Hecho por la ejecución de las 14:50 del 21-dic (voz 449 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: atraviesa, gorra, gorra_tu, creditos2, saca5.",
+   "media_id": "18656620741034485",
+   "publicado_a": "2026-12-21 19:00",
+   "comentarios": {
+    "A": "18127797664729073",
+    "B": "18590516341079987"
+   }
   }
  ]
 }
