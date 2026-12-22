@@ -1538,12 +1538,13 @@
       "slug": "cine",
       "paleta": "cine-rojo-azul-crema",
       "estilo": "2d-dia",
-      "ultima_parte": 3,
-      "estado": "activa",
+      "ultima_parte": 4,
+      "estado": "terminada",
       "media_ids": {
         "1": "17918892738482004",
         "2": "17924821080524413",
-        "3": "18656620741034485"
+        "3": "18656620741034485",
+        "4": "18175154176466873"
       },
       "trama": "Cine a las 16:30, sesión 3D. Con las gafas 3D la sala está llena y todos se ríen a la vez; sin ellas no hay nadie, solo palomitas moviéndose solas. El acomodador (cara de malo, linterna): «En mi sala nadie se quita las gafas». Mensaje de la fila 5: «Yo también me las he quitado. Si te ríes con ellos, te quedas. Sal antes de que acabe la película». Giro de grupo: todos se giran a la vez y dicen con la voz del acomodador «Póntelas». Giro final: la pantalla emite la sala en directo y sales tú con las gafas puestas, riéndote; tú no te estás riendo. P2 (A): te arrastras hasta la fila 5 y le das la mano a la chica; en la pantalla, en directo, sales tú dándole la mano a nadie. Ella no habla, escribe: «Las puertas son de mentira. La salida está dentro de la pantalla». El acomodador, riéndose: «Siempre hay alguien que la cree». Con las gafas puestas, toda la sala os señala: «No la sigas». Giro final, los créditos: Protagonista: tú. Público: todos los que la creyeron. Escrita y dirigida por la chica de la fila 5 (pendiente de explicar en la P3: si ella es la mala o si el acomodador ha trucado los créditos). P3 (B): la empujas; atraviesa la pantalla como agua y aparece dentro de la película, riéndose con gafas. Te escribe: «Perdona. Si saltabas tú, salía yo» (mentía: uno entra para que otro salga). El acomodador: «Por fin uno que no se la cree. Llevo cuarenta años esperándote». El público, a la vez y con su voz: «Bienvenido. La sala es tuya». Te da su gorra y su linterna, se sienta en la fila 5 con gafas y se ríe. Créditos: «Acomodador: tú»; una mano de ella aprieta la pantalla desde dentro: «Sácame. Esta vez es verdad». La P4 es el FINAL. P4 (B, FINAL): te quedas de acomodador; cada día la misma sesión y la mano de ella cada vez más débil. Un niño de la fila 5 con tus rizos se quita las gafas: «Aquí no hay nadie. No me lo creo». Le das la gorra y la linterna; sonríe como tú. Sales: en el cristal, tu reflejo tiene el pelo blanco y la cara del acomodador. El acomodador siempre fuiste tú, y el niño también (bucle).",
       "protagonista": {
@@ -1621,7 +1622,7 @@
         "A": "Salvas a la chica de la fila 5, que sabe dónde está la salida",
         "B": "Le dices al acomodador dónde se esconde y te deja irte"
       },
-      "nota": "P4 (FINAL) en cola para el 22-dic 19:00: al publicarla, ultima_parte 4, media_id, comentarios, opciones_final = final_P4 y estado \"terminada\".",
+      "nota": "Terminada con la P4 (22-dic 19:00). El final vota la PRÓXIMA historia nueva: A El hotel / B El colegio (comentarios en media 18175154176466873).",
       "comentarios": {
         "1": {
           "A": "18133820755843624",
@@ -1634,12 +1635,16 @@
         "3": {
           "A": "18127797664729073",
           "B": "18590516341079987"
+        },
+        "4": {
+          "A": "18101353574124236",
+          "B": "17997159024117160"
         }
       },
-      "ultima_publicacion": "2026-12-21 19:00",
+      "ultima_publicacion": "2026-12-22 19:00",
       "opciones_final": {
-        "A": "La sacas de la pantalla con la linterna, aunque alguien tenga que entrar por ella",
-        "B": "Te quedas de acomodador hasta que otro desconfíe, y te vas"
+        "A": "El hotel: tu llave abre todas las puertas menos la tuya",
+        "B": "El colegio: pasan lista y todos responden con tu nombre"
       },
       "voto_P1": "A (72 ❤️ + 13 comentarios frente a 7 ❤️ + 1 comentario)",
       "final_P2": {
