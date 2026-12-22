@@ -1661,6 +1661,87 @@
         "A": "El hotel: tu llave abre todas las puertas menos la tuya",
         "B": "El colegio: pasan lista y todos responden con tu nombre"
       }
+    },
+    {
+      "serie": "La biblioteca",
+      "slug": "biblioteca",
+      "paleta": "biblio-verde-madera",
+      "estilo": "2d-dia",
+      "ultima_parte": 0,
+      "estado": "activa",
+      "media_ids": {},
+      "protagonista": {
+        "sexo": "mujer",
+        "piel": [
+          124,
+          82,
+          58
+        ],
+        "piel_s": [
+          98,
+          62,
+          42
+        ],
+        "pelo": [
+          22,
+          16,
+          18
+        ],
+        "peinado": "rizos",
+        "chaqueta": null,
+        "camiseta": [
+          240,
+          120,
+          110
+        ],
+        "pantalon": [
+          40,
+          70,
+          80
+        ]
+      },
+      "malo": {
+        "sexo": "mujer",
+        "piel": [
+          240,
+          214,
+          196
+        ],
+        "piel_s": [
+          212,
+          180,
+          160
+        ],
+        "pelo": [
+          196,
+          196,
+          204
+        ],
+        "peinado": "corto",
+        "chaqueta": [
+          30,
+          86,
+          66
+        ],
+        "camiseta": [
+          250,
+          248,
+          240
+        ],
+        "pantalon": [
+          60,
+          50,
+          50
+        ],
+        "malo": true
+      },
+      "aliado": "El señor de la mesa 9: pelo blanco, camiseta amarilla (función _aliado9 en motor2d). Es el único que no levanta la cabeza.",
+      "trama": "Biblioteca, 17:00. Abres un libro al azar y lo que lees es lo que estás haciendo («Abres un libro al azar», «Ahora te tiembla la mano»). Todos los de la sala leen el mismo libro rojo y pasan la página a la vez; en la entrada te dieron uno y lo dejaste sin abrir (la regla que rompiste). La bibliotecaria (gafas, pelo gris, cara de mala): «¿No te gusta tu libro? Es el único que habla de ti». Mensaje: «Mesa 9. No levantes la vista. Lo que pone el libro, lo haces. No leas la última página». Giro de grupo: todos levantan la cabeza a la vez, menos el señor de la mesa 9, y dicen con la voz de la bibliotecaria «Sigue leyendo». Giro final: el libro que tienes es el rojo, el tuyo, y la última página está escrita con tu letra: «Ahora cierras el libro y te quedas aquí para siempre».",
+      "final_P1": {
+        "A": "Arrancas la última página y corres a la puerta",
+        "B": "Vas a la mesa 9 y escribes tú otro final"
+      },
+      "nota": "P1 en cola (guion hecho, falta voz y render) para el 23-dic 12:00."
     }
   ]
 }
