@@ -1,0 +1,177 @@
+{
+ "serie": "La biblioteca",
+ "parte": 1,
+ "salida": "biblioteca_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   124,
+   82,
+   58
+  ],
+  "piel_s": [
+   98,
+   62,
+   42
+  ],
+  "pelo": [
+   22,
+   16,
+   18
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   120,
+   110
+  ],
+  "pantalon": [
+   40,
+   70,
+   80
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   240,
+   214,
+   196
+  ],
+  "piel_s": [
+   212,
+   180,
+   160
+  ],
+  "pelo": [
+   196,
+   196,
+   204
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   30,
+   86,
+   66
+  ],
+  "camiseta": [
+   250,
+   248,
+   240
+  ],
+  "pantalon": [
+   60,
+   50,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "libro",
+   "lineas": [
+    "Abres un libro al azar.",
+    "Ahora te tiembla la mano."
+   ],
+   "pills": [
+    [
+     "17:00 · BIBLIOTECA",
+     "verde"
+    ]
+   ],
+   "voz": "[serious] Abres un libro al azar. La primera frase dice: «Abres un libro al azar». La segunda: «Ahora te tiembla la mano». Y te tiembla."
+  },
+  {
+   "tipo": "biblio",
+   "pills": [
+    [
+     "TÚ NO LO ABRISTE",
+     "naranja"
+    ]
+   ],
+   "voz": "Todos los de la sala leen el mismo libro rojo y pasan la página a la vez. En la entrada te dieron uno a ti. Tú lo dejaste sin abrir."
+  },
+  {
+   "tipo": "bibliotecaria",
+   "tension": true,
+   "pills": [
+    [
+     "LA BIBLIOTECARIA",
+     "rojo"
+    ]
+   ],
+   "voz": "La bibliotecaria se acerca, sonriendo: «¿No te gusta tu libro? Es el único que habla de ti»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "biblio",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Mesa 9. No levantes la vista.",
+    "Lo que pone el libro, lo haces.",
+    "No leas la última página."
+   ],
+   "pills": [
+    [
+     "MESA 9",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil: «Mesa nueve. No levantes la vista. Lo que pone el libro, lo haces. No leas la última página»."
+  },
+  {
+   "tipo": "biblio",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«SIGUE LEYENDO»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Y todos levantan la cabeza a la vez. Todos menos el señor de la mesa nueve. Y dicen, con la voz de la bibliotecaria: «Sigue leyendo»."
+  },
+  {
+   "tipo": "libro",
+   "letra": true,
+   "ultima_roja": true,
+   "cierra": 0.8,
+   "tension": true,
+   "lineas": [
+    "Miras el libro: es rojo.",
+    "Ahora cierras el libro y te quedas aquí para siempre."
+   ],
+   "pills": [
+    [
+     "ES TU LETRA",
+     "rojo"
+    ]
+   ],
+   "voz": "Miras el libro. Es rojo. Es el tuyo. Y la última página está escrita con tu letra: «Ahora cierras el libro… y te quedas aquí para siempre»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Arrancas la página y corres",
+    "imagen": "arranca"
+   },
+   "B": {
+    "titulo": "Escribes otro final en la mesa 9",
+    "imagen": "mesa9"
+   },
+   "voz": "Tu mano empieza a cerrarlo sola. ¿Qué haces? La A: arrancas la página y corres a la puerta. O la B: vas a la mesa nueve y escribes otro final. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Abres un libro al azar y la primera frase dice: «Abres un libro al azar». 📕\nLA BIBLIOTECA · Parte 1 (la historia que elegisteis). ¿A o B? Vota con ❤️ en el comentario A o B o escribe tu letra. Guárdalo para la parte 2 y envíaselo a quien nunca devuelve los libros.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Arrancas la última página y corres a la puerta (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Vas a la mesa 9 y escribes tú otro final (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.7
+ }
+}

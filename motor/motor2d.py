@@ -430,6 +430,8 @@ def fondo(nom, t):
         img = _cine_frente(t, lleno=0.0, prota_=False)
     elif nom == "gym":
         img = _gym(t)
+    elif nom == "biblio":
+        img = _biblio(t)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -1452,7 +1454,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "salida": 470, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "salta5": 410, "empuja5": 450, "delata": 480, "cine": 760, "acomodador": 420, "calle": 520, "saca5": 330, "gorra_tu": 500, "nino5": 620, "gorra_nino": 500, "reflejo_cine": 420}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "salida": 470, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "salta5": 410, "empuja5": 450, "delata": 480, "cine": 760, "acomodador": 420, "calle": 520, "saca5": 330, "gorra_tu": 500, "nino5": 620, "gorra_nino": 500, "reflejo_cine": 420}.get(nom, MINI_Y.get(nom, 560))
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -3888,6 +3890,185 @@ def esc_reflejo_cine(e, t, k):
     for j in range(3): capa(img, lambda d_, j=j: d_.polygon([(x0+80+j*230, y0), (x0+150+j*230, y0), (x0+40+j*230, y1), (x0-30+j*230, y1)], fill=(255, 255, 255, 40)))
     return rojo(zoom(img, 1.02+0.25*ease(k)+0.05*golpe, 0.5, 0.42, dx=math.sin(t*42)*8*golpe), e, k, q, 0.14)
 
+# ======================================================================== La biblioteca (23-dic)
+FL = "/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf"
+FLI = "/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf"
+BIB_VERDE, BIB_VERDE_O = (46, 120, 92), (30, 86, 66)
+BIB_MADERA, BIB_MADERA_O = (176, 112, 60), (130, 78, 40)
+BIB_ROJO = (200, 40, 50)
+MINI_Y = {"biblio": 640, "bibliotecaria": 420, "libro": 300, "arranca": 700, "mesa9": 700}
+
+def _estanteria(d, x0, y0, x1, y1, seed=3):
+    rg = rnd(seed); d.rectangle([x0, y0, x1, y1], fill=BIB_MADERA_O)
+    cols = [(220, 70, 60), (60, 120, 200), (240, 190, 60), (90, 170, 110), (160, 90, 180), (240, 130, 50), (250, 240, 220), (60, 60, 80)]
+    hb = (y1-y0)/5
+    for f in range(5):
+        yb = y0+(f+1)*hb-14; x = x0+16
+        while x < x1-30:
+            w = rg.randint(22, 44); h = rg.randint(int(hb*0.55), int(hb*0.82))
+            d.rectangle([x, yb-h, x+w, yb], fill=rg.choice(cols)); d.line([(x+4, yb-h+16), (x+w-4, yb-h+16)], fill=(255, 255, 255), width=3)
+            x += w+rg.randint(2, 6)
+        d.rectangle([x0, yb, x1, yb+14], fill=BIB_MADERA)
+    d.rectangle([x0-14, y0-20, x1+14, y0+6], fill=BIB_MADERA); d.rectangle([x0-14, y0, x0, y1], fill=BIB_MADERA); d.rectangle([x1, y0, x1+14, y1], fill=BIB_MADERA)
+
+def _pared_biblio(img, t):
+    degradado(img, (66, 150, 116), (40, 108, 84), 0, 1000); d = ImageDraw.Draw(img)
+    for i, x in enumerate((30, 390, 750)): _estanteria(d, x, 170, x+300, 900, seed=11+i)
+    for x in (210, 570, 930):  # lámparas de techo
+        d.line([(x, 0), (x, 70)], fill=(40, 40, 40), width=6); d.chord([x-70, 50, x+70, 150], 180, 360, fill=(240, 196, 70))
+        brillo(img, x, 130, 160, (255, 240, 180), 0.35); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([380, 60, 700, 130], radius=20, fill=(250, 244, 226), outline=BIB_MADERA_O, width=6)
+    d.text((540, 96), "SILENCIO", font=F(FX, 48), fill=BIB_VERDE_O, anchor="mm")
+    d.rectangle([0, 1000, W, H], fill=(196, 140, 90))
+    for j in range(8): d.line([(0, 1010+j*j*16), (W, 1010+j*j*16)], fill=(178, 124, 78), width=4)
+    return d
+
+def _libro_rojo(d, x, y, s, pasa=0.0, abierto=True):
+    """Libro rojo abierto sobre la mesa (visto de frente, algo inclinado). pasa: 0..1 hoja que gira."""
+    u = lambda v: v*s
+    if not abierto:
+        d.rounded_rectangle([x-u(60), y-u(80), x+u(60), y], radius=int(u(8)), fill=BIB_ROJO); return
+    d.polygon([(x-u(120), y-u(70)), (x, y-u(60)), (x, y), (x-u(124), y-u(8))], fill=BIB_ROJO)
+    d.polygon([(x+u(120), y-u(70)), (x, y-u(60)), (x, y), (x+u(124), y-u(8))], fill=BIB_ROJO)
+    d.polygon([(x-u(108), y-u(66)), (x, y-u(56)), (x, y-u(8)), (x-u(110), y-u(14))], fill=(252, 246, 230))
+    d.polygon([(x+u(108), y-u(66)), (x, y-u(56)), (x, y-u(8)), (x+u(110), y-u(14))], fill=(252, 246, 230))
+    for j in range(4):
+        yy = y-u(48)+j*u(9)
+        d.line([(x-u(96), yy-u(2)), (x-u(14), yy+u(1))], fill=(170, 160, 150), width=max(1, int(u(3))))
+        d.line([(x+u(14), yy+u(1)), (x+u(96), yy-u(2))], fill=(170, 160, 150), width=max(1, int(u(3))))
+    if 0 < pasa < 1:  # la hoja que gira (de derecha a izquierda)
+        xe = x+u(108)*math.cos(pasa*math.pi); ye = y-u(66)-u(40)*math.sin(pasa*math.pi)
+        d.polygon([(x, y-u(56)), (xe, ye), (xe, ye+u(54)), (x, y-u(8))], fill=(236, 228, 208))
+
+def _lector(img, x, ymesa, s, sp, t, n, levanta=0.0, malo_=False, miedo=0.1):
+    d = ImageDraw.Draw(img); u = lambda v: v*s
+    cami = T(sp.get("camiseta", (120, 120, 160)))
+    d.rounded_rectangle([x-u(80), ymesa-u(190), x+u(80), ymesa+u(40)], radius=int(u(46)), fill=cami)
+    d.rounded_rectangle([x-u(18), ymesa-u(226), x+u(18), ymesa-u(180)], radius=int(u(8)), fill=T(sp["piel_s"]))
+    hy = ymesa-u(290)+u(26)*(1-levanta)
+    mira = (0, 0.95) if levanta < 0.5 else ((540-x)/1400, 0.05)
+    spc = dict(sp, malo=True) if malo_ else sp
+    cabeza(img, x, hy, u(74), spc, mira=mira, cierre=(0.45 if levanta < 0.5 else 0.0) if not malo_ else 0.0,
+           sonrisa=0.3+0.6*levanta if malo_ else None, miedo=miedo, ang=0 if levanta > 0.5 else math.sin(n)*4)
+
+def _biblio(t, k=0.5, levanta=0.0, excepto=-1, pasa=True, sola9=False):
+    img = Image.new("RGB", (W, H)); d = _pared_biblio(img, t)
+    ciclo = (t % 4.0)/4.0; p = ease((ciclo-0.75)/0.2) if pasa else 0.0
+    for fila, (xs, ym, s, n0) in enumerate((((180, 540, 900), 1120, 0.62, 1), ((260, 820), 1430, 0.95, 8))):
+        d = ImageDraw.Draw(img)
+        for i, x in enumerate(xs):
+            n = n0+i; sp = gente(23, n)
+            if sola9 and n != 9: continue
+            if n == excepto:
+                _lector(img, x, ym, s, _aliado9(), t, n, levanta=0.0, miedo=0.9)
+            else:
+                _lector(img, x, ym, s, sp, t, n, levanta=levanta, malo_=levanta > 0.5)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([20, ym-10*s, W-20, ym+60*s], radius=int(16*s), fill=BIB_MADERA)
+        d.rectangle([40, ym+60*s, W-40, ym+120*s], fill=BIB_MADERA_O)
+        for i, x in enumerate(xs):
+            n = n0+i
+            if sola9 and n != 9: continue
+            _libro_rojo(d, x, ym+20*s, s*1.25, pasa=p if n != excepto else 0.0)
+            for sx in (-1, 1): d.ellipse([x+sx*130*s-24*s, ym-14*s, x+sx*130*s+24*s, ym+30*s], fill=T((gente(23, n) if n != excepto else _aliado9())["piel"]))
+            if n == 9: d.rounded_rectangle([x+150*s, ym-50*s, x+250*s, ym-4*s], radius=8, fill=(250, 240, 210)); d.text((x+200*s, ym-27*s), "9", font=F(FX, int(44*s)), fill=BIB_VERDE_O, anchor="mm")
+    return img
+
+def _aliado9():
+    return {"sexo": "hombre", "piel": (236, 200, 170), "piel_s": (206, 166, 136), "pelo": (230, 230, 236), "peinado": "corto", "camiseta": (240, 200, 80), "pantalon": (60, 60, 80)}
+
+def esc_biblio(e, t, k):
+    """modo normal: todos leen el libro rojo y pasan la página a la vez. modo 'giro': levantan la cabeza a la vez y te miran."""
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.3); a = ease((k-q)/0.05); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _biblio(t, k, levanta=a, excepto=9, pasa=a < 0.5)
+        return rojo(zoom(img, 1.05+0.2*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*10), e, k, q, 0.14)
+    img = _biblio(t, k, excepto=e.get("excepto", -1))
+    return zoom(img, 1.02+0.14*ease(k), 0.5, 0.5, dx=math.sin(t*0.7)*14)
+
+def _gafas_finas(img, cx, cy, r):
+    d = ImageDraw.Draw(img); w = max(2, int(r*0.06))
+    for sx in (-1, 1):
+        ex = cx+sx*r*0.36; d.ellipse([ex-r*0.27, cy-r*0.2, ex+r*0.27, cy+r*0.24], outline=(40, 30, 30), width=w)
+    d.line([(cx-r*0.09, cy), (cx+r*0.09, cy)], fill=(40, 30, 30), width=w)
+
+def esc_bibliotecaria(e, t, k):
+    """La bibliotecaria se acerca por el pasillo con un libro rojo, sonriendo (cara de mala, gafas)."""
+    img = Image.new("RGB", (W, H)); _pared_biblio(img, t); img = img.filter(ImageFilter.GaussianBlur(5))
+    a = ease(k/0.55); s = 0.9+0.75*a; pie = 1230+520*a; m = malo(); top = pie-755*s
+    cuerpo(img, 540, top, s, m, fase=t*5.5, anda=1.0 if k < 0.55 else 0.0, mira=(0, 0.1), sonrisa=0.4+0.55*ease((k-0.3)/0.3), cierre=parpadeo(t, 3.4), t=t)
+    hy = top+95*s; _gafas_finas(img, 540, hy+82*s*0.02, 82*s)
+    d = ImageDraw.Draw(img); bx, by = 540-150*s, top+(95+300)*s
+    d.rounded_rectangle([bx-60*s, by-90*s, bx+60*s, by+20*s], radius=int(8*s), fill=BIB_ROJO); d.line([(bx-40*s, by-70*s), (bx+40*s, by-70*s)], fill=(250, 210, 90), width=max(2, int(5*s)))
+    d.ellipse([bx+20*s, by-50*s, bx+70*s, by], fill=T(m["piel"]))
+    return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def _envuelve(d, txt, f, ancho):
+    out = []; cur = ""
+    for w in txt.split():
+        if d.textlength((cur+" "+w).strip(), font=f) > ancho: out.append(cur); cur = w
+        else: cur = (cur+" "+w).strip()
+    return out+[cur]
+
+def esc_libro(e, t, k, solo_img=False):
+    """Primer plano del libro abierto: las frases aparecen escritas solas. letra: True = con tu letra (azul, a mano).
+    cierra: momento en que el libro empieza a cerrarse solo. arranca: True = la página arrancada en tu mano."""
+    img = Image.new("RGB", (W, H)); degradado(img, (196, 140, 90), (150, 100, 60)); d = ImageDraw.Draw(img); sp = prota()
+    q = e.get("cierra"); c = ease((k-q)/0.25)*0.55 if q is not None else 0.0
+    oy = math.sin(t*1.5)*6; tiem = (math.sin(t*38)*5)*(0.3+0.7*ease(k/0.5)) if e.get("tiembla", True) else 0
+    x0, x1, y0, y1 = 90, 990, 250+oy, 1180+oy
+    d.rounded_rectangle([x0-30, y0-26, x1+30, y1+30], radius=30, fill=BIB_ROJO)
+    xm = 540
+    d.rounded_rectangle([x0, y0, xm-6, y1], radius=16, fill=(252, 246, 230))
+    d.rounded_rectangle([xm+6, y0, x1, y1], radius=16, fill=(252, 246, 230))
+    d.line([(xm, y0), (xm, y1)], fill=(200, 186, 160), width=10)
+    lin = e.get("lineas", []); n = len(lin)
+    letra = e.get("letra", False); f = F(FLI if letra else FL, 64 if letra else 58); col = (30, 60, 160) if letra else (40, 30, 30)
+    tiempos = [0.06+0.8*i/max(1, n) for i in range(n)]
+    yy = y0+70
+    for i, (a0, txt) in enumerate(zip(tiempos, lin)):
+        if k < a0: break
+        rows = _envuelve(d, txt, f, 380); fr = min(1.0, (k-a0)/0.12); tot = sum(len(r) for r in rows); vis = int(tot*fr)
+        for r in rows:
+            seg = r[:max(0, vis)]; vis -= len(r)
+            px = x0+50 if i % 2 == 0 or n <= 2 else x0+50
+            if yy > y1-80: px = xm+50
+            d.text((px, yy), seg, font=f, fill=col if i < n-1 or not e.get("ultima_roja") else (200, 30, 40), anchor="lm"); yy += 80
+        yy += 30
+        if yy > y1-80 and xm+50 > x0+50: pass
+    # página derecha: más frases (si sobran) o líneas grises de texto todavía sin escribir
+    for j in range(9):
+        ly = y0+80+j*96
+        d.line([(xm+50, ly), (x1-50, ly)], fill=(220, 212, 196), width=8)
+    if e.get("arranca"):
+        d.polygon([(xm+6, y0), (x1, y0), (x1-60, y0+90), (x1-10, y0+200), (x1-80, y0+340), (xm+6, y0+340)], fill=(150, 100, 60))
+    if c > 0:  # la tapa derecha se levanta y empieza a cerrar el libro
+        xe = xm+(x1-xm)*math.cos(c*math.pi)
+        d.polygon([(xm, y0-26), (xe, y0-26-60*math.sin(c*math.pi)), (xe, y1+30+60*math.sin(c*math.pi)), (xm, y1+30)], fill=(170, 30, 40))
+    # tus manos a los lados, temblando
+    piel, ps = T(sp.get("piel", (176, 118, 84))), T(sp.get("piel_s", (140, 88, 62))); manga = T(sp.get("camiseta", (88, 70, 118)))
+    for sx in (-1, 1):
+        hx = 540+sx*440+tiem*sx; hy = 1150+oy
+        d.line([(hx+sx*120, H+40), (hx+sx*20, hy+60)], fill=manga, width=170)
+        d.rounded_rectangle([hx-80, hy-40, hx+80, hy+120], radius=60, fill=piel)
+        d.rounded_rectangle([hx-sx*70-26, hy-90, hx-sx*70+26, hy+10], radius=24, fill=piel); d.line([(hx-sx*60, hy-70), (hx-sx*60, hy-20)], fill=ps, width=6)
+    if e.get("arranca"):
+        hx = 540+430+tiem; hy = 1300+oy
+        d.polygon([(hx-120, hy-330), (hx+60, hy-360), (hx+40, hy-140), (hx-100, hy-120)], fill=(252, 246, 230))
+        for j in range(4): d.line([(hx-90, hy-300+j*40), (hx+30, hy-320+j*40)], fill=(30, 60, 160), width=6)
+    golpe = max(0, 1-abs(k-(q or 9)-0.05)/0.05)
+    return rojo(zoom(img, 1.02+0.14*ease(k)+0.04*golpe, 0.5, 0.45, dx=math.sin(t*40)*6*golpe), e, k, 0.6, 0.12)
+
+def esc_arranca(e, t, k):
+    return esc_libro(dict(e, lineas=["Ahora cierras el libro."], letra=True, arranca=True), t, max(k, 0.7))
+
+def esc_mesa9(e, t, k):
+    """El aliado de la mesa 9, solo, con la cabeza agachada y un bolígrafo (imagen de la opción B)."""
+    img = _biblio(t, k, excepto=9, sola9=True, pasa=False)
+    d = ImageDraw.Draw(img); x, ym, s = 820, 1430, 0.95
+    d.line([(x+40, ym-10), (x+120, ym-90)], fill=(30, 60, 160), width=14)
+    return zoom(img, 1.12, 0.62, 0.62)
+
 ESC = {"tira": esc_tira, "portal23": esc_portal23, "bajan": esc_bajan, "reinicio": esc_reinicio, "cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -3909,6 +4090,7 @@ ESC = {"tira": esc_tira, "portal23": esc_portal23, "bajan": esc_bajan, "reinicio
        "mano5": esc_mano5, "busca5": esc_busca5, "senalan": esc_senalan, "creditos": esc_creditos, "salta5": esc_salta5, "empuja5": esc_empuja5, "calle": esc_calle, "placa": esc_placa,
        "atraviesa": esc_atraviesa, "gorra": esc_gorra, "gorra_tu": esc_gorra_tu, "creditos2": esc_creditos2, "saca5": esc_saca5,
        "nino5": esc_nino5, "gorra_nino": esc_gorra_nino, "reflejo_cine": esc_reflejo_cine}
+ESC.update({"biblio": esc_biblio, "bibliotecaria": esc_bibliotecaria, "libro": esc_libro, "arranca": esc_arranca, "mesa9": esc_mesa9})
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
