@@ -916,10 +916,17 @@
       "serie": "La sala de espera",
       "parte": 4,
       "publicar": "2026-12-22 15:00",
-      "estado": "pendiente",
+      "estado": "publicado",
       "video": "videos/espera_p4.mp4",
       "miniatura": "videos/espera_p4.jpg",
-      "guion": "guiones/espera_p4.json"
+      "guion": "guiones/espera_p4.json",
+      "media_id": "17911547187606890",
+      "publicado_a": "2026-12-22 15:00",
+      "opcion_elegida": "B (2 ❤️ frente a 0)",
+      "comentarios": {
+        "A": "18137789206796692",
+        "B": "18187036297439604"
+      }
     }
   ]
 }
