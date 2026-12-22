@@ -1286,12 +1286,13 @@
    "slug": "gimnasio",
    "paleta": "gym-violeta-lima",
    "estilo": "2d-dia",
-   "ultima_parte": 3,
-   "estado": "activa",
+   "ultima_parte": 4,
+   "estado": "terminada",
    "media_ids": {
     "1": "17880796671585339",
     "2": "17971208648982652",
-    "3": "17960620176322966"
+    "3": "17960620176322966",
+    "4": "18658893337025914"
    },
    "trama": "Gimnasio a las 19:00. Pulsas STOP y tu cinta se para; las de los demás no: nadie puede bajarse. En la entrada regalaban una pulsera; todos se la pusieron y tú la guardaste en el bolsillo. La monitora (cara de mala): «Aquí nadie se cansa». Mensaje: «Cinta 7. Llevo corriendo desde el martes. La pulsera no te deja parar. Tírala». Giro de grupo: todos se giran sin dejar de correr y dicen con la voz de la monitora «Sube». Giro final: la pulsera ya la llevas puesta y la pantalla marca «Llevas corriendo 4 días». Tu cinta arranca sola. P2 (B): corres de la mano de la cinta 7; está helada y no tiene pulso. A las 20:00 las pulseras se abren 10 s para cambiarlas. Todos: «Si paras tú, para tu corazón» (la pulsera es lo que mantiene vivos a los que llevan días corriendo). En la pared «Socios para siempre»: foto de la 7 con lazo negro (murió el martes) y un marco con tu cara (cinta 8, hoy). Queda una sola pulsera. P3 (B): le pones la última pulsera a la 7; su corazón arranca y el tuyo marca cero (mientras corras, sigues aquí). Mensaje de la 7: hay una palanca detrás del espejo que apaga todas las cintas. La monitora lleva el brazo lleno de pulseras: «Cada una es un corazón. Y todos laten para mí». Giro de grupo: todos giran la cabeza y, con su propia voz, dicen «Apágalo». Rompes el espejo: palanca y una nota con TU letra: «Ya la bajaste una vez. No lo repitas» (explicar en la P4: qué pasó la otra vez).",
    "protagonista": {
@@ -1369,7 +1370,7 @@
     "A": "Saltas en marcha y corres a la salida",
     "B": "Sigues corriendo y haces un plan con la cinta 7"
    },
-   "nota": "P4 (FINAL) en cola para el 22-dic 12:00: al publicarla, ultima_parte 4, media_id, comentarios, opciones_final = final_P4 y estado \"terminada\". P4 (A): bajas la palanca, todos se van, la monitora: «Eso mismo hiciste la otra vez»; pantalla «Reinicio nº 2»; vuelves a la entrada a las 19:00 y la cinta 7 te da la mano: se acuerda de todo.",
+   "nota": "Terminada con la P4 (22-dic 12:00). El final vota la PRÓXIMA historia nueva: A El aeropuerto / B La biblioteca (comentarios en media 18658893337025914).",
    "comentarios": {
     "1": {
      "A": "17953444086067396",
@@ -1382,12 +1383,16 @@
     "3": {
      "A": "18112498091255106",
      "B": "18208141681394134"
+    },
+    "4": {
+     "A": "18103291505675314",
+     "B": "18102017930399389"
     }
    },
-   "ultima_publicacion": "2026-12-21 12:00",
+   "ultima_publicacion": "2026-12-22 12:00",
    "opciones_final": {
-    "A": "Bajas la palanca: todos se pueden ir, aunque tu corazón se pare",
-    "B": "Te haces monitor: tú vives y ellos siguen corriendo"
+    "A": "El aeropuerto: todos embarcan menos tú",
+    "B": "La biblioteca: un libro cuenta lo que haces"
    },
    "final_P2": {
     "A": "Te pones tú la última pulsera y sigues vivo, corriendo",
@@ -1400,8 +1405,8 @@
    },
    "voto_P3": "A (27 ❤️ + 3 comentarios «A» frente a 5 ❤️)",
    "final_P4": {
-    "A": "Historia nueva: El aeropuerto (todos embarcan menos tú)",
-    "B": "Historia nueva: La biblioteca (un libro cuenta lo que haces)"
+    "A": "El aeropuerto: todos embarcan menos tú",
+    "B": "La biblioteca: un libro cuenta lo que haces"
    }
   },
   {
