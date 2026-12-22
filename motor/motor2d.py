@@ -3182,7 +3182,8 @@ def esc_turno(e, t, k):
         x, y = 540+math.sin(t*1.8)*8, 800+math.sin(t*2.3)*10
         tam = 760
         big = Image.new("RGB", (W, H), (1, 254, 1))
-        papelito(big, 540, 800, tam, "YA HAS ENTRADO" if dorso else "NO ENTRES", "TRES VECES" if dorso else None, ang=0, mano=dorso)
+        dl = e.get("dorso", ["YA HAS ENTRADO", "TRES VECES"])
+        papelito(big, 540, 800, tam, dl[0] if dorso else e.get("frente", "NO ENTRES"), (dl[1] if len(dl) > 1 else None) if dorso else None, ang=0, mano=dorso)
         cut = big.crop((100, 440, 980, 1160)); w2 = max(6, int(880*c)); cut = cut.resize((w2, 720), Image.NEAREST)
         arr = np.asarray(cut).astype(int); m = Image.fromarray(((np.abs(arr-np.array([1, 254, 1])).sum(axis=2) > 30)*255).astype(np.uint8))
         img.paste(cut, (int(x-w2/2), int(y-360)), m)
@@ -3375,6 +3376,57 @@ def esc_placa(e, t, k):
         hx = x+sx*300; d.line([(hx+sx*160, y+700), (hx+sx*20, y+160)], fill=piel, width=170); d.ellipse([hx-90, y+40, hx+90, y+240], fill=piel); d.line([(hx, y+120), (hx-sx*40, y-10)], fill=ps, width=60); d.ellipse([hx-sx*40-30, y-40, hx-sx*40+30, y+20], fill=ps)
     golpe = max(0, 1-abs(k-q)/0.05)
     return rojo(zoom(img, 1.0+0.14*ease((k-q)/0.4)+0.04*golpe, 0.5, 0.45, dx=math.sin(t*42)*8*golpe), e, k, q, 0.14)
+
+
+# ---------------------------------------------------------------- espera_p4 (FINAL)
+def esc_tira(e, t, k):
+    """Tiras la placa a una papelera de la calle y te vas corriendo (de espaldas)."""
+    q = e.get("cuando", 0.3)
+    img = _calle_sala(t, "TÚ"); _pasantes(img, t); d = ImageDraw.Draw(img)
+    px, py = 850, 1180  # papelera
+    d.rounded_rectangle([px-90, py, px+90, py+250], radius=20, fill=(40, 150, 90)); d.rounded_rectangle([px-104, py-20, px+104, py+20], radius=14, fill=(30, 120, 70))
+    for j in range(4): d.line([(px-60+j*40, py+40), (px-60+j*40, py+220)], fill=(30, 120, 70), width=8)
+    if k < q+0.02:  # la placa vuela en arco hasta la papelera
+        a = ease(k/q); x = 400+(px-400)*a; y = 1350-520*math.sin(a*math.pi)+(py-1350)*a
+        ang = a*540; c = abs(math.cos(math.radians(ang))); w_ = max(10, int(170*c))
+        d.rounded_rectangle([x-w_/2, y-56, x+w_/2, y+56], radius=12, fill=(250, 252, 252)); d.rectangle([x-w_/2, y-56, x+w_/2, y-30], fill=MENTA_O)
+    if k > q:
+        z = ease((k-q)/(1-q)); s_ = 1.25-0.7*z; pie = 1750-760*z
+        espaldas(img, 420, pie-655*s_, s_, prota(), fase=t*9, anda=1.0)
+    golpe = max(0, 1-abs(k-q)/0.04)
+    return zoom(img, 1.03+0.1*ease(k)+0.03*golpe, 0.5, 0.55, dx=math.sin(t*40)*6*golpe+math.sin(t*1.1)*8)
+
+def esc_portal23(e, t, k):
+    """Tu portal, número 23: la llave entra, la puerta se abre y dentro está la sala de espera."""
+    q = e.get("cuando", 0.4)
+    img = Image.new("RGB", (W, H)); degradado(img, (110, 196, 248), (220, 244, 255), 0, 700); d = ImageDraw.Draw(img)
+    d.rectangle([0, 700, W, 1500], fill=(176, 214, 240)); d.rectangle([0, 420, 60, 1500], fill=(240, 160, 150)); d.rectangle([1020, 380, W, 1500], fill=(170, 220, 190))
+    d.rectangle([60, 180, 1020, 1500], fill=(250, 214, 150))
+    for wx in (120, 800):
+        for wy in (260, 640):
+            d.rectangle([wx, wy, wx+160, wy+220], fill=(120, 176, 210)); d.rectangle([wx-14, wy+220, wx+174, wy+240], fill=(255, 255, 255))
+            d.rectangle([wx+72, wy, wx+88, wy+220], fill=(255, 255, 255))
+    d.rectangle([0, 1500, W, H], fill=(200, 200, 192))
+    x0, y0, x1, y1 = 330, 560, 750, 1500
+    d.rectangle([x0-30, y0-30, x1+30, y1], fill=(170, 110, 70))
+    ab = ease((k-q)/0.18)
+    dentro = _puesto_sala(t, turno="TÚ").resize((x1-x0, int((x1-x0)*H/W)))
+    img.paste(dentro.crop((0, 120, x1-x0, 120+y1-y0)), (x0, y0)); d = ImageDraw.Draw(img)
+    wpu = int((x1-x0)*(1-ab))
+    if wpu > 4:
+        d.rectangle([x0, y0, x0+wpu, y1], fill=(60, 120, 200))
+        if wpu > 60:
+            d.rectangle([x0+20, y0+30, x0+wpu-20, y0+300], outline=(40, 96, 170), width=8)
+            d.rectangle([x0+20, y0+360, x0+wpu-20, y1-40], outline=(40, 96, 170), width=8)
+        if wpu > 300:
+            d.ellipse([x0+wpu*0.5-80, y0+90, x0+wpu*0.5+80, y0+240], fill=(250, 220, 90)); d.text((x0+wpu*0.5, y0+165), "23", font=F(FX, 90), fill=(60, 50, 40), anchor="mm")
+        d.ellipse([x0+wpu-70, y0+520, x0+wpu-30, y0+560], fill=(250, 220, 90))
+    if k < q:  # la llave entra y gira
+        sp = prota(); kx, ky = x0+wpu-50, y0+540; g = ease((k-q*0.5)/(q*0.4))
+        d.line([(kx+10, ky), (kx+130, ky)], fill=(200, 200, 210), width=22); d.ellipse([kx+110, ky-55, kx+220, ky+55], fill=(230, 196, 60)); d.ellipse([kx+150, ky-15, kx+180, ky+15], fill=(176, 214, 240))
+        d.line([(kx+300, ky+600), (kx+210, ky+60+30*g)], fill=T(sp["piel"]), width=120); d.ellipse([kx+150, ky-10-10*g, kx+280, ky+120], fill=T(sp["piel"]))
+    z = ease((k-q-0.1)/0.5)
+    return zoom(img, 1.02+1.3*z, 0.5, 0.55+0.0*z, dy=math.sin(t*1.2)*5)
 
 # ======================================================================== escenas: el cine (rojo butaca + azul + crema)
 BUT = (214, 44, 56); BUT_O = (168, 28, 42); BUT_L = (238, 84, 90)
@@ -3774,7 +3826,7 @@ def esc_saca5(e, t, k):
 
 def esc_gorra_tu(e, t, k): return esc_gorra(dict(e, cuando=0.0), t, 1.0)
 
-ESC = {"bajan": esc_bajan, "reinicio": esc_reinicio, "cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
+ESC = {"tira": esc_tira, "portal23": esc_portal23, "bajan": esc_bajan, "reinicio": esc_reinicio, "cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
        "comedor": esc_comedor, "comedor_prota": esc_comedor_prota, "capitan": esc_capitan, "foto": esc_foto,

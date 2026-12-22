@@ -1492,7 +1492,7 @@
     "A": "Entras tú y buscas al 23 para sacarlo",
     "B": "Le das tu papel al chico de al lado y que entre él"
    },
-   "nota": "P3 publicada el 21-dic 15:00. La P4 es el FINAL (explicar que la enfermera de dentro te robó el puesto).",
+   "nota": "P4 (FINAL) en cola para el 22-dic 15:00: al publicarla, ultima_parte 4, media_id, comentarios, opciones_final = final_P4 y estado \"terminada\". P4 (B): tiras la placa, vas a tu portal nº 23 y dentro de tu casa está la sala de espera; todos: «Bienvenida a casa»; la enfermera lleva tu ropa: «Esta ya es mi casa». La verdad: la sala cambia las vidas; ella entró por ti y salió siendo tú. Tu papel: «Ahora entra tú. Y sal siendo ella».",
    "comentarios": {
     "1": {
      "A": "17923539474538748",
@@ -1521,6 +1521,11 @@
    "final_P3": {
     "A": "Vuelves a entrar con la placa, te haces pasar por la enfermera y los sacas a todos",
     "B": "Tiras la placa y sigues corriendo a buscar tu casa"
+   },
+   "voto_P3": "B (2 ❤️ frente a 0)",
+   "final_P4": {
+    "A": "Entras en la consulta y recuperas tu vida, aunque ella se quede con la de otro",
+    "B": "La encierras en la consulta: nadie más pierde su vida… ni recupera la tuya"
    }
   },
   {

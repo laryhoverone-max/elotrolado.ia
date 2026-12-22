@@ -910,6 +910,16 @@
       "nota": "FINAL de El gimnasio. Hecho por la ejecución de las 18:50 del 21-dic (voz 504 créditos, 63,4 s; vídeo 65,3 s). Escenas nuevas en motor2d: bajan, reinicio; palanca_baja con 'cuando', brazo con 'apaga', pulsera con 'siete'. Elección = próxima historia: A El aeropuerto / B La biblioteca.",
       "media_id": "18658893337025914",
       "publicado": "2026-12-22 12:00"
+    },
+    {
+      "slug": "espera_p4",
+      "serie": "La sala de espera",
+      "parte": 4,
+      "publicar": "2026-12-22 15:00",
+      "estado": "pendiente",
+      "video": "videos/espera_p4.mp4",
+      "miniatura": "videos/espera_p4.jpg",
+      "guion": "guiones/espera_p4.json"
     }
   ]
 }

@@ -1,0 +1,178 @@
+{
+ "serie": "La sala de espera",
+ "parte": 4,
+ "salida": "espera_p4",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   40,
+   26,
+   30
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   255,
+   206,
+   50
+  ],
+  "pantalon": [
+   60,
+   90,
+   160
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   244,
+   222,
+   208
+  ],
+  "piel_s": [
+   214,
+   186,
+   172
+  ],
+  "pelo": [
+   120,
+   30,
+   50
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   250,
+   252,
+   252
+  ],
+  "camiseta": [
+   60,
+   170,
+   190
+  ],
+  "pantalon": [
+   235,
+   244,
+   246
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "tira",
+   "cuando": 0.3,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ],
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Tiras la placa a una papelera y corres. No sabes dónde vives… pero tus piernas sí."
+  },
+  {
+   "tipo": "portal23",
+   "cuando": 0.45,
+   "pills": [
+    [
+     "TU CASA",
+     "morado"
+    ]
+   ],
+   "voz": "Llegas a un portal. Número veintitrés. Tu llave entra a la primera. Abres… y dentro de tu casa está la sala de espera."
+  },
+  {
+   "tipo": "sala",
+   "modo": "giro",
+   "cuando": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Todos se levantan a la vez y dicen con la voz de la enfermera: «Bienvenida a casa»."
+  },
+  {
+   "tipo": "enfermera",
+   "tension": true,
+   "pills": [
+    [
+     "LA ENFERMERA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] De la consulta sale ella. Lleva tu chaqueta. Tu sonrisa. «Has tardado. Esta ya es mi casa»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "sala",
+   "contacto": "El 23",
+   "mensajes": [
+    "Aquí nadie se cura.",
+    "Se cambian las vidas.",
+    "Ella entró por ti."
+   ],
+   "pills": [
+    [
+     "LA VERDAD",
+     "morado"
+    ]
+   ],
+   "voz": "Te vibra el móvil. Tu último mensaje antes de olvidar: «Aquí nadie se cura. Se cambian las vidas. Ella entró por ti… y salió siendo tú»."
+  },
+  {
+   "tipo": "turno",
+   "modo": "vuelta",
+   "cuando": 0.3,
+   "dorso": [
+    "AHORA ENTRA TÚ",
+    "Y SAL SIENDO ELLA"
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "TU LETRA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Das la vuelta a tu papel. Con tu letra pone: «Ahora entra tú. Y sal siendo ella»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Entras y recuperas tu vida",
+    "imagen": "consulta"
+   },
+   "B": {
+    "titulo": "La encierras en la consulta",
+    "imagen": "enfermera"
+   },
+   "voz": "La última decisión es tuya. La A: entras y recuperas tu vida, aunque ella se quede con la de otro. O la B: la encierras en la consulta, y nadie más pierde su vida… ni recupera la tuya. Vota con un me gusta en la A o en la B, y escribe tu letra."
+  }
+ ],
+ "caption": "Tiras la placa, corres a tu casa… y al abrir la puerta está la sala de espera. 🎟️\nLA SALA DE ESPERA · Parte 4 · FINAL. Antes: descubriste que la enfermera eras tú antes de olvidarlo todo. Ahora sabes quién te robó la vida. La última decisión es tuya: ¿A o B? Vota con ❤️ en el comentario A o B y escribe tu letra. Guárdalo y envíaselo a quien nunca entraría en esa consulta.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Entras en la consulta y recuperas tu vida, aunque ella se quede con la de otro (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · La encierras en la consulta: nadie más pierde su vida… ni recupera la tuya (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.6
+ }
+}
