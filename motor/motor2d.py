@@ -1452,7 +1452,7 @@ _MINI = {}
 def mini(nom):
     if nom not in _MINI:
         im = ESC[nom]({"fondo": "noria"}, 2.0, 0.6 if nom not in ("noria",) else 0.5)
-        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "salida": 470, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "salta5": 410, "empuja5": 450, "delata": 480, "cine": 760, "acomodador": 420, "calle": 520, "saca5": 330, "gorra_tu": 500}.get(nom, 560)
+        y0 = {"piscina": 1020, "piscina_doble": 1000, "cabina": 700, "capitan": 300, "comedor": 700, "foto": 500, "bus_carretera": 700, "bus_interior": 650, "retrovisor": 250, "ventana_cabina": 500, "reflejo": 750, "asiento14": 600, "super": 600, "caja": 300, "tarta": 650, "puente": 800, "bajo_agua": 250, "pasajeros": 600, "parada": 650, "almacen": 520, "chaleco": 760, "metro_anden": 420, "metro_vagon": 520, "revisor": 520, "pantalla": 200, "playa": 600, "playa_orilla": 560, "socorrista": 160, "ola": 300, "pelu": 300, "pelu_prota": 250, "peluquero": 380, "dunas": 820, "casa": 900, "caseta": 700, "bano": 250, "carnet": 430, "puerta_tu": 480, "puerta_entra": 560, "gym": 560, "consola": 700, "pulsera": 420, "monitora": 420, "salta": 400, "pulsera_yo": 420, "pulsera_siete": 480, "marcos": 420, "consulta": 520, "cambia": 560, "salida": 470, "sala": 560, "turno": 560, "enfermera": 420, "fila5": 620, "salta5": 410, "empuja5": 450, "delata": 480, "cine": 760, "acomodador": 420, "calle": 520, "saca5": 330, "gorra_tu": 500, "nino5": 620, "gorra_nino": 500, "reflejo_cine": 420}.get(nom, 560)
         _MINI[nom] = im.crop((0, y0, W, y0+600)).resize((900, 500))
     return _MINI[nom]
 
@@ -3580,10 +3580,18 @@ def _linterna(img, hx, hy, s, t):
     for rr, al in ((300, 46), (200, 70), (120, 110)): capa(img, lambda d_: d_.ellipse([hx-u(rr)*f, hy-u(rr)*f, hx+u(rr)*f, hy+u(rr)*f], fill=(255, 248, 180, al)))
     ImageDraw.Draw(img).ellipse([hx-u(52), hy-u(52), hx+u(52), hy+u(52)], fill=(255, 255, 240), outline=(50, 54, 70), width=max(2, int(u(8))))
 
+def _yo_acomodador():
+    m = malo(); return dict(prota(), gorra=m.get("gorra", (30, 60, 130)), chaleco=m.get("chaleco", (30, 60, 130)), camiseta=m.get("camiseta", (250, 244, 230)), pantalon=m.get("pantalon", (30, 36, 60)))
+
+def _nino5():
+    """El niño de la fila 5: tus mismos rizos naranjas y tu camiseta verde (eres tú de pequeño)."""
+    sp = prota(); return dict(sp, camiseta=sp.get("camiseta", (50, 170, 120)), pantalon=(60, 80, 140))
+
 def esc_acomodador(e, t, k):
-    """El acomodador baja por el pasillo con la linterna y te alumbra."""
+    """El acomodador baja por el pasillo con la linterna y te alumbra. quien: yo (tú con su gorra) | nino (el niño con la gorra)."""
     img = _cine_frente(t, lleno=0.0, prota_=False).filter(ImageFilter.GaussianBlur(6))
-    a = ease(k/0.5); s = 0.85+0.65*a; pie = 1200+510*a; m = malo()
+    q_ = e.get("quien"); a = ease(k/0.5); s = (0.85+0.65*a)*(0.8 if q_ == "nino" else 1.0); pie = 1200+510*a
+    m = _yo_acomodador() if q_ == "yo" else dict(_nino5(), gorra=malo().get("gorra", (30, 60, 130)), chaleco=malo().get("chaleco"), malo=True) if q_ == "nino" else malo()
     cuerpo(img, 540, pie-755*s, s, m, fase=t*6.5, anda=1.0 if k < 0.5 else 0.0, mira=(0, 0.15), sonrisa=0.2+0.75*ease((k-0.35)/0.2), cierre=parpadeo(t, 3.2), pose="linterna", t=t)
     hx, hy = 540+(144+math.sin(t*2)*6)*s, pie-445*s
     _linterna(img, hx, hy+34*s, s, t); ImageDraw.Draw(img).ellipse([hx-28*s, hy-34*s, hx+28*s, hy+14*s], fill=T(m["piel"]))
@@ -3826,6 +3834,60 @@ def esc_saca5(e, t, k):
 
 def esc_gorra_tu(e, t, k): return esc_gorra(dict(e, cuando=0.0), t, 1.0)
 
+# ---- cine P4 (FINAL): te quedas de acomodador; un niño con tus rizos no se lo cree; le das la gorra; sales y tienes el pelo blanco
+def esc_nino5(e, t, k):
+    """El niño de la fila 5 se quita las gafas y te mira, sin miedo."""
+    q = e.get("cuando", 0.35); g = ease((k-q)/0.1); golpe = max(0, 1-abs(k-q-0.08)/0.05)
+    img = _cine_frente(t, lleno=0.0, prota_=False); hy = 900+math.sin(t*3)*6; ch = _nino5(); r = 112
+    d = ImageDraw.Draw(img); d.rounded_rectangle([430, hy+110, 650, 1250], radius=80, fill=T(ch["camiseta"]))
+    cabeza(img, 540, hy, r, ch, t=t, miedo=0.1, mira=(0.0, 0.1) if g > 0.5 else (math.sin(t*2), 0), cierre=parpadeo(t, 2.8), sonrisa=0.2)
+    gy = hy-(r*0.02)+g*(r*0.25); gx = 540+g*250
+    d = ImageDraw.Draw(img)
+    for x in (320, 540, 760): _butaca_atras(d, x, 1060, 0.88)
+    if g > 0.05: d.line([(600, 1100), (gx+20, gy+90)], fill=T(ch["camiseta"]), width=46); d.ellipse([gx-10, gy+60, gx+50, gy+120], fill=T(ch["piel"]))
+    gafas3d(img, gx, gy, r*(1-0.25*g)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([700, 760, 860, 840], radius=14, fill=(250, 206, 90)); d.text((780, 800), "FILA 5", font=F(FX, 40), fill=(60, 40, 50), anchor="mm")
+    hx, hy2 = 120, 1500; _linterna(img, hx+60, hy2, 0.9, t)
+    capa(img, lambda d_: d_.polygon([(hx+40, hy2-40), (hx+90, hy2-60), (700, hy-160), (380, hy+260)], fill=(255, 246, 170, 70)))
+    return zoom(img, 1.02+0.16*ease(k)+0.04*golpe, 0.5, 0.45, dx=math.sin(t*40)*6*golpe)
+
+def esc_gorra_nino(e, t, k):
+    """Le pones tu gorra y tu linterna al niño; él sonríe como sonreías tú."""
+    q = e.get("cuando", 0.3); a = ease((k-q)/0.12); yo = _yo_acomodador(); ch = _nino5(); gc = yo["gorra"]
+    img = _cine_frente(t, lleno=0.0, prota_=False).filter(ImageFilter.GaussianBlur(5)); brillo(img, 540, 600, 700, (255, 250, 220), 0.35)
+    el = dict(ch, gorra=gc, malo=k > 0.75) if a > 0.5 else ch; mi = dict(yo, gorra=None) if a > 0.5 else yo
+    cuerpo(img, 330, 1450-755*1.12, 1.12, mi, t=t, mira=(1, 0.1), miedo=0.2, sonrisa=0.3+0.5*a, cierre=parpadeo(t, 2.6))
+    cuerpo(img, 760, 1460-755*0.82, 0.82, el, t=t, mira=(-0.8, 0.1), miedo=0.1, sonrisa=0.4+0.6*a, cierre=parpadeo(t, 3.0), pose="linterna" if a > 0.5 else "de_pie")
+    if 0 < a < 1:
+        gx = 330+430*a; gy = 1450-755*1.12-20-math.sin(a*math.pi)*170+a*200
+        d = ImageDraw.Draw(img); d.chord([gx-90, gy-60, gx+90, gy+60], 180, 360, fill=T(gc)); d.rounded_rectangle([gx-10, gy-6, gx+130, gy+14], radius=8, fill=T(gc))
+    if a > 0.5: hx, hy = 760+144*0.82, 1460-445*0.82; _linterna(img, hx, hy+34*0.82, 0.45, t)
+    golpe = max(0, 1-abs(k-q-0.12)/0.05)
+    return rojo(zoom(img, 1.02+0.12*ease(k)+0.03*golpe, 0.6, 0.45, dx=math.sin(t*40)*6*golpe), e, k, 0.75, 0.1)
+
+def esc_reflejo_cine(e, t, k):
+    """Sales a la calle; en el cristal de la puerta del cine, tu reflejo: pelo blanco y la cara del acomodador."""
+    q = e.get("cuando", 0.4); a = ease((k-q)/0.14); golpe = max(0, 1-abs(k-q-0.05)/0.05)
+    img = Image.new("RGB", (W, H)); degradado(img, (110, 196, 248), (220, 244, 255), 0, 700); d = ImageDraw.Draw(img)
+    d.rectangle([0, 160, W, 1560], fill=(250, 214, 150)); d.rectangle([0, 160, W, 330], fill=(206, 40, 56)); d.rectangle([0, 320, W, 340], fill=(250, 206, 90))
+    for i in range(10):
+        on = (int(t*5)+i) % 2 == 0; x = 50+i*109; d.ellipse([x-16, 230, x+16, 262], fill=(255, 240, 160) if on else (226, 176, 90))
+    d.text((540, 205), "CINE", font=F(FX, 70), fill=(255, 255, 255), anchor="mm")
+    d.rectangle([0, 1560, W, H], fill=(200, 200, 192))
+    x0, y0, x1, y1 = 150, 420, 930, 1560
+    d.rectangle([x0-26, y0-26, x1+26, y1], fill=(180, 150, 90))
+    vid = Image.new("RGB", (x1-x0, y1-y0)); degradado(vid, (150, 196, 220), (90, 130, 160), 0, y1-y0)
+    sp = prota(); viejo = dict(malo(), gorra=None, chaleco=None, camiseta=sp.get("camiseta"), malo=a > 0.5)
+    cur = dict(sp, pelo=tuple(int(c1+(c2-c1)*a) for c1, c2 in zip(T(sp["pelo"]), (235, 235, 240))), peinado="rizos" if a < 0.5 else "corto")
+    if a > 0.5: cur = viejo
+    vd = ImageDraw.Draw(vid); cx = (x1-x0)//2; vd.rounded_rectangle([cx-240, 820, cx+240, 1300], radius=160, fill=T(sp.get("camiseta", (50, 170, 120))))
+    vd.rounded_rectangle([cx-60, 720, cx+60, 860], radius=40, fill=T(cur.get("piel_s", sp["piel_s"])))
+    cara(vid, cx, 560, 230, cur, miedo=0.9 if a < 0.5 else 0.0, mira=(0, 0.05), cierre=parpadeo(t, 2.4) if a < 0.5 else 0.0, sonrisa=0.85 if a > 0.5 else None, t=t)
+    lay = img.copy(); lay.paste(vid, (x0, y0)); img = Image.blend(img, lay, 0.55+0.25*a)
+    d = ImageDraw.Draw(img); d.line([(540, y0), (540, y1)], fill=(180, 150, 90), width=18)
+    for j in range(3): capa(img, lambda d_, j=j: d_.polygon([(x0+80+j*230, y0), (x0+150+j*230, y0), (x0+40+j*230, y1), (x0-30+j*230, y1)], fill=(255, 255, 255, 40)))
+    return rojo(zoom(img, 1.02+0.25*ease(k)+0.05*golpe, 0.5, 0.42, dx=math.sin(t*42)*8*golpe), e, k, q, 0.14)
+
 ESC = {"tira": esc_tira, "portal23": esc_portal23, "bajan": esc_bajan, "reinicio": esc_reinicio, "cubierta": esc_cubierta, "cubierta_prota": esc_cubierta_prota, "piscina": esc_piscina, "piscina_doble": esc_piscina_doble,
        "noria": esc_noria, "cabina": esc_cabina, "trepa": esc_trepa, "trepa_movil": esc_trepa_movil,
        "movil": esc_movil, "cara": esc_cara, "eleccion": esc_eleccion,
@@ -3845,7 +3907,8 @@ ESC = {"tira": esc_tira, "portal23": esc_portal23, "bajan": esc_bajan, "reinicio
        "sala": esc_sala, "turno": esc_turno, "enfermera": esc_enfermera, "consulta": esc_consulta, "cambia": esc_cambia, "gracias": esc_gracias, "vuelve": esc_vuelve, "suena": esc_suena, "salida": esc_salida,
        "gafas": esc_gafas, "cine": esc_cine, "acomodador": esc_acomodador, "pantalla_cine": esc_pantalla_cine, "fila5": esc_fila5, "delata": esc_delata,
        "mano5": esc_mano5, "busca5": esc_busca5, "senalan": esc_senalan, "creditos": esc_creditos, "salta5": esc_salta5, "empuja5": esc_empuja5, "calle": esc_calle, "placa": esc_placa,
-       "atraviesa": esc_atraviesa, "gorra": esc_gorra, "gorra_tu": esc_gorra_tu, "creditos2": esc_creditos2, "saca5": esc_saca5}
+       "atraviesa": esc_atraviesa, "gorra": esc_gorra, "gorra_tu": esc_gorra_tu, "creditos2": esc_creditos2, "saca5": esc_saca5,
+       "nino5": esc_nino5, "gorra_nino": esc_gorra_nino, "reflejo_cine": esc_reflejo_cine}
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

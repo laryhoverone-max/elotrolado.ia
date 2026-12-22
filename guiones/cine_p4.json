@@ -1,0 +1,169 @@
+{
+ "serie": "El cine",
+ "parte": 4,
+ "salida": "cine_p4",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   244,
+   208,
+   182
+  ],
+  "piel_s": [
+   214,
+   172,
+   146
+  ],
+  "pelo": [
+   206,
+   92,
+   40
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   50,
+   170,
+   120
+  ],
+  "pantalon": [
+   196,
+   160,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   228,
+   196,
+   172
+  ],
+  "piel_s": [
+   198,
+   162,
+   138
+  ],
+  "pelo": [
+   170,
+   170,
+   176
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   250,
+   244,
+   230
+  ],
+  "chaleco": [
+   30,
+   60,
+   130
+  ],
+  "gorra": [
+   30,
+   60,
+   130
+  ],
+  "pantalon": [
+   30,
+   36,
+   60
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "acomodador",
+   "quien": "yo",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Te quedas. Bajas por el pasillo con su linterna… y la frase te sale sola: «En mi sala nadie se quita las gafas»."
+  },
+  {
+   "tipo": "creditos2",
+   "cuando": 0.15,
+   "tension": true,
+   "pills": [
+    [
+     "SESIÓN 16:30",
+     "azul"
+    ]
+   ],
+   "voz": "Cada día, a las cuatro y media, la misma película. Y su mano en la pantalla, cada vez más débil."
+  },
+  {
+   "tipo": "nino5",
+   "cuando": 0.35,
+   "pills": [
+    [
+     "FILA 5",
+     "verde"
+    ]
+   ],
+   "voz": "[nervous] Hasta que un día, un niño de la fila cinco se quita las gafas, te mira y dice: «Aquí no hay nadie. No me lo creo»."
+  },
+  {
+   "tipo": "gorra_nino",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "TU GORRA",
+     "azul"
+    ]
+   ],
+   "voz": "[serious] Era lo que esperabas. Le das tu gorra y tu linterna. Y él sonríe… como sonreías tú."
+  },
+  {
+   "tipo": "reflejo_cine",
+   "cuando": 0.45,
+   "tension": true,
+   "pills": [
+    [
+     "CUARENTA AÑOS",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Sales a la calle. En el cristal de la puerta, tu reflejo tiene el pelo blanco. Y la cara del acomodador."
+  },
+  {
+   "tipo": "acomodador",
+   "quien": "nino",
+   "tension": true,
+   "pills": [
+    [
+     "ERA TÚ",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] El acomodador siempre fuiste tú. Y el niño de los rizos… también. Dentro, una vocecita repite: «En mi sala nadie se quita las gafas»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "El hotel: tu llave no abre tu puerta",
+    "imagen": "gorra_tu"
+   },
+   "B": {
+    "titulo": "El colegio: todos dicen tu nombre",
+    "imagen": "nino5"
+   },
+   "voz": "Aquí termina El cine. Elige la próxima historia. La A: el hotel donde tu llave abre todas las puertas menos la tuya. O la B: el colegio donde todos responden con tu nombre. Escribe A o B, y sígueme."
+  }
+ ],
+ "caption": "Te quedas de acomodador… hasta que un niño con tus rizos se quita las gafas. 🎬\nEL CINE · Parte 4 · FINAL. Antes: el acomodador te dio su gorra y te dijo «Llevo cuarenta años esperándote». Ahora sabes por qué. Tú eliges la próxima historia: ¿A o B? Vota con ❤️ en el comentario A o B o escribe tu letra. Guárdalo y envíaselo a quien siempre se queda hasta los créditos.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · El hotel: tu llave abre todas las puertas menos la tuya (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · El colegio: pasan lista y todos responden con tu nombre (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.9
+ }
+}

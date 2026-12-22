@@ -927,6 +927,19 @@
         "A": "18137789206796692",
         "B": "18187036297439604"
       }
+    },
+    {
+      "slug": "cine_p4",
+      "serie": "El cine",
+      "parte": 4,
+      "publicar": "2026-12-22 19:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "opcion_elegida": "B (11 ❤️ frente a 2 ❤️, leído el 22-dic ~15:05)",
+      "nota": "FINAL de El cine. Hecho por la ejecución de las 14:50 del 22-dic (voz 481 créditos, 65,3 s; vídeo 67,1 s). Escenas nuevas en motor2d: nino5, gorra_nino, reflejo_cine; acomodador con 'quien' (yo|nino). Elección = próxima historia: A El hotel / B El colegio.",
+      "video": "videos/cine_p4.mp4",
+      "miniatura": "videos/cine_p4.jpg",
+      "guion": "guiones/cine_p4.json"
     }
   ]
 }
