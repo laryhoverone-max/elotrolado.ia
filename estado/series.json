@@ -1760,9 +1760,11 @@
       "slug": "hotel",
       "paleta": "hotel-mostaza-burdeos",
       "estilo": "2d-dia",
-      "ultima_parte": 0,
+      "ultima_parte": 1,
       "estado": "activa",
-      "media_ids": {},
+      "media_ids": {
+        "1": "18241643887323338"
+      },
       "protagonista": {
         "sexo": "hombre",
         "piel": [
@@ -1834,7 +1836,14 @@
         "A": "Entras en una de las puertas abiertas",
         "B": "Corres a la 409 y llamas tres veces"
       },
-      "nota": "P1 en cola (pendiente) para el 23-dic 15:00."
+      "nota": "P1 publicada el 23-dic a las 15:00 (media_id 18241643887323338). P2 no antes del 24-dic 09:00 (18 h).",
+      "comentarios": {
+        "1": {
+          "A": "18349450636260692",
+          "B": "17958358416347134"
+        }
+      },
+      "ultima_publicacion": "2026-12-23 15:00"
     }
   ]
 }

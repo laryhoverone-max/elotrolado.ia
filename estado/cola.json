@@ -971,13 +971,15 @@
       "serie": "El hotel",
       "parte": 1,
       "publicar": "2026-12-23 15:00",
-      "estado": "pendiente",
+      "estado": "publicado",
       "estilo": "2d-dia",
       "video": "videos/hotel_p1.mp4",
       "miniatura": "videos/hotel_p1.jpg",
       "guion": "guiones/hotel_p1.json",
       "opcion_elegida": "Historia nueva (El hotel: opción A del final de El cine; sin votos, la eligió Claude)",
-      "nota": "Hecho por la ejecución de las 11:50 del 23-dic (voz 543 créditos, 69,4 s; vídeo 71,2 s). Escenas nuevas en motor2d: hotel (modo giro), tarjeta, recepcionista, mirilla, puertas, llama409; fondo 'hotel' para el móvil."
+      "nota": "Hecho por la ejecución de las 11:50 del 23-dic (voz 543 créditos, 69,4 s; vídeo 71,2 s). Escenas nuevas en motor2d: hotel (modo giro), tarjeta, recepcionista, mirilla, puertas, llama409; fondo 'hotel' para el móvil.",
+      "media_id": "18241643887323338",
+      "publicado": "2026-12-23 15:00"
     }
   ]
 }
