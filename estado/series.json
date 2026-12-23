@@ -1926,17 +1926,11 @@
         "A": "Rompes la foto antes del timbre",
         "B": "Te das la vuelta y le miras"
       },
-      "nota": "P1 en cola (pendiente) para el 23-dic 19:00. Plan: 3 partes como mucho (conclusión del 23-dic).",
+      "nota": "P1 publicada el 23-dic a las 19:00 (media_id 17983088394191042). P2 no antes del 24-dic 13:00 (18 h).",
       "comentarios": {
         "1": {
           "A": "17935303599430648",
           "B": "18151506148609142"
-        }
-      },
-      "opciones": {
-        "1": {
-          "A": "Rompes la foto antes del timbre",
-          "B": "Te das la vuelta y le miras"
         }
       },
       "ultima_publicacion": "2026-12-23 19:00"
