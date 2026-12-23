@@ -1738,12 +1738,12 @@
         "malo": true
       },
       "aliado": "El señor de la mesa 9: pelo blanco, camiseta amarilla (función _aliado9 en motor2d). Es el único que no levanta la cabeza.",
-      "trama": "Biblioteca, 17:00. Abres un libro al azar y lo que lees es lo que estás haciendo («Abres un libro al azar», «Ahora te tiembla la mano»). Todos los de la sala leen el mismo libro rojo y pasan la página a la vez; en la entrada te dieron uno y lo dejaste sin abrir (la regla que rompiste). La bibliotecaria (gafas, pelo gris, cara de mala): «¿No te gusta tu libro? Es el único que habla de ti». Mensaje: «Mesa 9. No levantes la vista. Lo que pone el libro, lo haces. No leas la última página». Giro de grupo: todos levantan la cabeza a la vez, menos el señor de la mesa 9, y dicen con la voz de la bibliotecaria «Sigue leyendo». Giro final: el libro que tienes es el rojo, el tuyo, y la última página está escrita con tu letra: «Ahora cierras el libro y te quedas aquí para siempre».",
+      "trama": "Biblioteca, 17:00. Abres un libro al azar y lo que lees es lo que estás haciendo («Abres un libro al azar», «Ahora te tiembla la mano»). Todos los de la sala leen el mismo libro rojo y pasan la página a la vez; en la entrada te dieron uno y lo dejaste sin abrir (la regla que rompiste). La bibliotecaria (gafas, pelo gris, cara de mala): «¿No te gusta tu libro? Es el único que habla de ti». Mensaje: «Mesa 9. No levantes la vista. Lo que pone el libro, lo haces. No leas la última página». Giro de grupo: todos levantan la cabeza a la vez, menos el señor de la mesa 9, y dicen con la voz de la bibliotecaria «Sigue leyendo». Giro final: el libro que tienes es el rojo, el tuyo, y la última página está escrita con tu letra: «Ahora cierras el libro y te quedas aquí para siempre». P2 (opción B): en la mesa 9 escribes «me levanto y me voy» y tu propia letra contesta «No. Te quedas sentada». El señor te pide que escribas en SU libro; la sala entera dice «Escribe en el suyo». Su libro está escrito con tu letra: «Cuando ella escriba aquí, yo me voy y ella se queda en la mesa 9». El aliado era la trampa: se va sonriendo (cara de malo) por la SALIDA. P3 = FINAL (según el análisis del 23-dic, series de 3 partes como mucho).",
       "final_P1": {
         "A": "Arrancas la última página y corres a la puerta",
         "B": "Vas a la mesa 9 y escribes tú otro final"
       },
-      "nota": "P1 publicada el 23-dic 12:00 (media 17961971856274569). Siguiente parte: a partir del 24-dic 06:00 (18 h).",
+      "nota": "P2 hecha, en cola para el 24-dic 12:00. La P3 debe ser el FINAL.",
       "comentarios": {
         "1": {
           "A": "18123733030785987",
@@ -1753,6 +1753,15 @@
       "opciones_final": {
         "A": "Arrancas la última página y corres a la puerta",
         "B": "Vas a la mesa 9 y escribes tú otro final"
+      },
+      "votos_P1": {
+        "A": 3,
+        "B": "29 ❤️ + 1 comentario «La b»",
+        "gana": "B"
+      },
+      "final_P2": {
+        "A": "Corres detrás de él antes de que se cierre la puerta",
+        "B": "Escribes en su libro que él vuelve a la mesa 9"
       }
     },
     {

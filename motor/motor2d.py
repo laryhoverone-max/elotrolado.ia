@@ -4096,6 +4096,37 @@ ESC = {"tira": esc_tira, "portal23": esc_portal23, "bajan": esc_bajan, "reinicio
        "nino5": esc_nino5, "gorra_nino": esc_gorra_nino, "reflejo_cine": esc_reflejo_cine}
 ESC.update({"biblio": esc_biblio, "bibliotecaria": esc_bibliotecaria, "libro": esc_libro, "arranca": esc_arranca, "mesa9": esc_mesa9})
 
+def esc_sale9(e, t, k):
+    """El señor de la mesa 9 en la puerta de SALIDA, sonriendo con cara de malo y diciendo adiós.
+    modo 'cierra': las dos hojas de la puerta se van cerrando y tu mano llega por abajo (imagen de la opción A)."""
+    img = Image.new("RGB", (W, H)); _pared_biblio(img, t); img = img.filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(img)
+    x0, x1, y0, y1 = 250, 830, 380, 1560
+    d.rectangle([x0-40, y0-40, x1+40, y1], fill=BIB_MADERA_O)
+    d.rectangle([x0, y0, x1, y1], fill=(255, 250, 225)); brillo(img, 540, 900, 520, (255, 255, 230), 0.55); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([400, y0-150, 680, y0-60], radius=18, fill=(40, 160, 90)); d.text((540, y0-105), "SALIDA", font=F(FX, 56), fill=(255, 255, 255), anchor="mm")
+    cierra = e.get("modo") == "cierra"
+    a = ease(k/0.5)
+    sp = dict(_aliado9(), malo=True); s = 1.05; top = 470
+    cuerpo(img, 540, top, s, sp, fase=t*3, anda=0.0, mira=(0, 0.1), sonrisa=0.3+0.65*a, cierre=parpadeo(t, 3.1), pose="saluda", t=t)
+    d = ImageDraw.Draw(img)
+    ab = 1.0-0.78*ease(k/0.9) if cierra else 1.0
+    hw = (x1-x0)/2*(1-ab)
+    if hw > 1:
+        d.rectangle([x0, y0, x0+hw, y1], fill=BIB_MADERA); d.rectangle([x1-hw, y0, x1, y1], fill=BIB_MADERA)
+        d.line([(x0+hw-30, 900), (x0+hw-30, 1000)], fill=(240, 200, 80), width=12); d.line([(x1-hw+30, 900), (x1-hw+30, 1000)], fill=(240, 200, 80), width=12)
+    if cierra:  # tu mano estirada hacia el hueco
+        pr = prota(); piel = T(pr.get("piel", (176, 118, 84))); manga = T(pr.get("camiseta", (240, 120, 110)))
+        hx, hy = 540+math.sin(t*9)*10, 1500-80*ease(k/0.6)
+        d.line([(hx+60, H+60), (hx, hy+60)], fill=manga, width=170); d.rounded_rectangle([hx-80, hy-80, hx+80, hy+90], radius=60, fill=piel)
+        for j in range(4): d.rounded_rectangle([hx-74+j*40, hy-150, hx-44+j*40, hy-40], radius=15, fill=piel)
+    return rojo(zoom(img, 1.02+0.12*ease(k), 0.5, 0.42, dx=math.sin(t*0.8)*10), e, k, 0.55)
+
+def esc_corre9(e, t, k):
+    return esc_sale9(dict(e, modo="cierra"), t, max(k, 0.75))
+
+ESC.update({"sale9": esc_sale9, "corre9": esc_corre9})
+MINI_Y.update({"sale9": 400, "corre9": 400})
+
 # ======================================================================== escenas: el hotel (23-dic)
 HOT_PARED, HOT_PARED_O = (240, 200, 120), (214, 170, 92)
 HOT_MOQ, HOT_MOQ_O = (140, 40, 62), (110, 28, 46)

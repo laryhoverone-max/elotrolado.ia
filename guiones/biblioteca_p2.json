@@ -1,0 +1,191 @@
+{
+ "serie": "La biblioteca",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   124,
+   82,
+   58
+  ],
+  "piel_s": [
+   98,
+   62,
+   42
+  ],
+  "pelo": [
+   22,
+   16,
+   18
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   120,
+   110
+  ],
+  "pantalon": [
+   40,
+   70,
+   80
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   240,
+   214,
+   196
+  ],
+  "piel_s": [
+   212,
+   180,
+   160
+  ],
+  "pelo": [
+   196,
+   196,
+   204
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   30,
+   86,
+   66
+  ],
+  "camiseta": [
+   250,
+   248,
+   240
+  ],
+  "pantalon": [
+   60,
+   50,
+   50
+  ],
+  "malo": true
+ },
+ "parte": 2,
+ "salida": "biblioteca_p2",
+ "escenas": [
+  {
+   "tipo": "mesa9",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "azul"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] En la mesa nueve tachas tu última página y escribes: «Ahora me levanto y me voy»."
+  },
+  {
+   "tipo": "libro",
+   "letra": true,
+   "ultima_roja": true,
+   "tension": true,
+   "lineas": [
+    "Ahora me levanto y me voy.",
+    "No. Te quedas sentada."
+   ],
+   "pills": [
+    [
+     "TU MISMA LETRA",
+     "rojo"
+    ]
+   ],
+   "voz": "La tinta se borra sola. Debajo, con tu misma letra, aparece: «No. Te quedas sentada». Y tus piernas no se mueven."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "biblio",
+   "contacto": "Mesa 9",
+   "mensajes": [
+    "No escribas en el tuyo.",
+    "Escribe en el mío.",
+    "Lo que pone en el mío, pasa de verdad."
+   ],
+   "pills": [
+    [
+     "MESA 9",
+     "verde"
+    ]
+   ],
+   "voz": "[nervous] El señor de la mesa nueve te escribe al móvil: «No escribas en el tuyo. Escribe en el mío. Lo que pone en el mío, pasa de verdad»."
+  },
+  {
+   "tipo": "bibliotecaria",
+   "tension": true,
+   "pills": [
+    [
+     "LA BIBLIOTECARIA",
+     "rojo"
+    ]
+   ],
+   "voz": "La bibliotecaria sonríe: «Qué letra tan bonita. Igualita que la del señor»."
+  },
+  {
+   "tipo": "biblio",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«ESCRIBE EN EL SUYO»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Toda la sala levanta la cabeza a la vez, menos él. Y dicen, con su voz: «Escribe en el suyo»."
+  },
+  {
+   "tipo": "libro",
+   "letra": true,
+   "ultima_roja": true,
+   "cierra": 0.85,
+   "tension": true,
+   "lineas": [
+    "Cuando ella escriba aquí, yo me voy.",
+    "Y ella se queda en la mesa 9."
+   ],
+   "pills": [
+    [
+     "SU LIBRO",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Abres su libro. Está escrito con tu letra. La última frase: «Cuando ella escriba aquí, yo me voy… y ella se queda en la mesa nueve»."
+  },
+  {
+   "tipo": "sale9",
+   "tension": true,
+   "pills": [
+    [
+     "YA HAS ESCRITO UNA PALABRA",
+     "rojo"
+    ]
+   ],
+   "voz": "Pero ya has escrito una palabra. Él se levanta, sonríe por primera vez y te dice adiós desde la salida."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Corres tras él a la puerta",
+    "imagen": "corre9"
+   },
+   "B": {
+    "titulo": "Escribes que él vuelve",
+    "imagen": "mesa9"
+   },
+   "voz": "La puerta se cierra. ¿Qué haces? La A: corres detrás de él. O la B: escribes en su libro que él vuelve a la mesa nueve. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "miniatura": {
+  "escena": 6,
+  "momento": 0.7
+ },
+ "caption": "Escribes «me levanto y me voy» y, debajo, tu propia letra contesta: «No». 📕\nLA BIBLIOTECA · Parte 2. ¿Corres tras él o le haces volver? Vota con ❤️ en el comentario A o B, o escribe tu letra. Guárdalo para la parte 3 y envíaselo a quien siempre se sienta en la misma mesa.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Corres detrás de él antes de que se cierre la puerta (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Escribes en su libro que él vuelve a la mesa 9 (dale ❤️ para votar)"
+}

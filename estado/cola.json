@@ -999,6 +999,19 @@
         "A": "17935303599430648",
         "B": "18151506148609142"
       }
+    },
+    {
+      "slug": "biblioteca_p2",
+      "serie": "La biblioteca",
+      "parte": 2,
+      "publicar": "2026-12-24 12:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "video": "videos/biblioteca_p2.mp4",
+      "miniatura": "videos/biblioteca_p2.jpg",
+      "guion": "guiones/biblioteca_p2.json",
+      "opcion_elegida": "B (29 ❤️ en el comentario B + 1 comentario «La b», frente a 3 ❤️ en la A)",
+      "nota": "Hecho por la ejecución de las 18:50 del 23-dic tras publicar colegio_p1 (voz 509 créditos, 66,2 s; vídeo 68,0 s). Escenas nuevas en motor2d: sale9 y corre9 (el señor de la mesa 9 en la puerta de SALIDA)."
     }
   ]
 }
