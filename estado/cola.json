@@ -952,11 +952,19 @@
       "serie": "La biblioteca",
       "parte": 1,
       "publicar": "2026-12-23 12:00",
-      "estado": "guion_hecho",
+      "estado": "publicado",
       "estilo": "2d-dia",
       "opcion_elegida": "La biblioteca (B: 1 ❤️ frente a 0 en el final de El gimnasio, leído el 22-dic ~19:10, datos en caché)",
       "guion": "guiones/biblioteca_p1.json",
-      "nota": "FALTA la voz y el render: ElevenLabs devolvió «Query rejected by admin query settings» 3 veces el 22-dic ~19:25-19:30 (no gastó créditos). La próxima ejecución: genera la voz con el texto del guion (1.011 caracteres), descarga a voces/biblioteca_p1.mp3, renderiza, sube y publica. Escenas nuevas ya en motor2d (biblio, bibliotecaria, libro, arranca, mesa9) y revisadas con fotogramas."
+      "nota": "Voz hecha por la ejecución de las 11:50 del 23-dic (498 créditos, 65,5 s; esta vez ElevenLabs no la rechazó); vídeo 67,4 s.",
+      "media_id": "17961971856274569",
+      "publicado_a": "2026-12-23 12:00",
+      "video": "videos/biblioteca_p1.mp4",
+      "miniatura": "videos/biblioteca_p1.jpg",
+      "comentarios": {
+        "A": "18123733030785987",
+        "B": "18125173366767089"
+      }
     }
   ]
 }

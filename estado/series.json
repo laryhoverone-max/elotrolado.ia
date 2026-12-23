@@ -1667,9 +1667,11 @@
       "slug": "biblioteca",
       "paleta": "biblio-verde-madera",
       "estilo": "2d-dia",
-      "ultima_parte": 0,
+      "ultima_parte": 1,
       "estado": "activa",
-      "media_ids": {},
+      "media_ids": {
+        "1": "17961971856274569"
+      },
       "protagonista": {
         "sexo": "mujer",
         "piel": [
@@ -1741,7 +1743,17 @@
         "A": "Arrancas la última página y corres a la puerta",
         "B": "Vas a la mesa 9 y escribes tú otro final"
       },
-      "nota": "P1 en cola (guion hecho, falta voz y render) para el 23-dic 12:00."
+      "nota": "P1 publicada el 23-dic 12:00 (media 17961971856274569). Siguiente parte: a partir del 24-dic 06:00 (18 h).",
+      "comentarios": {
+        "1": {
+          "A": "18123733030785987",
+          "B": "18125173366767089"
+        }
+      },
+      "opciones_final": {
+        "A": "Arrancas la última página y corres a la puerta",
+        "B": "Vas a la mesa 9 y escribes tú otro final"
+      }
     }
   ]
 }
