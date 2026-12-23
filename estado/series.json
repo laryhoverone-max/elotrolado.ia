@@ -1850,9 +1850,11 @@
       "slug": "colegio",
       "paleta": "colegio-celeste-naranja",
       "estilo": "2d-dia",
-      "ultima_parte": 0,
+      "ultima_parte": 1,
       "estado": "activa",
-      "media_ids": {},
+      "media_ids": {
+        "1": "17983088394191042"
+      },
       "protagonista": {
         "sexo": "mujer",
         "piel": [
@@ -1924,7 +1926,20 @@
         "A": "Rompes la foto antes del timbre",
         "B": "Te das la vuelta y le miras"
       },
-      "nota": "P1 en cola (pendiente) para el 23-dic 19:00. Plan: 3 partes como mucho (conclusión del 23-dic)."
+      "nota": "P1 en cola (pendiente) para el 23-dic 19:00. Plan: 3 partes como mucho (conclusión del 23-dic).",
+      "comentarios": {
+        "1": {
+          "A": "17935303599430648",
+          "B": "18151506148609142"
+        }
+      },
+      "opciones": {
+        "1": {
+          "A": "Rompes la foto antes del timbre",
+          "B": "Te das la vuelta y le miras"
+        }
+      },
+      "ultima_publicacion": "2026-12-23 19:00"
     }
   ]
 }
