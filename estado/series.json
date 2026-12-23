@@ -1754,6 +1754,87 @@
         "A": "Arrancas la última página y corres a la puerta",
         "B": "Vas a la mesa 9 y escribes tú otro final"
       }
+    },
+    {
+      "serie": "El hotel",
+      "slug": "hotel",
+      "paleta": "hotel-mostaza-burdeos",
+      "estilo": "2d-dia",
+      "ultima_parte": 0,
+      "estado": "activa",
+      "media_ids": {},
+      "protagonista": {
+        "sexo": "hombre",
+        "piel": [
+          200,
+          150,
+          110
+        ],
+        "piel_s": [
+          170,
+          122,
+          88
+        ],
+        "pelo": [
+          120,
+          70,
+          40
+        ],
+        "peinado": "corto",
+        "chaqueta": null,
+        "camiseta": [
+          70,
+          150,
+          220
+        ],
+        "pantalon": [
+          50,
+          50,
+          60
+        ]
+      },
+      "malo": {
+        "sexo": "hombre",
+        "piel": [
+          232,
+          198,
+          172
+        ],
+        "piel_s": [
+          204,
+          166,
+          140
+        ],
+        "pelo": [
+          20,
+          20,
+          24
+        ],
+        "peinado": "corto",
+        "chaqueta": [
+          130,
+          30,
+          50
+        ],
+        "camiseta": [
+          250,
+          250,
+          250
+        ],
+        "pantalon": [
+          40,
+          30,
+          40
+        ],
+        "malo": true
+      },
+      "aliado": "Quien escribe desde la habitación 409 (aún sin cara; la 409 es la única puerta que no se abre, con luz por debajo).",
+      "trama": "Hotel, planta 4, 00:01. Tu tarjeta abre todas las puertas (413, 414…) menos la tuya, la 412. Regla rota: «A las doce, todos en su habitación» y tú sigues en el pasillo. El recepcionista (chaqueta burdeos, pajarita, cara de malo): «¿Todavía fuera? Esa habitación ya no es suya». Mensaje: «Habitación 409. No entres en ninguna otra. Llama tres veces. Y no mires por la mirilla». Giro de grupo: todas las puertas se abren a la vez, gente en pijama con cara de malo dice con la voz del recepcionista «Esta es su habitación», todas menos la 409. Giro final: por la mirilla de la 412 ves a alguien deshaciendo tu maleta: eres tú, y te saluda.",
+      "final_P1": {
+        "A": "Entras en una de las puertas abiertas",
+        "B": "Corres a la 409 y llamas tres veces"
+      },
+      "nota": "P1 en cola (pendiente) para el 23-dic 15:00."
     }
   ]
 }

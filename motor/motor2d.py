@@ -432,6 +432,8 @@ def fondo(nom, t):
         img = _gym(t)
     elif nom == "biblio":
         img = _biblio(t)
+    elif nom == "hotel":
+        img = _hotel(t, off=260)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -4091,6 +4093,161 @@ ESC = {"tira": esc_tira, "portal23": esc_portal23, "bajan": esc_bajan, "reinicio
        "atraviesa": esc_atraviesa, "gorra": esc_gorra, "gorra_tu": esc_gorra_tu, "creditos2": esc_creditos2, "saca5": esc_saca5,
        "nino5": esc_nino5, "gorra_nino": esc_gorra_nino, "reflejo_cine": esc_reflejo_cine}
 ESC.update({"biblio": esc_biblio, "bibliotecaria": esc_bibliotecaria, "libro": esc_libro, "arranca": esc_arranca, "mesa9": esc_mesa9})
+
+# ======================================================================== escenas: el hotel (23-dic)
+HOT_PARED, HOT_PARED_O = (240, 200, 120), (214, 170, 92)
+HOT_MOQ, HOT_MOQ_O = (140, 40, 62), (110, 28, 46)
+HOT_PUERTA, HOT_PUERTA_O = (120, 70, 44), (92, 50, 30)
+HOT_ORO = (236, 186, 70)
+MINI_Y.update({"hotel": 560, "recepcionista": 380, "tarjeta": 400, "mirilla": 560, "puertas": 520, "llama409": 400})
+
+def _pijama(seed, i):
+    sp = gente(seed, i); c = random.Random(seed*7+i).choice([(170, 200, 240), (240, 190, 200), (200, 230, 190), (240, 230, 170), (210, 190, 240)])
+    sp["camiseta"] = c; sp["pantalon"] = tuple(int(v*0.85) for v in c); return sp
+
+def _puerta_hotel(img, x, num, ab=0.0, quien=None, t=0.0, mira_cam=True, malo_=False, luz=None, led=None, colgador=False, idx=0):
+    """Puerta de hotel de frente (x = centro). ab: 0..1 abierta. quien: spec de la persona en el hueco."""
+    d = ImageDraw.Draw(img); y0, y1, w = 560, 1262, 270
+    d.rectangle([x-w/2-22, y0-22, x+w/2+22, y1], fill=(250, 240, 214))
+    d.rectangle([x-w/2, y0, x+w/2, y1], fill=(36, 26, 34))
+    if ab > 0:
+        brillo(img, x, y1-200, 200, (255, 220, 150), 0.25*ab); d = ImageDraw.Draw(img)
+        if quien is not None:
+            s = 0.78; top = y1+10-755*s
+            cuerpo(img, x, top, s, dict(quien, malo=True) if malo_ else quien, mira=(0, 0.1), cierre=0.0 if malo_ else parpadeo(t, 3.1, idx*0.7),
+                   sonrisa=0.85 if malo_ else None, t=t, miedo=0.2)
+            d = ImageDraw.Draw(img)
+        wv = w*(1-0.82*ab)  # la hoja girada hacia dentro, pegada a la izquierda
+        d.polygon([(x-w/2, y0), (x-w/2+wv, y0+40*ab), (x-w/2+wv, y1-40*ab), (x-w/2, y1)], fill=HOT_PUERTA_O)
+    else:
+        d.rectangle([x-w/2, y0, x+w/2, y1], fill=HOT_PUERTA)
+        for yy in (y0+40, y0+380): d.rounded_rectangle([x-w/2+36, yy, x+w/2-36, yy+280], radius=10, outline=HOT_PUERTA_O, width=8)
+        d.ellipse([x+w/2-56, 900, x+w/2-30, 926], fill=HOT_ORO); d.rounded_rectangle([x+w/2-90, 904, x+w/2-40, 922], radius=8, fill=HOT_ORO)
+        d.ellipse([x-10, y0+110, x+10, y0+130], fill=(30, 26, 30))  # mirilla
+        if luz: d.rectangle([x-w/2+10, y1-10, x+w/2-10, y1], fill=(255, 236, 160))
+        if colgador:
+            d.rounded_rectangle([x+w/2-110, 830, x+w/2-58, 980], radius=10, fill=(230, 60, 60)); d.ellipse([x+w/2-98, 840, x+w/2-70, 868], fill=HOT_PUERTA)
+    d.rounded_rectangle([x-62, y0-120, x+62, y0-50], radius=12, fill=HOT_ORO, outline=(150, 100, 30), width=4)
+    d.text((x, y0-85), str(num), font=F(FX, 50), fill=(70, 40, 20), anchor="mm")
+    # lector de tarjetas
+    rx = x+w/2+60; d.rounded_rectangle([rx-26, 840, rx+26, 960], radius=10, fill=(60, 60, 70)); d.rectangle([rx-16, 870, rx+16, 876], fill=(20, 20, 24))
+    lc = {"rojo": (240, 40, 40), "verde": (60, 230, 90)}.get(led, (120, 120, 120))
+    d.ellipse([rx-9, 920, rx+9, 938], fill=lc)
+
+def _hotel(t, off=0.0, abiertas=0.0, numeros=(409, 410, 411, 412, 413, 414, 415), excepto=409, malos=False, luz409=False):
+    img = Image.new("RGB", (W, H)); degradado(img, HOT_PARED, HOT_PARED_O, 0, 1262); d = ImageDraw.Draw(img)
+    for x in range(-40, W+60, 60):  # papel pintado a rayas
+        xx = (x-off*0.999) % (W+120)-60; d.rectangle([xx, 0, xx+14, 1262], fill=(232, 188, 106))
+    d.rectangle([0, 0, W, 90], fill=(250, 240, 214)); d.rectangle([0, 86, W, 100], fill=HOT_ORO)
+    d.rectangle([0, 1080, W, 1262], fill=(196, 140, 80)); d.rectangle([0, 1072, W, 1084], fill=HOT_ORO)
+    d.rectangle([0, 1262, W, H], fill=HOT_MOQ)
+    for j in range(7):
+        yy = 1290+j*j*18
+        for x in range(-200, W+200, 140):
+            xx = (x-off*(1+j*0.15)) % (W+280)-140
+            d.polygon([(xx, yy-14-j*2), (xx+24+j*3, yy), (xx, yy+14+j*2), (xx-24-j*3, yy)], fill=HOT_ORO if j % 2 == 0 else HOT_MOQ_O)
+    for i, n in enumerate(numeros):
+        x = 200+i*420-off
+        if -260 < x+210 < W+260:  # aplique de pared entre puertas
+            ax = x+210; d.rounded_rectangle([ax-30, 420, ax+30, 500], radius=14, fill=(255, 236, 170)); brillo(img, ax, 450, 120, (255, 240, 190), 0.3); d = ImageDraw.Draw(img)
+        if -200 < x < W+200:
+            ab = 0.0 if n == excepto else abiertas
+            _puerta_hotel(img, x, n, ab=ab, quien=_pijama(5, i) if ab > 0 else None, t=t, malo_=malos, luz=luz409 and n == 409, idx=i, colgador=(n == 410))
+            d = ImageDraw.Draw(img)
+    return img
+
+def esc_hotel(e, t, k):
+    """modo normal: tú andas por el pasillo (00:01). modo 'giro': todas las puertas se abren a la vez, gente en pijama con tu cara de malo; la 409 no."""
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.25); a = ease((k-q)/0.06); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        off = 250-310*ease(k)
+        img = _hotel(t, off=off, abiertas=a, malos=a > 0.6, luz409=True)
+        return rojo(zoom(img, 1.04+0.1*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*40)*10*golpe), e, k, q, 0.14)
+    off = 60+520*ease(k)
+    img = _hotel(t, off=off)
+    sp = prota(); s = 0.95; top = 1700-755*s
+    cuerpo(img, 540, top, s, sp, fase=t*5.5, anda=1.0, mira=(math.sin(t*0.9)*0.8, 0.1), cierre=parpadeo(t, 2.9), miedo=0.6, t=t)
+    d = ImageDraw.Draw(img)  # reloj digital en la pared
+    d.rounded_rectangle([400, 130, 680, 230], radius=16, fill=(30, 26, 30)); d.text((540, 180), "00:01", font=F(FX, 70), fill=(255, 70, 60), anchor="mm")
+    return zoom(img, 1.03+0.06*ease(k), 0.5, 0.5, dy=math.sin(t*5.5)*4)
+
+def esc_tarjeta(e, t, k):
+    """Primer plano: pasas la tarjeta por tres puertas seguidas. puertas: [[num, rojo|verde], ...]."""
+    ps = e.get("puertas", [["412", "rojo"], ["413", "verde"], ["414", "verde"]]); n = len(ps)
+    sp_ = e.get("span", 0.55); kp = min(k/sp_, 0.999); j = min(n-1, int(kp*n)); kk = kp*n-j if k < sp_ else 1.0
+    img = Image.new("RGB", (W, H)); degradado(img, HOT_PARED, HOT_PARED_O); d = ImageDraw.Draw(img)
+    sl = (1-ease(kk/0.18))*700 if j > 0 else 0
+    x = 360+sl
+    d.rectangle([x-470, 0, x+300, H], fill=(250, 240, 214)); d.rectangle([x-440, 0, x+270, H], fill=HOT_PUERTA)
+    d.rounded_rectangle([x-380, 640, x+210, 1500], radius=16, outline=HOT_PUERTA_O, width=14)
+    d.rounded_rectangle([x-250, 230, x+90, 420], radius=24, fill=HOT_ORO, outline=(150, 100, 30), width=8)
+    d.text((x-80, 325), ps[j][0], font=F(FX, 130), fill=(70, 40, 20), anchor="mm")
+    rx, ry = x+470, 760  # lector grande
+    d.rounded_rectangle([rx-90, ry, rx+90, ry+400], radius=30, fill=(60, 60, 70)); d.rectangle([rx-60, ry+90, rx+60, ry+108], fill=(16, 16, 20))
+    on = kk > 0.42; lc = {"rojo": (250, 40, 40), "verde": (60, 240, 90)}[ps[j][1]] if on else (110, 110, 110)
+    if on: brillo(img, rx, ry+300, 120, lc, 0.6); d = ImageDraw.Draw(img)
+    d.ellipse([rx-30, ry+270, rx+30, ry+330], fill=lc)
+    # mano con la tarjeta: baja por la ranura
+    b = ease((kk-0.18)/0.24); hy = ry-260+260*b+math.sin(t*30)*4*ease(k/0.3)
+    sp = prota(); piel = T(sp.get("piel", (200, 150, 110))); manga = T(sp.get("camiseta", (80, 120, 200)))
+    d.rounded_rectangle([rx-70, hy-30, rx+70, hy+190], radius=10, fill=(250, 250, 252), outline=(200, 200, 210), width=4)
+    d.rectangle([rx-70, hy+20, rx+70, hy+50], fill=(140, 40, 62))
+    d.line([(rx+160, hy+120), (W+200, hy+700)], fill=manga, width=170)
+    d.rounded_rectangle([rx+20, hy+60, rx+200, hy+230], radius=70, fill=piel)
+    d.rounded_rectangle([rx-10, hy+80, rx+60, hy+150], radius=30, fill=piel)
+    golpe = max(0, 1-abs(kk-0.45)/0.08) if ps[j][1] == "rojo" else 0
+    return rojo(zoom(img, 1.02+0.05*kk, 0.5, 0.45, dx=math.sin(t*40)*8*golpe), e, k, 0.7, 0.1)
+
+def esc_recepcionista(e, t, k):
+    """El recepcionista viene por el pasillo hacia ti, sonriendo (cara de malo, chaqueta burdeos, placa dorada)."""
+    img = _hotel(t, off=260).filter(ImageFilter.GaussianBlur(5))
+    a = ease(k/0.55); s = 0.85+0.8*a; pie = 1250+540*a; m = malo(); top = pie-755*s
+    cuerpo(img, 540, top, s, m, fase=t*5.0, anda=1.0 if k < 0.55 else 0.0, mira=(0, 0.1), sonrisa=0.45+0.5*ease((k-0.3)/0.3), cierre=parpadeo(t, 3.6), t=t)
+    d = ImageDraw.Draw(img); hy = top+95*s
+    d.rounded_rectangle([540+20*s, hy+180*s, 540+70*s, hy+200*s], radius=4, fill=HOT_ORO)
+    d.polygon([(540-18*s, hy+118*s), (540+18*s, hy+118*s), (540, hy+140*s)], fill=(30, 30, 40))  # pajarita
+    d.polygon([(540-18*s, hy+118*s), (540-40*s, hy+104*s), (540-40*s, hy+134*s)], fill=(30, 30, 40)); d.polygon([(540+18*s, hy+118*s), (540+40*s, hy+104*s), (540+40*s, hy+134*s)], fill=(30, 30, 40))
+    bx, by = 540+112*s, hy+345*s  # tarjeta en la mano
+    d.rounded_rectangle([bx-34*s, by-60*s, bx+34*s, by-4*s], radius=int(6*s), fill=(250, 250, 252)); d.rectangle([bx-34*s, by-46*s, bx+34*s, by-36*s], fill=HOT_MOQ)
+    return rojo(zoom(img, 1.0+0.16*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def esc_mirilla(e, t, k):
+    """Miras por la mirilla de tu puerta: dentro, tú sentado en tu cama con tu maleta, y te saludas."""
+    room = Image.new("RGB", (W, H)); degradado(room, (190, 210, 200), (150, 176, 166), 0, 1150); d = ImageDraw.Draw(room)
+    d.rectangle([0, 1150, W, H], fill=HOT_MOQ)
+    d.rectangle([700, 300, 1000, 700], fill=(150, 200, 240)); d.rectangle([700, 300, 1000, 700], outline=(250, 250, 250), width=16); d.line([(850, 300), (850, 700)], fill=(250, 250, 250), width=10)
+    d.rounded_rectangle([120, 720, 960, 900], radius=30, fill=(130, 80, 50))  # cabecero
+    d.rounded_rectangle([90, 960, 990, 1260], radius=30, fill=(250, 250, 250)); d.rectangle([90, 1100, 990, 1260], fill=(200, 60, 80))
+    sp = prota(); cv = ease((k-0.45)/0.2)  # se gira hacia la puerta y saluda
+    s = 0.9; top = 1180-755*s
+    cuerpo(room, 470, top, s, dict(sp, malo=True) if cv > 0.5 else sp, pose="saluda" if cv > 0.5 else "de_pie", mira=(0.0, 0.1) if cv > 0.5 else (0.9, 0.6),
+           sonrisa=0.8 if cv > 0.5 else None, cierre=0.0, t=t, miedo=0.1)
+    d = ImageDraw.Draw(room)
+    d.rounded_rectangle([620, 1040, 900, 1220], radius=20, fill=(60, 120, 200)); d.rounded_rectangle([700, 1010, 820, 1050], radius=12, outline=(40, 80, 150), width=10)  # tu maleta abierta
+    for i, c in enumerate([(240, 240, 240), (240, 190, 60), (230, 90, 90)]): d.rounded_rectangle([650+i*80, 1060, 720+i*80, 1110], radius=10, fill=c)
+    room = zoom(room, 1.0+0.25*ease(k), 0.45, 0.45)
+    # lente: círculo con distorsión suave + negro alrededor
+    img = Image.new("RGB", (W, H), (8, 8, 10)); r = 470+math.sin(t*2)*6
+    mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).ellipse([540-r, 880-r, 540+r, 880+r], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(18)); img.paste(room, (0, -60), mask)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    for i in range(14): ld.ellipse([540-r+i*4, 880-r+i*4, 540+r-i*4, 880+r-i*4], outline=(0, 0, 0, 120-i*8), width=6)
+    img.paste(lay, (0, 0), lay)
+    golpe = max(0, 1-abs(k-0.5)/0.05)
+    return rojo(zoom(img, 1.0+0.03*golpe, 0.5, 0.46, dx=math.sin(t*40)*8*golpe), e, k, 0.5, 0.12)
+
+def esc_puertas(e, t, k): return esc_hotel(dict(e, modo="giro", cuando=0.0), t, 1.0)
+
+def esc_llama409(e, t, k):
+    """Tu puño llama a la puerta 409, con luz por debajo (imagen de la opción B)."""
+    img = _hotel(t, off=-140, numeros=(409, 410), luz409=True); d = ImageDraw.Draw(img)
+    sp = prota(); piel = T(sp.get("piel", (200, 150, 110))); manga = T(sp.get("camiseta", (80, 120, 200)))
+    x, y = 200+40+math.sin(t*12)*14, 760
+    d.line([(x+80, y+60), (x+520, y+700)], fill=manga, width=130); d.rounded_rectangle([x-60, y-50, x+90, y+90], radius=46, fill=piel)
+    for i in range(3): d.line([(x-50, y-20+i*34), (x+40, y-20+i*34)], fill=T(sp.get("piel_s", (160, 110, 80))), width=5)
+    return img
+
+ESC.update({"hotel": esc_hotel, "tarjeta": esc_tarjeta, "recepcionista": esc_recepcionista, "mirilla": esc_mirilla, "puertas": esc_puertas, "llama409": esc_llama409})
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

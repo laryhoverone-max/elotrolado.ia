@@ -1,0 +1,180 @@
+{
+ "serie": "El hotel",
+ "parte": 1,
+ "salida": "hotel_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   120,
+   70,
+   40
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   70,
+   150,
+   220
+  ],
+  "pantalon": [
+   50,
+   50,
+   60
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   198,
+   172
+  ],
+  "piel_s": [
+   204,
+   166,
+   140
+  ],
+  "pelo": [
+   20,
+   20,
+   24
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   130,
+   30,
+   50
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   40,
+   30,
+   40
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "tarjeta",
+   "puertas": [
+    [
+     "412",
+     "rojo"
+    ],
+    [
+     "413",
+     "verde"
+    ],
+    [
+     "414",
+     "verde"
+    ]
+   ],
+   "pills": [
+    [
+     "HOTEL · PLANTA 4",
+     "naranja"
+    ]
+   ],
+   "voz": "[serious] Pasas tu tarjeta por la puerta cuatrocientos doce. Luz roja. Por la cuatrocientos trece. Verde. Por la cuatrocientos catorce. Verde. Tu tarjeta abre todas las puertas del hotel. Todas menos la tuya."
+  },
+  {
+   "tipo": "hotel",
+   "pills": [
+    [
+     "00:01",
+     "rojo"
+    ]
+   ],
+   "voz": "En recepción solo te dieron una regla: «A las doce, todos en su habitación». Son las doce y un minuto. Y tú sigues en el pasillo."
+  },
+  {
+   "tipo": "recepcionista",
+   "tension": true,
+   "pills": [
+    [
+     "EL RECEPCIONISTA",
+     "rojo"
+    ]
+   ],
+   "voz": "El recepcionista aparece al final del pasillo, sonriendo: «¿Todavía fuera? Esa habitación ya no es suya»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "hotel",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Habitación 409.",
+    "No entres en ninguna otra.",
+    "Llama tres veces. Y no mires por la mirilla."
+   ],
+   "pills": [
+    [
+     "HABITACIÓN 409",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil: «Habitación cuatrocientos nueve. No entres en ninguna otra. Llama tres veces. Y no mires por la mirilla»."
+  },
+  {
+   "tipo": "hotel",
+   "modo": "giro",
+   "cuando": 0.22,
+   "tension": true,
+   "pills": [
+    [
+     "«ESTA ES SU HABITACIÓN»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Y todas las puertas del pasillo se abren a la vez. En cada una, alguien en pijama. Y todos dicen, con la voz del recepcionista: «Esta es su habitación». Todas menos la cuatrocientos nueve."
+  },
+  {
+   "tipo": "mirilla",
+   "tension": true,
+   "pills": [
+    [
+     "ERES TÚ",
+     "rojo"
+    ]
+   ],
+   "voz": "Miras por la mirilla de la tuya. Dentro hay alguien deshaciendo tu maleta. Se gira. Eres tú. Y te saluda."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Entras en una puerta abierta",
+    "imagen": "puertas"
+   },
+   "B": {
+    "titulo": "Llamas tres veces a la 409",
+    "imagen": "llama409"
+   },
+   "voz": "¿Qué haces? La A: entras en una de las puertas abiertas. O la B: corres a la cuatrocientos nueve y llamas tres veces. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Tu tarjeta abre todas las puertas del hotel. Todas menos la tuya. 🗝️\nEL HOTEL · Parte 1 (historia nueva). ¿A o B? Vota con ❤️ en el comentario A o B, o escribe tu letra. Guárdalo para la parte 2.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Entras en una de las puertas abiertas (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Corres a la 409 y llamas tres veces (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.7
+ }
+}
