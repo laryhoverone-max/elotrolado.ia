@@ -980,6 +980,19 @@
       "nota": "Hecho por la ejecución de las 11:50 del 23-dic (voz 543 créditos, 69,4 s; vídeo 71,2 s). Escenas nuevas en motor2d: hotel (modo giro), tarjeta, recepcionista, mirilla, puertas, llama409; fondo 'hotel' para el móvil.",
       "media_id": "18241643887323338",
       "publicado": "2026-12-23 15:00"
+    },
+    {
+      "slug": "colegio_p1",
+      "serie": "El colegio",
+      "parte": 1,
+      "publicar": "2026-12-23 19:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "video": "videos/colegio_p1.mp4",
+      "miniatura": "videos/colegio_p1.jpg",
+      "guion": "guiones/colegio_p1.json",
+      "opcion_elegida": "Historia nueva (El colegio: opción B del final de El cine; sin votos, la eligió Claude)",
+      "nota": "Hecho por la ejecución de las 14:50 del 23-dic tras publicar hotel_p1 (voz 457 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: clase (+giro con números), directora, fotoclase (+final), rompe, vuelta; fondo 'clase' para el móvil."
     }
   ]
 }

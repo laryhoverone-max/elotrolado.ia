@@ -434,6 +434,8 @@ def fondo(nom, t):
         img = _biblio(t)
     elif nom == "hotel":
         img = _hotel(t, off=260)
+    elif nom == "clase":
+        img = _clase(t)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -4248,6 +4250,176 @@ def esc_llama409(e, t, k):
     return img
 
 ESC.update({"hotel": esc_hotel, "tarjeta": esc_tarjeta, "recepcionista": esc_recepcionista, "mirilla": esc_mirilla, "puertas": esc_puertas, "llama409": esc_llama409})
+
+# ======================================================================== escenas: el colegio (23-dic)
+COL_PARED, COL_PARED_O = (150, 206, 236), (112, 172, 214)
+COL_PIZ, COL_PIZ_O = (44, 74, 66), (120, 80, 44)
+COL_MESA, COL_MESA_O = (246, 176, 60), (200, 132, 36)
+COL_SUELO = (236, 214, 170)
+MINI_Y.update({"clase": 900, "directora": 380, "fotoclase": 520, "rompe": 520, "vuelta": 520})
+
+def _sobra():
+    """El alumno que sobra: piel muy pálida, pelo negro, jersey gris antiguo."""
+    return {"piel": (226, 228, 222), "piel_s": (196, 198, 194), "pelo": (16, 16, 20), "peinado": "corto", "camiseta": (120, 124, 130), "pantalon": (50, 50, 60)}
+
+def _pared_clase(img, t, hora="11:58"):
+    degradado(img, COL_PARED, COL_PARED_O, 0, 1000); d = ImageDraw.Draw(img)
+    d.rectangle([90, 170, 990, 600], fill=COL_PIZ_O); d.rectangle([110, 190, 970, 580], fill=COL_PIZ)
+    d.text((540, 290), "FOTO DE CLASE", font=F(FX, 64), fill=(236, 240, 232), anchor="mm")
+    d.text((540, 390), "HOY 12:00", font=F(FX, 56), fill=(250, 230, 120), anchor="mm")
+    d.text((540, 490), "Que nadie cuente a nadie", font=F(FX, 44), fill=(236, 240, 232), anchor="mm")
+    d.rectangle([110, 580, 970, 600], fill=COL_PIZ_O)
+    d.ellipse([60, 40, 180, 160], fill=(250, 250, 250), outline=(60, 60, 70), width=8)  # reloj
+    d.line([(120, 100), (120, 58)], fill=(30, 30, 30), width=6); d.line([(120, 100), (150, 104)], fill=(200, 40, 40), width=5)
+    for i, c in enumerate([(240, 90, 90), (90, 170, 120), (240, 190, 60), (130, 110, 210)]):  # dibujos en la pared
+        x = 760+i*76; d.rectangle([x, 50, x+60, 130], fill=(250, 250, 250)); d.ellipse([x+12, 66, x+48, 112], fill=c)
+    d.rectangle([0, 1000, W, H], fill=COL_SUELO)
+    for j in range(9): d.line([(0, 1010+j*j*14), (W, 1010+j*j*14)], fill=(214, 190, 146), width=4)
+    return d
+
+def _alumno(img, x, ym, s, sp, t, n, levanta=0.0, malo_=False, miedo=0.1, mira=None):
+    d = ImageDraw.Draw(img); u = lambda v: v*s; up = u(130)*levanta
+    d.rounded_rectangle([x-u(80), ym-u(190)-up, x+u(80), ym+u(40)], radius=int(u(46)), fill=T(sp.get("camiseta", (120, 120, 160))))
+    d.rounded_rectangle([x-u(18), ym-u(226)-up, x+u(18), ym-u(180)-up], radius=int(u(8)), fill=T(sp["piel_s"]))
+    hy = ym-u(290)-up
+    spc = dict(sp, malo=True) if malo_ else sp
+    if mira is None: mira = (math.sin(t*0.6+n)*0.5, 0.6) if levanta < 0.5 else ((540-x)/1200, 0.15)
+    cabeza(img, x, hy, u(74), spc, mira=mira, cierre=0.0 if malo_ else parpadeo(t, 2.6+n*0.13, n*0.37),
+           sonrisa=0.85 if malo_ else None, miedo=miedo)
+    return hy
+
+def _clase(t, levanta=0.0, cuenta=0.0, tu=True):
+    img = Image.new("RGB", (W, H)); d = _pared_clase(img, t)
+    filas = (((150, 400, 680, 930), 1150, 0.6, 24), ((210, 540, 870), 1500, 0.95, 28))
+    num = []
+    for fila, (xs, ym, s, n0) in enumerate(filas):
+        for i, x in enumerate(xs):
+            es_tu = tu and fila == 1 and i == 1
+            if es_tu:
+                hy = _alumno(img, x, ym, s, prota(), t, 99, miedo=0.5+0.5*levanta, mira=(math.sin(t*1.3)*0.9, 0.1) if levanta > 0.5 else None)
+                num.append((x, hy-110*s, None, s))
+            else:
+                hy = _alumno(img, x, ym, s, gente(41, fila*10+i), t, fila*10+i, levanta=levanta, malo_=levanta > 0.5)
+                num.append((x, hy-110*s-130*s*levanta, n0+i - (1 if fila == 1 and i == 2 else 0), s))
+        d = ImageDraw.Draw(img)
+        for i, x in enumerate(xs):  # pupitres
+            d.rounded_rectangle([x-150*s, ym-10*s, x+150*s, ym+50*s], radius=int(12*s), fill=COL_MESA)
+            for sx in (-1, 1): d.rectangle([x+sx*120*s-8*s, ym+50*s, x+sx*120*s+8*s, ym+260*s], fill=COL_MESA_O)
+            d.rounded_rectangle([x-60*s, ym-4*s, x+40*s, ym+20*s], radius=int(4*s), fill=(250, 250, 250))
+    if cuenta > 0:  # números que aparecen encima de cada cabeza; a ti te saltan
+        d = ImageDraw.Draw(img)
+        orden = [0, 1, 2, 3, 4, 5, 6]
+        for j, idx in enumerate(orden):
+            a = ease((cuenta-j/7)/0.1)
+            if a <= 0: continue
+            x, y, n, s = num[idx]
+            if n is None:
+                d.text((x, y), "?", font=F(FX, int(150*s)), fill=(255, 70, 60), anchor="mm"); continue
+            r = 70*s*a
+            d.ellipse([x-r, y-r, x+r, y+r], fill=(255, 220, 60), outline=(40, 30, 20), width=max(2, int(6*s)))
+            d.text((x, y), str(n), font=F(FX, int(76*s*a)+1), fill=(40, 30, 20), anchor="mm")
+    return img
+
+def esc_clase(e, t, k):
+    """modo normal: la clase antes de la foto (tú delante, en el centro). modo 'giro': se levantan a la vez y cuentan; a ti te saltan."""
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.2); a = ease((k-q)/0.06); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _clase(t, levanta=a, cuenta=max(0.0, (k-q-0.08)/0.6))
+        return rojo(zoom(img, 1.03+0.12*ease(k)+0.05*golpe, 0.5, 0.6, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
+    img = _clase(t)
+    return zoom(img, 1.02+0.14*ease(k), 0.5, 0.62, dx=math.sin(t*0.7)*14)
+
+def esc_directora(e, t, k):
+    """La directora entra en clase sonriendo (cara de mala, gafas, chaqueta morada, carpeta con la foto)."""
+    img = Image.new("RGB", (W, H)); _pared_clase(img, t); img = img.filter(ImageFilter.GaussianBlur(5))
+    a = ease(k/0.55); s = 0.9+0.75*a; pie = 1230+520*a; m = malo(); top = pie-755*s
+    cuerpo(img, 540, top, s, m, fase=t*5.5, anda=1.0 if k < 0.55 else 0.0, mira=(0, 0.1), sonrisa=0.4+0.55*ease((k-0.3)/0.3), cierre=parpadeo(t, 3.4), t=t)
+    hy = top+95*s; _gafas_finas(img, 540, hy+82*s*0.02, 82*s)
+    d = ImageDraw.Draw(img); bx, by = 540-150*s, top+(95+300)*s
+    d.rounded_rectangle([bx-70*s, by-100*s, bx+70*s, by+10*s], radius=int(8*s), fill=(250, 250, 250), outline=(60, 60, 70), width=max(2, int(4*s)))
+    d.rectangle([bx-56*s, by-86*s, bx+56*s, by-10*s], fill=(120, 180, 230))
+    for i in range(3):
+        for j in range(4): d.ellipse([bx-50*s+j*28*s, by-80*s+i*24*s, bx-36*s+j*28*s, by-66*s+i*24*s], fill=(240, 210, 180))
+    d.ellipse([bx+20*s, by-50*s, bx+70*s, by], fill=T(m["piel"]))
+    return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def _foto(t, k, final=False, roto=0.0):
+    """Tus manos sujetan la foto de clase: 3 filas de 10. El que sobra, detrás de ti, con la mano en tu hombro."""
+    img = Image.new("RGB", (W, H)); degradado(img, COL_MESA, COL_MESA_O); d = ImageDraw.Draw(img)
+    oy = math.sin(t*1.5)*6; x0, y0, x1, y1 = 70, 330+oy, 1010, 1260+oy
+    ph = Image.new("RGB", (int(x1-x0-60), int(y1-y0-60))); pw, phh = ph.size
+    degradado(ph, (150, 200, 240), (110, 170, 220), 0, phh); pd = ImageDraw.Draw(ph)
+    pd.rectangle([0, int(phh*0.42), pw, phh], fill=(206, 120, 90))  # pared de ladrillo del patio
+    for j in range(12):
+        for i in range(12): pd.rectangle([i*80+(j % 2)*40, int(phh*0.42)+j*40, i*80+(j % 2)*40+74, int(phh*0.42)+j*40+34], fill=(222, 140, 104))
+    pd.rectangle([0, int(phh*0.86), pw, phh], fill=(120, 120, 130))
+    sob = _sobra(); tu_i = 4
+    for fila, (yy, r) in enumerate(((150, 30), (265, 33), (385, 37))):
+        for i in range(10):
+            x = 50+i*(pw-100)/9
+            es_tu = fila == 2 and i == tu_i
+            es_sobra = fila == 1 and i == tu_i
+            if es_sobra:
+                x = 50+tu_i*(pw-100)/9+18
+            if es_tu and final:
+                pd.rounded_rectangle([x-r*1.3, yy+r*0.8, x+r*1.3, yy+r*4], radius=int(r), outline=(250, 250, 250), width=3)
+                continue
+            sp = prota() if es_tu else sob if es_sobra else gente(17, fila*10+i)
+            pd.rounded_rectangle([x-r*1.3, yy+r*0.8, x+r*1.3, yy+r*4.2], radius=int(r), fill=T(sp.get("camiseta", (120, 120, 160))))
+            mir = (0.0, 0.2)
+            if es_sobra and final: mir = (0.0, 0.9)
+            cabeza(ph, x, yy, r, dict(sp, malo=True) if es_sobra else sp, mira=mir, cierre=0.0, sonrisa=(0.95 if final else 0.6) if es_sobra else 0.5, miedo=0.0)
+            pd = ImageDraw.Draw(ph)
+    # la mano del que sobra en tu hombro
+    hx = 50+tu_i*(pw-100)/9+10; pd.rounded_rectangle([hx-4, 385+37*0.9, hx+30, 385+37*1.6], radius=10, fill=sob["piel"])
+    if roto > 0:  # rasgadura vertical
+        g = int(40*roto); xs = pw//2
+        pts = [(xs+((-1)**j)*14, j*phh/16) for j in range(17)]
+        pd.line(pts, fill=(250, 250, 250), width=g+6)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=10, fill=(252, 252, 248))
+    img.paste(ph, (int(x0+30), int(y0+30)))
+    d = ImageDraw.Draw(img)
+    sp = prota(); piel, ps = T(sp.get("piel", (176, 118, 84))), T(sp.get("piel_s", (140, 88, 62))); manga = T(sp.get("camiseta", (88, 70, 118)))
+    tiem = math.sin(t*36)*5*(0.3+0.7*ease(k/0.5))
+    for sx in (-1, 1):
+        hx = 540+sx*(430+roto*60)+tiem*sx; hy = 1200+oy
+        d.line([(hx+sx*120, H+40), (hx+sx*20, hy+60)], fill=manga, width=170)
+        d.rounded_rectangle([hx-80, hy-40, hx+80, hy+120], radius=60, fill=piel)
+        d.rounded_rectangle([hx-sx*70-26, hy-90, hx-sx*70+26, hy+10], radius=24, fill=piel); d.line([(hx-sx*60, hy-70), (hx-sx*60, hy-20)], fill=ps, width=6)
+    return img, (x0+30+50+tu_i*(pw-100)/9, y0+30+330)
+
+def esc_fotoclase(e, t, k):
+    """Primer plano de la foto. Contador 1..30 encima (pastilla). modo 'final': el que sobra te mira y tu sitio está vacío."""
+    fin = e.get("modo") == "final"
+    img, (fx, fy) = _foto(t, k, final=fin and k > e.get("cuando", 0.45))
+    d = ImageDraw.Draw(img)
+    if not fin:
+        n = min(30, int(30*ease(k/0.45))+1)
+        d.rounded_rectangle([340, 140, 740, 280], radius=40, fill=(255, 70, 60) if n == 30 else (30, 30, 36))
+        d.text((540, 210), f"{n} / 29", font=F(FX, 90), fill=(255, 255, 255), anchor="mm")
+        if k > 0.5:
+            a = ease((k-0.5)/0.12); sx_, sy_ = fx+18, fy-65; r = 52+8*math.sin(t*8)
+            d.ellipse([sx_-r, sy_-r, sx_+r, sy_+r], outline=(255, 50, 50), width=int(9*a)+1)
+            d.line([(sx_+r*0.7, sy_-r*0.7), (sx_+r*0.7+120*a, sy_-r*0.7-160*a)], fill=(255, 50, 50), width=int(9*a)+1)
+        zx, zy = (fx/W, fy/H) if k > 0.55 else (0.5, 0.45)
+        return rojo(zoom(img, 1.02+1.0*ease((k-0.55)/0.35), zx, zy), e, k, 0.6, 0.12)
+    q = e.get("cuando", 0.45); golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.4+0.6*ease(k), fx/W, fy/H, dx=math.sin(t*40)*8*golpe), e, k, q, 0.14)
+
+def esc_rompe(e, t, k):
+    """Opción A: rompes la foto por la mitad."""
+    img, _ = _foto(t, 1.0, roto=1.0); return zoom(img, 1.05, 0.5, 0.45)
+
+def esc_vuelta(e, t, k):
+    """Opción B: te das la vuelta; el que sobra asoma por encima de tu hombro."""
+    img = Image.new("RGB", (W, H)); _pared_clase(img, t); img = img.filter(ImageFilter.GaussianBlur(8))
+    sob = dict(_sobra(), malo=True)
+    cuerpo(img, 700, 330, 1.25, sob, mira=(-0.3, 0.1), sonrisa=0.9, cierre=0.0, t=t)
+    cuerpo(img, 430, 560, 1.35, prota(), mira=(0.9, 0.0), miedo=1.0, cierre=0.0, t=t)
+    d = ImageDraw.Draw(img); d.rounded_rectangle([430+70, 560+95*1.35+150, 430+150, 560+95*1.35+200], radius=20, fill=sob["piel"])
+    return img
+
+ESC.update({"clase": esc_clase, "directora": esc_directora, "fotoclase": esc_fotoclase, "rompe": esc_rompe, "vuelta": esc_vuelta})
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

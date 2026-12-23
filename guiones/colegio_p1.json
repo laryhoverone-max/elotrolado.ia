@@ -1,0 +1,168 @@
+{
+ "serie": "El colegio",
+ "parte": 1,
+ "salida": "colegio_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   20,
+   20,
+   20
+  ],
+  "peinado": "largo",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   120,
+   40
+  ],
+  "pantalon": [
+   40,
+   60,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   240,
+   205,
+   180
+  ],
+  "piel_s": [
+   210,
+   172,
+   148
+  ],
+  "pelo": [
+   170,
+   170,
+   176
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   120,
+   60,
+   150
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   60,
+   40,
+   80
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "fotoclase",
+   "pills": [
+    [
+     "FOTO DE CLASE",
+     "naranja"
+    ]
+   ],
+   "voz": "[serious] En la foto de clase salís treinta. En tu clase sois veintinueve. Y el que sobra está justo detrás de ti. Con la mano en tu hombro."
+  },
+  {
+   "tipo": "clase",
+   "pills": [
+    [
+     "11:58",
+     "rojo"
+    ]
+   ],
+   "voz": "Esta mañana la directora solo os dio una regla: «Que nadie cuente a sus compañeros». Y tú acabas de contarlos. Dos veces."
+  },
+  {
+   "tipo": "directora",
+   "tension": true,
+   "pills": [
+    [
+     "LA DIRECTORA",
+     "rojo"
+    ]
+   ],
+   "voz": "La directora entra en clase, sonriendo: «¿Quién ha contado? Ya sabemos quién sobra»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "clase",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "No te des la vuelta.",
+    "Antes del timbre, rompe la foto.",
+    "Y no le mires a la cara."
+   ],
+   "pills": [
+    [
+     "ANTES DEL TIMBRE",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil. Un número sin nombre: «No te des la vuelta. Antes del timbre, rompe la foto. Y no le mires a la cara»."
+  },
+  {
+   "tipo": "clase",
+   "modo": "giro",
+   "cuando": 0.18,
+   "tension": true,
+   "pills": [
+    [
+     "«UNO, DOS, TRES…»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Y toda la clase se levanta a la vez. Y cuentan en voz alta, con la voz de la directora: «Uno, dos, tres…». Llegan a ti. Y se saltan tu número."
+  },
+  {
+   "tipo": "fotoclase",
+   "modo": "final",
+   "cuando": 0.45,
+   "tension": true,
+   "pills": [
+    [
+     "TU SITIO, VACÍO",
+     "rojo"
+    ]
+   ],
+   "voz": "Vuelves a mirar la foto. El que sobra ya no mira a la cámara. Te mira a ti. Y en tu sitio, ya no hay nadie."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Rompes la foto",
+    "imagen": "rompe"
+   },
+   "B": {
+    "titulo": "Te das la vuelta",
+    "imagen": "vuelta"
+   },
+   "voz": "¿Qué haces? La A: rompes la foto antes del timbre. O la B: te das la vuelta y le miras. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "En la foto de clase salís 30. En tu clase sois 29. 📸\nEL COLEGIO · Parte 1 (historia nueva). ¿A o B? Vota con ❤️ en el comentario A o B, o escribe tu letra. Guárdalo para la parte 2 y envíaselo a quien se sentaba detrás de ti.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Rompes la foto antes del timbre (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te das la vuelta y le miras (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.7
+ }
+}
