@@ -1037,6 +1037,19 @@
         "A": "18122157974170302",
         "B": "18111707774529944"
       }
+    },
+    {
+      "slug": "colegio_p2",
+      "serie": "El colegio",
+      "parte": 2,
+      "publicar": "2026-12-24 19:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "video": "videos/colegio_p2.mp4",
+      "miniatura": "videos/colegio_p2.jpg",
+      "guion": "guiones/colegio_p2.json",
+      "opcion_elegida": "A (25 ❤️ en el comentario A + 7 comentarios «A», frente a 1 ❤️ en la B)",
+      "nota": "Hecho por la ejecución de las 14:50 del 24-dic tras publicar hotel_p2 (voz 495 créditos, 67,8 s). Escenas nuevas en motor2d: mitad, celo, sotano; rompe con animación."
     }
   ]
 }

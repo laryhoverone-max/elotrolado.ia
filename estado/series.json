@@ -1956,7 +1956,7 @@
         "A": "Rompes la foto antes del timbre",
         "B": "Te das la vuelta y le miras"
       },
-      "nota": "P1 publicada el 23-dic a las 19:00 (media_id 17983088394191042). P2 no antes del 24-dic 13:00 (18 h).",
+      "nota": "P2 hecha, en cola para el 24-dic 19:00. La P3 es el FINAL.",
       "comentarios": {
         "1": {
           "A": "17935303599430648",
@@ -1968,6 +1968,11 @@
         "A": "25 ❤️ + 7 comentarios «A» (de una misma persona)",
         "B": "1 ❤️",
         "gana": "A"
+      },
+      "trama_P2": "(A) Rompes la foto; la mano del hombro se suelta. Timbre. La directora recoge los trozos: «Has roto la foto. Muy bien. Ahora ya no sobra nadie». La clase se levanta y cuenta con su voz: llegan a 29 y te dicen «Treinta». En los trozos, él está en tu sitio sonriendo y detrás, pálida, con jersey gris y la mano en su hombro, estás tú. Móvil: «Ya está. Ahora la que sobra eres tú. Y mañana repiten la foto». P3 = FINAL.",
+      "final_P2": {
+        "A": "Pegas los trozos con celo antes de que acabe el recreo",
+        "B": "Bajas al sótano a buscar la foto de 1996, donde también eran 30"
       }
     }
   ]

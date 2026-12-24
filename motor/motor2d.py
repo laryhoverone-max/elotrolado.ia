@@ -4469,7 +4469,7 @@ def esc_directora(e, t, k):
     d.ellipse([bx+20*s, by-50*s, bx+70*s, by], fill=T(m["piel"]))
     return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
 
-def _foto(t, k, final=False, roto=0.0):
+def _foto(t, k, final=False, roto=0.0, cambio=False, celo=False, mano=True):
     """Tus manos sujetan la foto de clase: 3 filas de 10. El que sobra, detrás de ti, con la mano en tu hombro."""
     img = Image.new("RGB", (W, H)); degradado(img, COL_MESA, COL_MESA_O); d = ImageDraw.Draw(img)
     oy = math.sin(t*1.5)*6; x0, y0, x1, y1 = 70, 330+oy, 1010, 1260+oy
@@ -4491,17 +4491,27 @@ def _foto(t, k, final=False, roto=0.0):
                 pd.rounded_rectangle([x-r*1.3, yy+r*0.8, x+r*1.3, yy+r*4], radius=int(r), outline=(250, 250, 250), width=3)
                 continue
             sp = prota() if es_tu else sob if es_sobra else gente(17, fila*10+i)
+            malo_f = es_sobra
+            if cambio and es_tu: sp, malo_f = sob, True  # él en tu sitio
+            elif cambio and es_sobra: sp, malo_f = dict(prota(), piel=(226, 228, 222), piel_s=(196, 198, 194), camiseta=(120, 124, 130)), False  # tú, pálida, detrás
             pd.rounded_rectangle([x-r*1.3, yy+r*0.8, x+r*1.3, yy+r*4.2], radius=int(r), fill=T(sp.get("camiseta", (120, 120, 160))))
             mir = (0.0, 0.2)
             if es_sobra and final: mir = (0.0, 0.9)
-            cabeza(ph, x, yy, r, dict(sp, malo=True) if es_sobra else sp, mira=mir, cierre=0.0, sonrisa=(0.95 if final else 0.6) if es_sobra else 0.5, miedo=0.0)
+            if cambio and es_sobra: mir = (0.0, 0.9)
+            cabeza(ph, x, yy, r, dict(sp, malo=True) if malo_f else sp, mira=mir, cierre=0.0, sonrisa=(0.95 if (final or cambio) else 0.6) if malo_f else 0.5, miedo=1.0 if (cambio and es_sobra) else 0.0)
             pd = ImageDraw.Draw(ph)
     # la mano del que sobra en tu hombro
-    hx = 50+tu_i*(pw-100)/9+10; pd.rounded_rectangle([hx-4, 385+37*0.9, hx+30, 385+37*1.6], radius=10, fill=sob["piel"])
+    hx = 50+tu_i*(pw-100)/9+10
+    if mano: pd.rounded_rectangle([hx-4, 385+37*0.9, hx+30, 385+37*1.6], radius=10, fill=(226, 228, 222) if cambio else sob["piel"])
     if roto > 0:  # rasgadura vertical
-        g = int(40*roto); xs = pw//2
+        g = int(40*roto); xs = int(pw*0.62)
         pts = [(xs+((-1)**j)*14, j*phh/16) for j in range(17)]
         pd.line(pts, fill=(250, 250, 250), width=g+6)
+        if celo:  # tiras de celo cruzando la rotura
+            for j in range(5):
+                yc = int(phh*(0.12+j*0.19)); cel = Image.new("RGBA", (220, 60), (250, 246, 210, 150))
+                ph.paste(cel, (xs-110, yc), cel)
+            pd = ImageDraw.Draw(ph)
     d.rounded_rectangle([x0, y0, x1, y1], radius=10, fill=(252, 252, 248))
     img.paste(ph, (int(x0+30), int(y0+30)))
     d = ImageDraw.Draw(img)
@@ -4533,8 +4543,46 @@ def esc_fotoclase(e, t, k):
     return rojo(zoom(img, 1.4+0.6*ease(k), fx/W, fy/H, dx=math.sin(t*40)*8*golpe), e, k, q, 0.14)
 
 def esc_rompe(e, t, k):
-    """Opción A: rompes la foto por la mitad."""
+    """Opción A: rompes la foto por la mitad. Con "anima": la rasgadura avanza y la mano del hombro desaparece."""
+    if e.get("anima"):
+        q = e.get("cuando", 0.3); a = ease((k-q)/0.25); golpe = max(0, 1-abs(k-q-0.12)/0.06)
+        img, _ = _foto(t, k, roto=a, mano=a < 0.6)
+        return rojo(zoom(img, 1.05+0.1*ease(k), 0.5, 0.45, dx=math.sin(t*40)*10*golpe), e, k, q+0.2, 0.1)
     img, _ = _foto(t, 1.0, roto=1.0); return zoom(img, 1.05, 0.5, 0.45)
+
+def esc_mitad(e, t, k):
+    """Los dos trozos: en tu sitio está él (sonriendo) y detrás, pálida y con jersey gris, estás tú."""
+    q = e.get("cuando", 0.35); c = k > q; golpe = max(0, 1-abs(k-q)/0.05)
+    img, (fx, fy) = _foto(t, k, roto=1.0, cambio=c)
+    return rojo(zoom(img, 1.5+0.9*ease((k-q)/0.6), fx/W, (fy-60)/H, dx=math.sin(t*40)*8*golpe), e, k, q, 0.14)
+
+def esc_celo(e, t, k):
+    """Opción A (P2): pegas los trozos con celo."""
+    img, _ = _foto(t, 1.0, roto=1.0, celo=True, mano=False); return zoom(img, 1.05, 0.5, 0.45)
+
+def esc_sotano(e, t, k):
+    """Opción B (P2): el sótano del colegio, cajas de fotos viejas y una foto en sepia «1996 · 30 ALUMNOS» bajo tu linterna."""
+    img = Image.new("RGB", (W, H)); degradado(img, (120, 110, 100), (70, 62, 58)); d = ImageDraw.Draw(img)
+    for f in range(4):  # estanterías con cajas
+        y = 260+f*330; d.rectangle([40, y+200, 1040, y+222], fill=(110, 76, 44))
+        for i in range(6):
+            x = 60+i*165; hh = 150+(i*37+f*53) % 40
+            d.rectangle([x, y+200-hh, x+140, y+200], fill=(214, 178, 120), outline=(150, 116, 70), width=4)
+            d.text((x+70, y+200-hh/2), str(1990+((i+f*6) % 12)), font=F(FX, 34), fill=(90, 60, 30), anchor="mm")
+    dark = Image.new("L", (W, H), 150); dd = ImageDraw.Draw(dark)
+    lx, ly = 540+math.sin(t*0.9)*60, 900+math.cos(t*0.7)*40
+    dd.ellipse([lx-360, ly-360, lx+360, ly+360], fill=0); dark = dark.filter(ImageFilter.GaussianBlur(60))
+    img = Image.composite(Image.new("RGB", (W, H), (10, 8, 8)), img, dark); d = ImageDraw.Draw(img)
+    x0, y0 = lx-260, ly-200
+    d.rectangle([x0, y0, x0+520, y0+380], fill=(236, 222, 190), outline=(120, 90, 60), width=6)
+    d.rectangle([x0+20, y0+20, x0+500, y0+300], fill=(170, 130, 90))
+    for fila in range(3):
+        for i in range(10):
+            cx, cy = x0+44+i*48, y0+70+fila*80
+            col = (226, 228, 222) if (fila == 1 and i == 4) else (120, 86, 60)
+            d.ellipse([cx-16, cy-16, cx+16, cy+16], fill=col); d.rounded_rectangle([cx-20, cy+16, cx+20, cy+56], radius=10, fill=(90, 66, 50))
+    d.text((x0+260, y0+340), "1996 · 30 ALUMNOS", font=F(FX, 40), fill=(90, 60, 30), anchor="mm")
+    return zoom(img, 1.04+0.08*ease(k), 0.5, 0.5)
 
 def esc_vuelta(e, t, k):
     """Opción B: te das la vuelta; el que sobra asoma por encima de tu hombro."""
@@ -4545,7 +4593,9 @@ def esc_vuelta(e, t, k):
     d = ImageDraw.Draw(img); d.rounded_rectangle([430+70, 560+95*1.35+150, 430+150, 560+95*1.35+200], radius=20, fill=sob["piel"])
     return img
 
-ESC.update({"clase": esc_clase, "directora": esc_directora, "fotoclase": esc_fotoclase, "rompe": esc_rompe, "vuelta": esc_vuelta})
+ESC.update({"clase": esc_clase, "directora": esc_directora, "fotoclase": esc_fotoclase, "rompe": esc_rompe, "vuelta": esc_vuelta,
+            "mitad": esc_mitad, "celo": esc_celo, "sotano": esc_sotano})
+MINI_Y.update({"mitad": 520, "celo": 520, "sotano": 560})
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
