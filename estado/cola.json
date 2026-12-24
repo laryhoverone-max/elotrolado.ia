@@ -1024,13 +1024,19 @@
       "serie": "El hotel",
       "parte": 2,
       "publicar": "2026-12-24 15:00",
-      "estado": "pendiente",
+      "estado": "publicado",
       "estilo": "2d-dia",
       "video": "videos/hotel_p2.mp4",
       "miniatura": "videos/hotel_p2.jpg",
       "guion": "guiones/hotel_p2.json",
       "opcion_elegida": "B (40 ❤️ en el comentario B + 1 comentario «B», frente a 1 ❤️ en la A)",
-      "nota": "Hecho por la ejecución de las 11:50 del 24-dic tras publicar biblioteca_p2 (voz 531 créditos, 68,5 s). Escenas nuevas en motor2d: dentro409, tarjetas, cornisa, llama412; mirilla con 'pasillo'."
+      "nota": "Hecho por la ejecución de las 11:50 del 24-dic tras publicar biblioteca_p2 (voz 531 créditos, 68,5 s). Escenas nuevas en motor2d: dentro409, tarjetas, cornisa, llama412; mirilla con 'pasillo'.",
+      "media_id": "18124135967604151",
+      "publicado_a": "2026-12-24 15:00",
+      "comentarios": {
+        "A": "18122157974170302",
+        "B": "18111707774529944"
+      }
     }
   ]
 }
