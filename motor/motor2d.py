@@ -4104,12 +4104,15 @@ def esc_sale9(e, t, k):
     d.rectangle([x0-40, y0-40, x1+40, y1], fill=BIB_MADERA_O)
     d.rectangle([x0, y0, x1, y1], fill=(255, 250, 225)); brillo(img, 540, 900, 520, (255, 255, 230), 0.55); d = ImageDraw.Draw(img)
     d.rounded_rectangle([400, y0-150, 680, y0-60], radius=18, fill=(40, 160, 90)); d.text((540, y0-105), "SALIDA", font=F(FX, 56), fill=(255, 255, 255), anchor="mm")
-    cierra = e.get("modo") == "cierra"
+    cierra = e.get("modo") == "cierra"; vuelve = e.get("modo") == "vuelve"  # vuelve: se le borra la sonrisa y la puerta se le cierra en la cara
     a = ease(k/0.5)
-    sp = dict(_aliado9(), malo=True); s = 1.05; top = 470
-    cuerpo(img, 540, top, s, sp, fase=t*3, anda=0.0, mira=(0, 0.1), sonrisa=0.3+0.65*a, cierre=parpadeo(t, 3.1), pose="saluda", t=t)
+    esmalo = e.get("quien") == "malo"
+    sp = malo() if esmalo else dict(_aliado9(), malo=True); s = 1.05; top = 470
+    son = 0.95*(1-ease(k/0.4)) if vuelve else 0.3+0.65*a
+    cuerpo(img, 540, top, s, sp, fase=t*3, anda=0.0, mira=(0, 0.1), sonrisa=son, cierre=parpadeo(t, 3.1), pose="de_pie" if vuelve else "saluda", t=t)
+    if esmalo: _gafas_finas(img, 540, top+95*s, 82*s)
     d = ImageDraw.Draw(img)
-    ab = 1.0-0.78*ease(k/0.9) if cierra else 1.0
+    ab = 1.0-0.78*ease(k/0.9) if cierra else (1.0-ease((k-0.35)/0.45) if vuelve else 1.0)
     hw = (x1-x0)/2*(1-ab)
     if hw > 1:
         d.rectangle([x0, y0, x0+hw, y1], fill=BIB_MADERA); d.rectangle([x1-hw, y0, x1, y1], fill=BIB_MADERA)

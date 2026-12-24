@@ -1744,7 +1744,7 @@
     "A": "Arrancas la última página y corres a la puerta",
     "B": "Vas a la mesa 9 y escribes tú otro final"
    },
-   "nota": "P2 publicada el 24-dic 12:00. La P3 es el FINAL (no antes del 25-dic 06:00).",
+   "nota": "P3 (FINAL) hecha, en cola para el 25-dic 12:00. Al publicarla, marcar la serie como terminada; sus votos eligen la historia NUEVA (Nochebuena / aeropuerto).",
    "comentarios": {
     "1": {
      "A": "18123733030785987",
@@ -1768,7 +1768,17 @@
     "A": "Corres detrás de él antes de que se cierre la puerta",
     "B": "Escribes en su libro que él vuelve a la mesa 9"
    },
-   "ultima_publicacion": "2026-12-24 12:00"
+   "ultima_publicacion": "2026-12-24 12:00",
+   "votos_P2": {
+    "A": 0,
+    "B": "5 ❤️",
+    "gana": "B"
+   },
+   "trama_P3": "(B, FINAL) Escribes en su libro «Él vuelve a la mesa 9»: se le borra la sonrisa, la puerta se le cierra en la cara y vuelve a su mesa. Él: «Veinte años esperando a que alguien escribiera en mi libro». La bibliotecaria aplaude: «Lo que escribes en el libro de otro pasa de verdad». Tu última página: «Ella escribe el final de todos. Y la bibliotecaria, por fin, se va». La sala levanta la cabeza: «Buenas tardes, bibliotecaria». Ella te pone sus gafas y se va sonriendo; tú ya dejas un libro rojo en cada mesa.",
+   "final_P3": {
+    "A": "Nochebuena: en la cena hay un plato de más y nadie sabe para quién",
+    "B": "El aeropuerto: llaman a tu nombre para un vuelo que salió hace 20 años"
+   }
   },
   {
    "serie": "El hotel",

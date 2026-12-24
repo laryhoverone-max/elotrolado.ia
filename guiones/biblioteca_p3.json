@@ -1,0 +1,189 @@
+{
+ "serie": "La biblioteca",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   124,
+   82,
+   58
+  ],
+  "piel_s": [
+   98,
+   62,
+   42
+  ],
+  "pelo": [
+   22,
+   16,
+   18
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   120,
+   110
+  ],
+  "pantalon": [
+   40,
+   70,
+   80
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   240,
+   214,
+   196
+  ],
+  "piel_s": [
+   212,
+   180,
+   160
+  ],
+  "pelo": [
+   196,
+   196,
+   204
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   30,
+   86,
+   66
+  ],
+  "camiseta": [
+   250,
+   248,
+   240
+  ],
+  "pantalon": [
+   60,
+   50,
+   50
+  ],
+  "malo": true
+ },
+ "parte": 3,
+ "salida": "biblioteca_p3",
+ "escenas": [
+  {
+   "tipo": "libro",
+   "letra": true,
+   "lineas": [
+    "Él vuelve a la mesa 9."
+   ],
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "azul"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Coges su libro y escribes, con tu letra: «Él vuelve a la mesa nueve»."
+  },
+  {
+   "tipo": "sale9",
+   "modo": "vuelve",
+   "tension": true,
+   "pills": [
+    [
+     "LA PUERTA SE CIERRA",
+     "rojo"
+    ]
+   ],
+   "voz": "En la salida, al señor se le borra la sonrisa. La puerta se le cierra en la cara… y vuelve, despacio, a la mesa nueve."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "biblio",
+   "contacto": "Mesa 9",
+   "mensajes": [
+    "¿Qué has hecho?",
+    "Veinte años esperando a que alguien escribiera en mi libro."
+   ],
+   "pills": [
+    [
+     "MESA 9",
+     "verde"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil. Es él: «¿Qué has hecho? Veinte años esperando a que alguien escribiera en mi libro»."
+  },
+  {
+   "tipo": "bibliotecaria",
+   "tension": true,
+   "pills": [
+    [
+     "LA BIBLIOTECARIA",
+     "rojo"
+    ]
+   ],
+   "voz": "La bibliotecaria aplaude, despacio: «Por fin. Lo que escribes en el libro de otro… pasa de verdad»."
+  },
+  {
+   "tipo": "libro",
+   "letra": true,
+   "ultima_roja": true,
+   "tension": true,
+   "lineas": [
+    "Ella escribe el final de todos.",
+    "Y la bibliotecaria, por fin, se va."
+   ],
+   "pills": [
+    [
+     "TU ÚLTIMA PÁGINA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Abres tu libro rojo. La última página ha cambiado: «Ella escribe el final de todos. Y la bibliotecaria, por fin, se va»."
+  },
+  {
+   "tipo": "biblio",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«BUENAS TARDES»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Toda la sala levanta la cabeza a la vez, menos él. Y te dicen, con una sola voz: «Buenas tardes, bibliotecaria»."
+  },
+  {
+   "tipo": "sale9",
+   "quien": "malo",
+   "tension": true,
+   "pills": [
+    [
+     "SE VA SONRIENDO",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Ella te pone sus gafas y se va sonriendo. Y tú, sin querer, ya dejas un libro rojo en cada mesa."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Nochebuena: hay un plato de más",
+    "imagen": "bibliotecaria"
+   },
+   "B": {
+    "titulo": "El aeropuerto: llaman a tu nombre",
+    "imagen": "biblio"
+   },
+   "voz": "Aquí termina La biblioteca. Elige la próxima historia. La A: la cena de Nochebuena con un plato de más que nadie sabe para quién es. O la B: el aeropuerto donde llaman a tu nombre para un vuelo que salió hace veinte años. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "miniatura": {
+  "escena": 6,
+  "momento": 0.7
+ },
+ "caption": "Escribes en su libro «él vuelve a la mesa 9»… y la sala entera te llama «bibliotecaria». 📕\nLA BIBLIOTECA · Parte 3 · FINAL. Antes: el señor de la mesa 9 te engañó para quedarse libre. Ahora sabes cómo funciona el libro. Tú eliges la próxima historia: ¿A o B? Vota con ❤️ en el comentario A o B o escribe tu letra. Guárdalo y envíaselo a quien nunca devuelve los libros a tiempo.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Nochebuena: en la cena hay un plato de más y nadie sabe para quién (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · El aeropuerto: llaman a tu nombre para un vuelo que salió hace 20 años (dale ❤️ para votar)"
+}

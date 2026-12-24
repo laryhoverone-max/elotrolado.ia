@@ -1056,6 +1056,19 @@
     "A": "17925593787530112",
     "B": "18165788797506130"
    }
+  },
+  {
+   "slug": "biblioteca_p3",
+   "serie": "La biblioteca",
+   "parte": 3,
+   "publicar": "2026-12-25 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/biblioteca_p3.mp4",
+   "miniatura": "videos/biblioteca_p3.jpg",
+   "guion": "guiones/biblioteca_p3.json",
+   "opcion_elegida": "B (5 ❤️ en el comentario B frente a 0 en la A, a las 19:05 del 24-dic)",
+   "nota": "FINAL de La biblioteca. Hecho por la ejecución de las 18:50 del 24-dic tras publicar colegio_p2 (voz 559 créditos, 71,7 s; vídeo 73,5 s). Nuevo en motor2d: sale9 con modo 'vuelve' (se le borra la sonrisa y la puerta se le cierra) y 'quien': 'malo' (la bibliotecaria con gafas). Próxima historia a votar: A Nochebuena (plato de más) / B El aeropuerto (vuelo de hace 20 años)."
   }
  ]
 }
