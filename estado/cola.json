@@ -1018,6 +1018,19 @@
         "A": "18100785320154320",
         "B": "17922701994509602"
       }
+    },
+    {
+      "slug": "hotel_p2",
+      "serie": "El hotel",
+      "parte": 2,
+      "publicar": "2026-12-24 15:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "video": "videos/hotel_p2.mp4",
+      "miniatura": "videos/hotel_p2.jpg",
+      "guion": "guiones/hotel_p2.json",
+      "opcion_elegida": "B (40 ❤️ en el comentario B + 1 comentario «B», frente a 1 ❤️ en la A)",
+      "nota": "Hecho por la ejecución de las 11:50 del 24-dic tras publicar biblioteca_p2 (voz 531 créditos, 68,5 s). Escenas nuevas en motor2d: dentro409, tarjetas, cornisa, llama412; mirilla con 'pasillo'."
     }
   ]
 }

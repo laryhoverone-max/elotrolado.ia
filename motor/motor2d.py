@@ -4282,6 +4282,101 @@ def esc_llama409(e, t, k):
 
 ESC.update({"hotel": esc_hotel, "tarjeta": esc_tarjeta, "recepcionista": esc_recepcionista, "mirilla": esc_mirilla, "puertas": esc_puertas, "llama409": esc_llama409})
 
+# ======================================================================== escenas: el hotel P2 (24-dic)
+MINI_Y.update({"dentro409": 380, "tarjetas": 500, "cornisa": 700, "llama412": 400})
+
+def _chica409():
+    return {"sexo": "mujer", "piel": (236, 196, 168), "piel_s": (206, 162, 136), "pelo": (30, 34, 56), "peinado": "largo", "camiseta": (190, 170, 230), "pantalon": (160, 142, 206)}
+
+_CARDS = {}
+def _muro_tarjetas(w, h, seed=3, n=110):
+    """Capa RGBA con cientos de tarjetas de hotel pegadas (todas «412»)."""
+    key = (w, h, seed, n)
+    if key in _CARDS: return _CARDS[key]
+    r = random.Random(seed); lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    for i in range(n):
+        c = Image.new("RGBA", (150, 96), (0, 0, 0, 0)); cd = ImageDraw.Draw(c)
+        cd.rounded_rectangle([0, 0, 149, 95], radius=10, fill=(250, 250, 252), outline=(190, 190, 200), width=3)
+        cd.rectangle([0, 18, 149, 34], fill=HOT_MOQ); cd.text((75, 66), "412", font=F(FX, 40), fill=(70, 40, 20), anchor="mm")
+        c = c.rotate(r.uniform(-28, 28), expand=True, resample=Image.BICUBIC)
+        lay.paste(c, (r.randint(-60, w-60), r.randint(-40, h-50)), c)
+    _CARDS[key] = lay; return lay
+
+def _cuarto409(t, chica=True, k=0.0, cerca=False):
+    img = Image.new("RGB", (W, H)); degradado(img, (190, 210, 200), (150, 176, 166), 0, 1150); d = ImageDraw.Draw(img)
+    d.rectangle([0, 1150, W, H], fill=HOT_MOQ)
+    img.paste(_muro_tarjetas(W, 1150), (0, 0), _muro_tarjetas(W, 1150)); d = ImageDraw.Draw(img)
+    brillo(img, 540, 500, 420, (255, 240, 200), 0.25); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([100, 1120, 520, 1300], radius=24, fill=(250, 250, 250)); d.rectangle([100, 1220, 520, 1300], fill=(200, 60, 80))  # cama
+    if chica:
+        s = 1.25 if cerca else 0.95; top = (1880 if cerca else 1560)-755*s
+        cuerpo(img, 560, top, s, _chica409(), mira=(math.sin(t*0.7)*0.15, 0.1), cierre=parpadeo(t, 3.3), miedo=0.7, t=t)
+        d = ImageDraw.Draw(img); hy = top+95*s
+        # dedo en los labios
+        sp = _chica409(); piel = T(sp["piel"])
+        d.line([(560+70*s, hy+260*s), (560+10*s, hy+70*s)], fill=T(sp["camiseta"]), width=int(46*s))
+        d.rounded_rectangle([560-6*s, hy+30*s, 560+12*s, hy+78*s], radius=int(8*s), fill=piel)
+    return img
+
+def esc_dentro409(e, t, k):
+    """Dentro de la 409: las paredes llenas de tarjetas «412» y la chica en pijama con el dedo en los labios. modo 'habla': más cerca."""
+    cerca = e.get("modo") == "habla"
+    img = _cuarto409(t, k=k, cerca=cerca)
+    return rojo(zoom(img, 1.03+(0.06 if cerca else 0.12)*ease(k), 0.5, 0.4, dx=math.sin(t*0.9)*8), e, k, 0.6)
+
+def esc_tarjetas(e, t, k):
+    """Primer plano de la pared: cientos de tarjetas, todas de la 412; la cámara las recorre."""
+    img = Image.new("RGB", (W, H)); degradado(img, (190, 210, 200), (150, 176, 166)); lay = _muro_tarjetas(W+600, H+400, seed=9, n=420)
+    img.paste(lay, (int(-300*ease(k)), int(-200+120*ease(k))), lay)
+    brillo(img, 540, 900, 600, (255, 240, 200), 0.2)
+    return rojo(zoom(img, 1.05+0.25*ease(k), 0.5, 0.5), e, k, 0.55)
+
+def esc_cornisa(e, t, k):
+    """Fachada del hotel de día: tú por la cornisa de la cuarta planta hacia la ventana de la 412 (imagen de la opción A)."""
+    img = Image.new("RGB", (W, H)); degradado(img, (140, 200, 250), (200, 230, 250), 0, 300); d = ImageDraw.Draw(img)
+    d.rectangle([0, 220, W, H], fill=HOT_PARED)
+    for x in range(-40, W+60, 60): d.rectangle([x, 220, x+14, H], fill=(232, 188, 106))
+    for row, y in enumerate((300, 980, 1660)):
+        for i, x in enumerate((60, 430, 800)):
+            d.rectangle([x, y, x+240, y+380], fill=(250, 240, 214)); d.rectangle([x+16, y+16, x+224, y+364], fill=(150, 200, 240))
+            d.line([(x+120, y+16), (x+120, y+364)], fill=(250, 240, 214), width=8)
+            if row == 1:
+                d.rounded_rectangle([x+60, y-90, x+180, y-30], radius=10, fill=HOT_ORO); d.text((x+120, y-60), str(410+i), font=F(FX, 40), fill=(70, 40, 20), anchor="mm")
+    d.rectangle([0, 1380, W, 1420], fill=(250, 240, 214)); d.rectangle([0, 1420, W, 1440], fill=(196, 150, 90))  # cornisa
+    sp = prota(); s = 0.75; cx = 330+260*ease(k)+math.sin(t*3)*6
+    cuerpo(img, cx, 1390-755*s, s, sp, fase=t*2, anda=0.4, mira=(0.8, 0.5), cierre=parpadeo(t, 2.7), miedo=1.0, pose="trepa", t=t)
+    return zoom(img, 1.03+0.05*ease(k), 0.5, 0.62, dx=math.sin(t*0.7)*8)
+
+def esc_llama412(e, t, k):
+    """Tu puño llama a tu propia puerta, la 412 (imagen de la opción B)."""
+    img = _hotel(t, off=-140, numeros=(412, 413)); d = ImageDraw.Draw(img)
+    sp = prota(); piel = T(sp.get("piel", (200, 150, 110))); manga = T(sp.get("camiseta", (80, 120, 200)))
+    x, y = 240+math.sin(t*12)*14, 760
+    d.line([(x+80, y+60), (x+520, y+700)], fill=manga, width=130); d.rounded_rectangle([x-60, y-50, x+90, y+90], radius=46, fill=piel)
+    for i in range(3): d.line([(x-50, y-20+i*34), (x+40, y-20+i*34)], fill=T(sp.get("piel_s", (160, 110, 80))), width=5)
+    return img
+
+_mirilla_orig = esc_mirilla
+def esc_mirilla(e, t, k):
+    """pasillo: True → por la mirilla de la 409 se ve el pasillo con la gente en pijama (cara de malo) delante de la puerta, llamando."""
+    if not e.get("pasillo"): return _mirilla_orig(e, t, k)
+    room = _hotel(t, off=200, abiertas=1.0, malos=True).filter(ImageFilter.GaussianBlur(3))
+    toc = int(k*3/0.5) if k < 0.5 else 3
+    for i, (x, s) in enumerate(((300, 1.0), (780, 1.0), (540, 1.15))):
+        top = 1900-755*s; gol = max(0, math.sin(t*9+i))*(k > 0.15)
+        cuerpo(room, x, top-gol*6, s, dict(_pijama(11, i), malo=True), mira=(0, 0.1), sonrisa=0.85, cierre=0.0, t=t, miedo=0.0)
+    room = zoom(room, 1.0+0.12*ease(k), 0.5, 0.5)
+    img = Image.new("RGB", (W, H), (8, 8, 10)); r = 470+math.sin(t*2)*6
+    mask = Image.new("L", (W, H), 0); ImageDraw.Draw(mask).ellipse([540-r, 880-r, 540+r, 880+r], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(18)); img.paste(room, (0, -60), mask)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    for i in range(14): ld.ellipse([540-r+i*4, 880-r+i*4, 540+r-i*4, 880+r-i*4], outline=(0, 0, 0, 120-i*8), width=6)
+    img.paste(lay, (0, 0), lay)
+    golpe = max(0, math.sin(t*9))*(0.15 < k < 0.75)
+    return rojo(zoom(img, 1.0+0.02*golpe, 0.5, 0.46, dx=math.sin(t*40)*6*golpe), e, k, 0.3, 0.14)
+
+ESC.update({"dentro409": esc_dentro409, "tarjetas": esc_tarjetas, "cornisa": esc_cornisa, "llama412": esc_llama412, "mirilla": esc_mirilla})
+
 # ======================================================================== escenas: el colegio (23-dic)
 COL_PARED, COL_PARED_O = (150, 206, 236), (112, 172, 214)
 COL_PIZ, COL_PIZ_O = (44, 74, 66), (120, 80, 44)

@@ -1,0 +1,166 @@
+{
+ "serie": "El hotel",
+ "parte": 2,
+ "salida": "hotel_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   120,
+   70,
+   40
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   70,
+   150,
+   220
+  ],
+  "pantalon": [
+   50,
+   50,
+   60
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   198,
+   172
+  ],
+  "piel_s": [
+   204,
+   166,
+   140
+  ],
+  "pelo": [
+   20,
+   20,
+   24
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   130,
+   30,
+   50
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   40,
+   30,
+   40
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "llama409",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "azul"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Corres a la cuatrocientos nueve y llamas tres veces. Y la luz de debajo de la puerta se apaga."
+  },
+  {
+   "tipo": "dentro409",
+   "pills": [
+    [
+     "HABITACIÓN 409",
+     "verde"
+    ]
+   ],
+   "voz": "Te abre una chica en pijama, con el pelo mojado y un dedo en los labios. Te mete dentro y cierra con llave."
+  },
+  {
+   "tipo": "tarjetas",
+   "tension": true,
+   "pills": [
+    [
+     "TODAS DE LA 412",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Las paredes están llenas de tarjetas de hotel. Cientos. Y todas son de la misma habitación: la cuatrocientos doce. La tuya."
+  },
+  {
+   "tipo": "dentro409",
+   "modo": "habla",
+   "pills": [
+    [
+     "LA CHICA DE LA 409",
+     "verde"
+    ]
+   ],
+   "voz": "Ella dice muy bajito: «Todos eran de la cuatrocientos doce. A las doce, el de dentro se queda su cara. Y ellos acaban aquí»."
+  },
+  {
+   "tipo": "mirilla",
+   "pasillo": true,
+   "tension": true,
+   "pills": [
+    [
+     "TOC · TOC · TOC",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Toc. Toc. Toc. Miras por la mirilla. Toda la gente en pijama está delante de la puerta, sonriendo. Y llaman a la vez. Tres veces."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "hotel",
+   "contacto": "Habitación 412",
+   "mensajes": [
+    "Gracias por irte.",
+    "Ya estoy en tu cama.",
+    "Ella tampoco es de la 409."
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "LO MANDA LA 412",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Ella mira tu móvil y se pone blanca: «Aquí no hay cobertura. Yo no te he escrito». Te vibra el móvil: «Gracias por irte. Ya estoy en tu cama». Lo manda la cuatrocientos doce."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Vas por la cornisa a la 412",
+    "imagen": "cornisa"
+   },
+   "B": {
+    "titulo": "Llamas a tu puerta: «Soy yo»",
+    "imagen": "llama412"
+   },
+   "voz": "¿Qué haces? La A: sales por la ventana y vas por la cornisa hasta la cuatrocientos doce. O la B: vuelves a tu puerta y le dices «Ábreme, que soy yo». Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Las paredes de la habitación 409 están llenas de tarjetas. Todas de la tuya. 🗝️\nEL HOTEL · Parte 2. ¿Cornisa o «ábreme, que soy yo»? Vota con ❤️ en el comentario A o B, o escribe tu letra. Guárdalo para la parte 3 y envíaselo a quien siempre pierde la tarjeta del hotel.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · Sales por la ventana y vas por la cornisa hasta la 412 (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Llamas a tu puerta y dices «Ábreme, que soy yo» (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.6
+ }
+}

@@ -1851,7 +1851,7 @@
     "A": "Entras en una de las puertas abiertas",
     "B": "Corres a la 409 y llamas tres veces"
    },
-   "nota": "P1 publicada el 23-dic a las 15:00 (media_id 18241643887323338). P2 no antes del 24-dic 09:00 (18 h).",
+   "nota": "P2 hecha, en cola para el 24-dic 15:00. La P3 es el FINAL.",
    "comentarios": {
     "1": {
      "A": "18349450636260692",
@@ -1863,6 +1863,11 @@
     "A": "1 ❤️",
     "B": "40 ❤️ + 1 comentario «B»",
     "gana": "B"
+   },
+   "trama_P2": "(B) Llamas tres veces a la 409; se apaga la luz. Te abre una chica en pijama, pelo mojado, dedo en los labios (_chica409: pelo azul oscuro, pijama lila). Las paredes están llenas de tarjetas, todas de la 412. Ella: «Todos eran de la 412. A las doce, el de dentro se queda su cara. Y ellos acaban aquí». Toc toc toc: la gente en pijama (cara de malo) en fila delante de la puerta, sonriendo. Giro: ella no te escribió («Aquí no hay cobertura»); el mensaje venía de la 412: «Gracias por irte. Ya estoy en tu cama» (+ «Ella tampoco es de la 409»). P3 = FINAL.",
+   "final_P2": {
+    "A": "Sales por la ventana y vas por la cornisa hasta la 412",
+    "B": "Llamas a tu puerta y dices «Ábreme, que soy yo»"
    }
   },
   {
