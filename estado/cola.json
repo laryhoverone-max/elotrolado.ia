@@ -1075,6 +1075,19 @@
         "A": "18089616251367162",
         "B": "18157898872553611"
       }
+    },
+    {
+      "slug": "hotel_p3",
+      "serie": "El hotel",
+      "parte": 3,
+      "publicar": "2026-12-25 15:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "video": "videos/hotel_p3.mp4",
+      "miniatura": "videos/hotel_p3.jpg",
+      "guion": "guiones/hotel_p3.json",
+      "opcion_elegida": "A (2 ❤️ en el comentario A frente a 1 en la B)",
+      "nota": "FINAL. Hecho por la ejecución de las 11:50 del 25-dic tras publicar biblioteca_p3 (voz 503 créditos, 62,8 s). Escena nueva en motor2d: ventana412 (duerme/despierta/fuera)."
     }
   ]
 }

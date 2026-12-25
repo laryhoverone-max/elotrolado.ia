@@ -4380,6 +4380,76 @@ def esc_mirilla(e, t, k):
 
 ESC.update({"dentro409": esc_dentro409, "tarjetas": esc_tarjetas, "cornisa": esc_cornisa, "llama412": esc_llama412, "mirilla": esc_mirilla})
 
+# ======================================================================== escenas: el hotel P3 (25-dic)
+MINI_Y.update({"ventana412": 420})
+
+def _cuarto412(t, k, modo):
+    """Interior de la 412 visto por la ventana: cama con tu doble (dormido o despierto, cara de malo)."""
+    room = Image.new("RGB", (W, H)); degradado(room, (190, 210, 200), (150, 176, 166), 0, 1200); d = ImageDraw.Draw(room)
+    d.rectangle([0, 1200, W, H], fill=HOT_MOQ)
+    d.rounded_rectangle([700, 360, 940, 700], radius=10, fill=(250, 240, 214)); d.rectangle([730, 390, 910, 670], fill=(236, 186, 70))  # cuadro
+    d.rounded_rectangle([140, 640, 940, 860], radius=30, fill=(130, 80, 50))  # cabecero
+    d.rounded_rectangle([80, 1120, 300, 1200], radius=10, fill=(60, 120, 200))  # tu maleta
+    sp = prota()
+    if modo == "duerme" or (modo == "despierta" and k < 0.3):
+        d = ImageDraw.Draw(room); d.rounded_rectangle([250, 860, 560, 950], radius=30, fill=(250, 250, 250))  # almohada
+        cabeza(room, 400, 880, 70, sp, ang=-12, mira=(0, 0), cierre=1.0, miedo=0.0)
+        d = ImageDraw.Draw(room)
+        y = 960+math.sin(t*1.6)*6  # respira
+        d.rounded_rectangle([110, y, 970, 1250], radius=30, fill=(200, 60, 80)); d.rectangle([110, y, 970, y+40], fill=(250, 250, 250))
+    else:
+        a = ease((k-0.3)/0.15) if modo == "despierta" else 1.0
+        s = 0.92; top = 1330-755*s-140*a
+        cuerpo(room, 470, top, s, dict(sp, malo=True), mira=(0.0, 0.1), cierre=0.0, sonrisa=0.85, t=t, miedo=0.0,
+               pose="saluda" if k > 0.6 else "de_pie")
+        d = ImageDraw.Draw(room)
+        d.rounded_rectangle([110, 990, 970, 1250], radius=30, fill=(200, 60, 80)); d.rectangle([110, 990, 970, 1030], fill=(250, 250, 250))
+    return room
+
+def _marco_ventana(img, x0, y0, x1, y1, sash=0.0):
+    d = ImageDraw.Draw(img)
+    d.rectangle([x0-40, y0-40, x1+40, y1+40], outline=(250, 240, 214), width=40)
+    d.rectangle([x0-60, y1+40, x1+60, y1+90], fill=(250, 240, 214)); d.rectangle([x0-60, y1+90, x1+60, y1+110], fill=(196, 150, 90))
+    if sash > 0:  # hoja de cristal que baja
+        h = (y1-y0)*sash; lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+        ld.rectangle([x0, y0, x1, y0+h], fill=(180, 220, 250, 90)); ld.rectangle([x0, y0+h-24, x1, y0+h], fill=(250, 240, 214, 255))
+        ld.line([(x0+60, y0+40), (x0+200, y0+min(h, 300))], fill=(255, 255, 255, 140), width=14)
+        img.paste(lay, (0, 0), lay)
+
+def esc_ventana412(e, t, k):
+    """La ventana de la 412 desde la cornisa. modo 'duerme': tú dormido en tu cama · 'despierta': abre los ojos y se incorpora con cara de malo
+    · 'fuera': vista desde dentro, la chica de la 409 en la cornisa cierra la ventana y dice adiós."""
+    modo = e.get("modo", "duerme"); x0, y0, x1, y1 = 140, 380, 940, 1380
+    if modo == "fuera":
+        img = Image.new("RGB", (W, H)); degradado(img, (190, 210, 200), (150, 176, 166), 0, 1500); d = ImageDraw.Draw(img)
+        d.rectangle([0, 1500, W, H], fill=HOT_MOQ)
+        sky = Image.new("RGB", (W, H)); degradado(sky, (140, 200, 250), (210, 236, 252), y0, y1); sd = ImageDraw.Draw(sky)
+        for i, xx in enumerate((160, 420, 700)): sd.rectangle([xx, y1-380-i*60, xx+200, y1], fill=(220, 200, 170)); [sd.rectangle([xx+30+c*60, y1-340-i*60+r*90, xx+70+c*60, y1-290-i*60+r*90], fill=(150, 200, 240)) for c in range(3) for r in range(3)]
+        s = 0.95; top = y1+40-755*s
+        cuerpo(sky, 560, top, s, _chica409(), mira=(0, 0.1), cierre=parpadeo(t, 3.3), sonrisa=0.6, t=t, miedo=0.0, pose="saluda" if k > 0.45 else "trepa")
+        img.paste(sky.crop((x0, y0, x1, y1)), (x0, y0))
+        _marco_ventana(img, x0, y0, x1, y1, sash=ease((k-0.1)/0.3))
+        golpe = max(0, 1-abs(k-0.4)/0.05)
+        return rojo(zoom(img, 1.04+0.06*ease(k)+0.04*golpe, 0.5, 0.45, dx=math.sin(t*40)*8*golpe), e, k, 0.4)
+    img = Image.new("RGB", (W, H)); degradado(img, HOT_PARED, HOT_PARED_O); d = ImageDraw.Draw(img)
+    for x in range(-40, W+60, 60): d.rectangle([x, 0, x+14, H], fill=(232, 188, 106))
+    room = _cuarto412(t, k, modo)
+    img.paste(room.crop((x0, y0, x1, y1)), (x0, y0))
+    _marco_ventana(img, x0, y0, x1, y1)
+    d = ImageDraw.Draw(img); d.rounded_rectangle([420, 230, 660, 300], radius=12, fill=HOT_ORO); d.text((540, 265), "412", font=F(FX, 50), fill=(70, 40, 20), anchor="mm")
+    # tus manos en el alféizar
+    sp = prota(); piel = T(sp.get("piel", (200, 150, 110))); manga = T(sp.get("camiseta", (80, 120, 200)))
+    for hx in (300, 780):
+        d.line([(hx, H+40), (hx+(0 if hx < 540 else 0), y1+120)], fill=manga, width=150)
+        d.rounded_rectangle([hx-70, y1+60, hx+70, y1+170], radius=50, fill=piel)
+    zz = 1.03+0.1*ease(k)
+    if modo == "despierta":
+        golpe = max(0, 1-abs(k-0.32)/0.05)
+        return rojo(zoom(img, zz+0.05*golpe, 0.5, 0.45, dx=math.sin(t*40)*10*golpe), e, k, 0.3)
+    return rojo(zoom(img, zz, 0.5, 0.5, dx=math.sin(t*0.8)*6), e, k, 0.6)
+
+ESC.update({"ventana412": esc_ventana412})
+
 # ======================================================================== escenas: el colegio (23-dic)
 COL_PARED, COL_PARED_O = (150, 206, 236), (112, 172, 214)
 COL_PIZ, COL_PIZ_O = (44, 74, 66), (120, 80, 44)

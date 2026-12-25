@@ -1,0 +1,179 @@
+{
+ "serie": "El hotel",
+ "parte": 3,
+ "salida": "hotel_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   200,
+   150,
+   110
+  ],
+  "piel_s": [
+   170,
+   122,
+   88
+  ],
+  "pelo": [
+   120,
+   70,
+   40
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   70,
+   150,
+   220
+  ],
+  "pantalon": [
+   50,
+   50,
+   60
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   198,
+   172
+  ],
+  "piel_s": [
+   204,
+   166,
+   140
+  ],
+  "pelo": [
+   20,
+   20,
+   24
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   130,
+   30,
+   50
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   40,
+   30,
+   40
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "cornisa",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Sales por la ventana. Cuarta planta. Y vas por la cornisa, pegado a la pared, hasta la cuatrocientos doce."
+  },
+  {
+   "tipo": "ventana412",
+   "modo": "duerme",
+   "pills": [
+    [
+     "HABITACIÓN 412",
+     "verde"
+    ]
+   ],
+   "voz": "La ventana está abierta. Dentro estás tú, dormido en tu cama."
+  },
+  {
+   "tipo": "ventana412",
+   "modo": "despierta",
+   "tension": true,
+   "pills": [
+    [
+     "TE ESPERABA",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Metes una pierna. Él abre los ojos, sonríe con tu cara y dice: «Por fin. Faltaba uno»."
+  },
+  {
+   "tipo": "ventana412",
+   "modo": "fuera",
+   "tension": true,
+   "pills": [
+    [
+     "LA VENTANA SE CIERRA",
+     "rojo"
+    ]
+   ],
+   "voz": "Detrás de ti, la ventana se cierra. Fuera, en la cornisa, la chica de la cuatrocientos nueve te dice adiós."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "hotel",
+   "contacto": "Habitación 409",
+   "mensajes": [
+    "Lo siento.",
+    "De este hotel solo se sale si alguien entra en tu lugar."
+   ],
+   "pills": [
+    [
+     "LA CHICA DE LA 409",
+     "verde"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil: «Lo siento. De este hotel solo se sale si alguien entra en tu lugar»."
+  },
+  {
+   "tipo": "hotel",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«BIENVENIDO»",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Abres la puerta. Todas las puertas del pasillo se abren a la vez y te dicen, con una sola voz: «Bienvenido a la cuatrocientos doce»."
+  },
+  {
+   "tipo": "recepcionista",
+   "tension": true,
+   "pills": [
+    [
+     "MAÑANA LLEGA OTRO",
+     "rojo"
+    ]
+   ],
+   "voz": "El recepcionista te da una tarjeta: «Mañana llega otro cliente. A las doce, usted se queda su cara»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "El gimnasio: la cinta no para",
+    "imagen": "puertas"
+   },
+   "B": {
+    "titulo": "La lavandería: ropa con tu nombre",
+    "imagen": "tarjetas"
+   },
+   "voz": "Aquí termina El hotel. Elige la próxima historia. La A: el gimnasio donde la cinta no te deja bajar. O la B: la lavandería donde sale ropa con tu nombre. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú habrías entrado por la ventana? Dentro de la 412 estabas tú… y te esperaba. 🗝️\nEL HOTEL · Parte 3 · FINAL. Antes: la chica de la 409 te escondió y el mensaje venía de tu propia habitación. Tú eliges la próxima historia: escribe A o B, o vota con ❤️ en el comentario A o B. Guárdalo y envíaselo a quien siempre pierde la tarjeta del hotel.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · El gimnasio: la cinta de correr no te deja bajar (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · La lavandería: sale ropa que no es tuya, pero lleva tu nombre (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.8
+ }
+}

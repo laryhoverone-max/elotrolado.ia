@@ -1867,7 +1867,7 @@
         "A": "Entras en una de las puertas abiertas",
         "B": "Corres a la 409 y llamas tres veces"
       },
-      "nota": "P2 publicada el 24-dic a las 15:00 (media_id 18124135967604151). La P3 es el FINAL; no antes del 25-dic 09:00 (18 h).",
+      "nota": "P3 (FINAL) hecha, en cola para el 25-dic 15:00. Al publicarla, marcar la serie como terminada; sus votos eligen una historia NUEVA (gimnasio / lavandería).",
       "comentarios": {
         "1": {
           "A": "18349450636260692",
@@ -1888,6 +1888,16 @@
       "final_P2": {
         "A": "Sales por la ventana y vas por la cornisa hasta la 412",
         "B": "Llamas a tu puerta y dices «Ábreme, que soy yo»"
+      },
+      "votos_P2": {
+        "A": "2 ❤️",
+        "B": "1 ❤️",
+        "gana": "A"
+      },
+      "trama_P3": "(A) Vas por la cornisa hasta la 412. Dentro estás tú, dormido. Al meter una pierna, tu doble abre los ojos (cara de malo): «Por fin. Faltaba uno». La ventana se cierra; fuera, la chica de la 409 te dice adiós. Móvil: «De este hotel solo se sale si alguien entra en tu lugar». Todas las puertas se abren: «Bienvenido a la cuatrocientos doce». El recepcionista: «Mañana llega otro cliente. A las doce, usted se queda su cara». FINAL.",
+      "final_P3": {
+        "A": "El gimnasio: la cinta de correr no te deja bajar",
+        "B": "La lavandería: sale ropa que no es tuya, pero lleva tu nombre"
       }
     },
     {
