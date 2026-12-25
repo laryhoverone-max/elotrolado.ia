@@ -1790,11 +1790,12 @@
       "slug": "hotel",
       "paleta": "hotel-mostaza-burdeos",
       "estilo": "2d-dia",
-      "ultima_parte": 2,
-      "estado": "activa",
+      "ultima_parte": 3,
+      "estado": "terminada",
       "media_ids": {
         "1": "18241643887323338",
-        "2": "18124135967604151"
+        "2": "18124135967604151",
+        "3": "18121815440014862"
       },
       "protagonista": {
         "sexo": "hombre",
@@ -1867,7 +1868,7 @@
         "A": "Entras en una de las puertas abiertas",
         "B": "Corres a la 409 y llamas tres veces"
       },
-      "nota": "P3 (FINAL) hecha, en cola para el 25-dic 15:00. Al publicarla, marcar la serie como terminada; sus votos eligen una historia NUEVA (gimnasio / lavandería).",
+      "nota": "TERMINADA con la P3 (25-dic 15:00). Sus votos eligen una historia NUEVA: A El gimnasio / B La lavandería.",
       "comentarios": {
         "1": {
           "A": "18349450636260692",
@@ -1876,9 +1877,13 @@
         "2": {
           "A": "18122157974170302",
           "B": "18111707774529944"
+        },
+        "3": {
+          "A": "17927059923525898",
+          "B": "18097853339710237"
         }
       },
-      "ultima_publicacion": "2026-12-24 15:00",
+      "ultima_publicacion": "2026-12-25 15:00",
       "votos_P1": {
         "A": "1 ❤️",
         "B": "40 ❤️ + 1 comentario «B»",
@@ -1896,8 +1901,8 @@
       },
       "trama_P3": "(A) Vas por la cornisa hasta la 412. Dentro estás tú, dormido. Al meter una pierna, tu doble abre los ojos (cara de malo): «Por fin. Faltaba uno». La ventana se cierra; fuera, la chica de la 409 te dice adiós. Móvil: «De este hotel solo se sale si alguien entra en tu lugar». Todas las puertas se abren: «Bienvenido a la cuatrocientos doce». El recepcionista: «Mañana llega otro cliente. A las doce, usted se queda su cara». FINAL.",
       "final_P3": {
-        "A": "El gimnasio: la cinta de correr no te deja bajar",
-        "B": "La lavandería: sale ropa que no es tuya, pero lleva tu nombre"
+        "A": "Próxima historia: El gimnasio (la cinta de correr no te deja bajar)",
+        "B": "Próxima historia: La lavandería (ropa que no es tuya, con tu nombre)"
       }
     },
     {
