@@ -1,1112 +1,1118 @@
 {
-  "_nota": "Vídeos ya hechos esperando su hora (hora de Canarias). La tarea programada publica el primero cuya hora haya llegado y no esté publicado.",
-  "items": [
-    {
-      "slug": "llamada_p1",
-      "serie": "La última llamada",
-      "parte": 1,
-      "publicar": "2026-11-30 15:00",
-      "estado": "publicado",
-      "media_id": "18136745242768905",
-      "publicado_a": "2026-11-30 15:00",
-      "comentarios": {
-        "A": "18453153937131546",
-        "B": "18193646386412294"
-      }
-    },
-    {
-      "slug": "vecino_p1",
-      "serie": "El vecino de enfrente",
-      "parte": 1,
-      "publicar": "2026-11-30 18:00",
-      "estado": "publicado",
-      "media_id": "18086245772351346",
-      "publicado_a": "2026-11-30 18:00",
-      "comentarios": {
-        "A": "17940129774408627",
-        "B": "17960102322038158"
-      }
-    },
-    {
-      "slug": "turno_p1",
-      "serie": "Turno de noche",
-      "parte": 1,
-      "publicar": "2026-11-30 21:00",
-      "estado": "publicado",
-      "media_id": "17961483639329672",
-      "publicado_a": "2026-11-30 21:00",
-      "comentarios": {
-        "A": "18062542421646104",
-        "B": "18606861688071958"
-      }
-    },
-    {
-      "slug": "somosdos_p1",
-      "serie": "Somos dos",
-      "parte": 1,
-      "publicar": "2026-12-01 00:00",
-      "estado": "publicado",
-      "media_id": "18123129659050611",
-      "publicado_a": "2026-12-01 00:00",
-      "comentarios": {
-        "A": "18121448788806506",
-        "B": "18651550714061800"
-      }
-    },
-    {
-      "slug": "llamada_p2",
-      "serie": "La última llamada",
-      "parte": 2,
-      "publicar": "2026-12-01 15:00",
-      "estado": "publicado",
-      "media_id": "18003435354105579",
-      "publicado_a": "2026-12-01 15:00",
-      "comentarios": {
-        "A": "18110465195192779",
-        "B": "17920349373537457"
-      }
-    },
-    {
-      "slug": "vecino_p2",
-      "serie": "El vecino de enfrente",
-      "parte": 2,
-      "publicar": "2026-12-01 18:00",
-      "estado": "publicado",
-      "media_id": "18155945572531845",
-      "publicado_a": "2026-12-01 18:00",
-      "comentarios": {
-        "A": "18124584335605676",
-        "B": "18154866640553200"
-      }
-    },
-    {
-      "slug": "turno_p2",
-      "serie": "Turno de noche",
-      "parte": 2,
-      "publicar": "2026-12-01 21:00",
-      "estado": "publicado",
-      "media_id": "18140918641650403",
-      "publicado_a": "2026-12-01 21:00",
-      "comentarios": {
-        "A": "17889167772625216",
-        "B": "18658289614017750"
-      }
-    },
-    {
-      "slug": "somosdos_p2",
-      "serie": "Somos dos",
-      "parte": 2,
-      "publicar": "2026-12-02 00:00",
-      "estado": "publicado",
-      "media_id": "18061520660571321",
-      "publicado_a": "2026-12-02 00:00",
-      "comentarios": {
-        "A": "18497084536129691",
-        "B": "18353405956269271"
-      }
-    },
-    {
-      "slug": "refugio_p4",
-      "serie": "El último refugio",
-      "parte": 4,
-      "publicar": "2026-12-02 15:00",
-      "estado": "publicado",
-      "media_id": "18123878518989440",
-      "publicado_a": "2026-12-02 15:00",
-      "comentarios": {
-        "A": "18140459332716454",
-        "B": "17920888254259927"
-      }
-    },
-    {
-      "slug": "piso13_p2",
-      "serie": "Piso 13",
-      "parte": 2,
-      "publicar": "2026-12-02 18:00",
-      "estado": "publicado",
-      "media_id": "17905679361378854",
-      "publicado_a": "2026-12-02 18:00",
-      "comentarios": {
-        "A": "17914564959592501",
-        "B": "18505469407111267"
-      }
-    },
-    {
-      "slug": "llamada_p3",
-      "serie": "La última llamada",
-      "parte": 3,
-      "publicar": "2026-12-02 21:00",
-      "estado": "publicado",
-      "estilo": "3d",
-      "media_id": "17982466715925322",
-      "publicado_a": "2026-12-02 21:00",
-      "comentarios": {
-        "A": "18193931923409305",
-        "B": "17986018592907803"
-      }
-    },
-    {
-      "slug": "vecino_p3",
-      "serie": "El vecino de enfrente",
-      "parte": 3,
-      "estado": "retenido",
-      "estilo": "3d-realista",
-      "opcion_elegida": "A (sin votos en la P2; elegida por Claude)",
-      "nota": "El dueño dijo el 2-dic a las 22:34: \"No lo publiques\". NO publicar este vídeo (ni ahora ni más tarde) salvo que el dueño lo pida."
-    },
-    {
-      "slug": "ascensor_p1",
-      "serie": "El ascensor",
-      "parte": 1,
-      "publicar": "2026-12-03 15:00",
-      "estado": "sin_confirmar",
-      "estilo": "tu-eevee",
-      "nota": "3-dic 15:00: create_video_post se cortó por tiempo (180 s) sin devolver media_id; get_data no muestra el Reel a las 15:16. NO reintentar sin comprobar antes con get_data (media_caption con \"-4\") si ya está publicado: si aparece, poner media_id y publicar los comentarios A/B; si el dueño confirma que no salió, volver a \"pendiente\"."
-    },
-    {
-      "slug": "turno_p3",
-      "serie": "Turno de noche",
-      "parte": 3,
-      "publicar": "2026-12-04 10:00",
-      "estado": "publicado",
-      "estilo": "tu-eevee",
-      "opcion_elegida": "B (sin votos en la P2; elegida por Claude)",
-      "nota": "Hora pedida por el dueño (10:00) porque a las 00:00 no salió nada. La publica esta sesión con un aviso programado a las 09:50.",
-      "media_id": "17919376806509663",
-      "publicado_a": "2026-12-04 10:07",
-      "comentarios": {
-        "A": "17896479900535394",
-        "B": "17996156631115341"
-      }
-    },
-    {
-      "slug": "acampada_p1",
-      "serie": "La acampada",
-      "parte": 1,
-      "publicar": "2026-12-04 15:00",
-      "estado": "publicado",
-      "estilo": "tu-eevee",
-      "nota": "Historia NUEVA pedida por el dueño para las 15:00 del 4-dic. Vídeo renderizado de antemano en la sesión del 4-dic de madrugada.",
-      "media_id": "18100751426676027",
-      "publicado_a": "2026-12-04 15:00",
-      "comentarios": {
-        "A": "18109609655006280",
-        "B": "17971659957207467"
-      }
-    },
-    {
-      "slug": "llamada_p4",
-      "serie": "La última llamada",
-      "parte": 4,
-      "publicar": "2026-12-04 21:00",
-      "estado": "publicado",
-      "estilo": "tu-eevee",
-      "opcion_elegida": "B (2 ❤️ a la Opción B, 0 a la A)",
-      "nota": "Guion, voz (1.286 créditos, 90,5 s) y render EEVEE (92,3 s) hechos por la sesión de las 14:50 del 4-dic. Lo publica la ejecución de las 20:50.",
-      "media_id": "18114149567224676",
-      "publicado_a": "2026-12-04 21:00",
-      "comentarios": {
-        "A": "18142393474727261",
-        "B": "18110876008976680"
-      }
-    },
-    {
-      "slug": "somosdos_p3",
-      "serie": "Somos dos",
-      "parte": 3,
-      "publicar": "2026-12-05 00:00",
-      "estado": "publicado",
-      "estilo": "tu-eevee",
-      "opcion_elegida": "B (1 comentario de @elmong0.tv pidiendo la B; 0 ❤️ en A y B)",
-      "nota": "Vídeo (84 s) y miniatura listos en videos/ (render EEVEE de la sesión de las 17:50). Lo publica la ejecución de las 23:50.",
-      "media_id": "18114156374185751",
-      "publicado_a": "2026-12-05 00:00",
-      "comentarios": {
-        "A": "18114027926184720",
-        "B": "18012678477006836"
-      }
-    },
-    {
-      "slug": "refugio_p5",
-      "serie": "El último refugio",
-      "parte": 5,
-      "publicar": "2026-12-05 15:00",
-      "estado": "publicado",
-      "estilo": "tu-eevee",
-      "opcion_elegida": "A (sin votos en la P4: 0 ❤️ en A y B; elegida por Claude)",
-      "nota": "FINAL de la serie (5 partes). El voto A/B de este vídeo elige la HISTORIA NUEVA: A = un crucero vacío en mitad del mar / B = encerrado de noche en tu antiguo colegio. Vídeo (86,7 s) y miniatura hechos por la ejecución de las 23:50 del 4-dic.",
-      "media_id": "18113770855922477",
-      "publicado_a": "2026-12-05 15:00",
-      "comentarios": {
-        "A": "18118683059162296",
-        "B": "18134496163699844"
-      }
-    },
-    {
-      "slug": "acampada_p2",
-      "serie": "La acampada",
-      "parte": 2,
-      "publicar": "2026-12-05 21:00",
-      "estado": "renderizando",
-      "estilo": "tu-eevee",
-      "opcion_elegida": "A (7 ❤️ a la Opción A + 1 comentario de @romilew pidiendo la A; 0 a la B)",
-      "nota": "Guion y voz (1.312 créditos, 86,5 s) hechos por la ejecución de las 14:50 del 5-dic; render EEVEE lanzado a las 15:13 (SLOTS3D=1). Cuando videos/acampada_p2.mp4 y .jpg estén subidos y respondan 200, pasar a 'pendiente'. Si el render no está, relanzar: python3 motor/motor.py guiones/acampada_p2.json voces/acampada_p2.mp3 videos/acampada_p2.mp4 (reanuda). · 5-dic 20:50: el render NO llegó (404 en GitHub Pages, sin vídeo en el repo); a las 21:00 salió piso13_p3. Hay que relanzar el render (sale de cero, los PNG estaban en otra sesión) y ponerlo en la siguiente franja libre."
-    },
-    {
-      "slug": "piso13_p3",
-      "serie": "Piso 13",
-      "parte": 3,
-      "publicar": "2026-12-05 21:00",
-      "estado": "publicado",
-      "estilo": "tu-eevee",
-      "opcion_elegida": "B (sin votos en la P2: 0 ❤️ en A y B; elegida por Claude)",
-      "nota": "Guion y voz (1.132 créditos, 75,9 s) y render EEVEE (77,7 s, aclarado con gamma 1,35) hechos por la ejecución de las 17:50 del 5-dic. Puesto a las 21:00 por si acampada_p2 no llega (su render no ha subido); si las dos están listas, a las 21:00 sale acampada_p2 (va antes en la lista) y piso13_p3 a las 00:00.",
-      "media_id": "18619934113065871",
-      "publicado_a": "2026-12-05 21:00",
-      "comentarios": {
-        "A": "18114206441097303",
-        "B": "18112688816645702"
-      }
-    },
-    {
-      "slug": "crucero_p1",
-      "serie": "El crucero",
-      "parte": 1,
-      "publicar": "2026-12-08 18:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "nota": "Publicado a mano a las 18:40 a petición del dueño.",
-      "media_id": "18062085497807129",
-      "publicado_a": "2026-12-08 18:40",
-      "comentarios": {
-        "A": "18434030710155109",
-        "B": "17898950994684864"
-      }
-    },
-    {
-      "slug": "noria_p1",
-      "serie": "La noria",
-      "parte": 1,
-      "publicar": "2026-12-09 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "nota": "Historia nueva, estilo 2D de día. Vídeo y miniatura listos (responden 200). Movido a la franja de las 12:00 del 9-dic (el crucero salió a las 18:40 del 8-dic).",
-      "media_id": "18135895220497475",
-      "publicado_a": "2026-12-09 12:00",
-      "comentarios": {
-        "A": "17932064946433452",
-        "B": "18089143457707225"
-      }
-    },
-    {
-      "slug": "crucero_p2",
-      "serie": "El crucero",
-      "parte": 2,
-      "publicar": "2026-12-09 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (1 ❤️ a la Opción B, 0 a la A)",
-      "nota": "Hecho por la ejecución de las 11:50 del 9-dic (voz 978 créditos, 69,7 s). Escenas nuevas en motor2d: comedor (+pasos), comedor_prota, capitan, foto.",
-      "media_id": "18109729265527851",
-      "publicado_a": "2026-12-09 15:00",
-      "comentarios": {
-        "A": "18475756192185161",
-        "B": "18120227081276028"
-      }
-    },
-    {
-      "slug": "autobus_p1",
-      "serie": "El autobús",
-      "parte": 1,
-      "publicar": "2026-12-09 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "Serie nueva (crucero y noria no llevaban 18 h desde su última parte)",
-      "nota": "Hecho por la ejecución de las 14:50 del 9-dic (voz 925 créditos, 61,4 s). Escenas nuevas en motor2d: bus_carretera, bus_interior (+dormidos), retrovisor; fondo 'bus'.",
-      "media_id": "18122453113798882",
-      "publicado_a": "2026-12-09 19:00",
-      "comentarios": {
-        "A": "17929840413203427",
-        "B": "17961842598269806"
-      }
-    },
-    {
-      "slug": "noria_p2",
-      "serie": "La noria",
-      "parte": 2,
-      "publicar": "2026-12-10 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (6 ❤️ a la Opción B y 2 comentarios «B», frente a 4 ❤️ a la A)",
-      "nota": "Hecho por la ejecución de las 18:50 del 9-dic (voz 889 créditos, 59,6 s). Escenas nuevas en motor2d: ventana_cabina, reflejo.",
-      "media_id": "18110030345324764",
-      "publicado_a": "2026-12-10 12:00",
-      "comentarios": {
-        "A": "18083263199737388",
-        "B": "18162018148511347"
-      }
-    },
-    {
-      "slug": "autobus_p2",
-      "serie": "El autobús",
-      "parte": 2,
-      "publicar": "2026-12-10 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "nota": "Pedido del dueño (10-dic): a las 15:00 sale El autobús P2. Hecho en el chat con el dueño (voz 475 créditos, 64,4 s). Escena nueva: asiento14.",
-      "opcion_elegida": "B (17 ❤️ a la Opción B + 6 personas comentando B; 10 ❤️ a la A + 4 personas comentando A)",
-      "media_id": "18028718207939871",
-      "publicado_a": "2026-12-10 15:00",
-      "comentarios": {
-        "A": "18118180592071184",
-        "B": "18498123811104047"
-      }
-    },
-    {
-      "slug": "super_p1",
-      "serie": "El súper",
-      "parte": 1,
-      "publicar": "2026-12-10 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "Serie NUEVA pedida por el dueño para las 19:00 (molde de El autobús)",
-      "nota": "Hecho en el chat con el dueño (voz 455 créditos, 64,7 s). Escenas nuevas: super (normal|espaldas|cantan), caja, tarta; fondo 'super'.",
-      "media_id": "18104232497093023",
-      "publicado_a": "2026-12-10 19:00",
-      "comentarios": {
-        "A": "18098780462174287",
-        "B": "18083140982408489"
-      }
-    },
-    {
-      "slug": "crucero_p3",
-      "serie": "El crucero",
-      "parte": 3,
-      "publicar": "2026-12-11 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (1 ❤️ a la B, 0 a la A)",
-      "nota": "Hecho por la ejecución de las 14:50 del 10-dic (voz 416 créditos, 57,6 s). Escenas nuevas en motor2d: puente (vacio|radio|capitan), pasajeros, bajo_agua; fondo 'puente'.",
-      "media_id": "17936335902165237",
-      "publicado_a": "2026-12-11 12:00",
-      "comentarios": {
-        "A": "18132609763867773",
-        "B": "18114459149261237"
-      }
-    },
-    {
-      "slug": "noria_p3",
-      "serie": "La noria",
-      "parte": 3,
-      "publicar": "2026-12-11 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (6 ❤️ a la Opción A, 1 a la B)",
-      "nota": "Hecho por la ejecución de las 11:50 del 11-dic (voz 501 créditos, 67 s). motor2d: esc_noria acepta 'parar' y 'luces'; esc_cabina acepta 'quien': 'doble'.",
-      "media_id": "18383993623300789",
-      "publicado_a": "2026-12-11 15:00",
-      "comentarios": {
-        "A": "18008125332031924",
-        "B": "18156937732539283"
-      }
-    },
-    {
-      "slug": "autobus_p3",
-      "serie": "El autobús",
-      "parte": 3,
-      "publicar": "2026-12-11 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (12 ❤️ a la B frente a 9 ❤️ + 1 comentario «A»)",
-      "nota": "Hecho por la ejecución de las 14:50 del 11-dic (voz 501 créditos, 68,9 s). Escena nueva en motor2d: parada. Guiño a la «opción C» del público (ventanilla rota: «Ese quiso saltar»).",
-      "media_id": "18144156946541317",
-      "publicado_a": "2026-12-11 19:00",
-      "comentarios": {
-        "A": "18153883216483428",
-        "B": "18069897134796069"
-      }
-    },
-    {
-      "slug": "super_p2",
-      "serie": "El súper",
-      "parte": 2,
-      "publicar": "2026-12-12 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (35 ❤️ a la Opción A + 1 comentario «A», frente a 7 ❤️ a la B)",
-      "nota": "Hecho por la ejecución de las 18:50 del 11-dic (voz 482 créditos, 61 s). Escena nueva en motor2d: almacen (modo fila|placa|abren|chaleco|cajera) y chaleco; fondo 'almacen'.",
-      "media_id": "17887301568573646",
-      "publicado_a": "2026-12-12 12:00",
-      "comentarios": {
-        "A": "18106811195401656",
-        "B": "18144727111712722"
-      }
-    },
-    {
-      "slug": "crucero_p4",
-      "serie": "El crucero",
-      "parte": 4,
-      "publicar": "2026-12-12 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (13 ❤️ a la B; 11 ❤️ + 1 comentario a la A)",
-      "nota": "FINAL de El crucero. Hecho por la ejecución de las 11:50 del 12-dic (voz 502 créditos, 67,8 s). Su voto elige la historia NUEVA: A metro que no para / B sala de espera. motor2d: esc_foto acepta 'gorra' y 'fecha'.",
-      "media_id": "18438462148144883",
-      "publicado_a": "2026-12-12 15:00",
-      "comentarios": {
-        "A": "17929412874440349",
-        "B": "18120232607601697"
-      }
-    },
-    {
-      "slug": "noria_p4",
-      "serie": "La noria",
-      "parte": 4,
-      "publicar": "2026-12-12 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (3 ❤️ a la A, 0 a la B)",
-      "nota": "Hecho por la ejecución de las 14:50 del 12-dic tras publicar crucero_p4 (voz 464 créditos, 63,4 s; vídeo 65,3 s). Solo escenas existentes. Opciones: A le abres otra vez al hombre / B llamas a tu propio número.",
-      "media_id": "18102759815649727",
-      "publicado_a": "2026-12-12 19:00",
-      "comentarios": {
-        "A": "18185434105440488",
-        "B": "17930544348200772"
-      }
-    },
-    {
-      "slug": "autobus_p4",
-      "serie": "El autobús",
-      "parte": 4,
-      "publicar": "2026-12-13 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (7 ❤️ + 2 comentarios «B»; 1 ❤️ + 2 comentarios «A»)",
-      "nota": "Hecho por la ejecución de las 18:50 del 12-dic tras publicar noria_p4 (voz 442 créditos, 61 s; vídeo 62,7 s). Solo escenas existentes. Opciones: A te levantas y le gritas que no beba / B le cambias la botella y te la bebes tú.",
-      "media_id": "18655343449002445",
-      "publicado_a": "2026-12-13 12:00",
-      "comentarios": {
-        "A": "18225364780353905",
-        "B": "17942002296127566"
-      }
-    },
-    {
-      "slug": "super_p3",
-      "serie": "El súper",
-      "parte": 3,
-      "publicar": "2026-12-13 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (8 ❤️ a la Opción A + 1 comentario «La A», 0 a la B)",
-      "nota": "Hecho por la ejecución de las 11:50 del 13-dic (voz 464 créditos, 61,8 s; vídeo 63,7 s). motor2d: esc_caja acepta 'quien': 'prota' (tu otro tú con chaleco, cara de malo) y 'placa'. Opciones: A corres a la calle sin mirarte a los ojos / B le arrancas el chaleco a tu otro tú.",
-      "media_id": "18121382423014073",
-      "publicado_a": "2026-12-13 15:00",
-      "comentarios": {
-        "A": "17981836767168631",
-        "B": "17993227947089783"
-      }
-    },
-    {
-      "slug": "noria_p5",
-      "serie": "La noria",
-      "parte": 5,
-      "publicar": "2026-12-13 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (sin votos en la P4: 0 ❤️ en A y B; elegida por Claude)",
-      "nota": "FINAL de La noria. Hecho por la ejecución de las 14:50 del 13-dic tras publicar super_p3 (voz 475 créditos, 59,6 s; vídeo 61,4 s). motor2d: esc_movil acepta 'llamada': true (pantalla de llamada en curso). Su voto elige la historia que irá DESPUÉS del metro: A sala de espera / B tu antiguo colegio.",
-      "media_id": "18117988907144036",
-      "publicado": "2026-12-13 19:00"
-    },
-    {
-      "slug": "metro_p1",
-      "serie": "El metro",
-      "parte": 1,
-      "publicar": "2026-12-14 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
-      "nota": "Hecho en el chat con el dueño el 13-dic (voz 451 créditos, 62,2 s). Escenas nuevas en motor2d: metro_anden, metro_vagon (+billetes), revisor, pantalla. · 14-dic 12:00: create_video_post falló 2 veces («Instagram could not process the video», container status ERROR) aunque el mp4/jpg responden 200 y tienen el mismo formato que los vídeos publicados antes (h264 High 1080x1920, aac, moov al principio). get_data no muestra ningún Reel del 14-dic: NO se publicó. Sigue 'pendiente': la próxima ejecución lo reintenta (antes comprobar con get_data que no apareció). · 12:05: publicado en el chat con una copia re-codificada con otro nombre (videos/metro_p1b.mp4/.jpg).",
-      "media_id": "18095720174238678",
-      "publicado_a": "2026-12-14 12:05",
-      "comentarios": {
-        "A": "18132013936895441",
-        "B": "18118218431158639"
-      }
-    },
-    {
-      "slug": "playa_p1",
-      "serie": "La playa",
-      "parte": 1,
-      "publicar": "2026-12-14 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
-      "nota": "Hecho en el chat con el dueño el 13-dic (voz 445 créditos, 60,9 s). Escenas nuevas en motor2d: playa, playa_orilla (+giro), socorrista, ola.",
-      "media_id": "17997082026075615",
-      "publicado_a": "2026-12-14 15:00",
-      "comentarios": {
-        "A": "17945931762388694",
-        "B": "17946690705380807"
-      }
-    },
-    {
-      "slug": "peluqueria_p1",
-      "serie": "La peluquería",
-      "parte": 1,
-      "publicar": "2026-12-14 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
-      "nota": "Hecho en el chat con el dueño el 13-dic (voz 444 créditos, 60,7 s). Escenas nuevas en motor2d: pelu (+giro), pelu_prota (+levanta), peluquero.",
-      "media_id": "18018903845976875",
-      "publicado_a": "2026-12-14 19:00",
-      "comentarios": {
-        "A": "18117214046076862",
-        "B": "17923312686522114"
-      }
-    },
-    {
-      "slug": "autobus_p5",
-      "serie": "El autobús",
-      "parte": 5,
-      "publicar": "2026-12-15 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (12 ❤️ a la Opción A + 1 comentario «A», frente a 1 ❤️ a la B)",
-      "nota": "FINAL de El autobús. Hecho por la ejecución de las 18:50 del 14-dic tras publicar peluqueria_p1 (voz 492 créditos, 65,6 s; vídeo 67,4 s). Solo escenas existentes. Su voto elige una historia NUEVA: A la sala de espera donde llaman a todos menos a ti / B el ascensor que para en un piso que no existe.",
-      "media_id": "18291997111291161",
-      "publicado_a": "2026-12-15 12:00",
-      "comentarios": {
-        "A": "18044860349849613",
-        "B": "18101212772467417"
-      }
-    },
-    {
-      "slug": "super_p4",
-      "serie": "El súper",
-      "parte": 4,
-      "publicar": "2026-12-15 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (3 ❤️ a la Opción A + 1 comentario «A», 0 a la B)",
-      "nota": "FINAL de El súper. Hecho por la ejecución de las 11:50 del 15-dic (voz 510 créditos, 69,8 s). Solo escenas existentes. Su voto elige una historia NUEVA: A encerrado de noche en tu antiguo colegio / B el hotel donde todas las habitaciones son la tuya.",
-      "media_id": "18148002997614627",
-      "publicado_a": "2026-12-15 15:00",
-      "comentarios": {
-        "A": "18113812049239529",
-        "B": "18138722563707853"
-      }
-    },
-    {
-      "slug": "metro_p2",
-      "serie": "El metro",
-      "parte": 2,
-      "publicar": "2026-12-15 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (33 ❤️ + 3 comentarios «A» frente a 3 ❤️ + 5 comentarios «B»)",
-      "nota": "Hecho por la ejecución de las 14:50 del 15-dic tras publicar super_p4 (voz 453 créditos, 59 s; vídeo 60,8 s). Escena nueva en motor2d: portal (modos llega|ventana|revisor); metro_anden acepta 'cartel' y pantalla acepta 'texto'.",
-      "media_id": "18421220023092462",
-      "publicado_a": "2026-12-15 19:00",
-      "comentarios": {
-        "A": "18223587391345870",
-        "B": "18121190951021216"
-      }
-    },
-    {
-      "slug": "playa_p2",
-      "serie": "La playa",
-      "parte": 2,
-      "publicar": "2026-12-16 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (22 ❤️ + 5 comentarios «A» frente a 2 ❤️ + 3 comentarios «B»)",
-      "nota": "Hecho por la ejecución de las 18:50 del 15-dic tras publicar metro_p2 (voz 460 créditos, 62 s; vídeo 63,8 s). Escena nueva en motor2d: dunas (modos corre|chica|cascos), pose 'tapa' (se tapa los oídos), personaje 'aliada' en el guion.",
-      "media_id": "18155834332561200",
-      "publicado_a": "2026-12-16 12:00",
-      "comentarios": {
-        "A": "18127743241730469",
-        "B": "18218617513363021"
-      }
-    },
-    {
-      "slug": "peluqueria_p2",
-      "serie": "La peluquería",
-      "parte": 2,
-      "publicar": "2026-12-16 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (10 ❤️ a la Opción B frente a 8 ❤️ a la A)",
-      "nota": "Hecho por la ejecución de las 11:50 del 16-dic tras publicar playa_p2 (voz 479 créditos, 62,1 s; vídeo 63,9 s). Solo escenas existentes. Giro: los de fuera son los de verdad; tú y la silla 3 sois los reflejos, y la otra tú se va con tu bolso. Opciones: A golpeas el cristal desde dentro hasta romperlo / B llamas a tu propio móvil para que la otra tú vuelva.",
-      "media_id": "18604333207068749",
-      "publicado_a": "2026-12-16 15:00",
-      "comentarios": {
-        "A": "18352684588254290",
-        "B": "18392617372229634"
-      }
-    },
-    {
-      "slug": "metro_p3",
-      "serie": "El metro",
-      "parte": 3,
-      "publicar": "2026-12-16 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (4 ❤️ a la Opción B frente a 2 ❤️ a la A)",
-      "nota": "Hecho por la ejecución de las 14:50 del 16-dic tras publicar peluqueria_p2 (voz 471 créditos, 61,3 s; vídeo 63,1 s). Escena nueva en motor2d: casa (modos entra|otra|fila|caras|billete) y fondo 'casa'. Giro: una fila de siete 'tús' en el pasillo se gira a la vez y dice «Billete, por favor»; la última es la pelirroja del metro (la que decía estar en tu escalera). Opciones: A coges el billete y te quedas / B agarras a la pelirroja y saltáis por la ventana.",
-      "media_id": "18046845902845640",
-      "publicado_a": "2026-12-16 19:00",
-      "comentarios": {
-        "A": "18137865983506531",
-        "B": "18125927815989806"
-      }
-    },
-    {
-      "slug": "playa_p3",
-      "serie": "La playa",
-      "parte": 3,
-      "publicar": "2026-12-17 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (15 ❤️ a la Opción B frente a 1 ❤️ a la A)",
-      "nota": "Hecho por la ejecución de las 18:50 del 16-dic tras publicar metro_p3 (voz 445 créditos, 61,4 s; vídeo 63,2 s). Escena nueva «caseta» (entra | etiquetas | chica). Giro: el escondite está lleno de cascos etiquetados («No oyó el silbato»), el último eres tú; la chica de la toalla roja suelta agua de mar por los oídos y habla con la voz del socorrista; lleva su silbato. Opciones: A rompes la ventana y corres al aparcamiento / B le arrancas el silbato y pitas tú.",
-      "media_id": "18121563602012389",
-      "publicado_a": "2026-12-17 12:00",
-      "comentarios": {
-        "A": "18227777929344109",
-        "B": "18136604824830104"
-      }
-    },
-    {
-      "slug": "peluqueria_p3",
-      "serie": "La peluquería",
-      "parte": 3,
-      "publicar": "2026-12-17 15:00",
-      "estado": "publicado",
-      "media_id": "18157702471535420",
-      "publicado_a": "2026-12-17 15:00",
-      "comentarios": {
-        "A": "17870747634694066",
-        "B": "18112051852950659"
-      }
-    },
-    {
-      "slug": "metro_p4",
-      "serie": "El metro",
-      "parte": 4,
-      "publicar": "2026-12-17 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (2 ❤️ a la Opción A frente a 0 a la B)",
-      "nota": "Hecho por la ejecución de las 14:50 del 17-dic tras publicar peluqueria_p3 (voz 462 créditos, 62,2 s; vídeo 64 s). Sin escena nueva (casa, pantalla, movil, metro_anden, metro_vagon, revisor). Giro: tu casa ya no está en tu calle, es el vagón 4; la pelirroja cogió ese billete hace 3 años. Opciones: A rompes el billete delante del revisor / B se lo das a la pelirroja para que se baje. La P5 cierra la serie.",
-      "media_id": "18119098448112140",
-      "publicado_a": "2026-12-17 19:00",
-      "comentarios": {
-        "A": "17996032290097631",
-        "B": "18657487612007522"
-      }
-    },
-    {
-      "slug": "playa_p4",
-      "serie": "La playa",
-      "parte": 4,
-      "publicar": "2026-12-18 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (elegida por Claude: a las 19:15 del 17-dic no había votos en la P3; ni ❤️ en los comentarios A/B ni comentarios de gente)",
-      "nota": "Hecho por la ejecución de las 18:50 del 17-dic tras publicar metro_p4 (voz 492 créditos, 68,4 s; vídeo 70,2 s). FINAL de La playa. Novedades en motor2d: caseta modo 'pita' (primer plano pitando) y cambio de protagonista/malo por escena (claves 'protagonista' y 'malo' en la escena). Giro: la primera etiqueta («Agosto 2019 · No oyó el silbato») era del socorrista (camiseta roja); te da su camiseta y se mete en el mar; un año después tú eres el socorrista y un chico con cascos no oye tu silbato. Votación de la próxima historia: A el gimnasio (nadie puede bajarse de la cinta) / B el cine (la película eres tú).",
-      "media_id": "17905888527609493",
-      "publicado_a": "2026-12-18 12:00",
-      "comentarios": {
-        "A": "18179267044460085",
-        "B": "18121933406105410"
-      }
-    },
-    {
-      "slug": "peluqueria_p4",
-      "serie": "La peluquería",
-      "parte": 4,
-      "publicar": "2026-12-18 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (2 ❤️ a la Opción A frente a 0 a la B)",
-      "nota": "Hecho por la ejecución de las 11:50 del 18-dic tras publicar playa_p4 (voz 479 créditos, 60,5 s; vídeo 62,3 s). FINAL de La peluquería. Escenas nuevas en motor2d: espejo modos 'trozo' y 'traga', 'carnet' y 'bano'; con \"final\": true en el guion la tarjeta final dice FIN. Giro: tu carnet está del revés: la de verdad es la que has encerrado. Votación: A rompes el espejo y la dejas salir / B lo tapas y te quedas con su vida (no decide una parte 5).",
-      "media_id": "18101998247142176",
-      "publicado_a": "2026-12-18 15:00",
-      "comentarios": {
-        "A": "18205476025391637",
-        "B": "17892502866688777"
-      }
-    },
-    {
-      "slug": "metro_p5",
-      "serie": "El metro",
-      "parte": 5,
-      "publicar": "2026-12-18 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (elegida por Claude: 0 a 0 en la P4 con datos de Windsor de ~12:00 del 18-dic; sin comentarios de gente)",
-      "nota": "Hecho por la ejecución de las 14:50 del 18-dic tras publicar peluqueria_p4 (voz 499 créditos, 65,5 s; vídeo 67,4 s). FINAL de El metro. Escenas nuevas en motor2d: regalo, puerta_sale, puerta_entra, puerta_tu, noticia. Giro: las noticias dicen que ya no falta nadie; tú no estás en la lista porque te colaste. Votación moral: A le gritas al chico que no suba y te quedas / B te callas, él sube y tú te bajas (no decide una parte 6).",
-      "media_id": "17910415038354474",
-      "publicado_a": "2026-12-18 19:00",
-      "comentarios": {
-        "A": "18116204168237346",
-        "B": "18107218631040528"
-      }
-    },
-    {
-      "slug": "gimnasio_p1",
-      "serie": "El gimnasio",
-      "parte": 1,
-      "publicar": "2026-12-19 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "Historia nueva: ganó la A de playa_p4 (El gimnasio, 1 ❤️ frente a 0 a las 19:01 del 18-dic)",
-      "nota": "Hecho por la ejecución de las 18:50 del 18-dic (voz 442 créditos, 58,2 s; vídeo 60,1 s). Escenas nuevas en motor2d: gym (modo giro), consola (modo para|dias), pulsera, monitora, salta.",
-      "media_id": "17880796671585339",
-      "publicado_a": "2026-12-19 12:00",
-      "comentarios": {
-        "A": "17953444086067396",
-        "B": "17961402678323757"
-      }
-    },
-    {
-      "slug": "espera_p1",
-      "serie": "La sala de espera",
-      "parte": 1,
-      "publicar": "2026-12-19 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "Historia nueva elegida por Claude (idea A de la votación de autobus_p5; 0 a 0 en votos)",
-      "nota": "Hecho por la ejecución de las 11:50 del 19-dic (voz 457 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: sala (modos entra|giro), turno (modos saca|vuelta), enfermera, consulta, cambia; fondo «sala».",
-      "media_id": "18149447221593556",
-      "publicado_a": "2026-12-19 15:00",
-      "comentarios": {
-        "A": "17923539474538748",
-        "B": "18105932237453017"
-      }
-    },
-    {
-      "slug": "cine_p1",
-      "serie": "El cine",
-      "parte": 1,
-      "publicar": "2026-12-19 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "Historia nueva elegida por Claude (era la opción B de la votación de playa_p4)",
-      "nota": "Hecho por la ejecución de las 14:50 del 19-dic (voz 490 créditos, 64 s; vídeo 65,8 s). Escenas nuevas en motor2d: gafas, cine (modos alterna|giro), acomodador, pantalla_cine, fila5, delata; fondo «cine».",
-      "media_id": "17918892738482004",
-      "publicado_a": "2026-12-19 19:00",
-      "comentarios": {
-        "A": "18133820755843624",
-        "B": "17926867686530694"
-      }
-    },
-    {
-      "slug": "gimnasio_p2",
-      "serie": "El gimnasio",
-      "parte": 2,
-      "publicar": "2026-12-20 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (16 ❤️ + 1 comentario «B» frente a 3 ❤️ a la A, leído el 19-dic ~18:51)",
-      "nota": "Hecho por la ejecución de las 18:50 del 19-dic (voz 446 créditos, 56,4 s; vídeo 58,3 s). Escenas nuevas en motor2d: mano7, marcos, pulsera_yo, pulsera_siete; modos gym «abre» y monitora «caja»; pose «mano».",
-      "media_id": "17971208648982652",
-      "publicado_a": "2026-12-20 12:00",
-      "comentarios": {
-        "A": "18384231976215738",
-        "B": "18132853150867234"
-      }
-    },
-    {
-      "slug": "espera_p2",
-      "serie": "La sala de espera",
-      "parte": 2,
-      "publicar": "2026-12-20 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (16 ❤️ frente a 9 ❤️ + 1 comentario «La A», leído el 20-dic ~11:51)",
-      "nota": "Hecho por la ejecución de las 11:50 del 20-dic (voz 463 créditos, 61,6 s; vídeo 63,5 s). Escenas nuevas en motor2d: gracias, vuelve, suena, salida; modo sala «papeles» y quien «chico».",
-      "media_id": "18138484528866874",
-      "publicado_a": "2026-12-20 15:00",
-      "comentarios": {
-        "A": "18206207698382844",
-        "B": "17946826974373095"
-      }
-    },
-    {
-      "slug": "cine_p2",
-      "serie": "El cine",
-      "parte": 2,
-      "publicar": "2026-12-20 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (72 ❤️ + 13 comentarios «A» frente a 7 ❤️ + 1 comentario «B», leído el 20-dic ~14:51, datos en caché de Windsor)",
-      "nota": "Hecho por la ejecución de las 14:50 del 20-dic (voz 468 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: mano5, busca5, senalan, creditos, salta5, empuja5.",
-      "media_id": "17924821080524413",
-      "publicado_a": "2026-12-20 19:00",
-      "comentarios": {
-        "A": "18208313272381294",
-        "B": "18175297537473475"
-      }
-    },
-    {
-      "slug": "gimnasio_p3",
-      "serie": "El gimnasio",
-      "parte": 3,
-      "publicar": "2026-12-21 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (25 ❤️ frente a 2 ❤️, leído el 20-dic ~18:52, datos en caché de Windsor)",
-      "nota": "Hecho por la ejecución de las 18:50 del 20-dic (voz 442 créditos, 57,5 s; vídeo 59,3 s). Escenas nuevas en motor2d: palanca, palanca_baja, monitor_tu; modos mano7 «late», gym «pide», monitora «brazo».",
-      "media_id": "17960620176322966",
-      "publicado_a": "2026-12-21 12:00",
-      "comentarios": {
-        "A": "18112498091255106",
-        "B": "18208141681394134"
-      }
-    },
-    {
-      "slug": "espera_p3",
-      "serie": "La sala de espera",
-      "parte": 3,
-      "publicar": "2026-12-21 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (9 ❤️ frente a 7 ❤️, leído el 21-dic ~11:52)",
-      "nota": "Hecho por la ejecución de las 11:50 del 21-dic (voz 432 créditos, 56,7 s). Escenas nuevas en motor2d: calle (modos sale, papeles, giro) y placa; fondo «calle».",
-      "media_id": "18113732387264253",
-      "publicado_a": "2026-12-21 15:00",
-      "comentarios": {
-        "A": "18105199160382683",
-        "B": "17908087281609114"
-      }
-    },
-    {
-      "slug": "cine_p3",
-      "serie": "El cine",
-      "parte": 3,
-      "publicar": "2026-12-21 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (23 ❤️ + 1 comentario «B» frente a 3 ❤️, leído el 21-dic ~15:05)",
-      "nota": "Hecho por la ejecución de las 14:50 del 21-dic (voz 449 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: atraviesa, gorra, gorra_tu, creditos2, saca5.",
-      "media_id": "18656620741034485",
-      "publicado_a": "2026-12-21 19:00",
-      "comentarios": {
-        "A": "18127797664729073",
-        "B": "18590516341079987"
-      }
-    },
-    {
-      "slug": "gimnasio_p4",
-      "serie": "El gimnasio",
-      "parte": 4,
-      "publicar": "2026-12-22 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "A (27 ❤️ + 3 comentarios «A» frente a 5 ❤️, leído el 21-dic ~19:05)",
-      "nota": "FINAL de El gimnasio. Hecho por la ejecución de las 18:50 del 21-dic (voz 504 créditos, 63,4 s; vídeo 65,3 s). Escenas nuevas en motor2d: bajan, reinicio; palanca_baja con 'cuando', brazo con 'apaga', pulsera con 'siete'. Elección = próxima historia: A El aeropuerto / B La biblioteca.",
-      "media_id": "18658893337025914",
-      "publicado": "2026-12-22 12:00"
-    },
-    {
-      "slug": "espera_p4",
-      "serie": "La sala de espera",
-      "parte": 4,
-      "publicar": "2026-12-22 15:00",
-      "estado": "publicado",
-      "video": "videos/espera_p4.mp4",
-      "miniatura": "videos/espera_p4.jpg",
-      "guion": "guiones/espera_p4.json",
-      "media_id": "17911547187606890",
-      "publicado_a": "2026-12-22 15:00",
-      "opcion_elegida": "B (2 ❤️ frente a 0)",
-      "comentarios": {
-        "A": "18137789206796692",
-        "B": "18187036297439604"
-      }
-    },
-    {
-      "slug": "cine_p4",
-      "serie": "El cine",
-      "parte": 4,
-      "publicar": "2026-12-22 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "B (11 ❤️ frente a 2 ❤️, leído el 22-dic ~15:05)",
-      "nota": "FINAL de El cine. Hecho por la ejecución de las 14:50 del 22-dic (voz 481 créditos, 65,3 s; vídeo 67,1 s). Escenas nuevas en motor2d: nino5, gorra_nino, reflejo_cine; acomodador con 'quien' (yo|nino). Elección = próxima historia: A El hotel / B El colegio.",
-      "video": "videos/cine_p4.mp4",
-      "miniatura": "videos/cine_p4.jpg",
-      "guion": "guiones/cine_p4.json",
-      "media_id": "18175154176466873",
-      "publicado_a": "2026-12-22 19:00",
-      "comentarios": {
-        "A": "18101353574124236",
-        "B": "17997159024117160"
-      }
-    },
-    {
-      "slug": "biblioteca_p1",
-      "serie": "La biblioteca",
-      "parte": 1,
-      "publicar": "2026-12-23 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "opcion_elegida": "La biblioteca (B: 1 ❤️ frente a 0 en el final de El gimnasio, leído el 22-dic ~19:10, datos en caché)",
-      "guion": "guiones/biblioteca_p1.json",
-      "nota": "Voz hecha por la ejecución de las 11:50 del 23-dic (498 créditos, 65,5 s; esta vez ElevenLabs no la rechazó); vídeo 67,4 s.",
-      "media_id": "17961971856274569",
-      "publicado_a": "2026-12-23 12:00",
-      "video": "videos/biblioteca_p1.mp4",
-      "miniatura": "videos/biblioteca_p1.jpg",
-      "comentarios": {
-        "A": "18123733030785987",
-        "B": "18125173366767089"
-      }
-    },
-    {
-      "slug": "hotel_p1",
-      "serie": "El hotel",
-      "parte": 1,
-      "publicar": "2026-12-23 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "video": "videos/hotel_p1.mp4",
-      "miniatura": "videos/hotel_p1.jpg",
-      "guion": "guiones/hotel_p1.json",
-      "opcion_elegida": "Historia nueva (El hotel: opción A del final de El cine; sin votos, la eligió Claude)",
-      "nota": "Hecho por la ejecución de las 11:50 del 23-dic (voz 543 créditos, 69,4 s; vídeo 71,2 s). Escenas nuevas en motor2d: hotel (modo giro), tarjeta, recepcionista, mirilla, puertas, llama409; fondo 'hotel' para el móvil.",
-      "media_id": "18241643887323338",
-      "publicado": "2026-12-23 15:00"
-    },
-    {
-      "slug": "colegio_p1",
-      "serie": "El colegio",
-      "parte": 1,
-      "publicar": "2026-12-23 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "video": "videos/colegio_p1.mp4",
-      "miniatura": "videos/colegio_p1.jpg",
-      "guion": "guiones/colegio_p1.json",
-      "opcion_elegida": "Historia nueva (El colegio: opción B del final de El cine; sin votos, la eligió Claude)",
-      "nota": "Hecho por la ejecución de las 14:50 del 23-dic tras publicar hotel_p1 (voz 457 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: clase (+giro con números), directora, fotoclase (+final), rompe, vuelta; fondo 'clase' para el móvil.",
-      "media_id": "17983088394191042",
-      "publicado": "2026-12-23 19:00",
-      "comentarios": {
-        "A": "17935303599430648",
-        "B": "18151506148609142"
-      }
-    },
-    {
-      "slug": "biblioteca_p2",
-      "serie": "La biblioteca",
-      "parte": 2,
-      "publicar": "2026-12-24 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "video": "videos/biblioteca_p2.mp4",
-      "miniatura": "videos/biblioteca_p2.jpg",
-      "guion": "guiones/biblioteca_p2.json",
-      "opcion_elegida": "B (29 ❤️ en el comentario B + 1 comentario «La b», frente a 3 ❤️ en la A)",
-      "nota": "Hecho por la ejecución de las 18:50 del 23-dic tras publicar colegio_p1 (voz 509 créditos, 66,2 s; vídeo 68,0 s). Escenas nuevas en motor2d: sale9 y corre9 (el señor de la mesa 9 en la puerta de SALIDA).",
-      "media_id": "18135696466840208",
-      "publicado_a": "2026-12-24 12:00",
-      "comentarios": {
-        "A": "18100785320154320",
-        "B": "17922701994509602"
-      }
-    },
-    {
-      "slug": "hotel_p2",
-      "serie": "El hotel",
-      "parte": 2,
-      "publicar": "2026-12-24 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "video": "videos/hotel_p2.mp4",
-      "miniatura": "videos/hotel_p2.jpg",
-      "guion": "guiones/hotel_p2.json",
-      "opcion_elegida": "B (40 ❤️ en el comentario B + 1 comentario «B», frente a 1 ❤️ en la A)",
-      "nota": "Hecho por la ejecución de las 11:50 del 24-dic tras publicar biblioteca_p2 (voz 531 créditos, 68,5 s). Escenas nuevas en motor2d: dentro409, tarjetas, cornisa, llama412; mirilla con 'pasillo'.",
-      "media_id": "18124135967604151",
-      "publicado_a": "2026-12-24 15:00",
-      "comentarios": {
-        "A": "18122157974170302",
-        "B": "18111707774529944"
-      }
-    },
-    {
-      "slug": "colegio_p2",
-      "serie": "El colegio",
-      "parte": 2,
-      "publicar": "2026-12-24 19:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "video": "videos/colegio_p2.mp4",
-      "miniatura": "videos/colegio_p2.jpg",
-      "guion": "guiones/colegio_p2.json",
-      "opcion_elegida": "A (25 ❤️ en el comentario A + 7 comentarios «A», frente a 1 ❤️ en la B)",
-      "nota": "Hecho por la ejecución de las 14:50 del 24-dic tras publicar hotel_p2 (voz 495 créditos, 67,8 s). Escenas nuevas en motor2d: mitad, celo, sotano; rompe con animación.",
-      "media_id": "18226498585350837",
-      "publicado_a": "2026-12-24 19:00",
-      "comentarios": {
-        "A": "17925593787530112",
-        "B": "18165788797506130"
-      }
-    },
-    {
-      "slug": "biblioteca_p3",
-      "serie": "La biblioteca",
-      "parte": 3,
-      "publicar": "2026-12-25 12:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "video": "videos/biblioteca_p3.mp4",
-      "miniatura": "videos/biblioteca_p3.jpg",
-      "guion": "guiones/biblioteca_p3.json",
-      "opcion_elegida": "B (5 ❤️ en el comentario B frente a 0 en la A, a las 19:05 del 24-dic)",
-      "nota": "FINAL de La biblioteca. Hecho por la ejecución de las 18:50 del 24-dic tras publicar colegio_p2 (voz 559 créditos, 71,7 s; vídeo 73,5 s). Nuevo en motor2d: sale9 con modo 'vuelve' (se le borra la sonrisa y la puerta se le cierra) y 'quien': 'malo' (la bibliotecaria con gafas). Próxima historia a votar: A Nochebuena (plato de más) / B El aeropuerto (vuelo de hace 20 años).",
-      "media_id": "18260010031309916",
-      "publicado_a": "2026-12-25 12:00",
-      "comentarios": {
-        "A": "18089616251367162",
-        "B": "18157898872553611"
-      }
-    },
-    {
-      "slug": "hotel_p3",
-      "serie": "El hotel",
-      "parte": 3,
-      "publicar": "2026-12-25 15:00",
-      "estado": "publicado",
-      "estilo": "2d-dia",
-      "video": "videos/hotel_p3.mp4",
-      "miniatura": "videos/hotel_p3.jpg",
-      "guion": "guiones/hotel_p3.json",
-      "opcion_elegida": "A (2 ❤️ en el comentario A frente a 1 en la B)",
-      "nota": "FINAL. Hecho por la ejecución de las 11:50 del 25-dic tras publicar biblioteca_p3 (voz 503 créditos, 62,8 s). Escena nueva en motor2d: ventana412 (duerme/despierta/fuera).",
-      "media_id": "18121815440014862",
-      "publicado_a": "2026-12-25 15:00",
-      "comentarios": {
-        "A": "17927059923525898",
-        "B": "18097853339710237"
-      }
-    },
-    {
-      "slug": "colegio_p3",
-      "serie": "El colegio",
-      "parte": 3,
-      "publicar": "2026-12-25 19:00",
-      "estado": "pendiente",
-      "estilo": "2d-dia",
-      "video": "videos/colegio_p3.mp4",
-      "miniatura": "videos/colegio_p3.jpg",
-      "guion": "guiones/colegio_p3.json",
-      "opcion_elegida": "B (3 ❤️ en el comentario B + comentario «Bbbbbbbbbb», frente a 1 ❤️ en la A, datos del análisis de las 11:50)",
-      "nota": "FINAL. Hecho por la ejecución de las 14:50 del 25-dic tras publicar hotel_p3 (voz 483 créditos, 62,7 s; vídeo 64,5 s). Escenas nuevas en motor2d: foto1996 (normal/dorso), bajan_clase, foto2026; directora con fondo sotano y móvil; fondo «sotano». Próxima historia a votar: A El dentista / B La autoescuela."
-    }
-  ]
+ "_nota": "Vídeos ya hechos esperando su hora (hora de Canarias). La tarea programada publica el primero cuya hora haya llegado y no esté publicado.",
+ "items": [
+  {
+   "slug": "llamada_p1",
+   "serie": "La última llamada",
+   "parte": 1,
+   "publicar": "2026-11-30 15:00",
+   "estado": "publicado",
+   "media_id": "18136745242768905",
+   "publicado_a": "2026-11-30 15:00",
+   "comentarios": {
+    "A": "18453153937131546",
+    "B": "18193646386412294"
+   }
+  },
+  {
+   "slug": "vecino_p1",
+   "serie": "El vecino de enfrente",
+   "parte": 1,
+   "publicar": "2026-11-30 18:00",
+   "estado": "publicado",
+   "media_id": "18086245772351346",
+   "publicado_a": "2026-11-30 18:00",
+   "comentarios": {
+    "A": "17940129774408627",
+    "B": "17960102322038158"
+   }
+  },
+  {
+   "slug": "turno_p1",
+   "serie": "Turno de noche",
+   "parte": 1,
+   "publicar": "2026-11-30 21:00",
+   "estado": "publicado",
+   "media_id": "17961483639329672",
+   "publicado_a": "2026-11-30 21:00",
+   "comentarios": {
+    "A": "18062542421646104",
+    "B": "18606861688071958"
+   }
+  },
+  {
+   "slug": "somosdos_p1",
+   "serie": "Somos dos",
+   "parte": 1,
+   "publicar": "2026-12-01 00:00",
+   "estado": "publicado",
+   "media_id": "18123129659050611",
+   "publicado_a": "2026-12-01 00:00",
+   "comentarios": {
+    "A": "18121448788806506",
+    "B": "18651550714061800"
+   }
+  },
+  {
+   "slug": "llamada_p2",
+   "serie": "La última llamada",
+   "parte": 2,
+   "publicar": "2026-12-01 15:00",
+   "estado": "publicado",
+   "media_id": "18003435354105579",
+   "publicado_a": "2026-12-01 15:00",
+   "comentarios": {
+    "A": "18110465195192779",
+    "B": "17920349373537457"
+   }
+  },
+  {
+   "slug": "vecino_p2",
+   "serie": "El vecino de enfrente",
+   "parte": 2,
+   "publicar": "2026-12-01 18:00",
+   "estado": "publicado",
+   "media_id": "18155945572531845",
+   "publicado_a": "2026-12-01 18:00",
+   "comentarios": {
+    "A": "18124584335605676",
+    "B": "18154866640553200"
+   }
+  },
+  {
+   "slug": "turno_p2",
+   "serie": "Turno de noche",
+   "parte": 2,
+   "publicar": "2026-12-01 21:00",
+   "estado": "publicado",
+   "media_id": "18140918641650403",
+   "publicado_a": "2026-12-01 21:00",
+   "comentarios": {
+    "A": "17889167772625216",
+    "B": "18658289614017750"
+   }
+  },
+  {
+   "slug": "somosdos_p2",
+   "serie": "Somos dos",
+   "parte": 2,
+   "publicar": "2026-12-02 00:00",
+   "estado": "publicado",
+   "media_id": "18061520660571321",
+   "publicado_a": "2026-12-02 00:00",
+   "comentarios": {
+    "A": "18497084536129691",
+    "B": "18353405956269271"
+   }
+  },
+  {
+   "slug": "refugio_p4",
+   "serie": "El último refugio",
+   "parte": 4,
+   "publicar": "2026-12-02 15:00",
+   "estado": "publicado",
+   "media_id": "18123878518989440",
+   "publicado_a": "2026-12-02 15:00",
+   "comentarios": {
+    "A": "18140459332716454",
+    "B": "17920888254259927"
+   }
+  },
+  {
+   "slug": "piso13_p2",
+   "serie": "Piso 13",
+   "parte": 2,
+   "publicar": "2026-12-02 18:00",
+   "estado": "publicado",
+   "media_id": "17905679361378854",
+   "publicado_a": "2026-12-02 18:00",
+   "comentarios": {
+    "A": "17914564959592501",
+    "B": "18505469407111267"
+   }
+  },
+  {
+   "slug": "llamada_p3",
+   "serie": "La última llamada",
+   "parte": 3,
+   "publicar": "2026-12-02 21:00",
+   "estado": "publicado",
+   "estilo": "3d",
+   "media_id": "17982466715925322",
+   "publicado_a": "2026-12-02 21:00",
+   "comentarios": {
+    "A": "18193931923409305",
+    "B": "17986018592907803"
+   }
+  },
+  {
+   "slug": "vecino_p3",
+   "serie": "El vecino de enfrente",
+   "parte": 3,
+   "estado": "retenido",
+   "estilo": "3d-realista",
+   "opcion_elegida": "A (sin votos en la P2; elegida por Claude)",
+   "nota": "El dueño dijo el 2-dic a las 22:34: \"No lo publiques\". NO publicar este vídeo (ni ahora ni más tarde) salvo que el dueño lo pida."
+  },
+  {
+   "slug": "ascensor_p1",
+   "serie": "El ascensor",
+   "parte": 1,
+   "publicar": "2026-12-03 15:00",
+   "estado": "sin_confirmar",
+   "estilo": "tu-eevee",
+   "nota": "3-dic 15:00: create_video_post se cortó por tiempo (180 s) sin devolver media_id; get_data no muestra el Reel a las 15:16. NO reintentar sin comprobar antes con get_data (media_caption con \"-4\") si ya está publicado: si aparece, poner media_id y publicar los comentarios A/B; si el dueño confirma que no salió, volver a \"pendiente\"."
+  },
+  {
+   "slug": "turno_p3",
+   "serie": "Turno de noche",
+   "parte": 3,
+   "publicar": "2026-12-04 10:00",
+   "estado": "publicado",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "B (sin votos en la P2; elegida por Claude)",
+   "nota": "Hora pedida por el dueño (10:00) porque a las 00:00 no salió nada. La publica esta sesión con un aviso programado a las 09:50.",
+   "media_id": "17919376806509663",
+   "publicado_a": "2026-12-04 10:07",
+   "comentarios": {
+    "A": "17896479900535394",
+    "B": "17996156631115341"
+   }
+  },
+  {
+   "slug": "acampada_p1",
+   "serie": "La acampada",
+   "parte": 1,
+   "publicar": "2026-12-04 15:00",
+   "estado": "publicado",
+   "estilo": "tu-eevee",
+   "nota": "Historia NUEVA pedida por el dueño para las 15:00 del 4-dic. Vídeo renderizado de antemano en la sesión del 4-dic de madrugada.",
+   "media_id": "18100751426676027",
+   "publicado_a": "2026-12-04 15:00",
+   "comentarios": {
+    "A": "18109609655006280",
+    "B": "17971659957207467"
+   }
+  },
+  {
+   "slug": "llamada_p4",
+   "serie": "La última llamada",
+   "parte": 4,
+   "publicar": "2026-12-04 21:00",
+   "estado": "publicado",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "B (2 ❤️ a la Opción B, 0 a la A)",
+   "nota": "Guion, voz (1.286 créditos, 90,5 s) y render EEVEE (92,3 s) hechos por la sesión de las 14:50 del 4-dic. Lo publica la ejecución de las 20:50.",
+   "media_id": "18114149567224676",
+   "publicado_a": "2026-12-04 21:00",
+   "comentarios": {
+    "A": "18142393474727261",
+    "B": "18110876008976680"
+   }
+  },
+  {
+   "slug": "somosdos_p3",
+   "serie": "Somos dos",
+   "parte": 3,
+   "publicar": "2026-12-05 00:00",
+   "estado": "publicado",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "B (1 comentario de @elmong0.tv pidiendo la B; 0 ❤️ en A y B)",
+   "nota": "Vídeo (84 s) y miniatura listos en videos/ (render EEVEE de la sesión de las 17:50). Lo publica la ejecución de las 23:50.",
+   "media_id": "18114156374185751",
+   "publicado_a": "2026-12-05 00:00",
+   "comentarios": {
+    "A": "18114027926184720",
+    "B": "18012678477006836"
+   }
+  },
+  {
+   "slug": "refugio_p5",
+   "serie": "El último refugio",
+   "parte": 5,
+   "publicar": "2026-12-05 15:00",
+   "estado": "publicado",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "A (sin votos en la P4: 0 ❤️ en A y B; elegida por Claude)",
+   "nota": "FINAL de la serie (5 partes). El voto A/B de este vídeo elige la HISTORIA NUEVA: A = un crucero vacío en mitad del mar / B = encerrado de noche en tu antiguo colegio. Vídeo (86,7 s) y miniatura hechos por la ejecución de las 23:50 del 4-dic.",
+   "media_id": "18113770855922477",
+   "publicado_a": "2026-12-05 15:00",
+   "comentarios": {
+    "A": "18118683059162296",
+    "B": "18134496163699844"
+   }
+  },
+  {
+   "slug": "acampada_p2",
+   "serie": "La acampada",
+   "parte": 2,
+   "publicar": "2026-12-05 21:00",
+   "estado": "renderizando",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "A (7 ❤️ a la Opción A + 1 comentario de @romilew pidiendo la A; 0 a la B)",
+   "nota": "Guion y voz (1.312 créditos, 86,5 s) hechos por la ejecución de las 14:50 del 5-dic; render EEVEE lanzado a las 15:13 (SLOTS3D=1). Cuando videos/acampada_p2.mp4 y .jpg estén subidos y respondan 200, pasar a 'pendiente'. Si el render no está, relanzar: python3 motor/motor.py guiones/acampada_p2.json voces/acampada_p2.mp3 videos/acampada_p2.mp4 (reanuda). · 5-dic 20:50: el render NO llegó (404 en GitHub Pages, sin vídeo en el repo); a las 21:00 salió piso13_p3. Hay que relanzar el render (sale de cero, los PNG estaban en otra sesión) y ponerlo en la siguiente franja libre."
+  },
+  {
+   "slug": "piso13_p3",
+   "serie": "Piso 13",
+   "parte": 3,
+   "publicar": "2026-12-05 21:00",
+   "estado": "publicado",
+   "estilo": "tu-eevee",
+   "opcion_elegida": "B (sin votos en la P2: 0 ❤️ en A y B; elegida por Claude)",
+   "nota": "Guion y voz (1.132 créditos, 75,9 s) y render EEVEE (77,7 s, aclarado con gamma 1,35) hechos por la ejecución de las 17:50 del 5-dic. Puesto a las 21:00 por si acampada_p2 no llega (su render no ha subido); si las dos están listas, a las 21:00 sale acampada_p2 (va antes en la lista) y piso13_p3 a las 00:00.",
+   "media_id": "18619934113065871",
+   "publicado_a": "2026-12-05 21:00",
+   "comentarios": {
+    "A": "18114206441097303",
+    "B": "18112688816645702"
+   }
+  },
+  {
+   "slug": "crucero_p1",
+   "serie": "El crucero",
+   "parte": 1,
+   "publicar": "2026-12-08 18:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "nota": "Publicado a mano a las 18:40 a petición del dueño.",
+   "media_id": "18062085497807129",
+   "publicado_a": "2026-12-08 18:40",
+   "comentarios": {
+    "A": "18434030710155109",
+    "B": "17898950994684864"
+   }
+  },
+  {
+   "slug": "noria_p1",
+   "serie": "La noria",
+   "parte": 1,
+   "publicar": "2026-12-09 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "nota": "Historia nueva, estilo 2D de día. Vídeo y miniatura listos (responden 200). Movido a la franja de las 12:00 del 9-dic (el crucero salió a las 18:40 del 8-dic).",
+   "media_id": "18135895220497475",
+   "publicado_a": "2026-12-09 12:00",
+   "comentarios": {
+    "A": "17932064946433452",
+    "B": "18089143457707225"
+   }
+  },
+  {
+   "slug": "crucero_p2",
+   "serie": "El crucero",
+   "parte": 2,
+   "publicar": "2026-12-09 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (1 ❤️ a la Opción B, 0 a la A)",
+   "nota": "Hecho por la ejecución de las 11:50 del 9-dic (voz 978 créditos, 69,7 s). Escenas nuevas en motor2d: comedor (+pasos), comedor_prota, capitan, foto.",
+   "media_id": "18109729265527851",
+   "publicado_a": "2026-12-09 15:00",
+   "comentarios": {
+    "A": "18475756192185161",
+    "B": "18120227081276028"
+   }
+  },
+  {
+   "slug": "autobus_p1",
+   "serie": "El autobús",
+   "parte": 1,
+   "publicar": "2026-12-09 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie nueva (crucero y noria no llevaban 18 h desde su última parte)",
+   "nota": "Hecho por la ejecución de las 14:50 del 9-dic (voz 925 créditos, 61,4 s). Escenas nuevas en motor2d: bus_carretera, bus_interior (+dormidos), retrovisor; fondo 'bus'.",
+   "media_id": "18122453113798882",
+   "publicado_a": "2026-12-09 19:00",
+   "comentarios": {
+    "A": "17929840413203427",
+    "B": "17961842598269806"
+   }
+  },
+  {
+   "slug": "noria_p2",
+   "serie": "La noria",
+   "parte": 2,
+   "publicar": "2026-12-10 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (6 ❤️ a la Opción B y 2 comentarios «B», frente a 4 ❤️ a la A)",
+   "nota": "Hecho por la ejecución de las 18:50 del 9-dic (voz 889 créditos, 59,6 s). Escenas nuevas en motor2d: ventana_cabina, reflejo.",
+   "media_id": "18110030345324764",
+   "publicado_a": "2026-12-10 12:00",
+   "comentarios": {
+    "A": "18083263199737388",
+    "B": "18162018148511347"
+   }
+  },
+  {
+   "slug": "autobus_p2",
+   "serie": "El autobús",
+   "parte": 2,
+   "publicar": "2026-12-10 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "nota": "Pedido del dueño (10-dic): a las 15:00 sale El autobús P2. Hecho en el chat con el dueño (voz 475 créditos, 64,4 s). Escena nueva: asiento14.",
+   "opcion_elegida": "B (17 ❤️ a la Opción B + 6 personas comentando B; 10 ❤️ a la A + 4 personas comentando A)",
+   "media_id": "18028718207939871",
+   "publicado_a": "2026-12-10 15:00",
+   "comentarios": {
+    "A": "18118180592071184",
+    "B": "18498123811104047"
+   }
+  },
+  {
+   "slug": "super_p1",
+   "serie": "El súper",
+   "parte": 1,
+   "publicar": "2026-12-10 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie NUEVA pedida por el dueño para las 19:00 (molde de El autobús)",
+   "nota": "Hecho en el chat con el dueño (voz 455 créditos, 64,7 s). Escenas nuevas: super (normal|espaldas|cantan), caja, tarta; fondo 'super'.",
+   "media_id": "18104232497093023",
+   "publicado_a": "2026-12-10 19:00",
+   "comentarios": {
+    "A": "18098780462174287",
+    "B": "18083140982408489"
+   }
+  },
+  {
+   "slug": "crucero_p3",
+   "serie": "El crucero",
+   "parte": 3,
+   "publicar": "2026-12-11 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (1 ❤️ a la B, 0 a la A)",
+   "nota": "Hecho por la ejecución de las 14:50 del 10-dic (voz 416 créditos, 57,6 s). Escenas nuevas en motor2d: puente (vacio|radio|capitan), pasajeros, bajo_agua; fondo 'puente'.",
+   "media_id": "17936335902165237",
+   "publicado_a": "2026-12-11 12:00",
+   "comentarios": {
+    "A": "18132609763867773",
+    "B": "18114459149261237"
+   }
+  },
+  {
+   "slug": "noria_p3",
+   "serie": "La noria",
+   "parte": 3,
+   "publicar": "2026-12-11 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (6 ❤️ a la Opción A, 1 a la B)",
+   "nota": "Hecho por la ejecución de las 11:50 del 11-dic (voz 501 créditos, 67 s). motor2d: esc_noria acepta 'parar' y 'luces'; esc_cabina acepta 'quien': 'doble'.",
+   "media_id": "18383993623300789",
+   "publicado_a": "2026-12-11 15:00",
+   "comentarios": {
+    "A": "18008125332031924",
+    "B": "18156937732539283"
+   }
+  },
+  {
+   "slug": "autobus_p3",
+   "serie": "El autobús",
+   "parte": 3,
+   "publicar": "2026-12-11 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (12 ❤️ a la B frente a 9 ❤️ + 1 comentario «A»)",
+   "nota": "Hecho por la ejecución de las 14:50 del 11-dic (voz 501 créditos, 68,9 s). Escena nueva en motor2d: parada. Guiño a la «opción C» del público (ventanilla rota: «Ese quiso saltar»).",
+   "media_id": "18144156946541317",
+   "publicado_a": "2026-12-11 19:00",
+   "comentarios": {
+    "A": "18153883216483428",
+    "B": "18069897134796069"
+   }
+  },
+  {
+   "slug": "super_p2",
+   "serie": "El súper",
+   "parte": 2,
+   "publicar": "2026-12-12 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (35 ❤️ a la Opción A + 1 comentario «A», frente a 7 ❤️ a la B)",
+   "nota": "Hecho por la ejecución de las 18:50 del 11-dic (voz 482 créditos, 61 s). Escena nueva en motor2d: almacen (modo fila|placa|abren|chaleco|cajera) y chaleco; fondo 'almacen'.",
+   "media_id": "17887301568573646",
+   "publicado_a": "2026-12-12 12:00",
+   "comentarios": {
+    "A": "18106811195401656",
+    "B": "18144727111712722"
+   }
+  },
+  {
+   "slug": "crucero_p4",
+   "serie": "El crucero",
+   "parte": 4,
+   "publicar": "2026-12-12 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (13 ❤️ a la B; 11 ❤️ + 1 comentario a la A)",
+   "nota": "FINAL de El crucero. Hecho por la ejecución de las 11:50 del 12-dic (voz 502 créditos, 67,8 s). Su voto elige la historia NUEVA: A metro que no para / B sala de espera. motor2d: esc_foto acepta 'gorra' y 'fecha'.",
+   "media_id": "18438462148144883",
+   "publicado_a": "2026-12-12 15:00",
+   "comentarios": {
+    "A": "17929412874440349",
+    "B": "18120232607601697"
+   }
+  },
+  {
+   "slug": "noria_p4",
+   "serie": "La noria",
+   "parte": 4,
+   "publicar": "2026-12-12 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (3 ❤️ a la A, 0 a la B)",
+   "nota": "Hecho por la ejecución de las 14:50 del 12-dic tras publicar crucero_p4 (voz 464 créditos, 63,4 s; vídeo 65,3 s). Solo escenas existentes. Opciones: A le abres otra vez al hombre / B llamas a tu propio número.",
+   "media_id": "18102759815649727",
+   "publicado_a": "2026-12-12 19:00",
+   "comentarios": {
+    "A": "18185434105440488",
+    "B": "17930544348200772"
+   }
+  },
+  {
+   "slug": "autobus_p4",
+   "serie": "El autobús",
+   "parte": 4,
+   "publicar": "2026-12-13 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (7 ❤️ + 2 comentarios «B»; 1 ❤️ + 2 comentarios «A»)",
+   "nota": "Hecho por la ejecución de las 18:50 del 12-dic tras publicar noria_p4 (voz 442 créditos, 61 s; vídeo 62,7 s). Solo escenas existentes. Opciones: A te levantas y le gritas que no beba / B le cambias la botella y te la bebes tú.",
+   "media_id": "18655343449002445",
+   "publicado_a": "2026-12-13 12:00",
+   "comentarios": {
+    "A": "18225364780353905",
+    "B": "17942002296127566"
+   }
+  },
+  {
+   "slug": "super_p3",
+   "serie": "El súper",
+   "parte": 3,
+   "publicar": "2026-12-13 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (8 ❤️ a la Opción A + 1 comentario «La A», 0 a la B)",
+   "nota": "Hecho por la ejecución de las 11:50 del 13-dic (voz 464 créditos, 61,8 s; vídeo 63,7 s). motor2d: esc_caja acepta 'quien': 'prota' (tu otro tú con chaleco, cara de malo) y 'placa'. Opciones: A corres a la calle sin mirarte a los ojos / B le arrancas el chaleco a tu otro tú.",
+   "media_id": "18121382423014073",
+   "publicado_a": "2026-12-13 15:00",
+   "comentarios": {
+    "A": "17981836767168631",
+    "B": "17993227947089783"
+   }
+  },
+  {
+   "slug": "noria_p5",
+   "serie": "La noria",
+   "parte": 5,
+   "publicar": "2026-12-13 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (sin votos en la P4: 0 ❤️ en A y B; elegida por Claude)",
+   "nota": "FINAL de La noria. Hecho por la ejecución de las 14:50 del 13-dic tras publicar super_p3 (voz 475 créditos, 59,6 s; vídeo 61,4 s). motor2d: esc_movil acepta 'llamada': true (pantalla de llamada en curso). Su voto elige la historia que irá DESPUÉS del metro: A sala de espera / B tu antiguo colegio.",
+   "media_id": "18117988907144036",
+   "publicado": "2026-12-13 19:00"
+  },
+  {
+   "slug": "metro_p1",
+   "serie": "El metro",
+   "parte": 1,
+   "publicar": "2026-12-14 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
+   "nota": "Hecho en el chat con el dueño el 13-dic (voz 451 créditos, 62,2 s). Escenas nuevas en motor2d: metro_anden, metro_vagon (+billetes), revisor, pantalla. · 14-dic 12:00: create_video_post falló 2 veces («Instagram could not process the video», container status ERROR) aunque el mp4/jpg responden 200 y tienen el mismo formato que los vídeos publicados antes (h264 High 1080x1920, aac, moov al principio). get_data no muestra ningún Reel del 14-dic: NO se publicó. Sigue 'pendiente': la próxima ejecución lo reintenta (antes comprobar con get_data que no apareció). · 12:05: publicado en el chat con una copia re-codificada con otro nombre (videos/metro_p1b.mp4/.jpg).",
+   "media_id": "18095720174238678",
+   "publicado_a": "2026-12-14 12:05",
+   "comentarios": {
+    "A": "18132013936895441",
+    "B": "18118218431158639"
+   }
+  },
+  {
+   "slug": "playa_p1",
+   "serie": "La playa",
+   "parte": 1,
+   "publicar": "2026-12-14 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
+   "nota": "Hecho en el chat con el dueño el 13-dic (voz 445 créditos, 60,9 s). Escenas nuevas en motor2d: playa, playa_orilla (+giro), socorrista, ola.",
+   "media_id": "17997082026075615",
+   "publicado_a": "2026-12-14 15:00",
+   "comentarios": {
+    "A": "17945931762388694",
+    "B": "17946690705380807"
+   }
+  },
+  {
+   "slug": "peluqueria_p1",
+   "serie": "La peluquería",
+   "parte": 1,
+   "publicar": "2026-12-14 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Serie NUEVA pedida por el dueño el 13-dic (molde de El autobús)",
+   "nota": "Hecho en el chat con el dueño el 13-dic (voz 444 créditos, 60,7 s). Escenas nuevas en motor2d: pelu (+giro), pelu_prota (+levanta), peluquero.",
+   "media_id": "18018903845976875",
+   "publicado_a": "2026-12-14 19:00",
+   "comentarios": {
+    "A": "18117214046076862",
+    "B": "17923312686522114"
+   }
+  },
+  {
+   "slug": "autobus_p5",
+   "serie": "El autobús",
+   "parte": 5,
+   "publicar": "2026-12-15 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (12 ❤️ a la Opción A + 1 comentario «A», frente a 1 ❤️ a la B)",
+   "nota": "FINAL de El autobús. Hecho por la ejecución de las 18:50 del 14-dic tras publicar peluqueria_p1 (voz 492 créditos, 65,6 s; vídeo 67,4 s). Solo escenas existentes. Su voto elige una historia NUEVA: A la sala de espera donde llaman a todos menos a ti / B el ascensor que para en un piso que no existe.",
+   "media_id": "18291997111291161",
+   "publicado_a": "2026-12-15 12:00",
+   "comentarios": {
+    "A": "18044860349849613",
+    "B": "18101212772467417"
+   }
+  },
+  {
+   "slug": "super_p4",
+   "serie": "El súper",
+   "parte": 4,
+   "publicar": "2026-12-15 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (3 ❤️ a la Opción A + 1 comentario «A», 0 a la B)",
+   "nota": "FINAL de El súper. Hecho por la ejecución de las 11:50 del 15-dic (voz 510 créditos, 69,8 s). Solo escenas existentes. Su voto elige una historia NUEVA: A encerrado de noche en tu antiguo colegio / B el hotel donde todas las habitaciones son la tuya.",
+   "media_id": "18148002997614627",
+   "publicado_a": "2026-12-15 15:00",
+   "comentarios": {
+    "A": "18113812049239529",
+    "B": "18138722563707853"
+   }
+  },
+  {
+   "slug": "metro_p2",
+   "serie": "El metro",
+   "parte": 2,
+   "publicar": "2026-12-15 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (33 ❤️ + 3 comentarios «A» frente a 3 ❤️ + 5 comentarios «B»)",
+   "nota": "Hecho por la ejecución de las 14:50 del 15-dic tras publicar super_p4 (voz 453 créditos, 59 s; vídeo 60,8 s). Escena nueva en motor2d: portal (modos llega|ventana|revisor); metro_anden acepta 'cartel' y pantalla acepta 'texto'.",
+   "media_id": "18421220023092462",
+   "publicado_a": "2026-12-15 19:00",
+   "comentarios": {
+    "A": "18223587391345870",
+    "B": "18121190951021216"
+   }
+  },
+  {
+   "slug": "playa_p2",
+   "serie": "La playa",
+   "parte": 2,
+   "publicar": "2026-12-16 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (22 ❤️ + 5 comentarios «A» frente a 2 ❤️ + 3 comentarios «B»)",
+   "nota": "Hecho por la ejecución de las 18:50 del 15-dic tras publicar metro_p2 (voz 460 créditos, 62 s; vídeo 63,8 s). Escena nueva en motor2d: dunas (modos corre|chica|cascos), pose 'tapa' (se tapa los oídos), personaje 'aliada' en el guion.",
+   "media_id": "18155834332561200",
+   "publicado_a": "2026-12-16 12:00",
+   "comentarios": {
+    "A": "18127743241730469",
+    "B": "18218617513363021"
+   }
+  },
+  {
+   "slug": "peluqueria_p2",
+   "serie": "La peluquería",
+   "parte": 2,
+   "publicar": "2026-12-16 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (10 ❤️ a la Opción B frente a 8 ❤️ a la A)",
+   "nota": "Hecho por la ejecución de las 11:50 del 16-dic tras publicar playa_p2 (voz 479 créditos, 62,1 s; vídeo 63,9 s). Solo escenas existentes. Giro: los de fuera son los de verdad; tú y la silla 3 sois los reflejos, y la otra tú se va con tu bolso. Opciones: A golpeas el cristal desde dentro hasta romperlo / B llamas a tu propio móvil para que la otra tú vuelva.",
+   "media_id": "18604333207068749",
+   "publicado_a": "2026-12-16 15:00",
+   "comentarios": {
+    "A": "18352684588254290",
+    "B": "18392617372229634"
+   }
+  },
+  {
+   "slug": "metro_p3",
+   "serie": "El metro",
+   "parte": 3,
+   "publicar": "2026-12-16 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (4 ❤️ a la Opción B frente a 2 ❤️ a la A)",
+   "nota": "Hecho por la ejecución de las 14:50 del 16-dic tras publicar peluqueria_p2 (voz 471 créditos, 61,3 s; vídeo 63,1 s). Escena nueva en motor2d: casa (modos entra|otra|fila|caras|billete) y fondo 'casa'. Giro: una fila de siete 'tús' en el pasillo se gira a la vez y dice «Billete, por favor»; la última es la pelirroja del metro (la que decía estar en tu escalera). Opciones: A coges el billete y te quedas / B agarras a la pelirroja y saltáis por la ventana.",
+   "media_id": "18046845902845640",
+   "publicado_a": "2026-12-16 19:00",
+   "comentarios": {
+    "A": "18137865983506531",
+    "B": "18125927815989806"
+   }
+  },
+  {
+   "slug": "playa_p3",
+   "serie": "La playa",
+   "parte": 3,
+   "publicar": "2026-12-17 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (15 ❤️ a la Opción B frente a 1 ❤️ a la A)",
+   "nota": "Hecho por la ejecución de las 18:50 del 16-dic tras publicar metro_p3 (voz 445 créditos, 61,4 s; vídeo 63,2 s). Escena nueva «caseta» (entra | etiquetas | chica). Giro: el escondite está lleno de cascos etiquetados («No oyó el silbato»), el último eres tú; la chica de la toalla roja suelta agua de mar por los oídos y habla con la voz del socorrista; lleva su silbato. Opciones: A rompes la ventana y corres al aparcamiento / B le arrancas el silbato y pitas tú.",
+   "media_id": "18121563602012389",
+   "publicado_a": "2026-12-17 12:00",
+   "comentarios": {
+    "A": "18227777929344109",
+    "B": "18136604824830104"
+   }
+  },
+  {
+   "slug": "peluqueria_p3",
+   "serie": "La peluquería",
+   "parte": 3,
+   "publicar": "2026-12-17 15:00",
+   "estado": "publicado",
+   "media_id": "18157702471535420",
+   "publicado_a": "2026-12-17 15:00",
+   "comentarios": {
+    "A": "17870747634694066",
+    "B": "18112051852950659"
+   }
+  },
+  {
+   "slug": "metro_p4",
+   "serie": "El metro",
+   "parte": 4,
+   "publicar": "2026-12-17 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (2 ❤️ a la Opción A frente a 0 a la B)",
+   "nota": "Hecho por la ejecución de las 14:50 del 17-dic tras publicar peluqueria_p3 (voz 462 créditos, 62,2 s; vídeo 64 s). Sin escena nueva (casa, pantalla, movil, metro_anden, metro_vagon, revisor). Giro: tu casa ya no está en tu calle, es el vagón 4; la pelirroja cogió ese billete hace 3 años. Opciones: A rompes el billete delante del revisor / B se lo das a la pelirroja para que se baje. La P5 cierra la serie.",
+   "media_id": "18119098448112140",
+   "publicado_a": "2026-12-17 19:00",
+   "comentarios": {
+    "A": "17996032290097631",
+    "B": "18657487612007522"
+   }
+  },
+  {
+   "slug": "playa_p4",
+   "serie": "La playa",
+   "parte": 4,
+   "publicar": "2026-12-18 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (elegida por Claude: a las 19:15 del 17-dic no había votos en la P3; ni ❤️ en los comentarios A/B ni comentarios de gente)",
+   "nota": "Hecho por la ejecución de las 18:50 del 17-dic tras publicar metro_p4 (voz 492 créditos, 68,4 s; vídeo 70,2 s). FINAL de La playa. Novedades en motor2d: caseta modo 'pita' (primer plano pitando) y cambio de protagonista/malo por escena (claves 'protagonista' y 'malo' en la escena). Giro: la primera etiqueta («Agosto 2019 · No oyó el silbato») era del socorrista (camiseta roja); te da su camiseta y se mete en el mar; un año después tú eres el socorrista y un chico con cascos no oye tu silbato. Votación de la próxima historia: A el gimnasio (nadie puede bajarse de la cinta) / B el cine (la película eres tú).",
+   "media_id": "17905888527609493",
+   "publicado_a": "2026-12-18 12:00",
+   "comentarios": {
+    "A": "18179267044460085",
+    "B": "18121933406105410"
+   }
+  },
+  {
+   "slug": "peluqueria_p4",
+   "serie": "La peluquería",
+   "parte": 4,
+   "publicar": "2026-12-18 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (2 ❤️ a la Opción A frente a 0 a la B)",
+   "nota": "Hecho por la ejecución de las 11:50 del 18-dic tras publicar playa_p4 (voz 479 créditos, 60,5 s; vídeo 62,3 s). FINAL de La peluquería. Escenas nuevas en motor2d: espejo modos 'trozo' y 'traga', 'carnet' y 'bano'; con \"final\": true en el guion la tarjeta final dice FIN. Giro: tu carnet está del revés: la de verdad es la que has encerrado. Votación: A rompes el espejo y la dejas salir / B lo tapas y te quedas con su vida (no decide una parte 5).",
+   "media_id": "18101998247142176",
+   "publicado_a": "2026-12-18 15:00",
+   "comentarios": {
+    "A": "18205476025391637",
+    "B": "17892502866688777"
+   }
+  },
+  {
+   "slug": "metro_p5",
+   "serie": "El metro",
+   "parte": 5,
+   "publicar": "2026-12-18 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (elegida por Claude: 0 a 0 en la P4 con datos de Windsor de ~12:00 del 18-dic; sin comentarios de gente)",
+   "nota": "Hecho por la ejecución de las 14:50 del 18-dic tras publicar peluqueria_p4 (voz 499 créditos, 65,5 s; vídeo 67,4 s). FINAL de El metro. Escenas nuevas en motor2d: regalo, puerta_sale, puerta_entra, puerta_tu, noticia. Giro: las noticias dicen que ya no falta nadie; tú no estás en la lista porque te colaste. Votación moral: A le gritas al chico que no suba y te quedas / B te callas, él sube y tú te bajas (no decide una parte 6).",
+   "media_id": "17910415038354474",
+   "publicado_a": "2026-12-18 19:00",
+   "comentarios": {
+    "A": "18116204168237346",
+    "B": "18107218631040528"
+   }
+  },
+  {
+   "slug": "gimnasio_p1",
+   "serie": "El gimnasio",
+   "parte": 1,
+   "publicar": "2026-12-19 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Historia nueva: ganó la A de playa_p4 (El gimnasio, 1 ❤️ frente a 0 a las 19:01 del 18-dic)",
+   "nota": "Hecho por la ejecución de las 18:50 del 18-dic (voz 442 créditos, 58,2 s; vídeo 60,1 s). Escenas nuevas en motor2d: gym (modo giro), consola (modo para|dias), pulsera, monitora, salta.",
+   "media_id": "17880796671585339",
+   "publicado_a": "2026-12-19 12:00",
+   "comentarios": {
+    "A": "17953444086067396",
+    "B": "17961402678323757"
+   }
+  },
+  {
+   "slug": "espera_p1",
+   "serie": "La sala de espera",
+   "parte": 1,
+   "publicar": "2026-12-19 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Historia nueva elegida por Claude (idea A de la votación de autobus_p5; 0 a 0 en votos)",
+   "nota": "Hecho por la ejecución de las 11:50 del 19-dic (voz 457 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: sala (modos entra|giro), turno (modos saca|vuelta), enfermera, consulta, cambia; fondo «sala».",
+   "media_id": "18149447221593556",
+   "publicado_a": "2026-12-19 15:00",
+   "comentarios": {
+    "A": "17923539474538748",
+    "B": "18105932237453017"
+   }
+  },
+  {
+   "slug": "cine_p1",
+   "serie": "El cine",
+   "parte": 1,
+   "publicar": "2026-12-19 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "Historia nueva elegida por Claude (era la opción B de la votación de playa_p4)",
+   "nota": "Hecho por la ejecución de las 14:50 del 19-dic (voz 490 créditos, 64 s; vídeo 65,8 s). Escenas nuevas en motor2d: gafas, cine (modos alterna|giro), acomodador, pantalla_cine, fila5, delata; fondo «cine».",
+   "media_id": "17918892738482004",
+   "publicado_a": "2026-12-19 19:00",
+   "comentarios": {
+    "A": "18133820755843624",
+    "B": "17926867686530694"
+   }
+  },
+  {
+   "slug": "gimnasio_p2",
+   "serie": "El gimnasio",
+   "parte": 2,
+   "publicar": "2026-12-20 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (16 ❤️ + 1 comentario «B» frente a 3 ❤️ a la A, leído el 19-dic ~18:51)",
+   "nota": "Hecho por la ejecución de las 18:50 del 19-dic (voz 446 créditos, 56,4 s; vídeo 58,3 s). Escenas nuevas en motor2d: mano7, marcos, pulsera_yo, pulsera_siete; modos gym «abre» y monitora «caja»; pose «mano».",
+   "media_id": "17971208648982652",
+   "publicado_a": "2026-12-20 12:00",
+   "comentarios": {
+    "A": "18384231976215738",
+    "B": "18132853150867234"
+   }
+  },
+  {
+   "slug": "espera_p2",
+   "serie": "La sala de espera",
+   "parte": 2,
+   "publicar": "2026-12-20 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (16 ❤️ frente a 9 ❤️ + 1 comentario «La A», leído el 20-dic ~11:51)",
+   "nota": "Hecho por la ejecución de las 11:50 del 20-dic (voz 463 créditos, 61,6 s; vídeo 63,5 s). Escenas nuevas en motor2d: gracias, vuelve, suena, salida; modo sala «papeles» y quien «chico».",
+   "media_id": "18138484528866874",
+   "publicado_a": "2026-12-20 15:00",
+   "comentarios": {
+    "A": "18206207698382844",
+    "B": "17946826974373095"
+   }
+  },
+  {
+   "slug": "cine_p2",
+   "serie": "El cine",
+   "parte": 2,
+   "publicar": "2026-12-20 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (72 ❤️ + 13 comentarios «A» frente a 7 ❤️ + 1 comentario «B», leído el 20-dic ~14:51, datos en caché de Windsor)",
+   "nota": "Hecho por la ejecución de las 14:50 del 20-dic (voz 468 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: mano5, busca5, senalan, creditos, salta5, empuja5.",
+   "media_id": "17924821080524413",
+   "publicado_a": "2026-12-20 19:00",
+   "comentarios": {
+    "A": "18208313272381294",
+    "B": "18175297537473475"
+   }
+  },
+  {
+   "slug": "gimnasio_p3",
+   "serie": "El gimnasio",
+   "parte": 3,
+   "publicar": "2026-12-21 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (25 ❤️ frente a 2 ❤️, leído el 20-dic ~18:52, datos en caché de Windsor)",
+   "nota": "Hecho por la ejecución de las 18:50 del 20-dic (voz 442 créditos, 57,5 s; vídeo 59,3 s). Escenas nuevas en motor2d: palanca, palanca_baja, monitor_tu; modos mano7 «late», gym «pide», monitora «brazo».",
+   "media_id": "17960620176322966",
+   "publicado_a": "2026-12-21 12:00",
+   "comentarios": {
+    "A": "18112498091255106",
+    "B": "18208141681394134"
+   }
+  },
+  {
+   "slug": "espera_p3",
+   "serie": "La sala de espera",
+   "parte": 3,
+   "publicar": "2026-12-21 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (9 ❤️ frente a 7 ❤️, leído el 21-dic ~11:52)",
+   "nota": "Hecho por la ejecución de las 11:50 del 21-dic (voz 432 créditos, 56,7 s). Escenas nuevas en motor2d: calle (modos sale, papeles, giro) y placa; fondo «calle».",
+   "media_id": "18113732387264253",
+   "publicado_a": "2026-12-21 15:00",
+   "comentarios": {
+    "A": "18105199160382683",
+    "B": "17908087281609114"
+   }
+  },
+  {
+   "slug": "cine_p3",
+   "serie": "El cine",
+   "parte": 3,
+   "publicar": "2026-12-21 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (23 ❤️ + 1 comentario «B» frente a 3 ❤️, leído el 21-dic ~15:05)",
+   "nota": "Hecho por la ejecución de las 14:50 del 21-dic (voz 449 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: atraviesa, gorra, gorra_tu, creditos2, saca5.",
+   "media_id": "18656620741034485",
+   "publicado_a": "2026-12-21 19:00",
+   "comentarios": {
+    "A": "18127797664729073",
+    "B": "18590516341079987"
+   }
+  },
+  {
+   "slug": "gimnasio_p4",
+   "serie": "El gimnasio",
+   "parte": 4,
+   "publicar": "2026-12-22 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "A (27 ❤️ + 3 comentarios «A» frente a 5 ❤️, leído el 21-dic ~19:05)",
+   "nota": "FINAL de El gimnasio. Hecho por la ejecución de las 18:50 del 21-dic (voz 504 créditos, 63,4 s; vídeo 65,3 s). Escenas nuevas en motor2d: bajan, reinicio; palanca_baja con 'cuando', brazo con 'apaga', pulsera con 'siete'. Elección = próxima historia: A El aeropuerto / B La biblioteca.",
+   "media_id": "18658893337025914",
+   "publicado": "2026-12-22 12:00"
+  },
+  {
+   "slug": "espera_p4",
+   "serie": "La sala de espera",
+   "parte": 4,
+   "publicar": "2026-12-22 15:00",
+   "estado": "publicado",
+   "video": "videos/espera_p4.mp4",
+   "miniatura": "videos/espera_p4.jpg",
+   "guion": "guiones/espera_p4.json",
+   "media_id": "17911547187606890",
+   "publicado_a": "2026-12-22 15:00",
+   "opcion_elegida": "B (2 ❤️ frente a 0)",
+   "comentarios": {
+    "A": "18137789206796692",
+    "B": "18187036297439604"
+   }
+  },
+  {
+   "slug": "cine_p4",
+   "serie": "El cine",
+   "parte": 4,
+   "publicar": "2026-12-22 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "B (11 ❤️ frente a 2 ❤️, leído el 22-dic ~15:05)",
+   "nota": "FINAL de El cine. Hecho por la ejecución de las 14:50 del 22-dic (voz 481 créditos, 65,3 s; vídeo 67,1 s). Escenas nuevas en motor2d: nino5, gorra_nino, reflejo_cine; acomodador con 'quien' (yo|nino). Elección = próxima historia: A El hotel / B El colegio.",
+   "video": "videos/cine_p4.mp4",
+   "miniatura": "videos/cine_p4.jpg",
+   "guion": "guiones/cine_p4.json",
+   "media_id": "18175154176466873",
+   "publicado_a": "2026-12-22 19:00",
+   "comentarios": {
+    "A": "18101353574124236",
+    "B": "17997159024117160"
+   }
+  },
+  {
+   "slug": "biblioteca_p1",
+   "serie": "La biblioteca",
+   "parte": 1,
+   "publicar": "2026-12-23 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "opcion_elegida": "La biblioteca (B: 1 ❤️ frente a 0 en el final de El gimnasio, leído el 22-dic ~19:10, datos en caché)",
+   "guion": "guiones/biblioteca_p1.json",
+   "nota": "Voz hecha por la ejecución de las 11:50 del 23-dic (498 créditos, 65,5 s; esta vez ElevenLabs no la rechazó); vídeo 67,4 s.",
+   "media_id": "17961971856274569",
+   "publicado_a": "2026-12-23 12:00",
+   "video": "videos/biblioteca_p1.mp4",
+   "miniatura": "videos/biblioteca_p1.jpg",
+   "comentarios": {
+    "A": "18123733030785987",
+    "B": "18125173366767089"
+   }
+  },
+  {
+   "slug": "hotel_p1",
+   "serie": "El hotel",
+   "parte": 1,
+   "publicar": "2026-12-23 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/hotel_p1.mp4",
+   "miniatura": "videos/hotel_p1.jpg",
+   "guion": "guiones/hotel_p1.json",
+   "opcion_elegida": "Historia nueva (El hotel: opción A del final de El cine; sin votos, la eligió Claude)",
+   "nota": "Hecho por la ejecución de las 11:50 del 23-dic (voz 543 créditos, 69,4 s; vídeo 71,2 s). Escenas nuevas en motor2d: hotel (modo giro), tarjeta, recepcionista, mirilla, puertas, llama409; fondo 'hotel' para el móvil.",
+   "media_id": "18241643887323338",
+   "publicado": "2026-12-23 15:00"
+  },
+  {
+   "slug": "colegio_p1",
+   "serie": "El colegio",
+   "parte": 1,
+   "publicar": "2026-12-23 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/colegio_p1.mp4",
+   "miniatura": "videos/colegio_p1.jpg",
+   "guion": "guiones/colegio_p1.json",
+   "opcion_elegida": "Historia nueva (El colegio: opción B del final de El cine; sin votos, la eligió Claude)",
+   "nota": "Hecho por la ejecución de las 14:50 del 23-dic tras publicar hotel_p1 (voz 457 créditos, 60,8 s; vídeo 62,6 s). Escenas nuevas en motor2d: clase (+giro con números), directora, fotoclase (+final), rompe, vuelta; fondo 'clase' para el móvil.",
+   "media_id": "17983088394191042",
+   "publicado": "2026-12-23 19:00",
+   "comentarios": {
+    "A": "17935303599430648",
+    "B": "18151506148609142"
+   }
+  },
+  {
+   "slug": "biblioteca_p2",
+   "serie": "La biblioteca",
+   "parte": 2,
+   "publicar": "2026-12-24 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/biblioteca_p2.mp4",
+   "miniatura": "videos/biblioteca_p2.jpg",
+   "guion": "guiones/biblioteca_p2.json",
+   "opcion_elegida": "B (29 ❤️ en el comentario B + 1 comentario «La b», frente a 3 ❤️ en la A)",
+   "nota": "Hecho por la ejecución de las 18:50 del 23-dic tras publicar colegio_p1 (voz 509 créditos, 66,2 s; vídeo 68,0 s). Escenas nuevas en motor2d: sale9 y corre9 (el señor de la mesa 9 en la puerta de SALIDA).",
+   "media_id": "18135696466840208",
+   "publicado_a": "2026-12-24 12:00",
+   "comentarios": {
+    "A": "18100785320154320",
+    "B": "17922701994509602"
+   }
+  },
+  {
+   "slug": "hotel_p2",
+   "serie": "El hotel",
+   "parte": 2,
+   "publicar": "2026-12-24 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/hotel_p2.mp4",
+   "miniatura": "videos/hotel_p2.jpg",
+   "guion": "guiones/hotel_p2.json",
+   "opcion_elegida": "B (40 ❤️ en el comentario B + 1 comentario «B», frente a 1 ❤️ en la A)",
+   "nota": "Hecho por la ejecución de las 11:50 del 24-dic tras publicar biblioteca_p2 (voz 531 créditos, 68,5 s). Escenas nuevas en motor2d: dentro409, tarjetas, cornisa, llama412; mirilla con 'pasillo'.",
+   "media_id": "18124135967604151",
+   "publicado_a": "2026-12-24 15:00",
+   "comentarios": {
+    "A": "18122157974170302",
+    "B": "18111707774529944"
+   }
+  },
+  {
+   "slug": "colegio_p2",
+   "serie": "El colegio",
+   "parte": 2,
+   "publicar": "2026-12-24 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/colegio_p2.mp4",
+   "miniatura": "videos/colegio_p2.jpg",
+   "guion": "guiones/colegio_p2.json",
+   "opcion_elegida": "A (25 ❤️ en el comentario A + 7 comentarios «A», frente a 1 ❤️ en la B)",
+   "nota": "Hecho por la ejecución de las 14:50 del 24-dic tras publicar hotel_p2 (voz 495 créditos, 67,8 s). Escenas nuevas en motor2d: mitad, celo, sotano; rompe con animación.",
+   "media_id": "18226498585350837",
+   "publicado_a": "2026-12-24 19:00",
+   "comentarios": {
+    "A": "17925593787530112",
+    "B": "18165788797506130"
+   }
+  },
+  {
+   "slug": "biblioteca_p3",
+   "serie": "La biblioteca",
+   "parte": 3,
+   "publicar": "2026-12-25 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/biblioteca_p3.mp4",
+   "miniatura": "videos/biblioteca_p3.jpg",
+   "guion": "guiones/biblioteca_p3.json",
+   "opcion_elegida": "B (5 ❤️ en el comentario B frente a 0 en la A, a las 19:05 del 24-dic)",
+   "nota": "FINAL de La biblioteca. Hecho por la ejecución de las 18:50 del 24-dic tras publicar colegio_p2 (voz 559 créditos, 71,7 s; vídeo 73,5 s). Nuevo en motor2d: sale9 con modo 'vuelve' (se le borra la sonrisa y la puerta se le cierra) y 'quien': 'malo' (la bibliotecaria con gafas). Próxima historia a votar: A Nochebuena (plato de más) / B El aeropuerto (vuelo de hace 20 años).",
+   "media_id": "18260010031309916",
+   "publicado_a": "2026-12-25 12:00",
+   "comentarios": {
+    "A": "18089616251367162",
+    "B": "18157898872553611"
+   }
+  },
+  {
+   "slug": "hotel_p3",
+   "serie": "El hotel",
+   "parte": 3,
+   "publicar": "2026-12-25 15:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/hotel_p3.mp4",
+   "miniatura": "videos/hotel_p3.jpg",
+   "guion": "guiones/hotel_p3.json",
+   "opcion_elegida": "A (2 ❤️ en el comentario A frente a 1 en la B)",
+   "nota": "FINAL. Hecho por la ejecución de las 11:50 del 25-dic tras publicar biblioteca_p3 (voz 503 créditos, 62,8 s). Escena nueva en motor2d: ventana412 (duerme/despierta/fuera).",
+   "media_id": "18121815440014862",
+   "publicado_a": "2026-12-25 15:00",
+   "comentarios": {
+    "A": "17927059923525898",
+    "B": "18097853339710237"
+   }
+  },
+  {
+   "slug": "colegio_p3",
+   "serie": "El colegio",
+   "parte": 3,
+   "publicar": "2026-12-25 19:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/colegio_p3.mp4",
+   "miniatura": "videos/colegio_p3.jpg",
+   "guion": "guiones/colegio_p3.json",
+   "opcion_elegida": "B (3 ❤️ en el comentario B + comentario «Bbbbbbbbbb», frente a 1 ❤️ en la A, datos del análisis de las 11:50)",
+   "nota": "FINAL. Hecho por la ejecución de las 14:50 del 25-dic tras publicar hotel_p3 (voz 483 créditos, 62,7 s; vídeo 64,5 s). Escenas nuevas en motor2d: foto1996 (normal/dorso), bajan_clase, foto2026; directora con fondo sotano y móvil; fondo «sotano». Próxima historia a votar: A El dentista / B La autoescuela.",
+   "media_id": "18230143621353315",
+   "publicado_a": "2026-12-25 19:00",
+   "comentarios": {
+    "A": "18034054571864464",
+    "B": "18345807874277233"
+   }
+  }
+ ]
 }
