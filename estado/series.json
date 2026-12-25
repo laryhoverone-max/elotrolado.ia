@@ -1987,7 +1987,7 @@
         "A": "Rompes la foto antes del timbre",
         "B": "Te das la vuelta y le miras"
       },
-      "nota": "P2 publicada el 24-dic 19:00. La P3 es el FINAL.",
+      "nota": "P3 (FINAL) hecha, en cola para el 25-dic 19:00. Al publicarla, marcar la serie como terminada; sus votos eligen una historia NUEVA (A El dentista / B La autoescuela).",
       "comentarios": {
         "1": {
           "A": "17935303599430648",
@@ -2008,7 +2008,13 @@
       "final_P2": {
         "A": "Pegas los trozos con celo antes de que acabe el recreo",
         "B": "Bajas al sótano a buscar la foto de 1996, donde también eran 30"
-      }
+      },
+      "votos_P2": {
+        "A": "1 ❤️",
+        "B": "3 ❤️ + comentario «Bbbbbbbbbb»",
+        "gana": "B"
+      },
+      "trama_P3": "(B) Bajas al sótano: la caja de 1996 está abierta. En la foto (30 alumnos) en tu sitio hay una niña con gafas y detrás él, igual, ni un día más viejo. Detrás de la foto: «La que sobra se queda para siempre» y la firma de la directora. Ella baja la escalera: «Yo también conté dos veces». Giro de grupo: bajan tus compañeros contando con su voz y te señalan: «Treinta». Giro: el número desconocido era la directora («Gracias. Ya me puedo ir»). Al día siguiente, nueva foto: en tu sitio una niña nueva y detrás, pálida y sonriendo, tú. FINAL."
     }
   ]
 }

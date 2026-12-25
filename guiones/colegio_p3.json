@@ -1,0 +1,176 @@
+{
+ "serie": "El colegio",
+ "parte": 3,
+ "salida": "colegio_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   20,
+   20,
+   20
+  ],
+  "peinado": "largo",
+  "chaqueta": null,
+  "camiseta": [
+   240,
+   120,
+   40
+  ],
+  "pantalon": [
+   40,
+   60,
+   110
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   240,
+   205,
+   180
+  ],
+  "piel_s": [
+   210,
+   172,
+   148
+  ],
+  "pelo": [
+   170,
+   170,
+   176
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   120,
+   60,
+   150
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   60,
+   40,
+   80
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "sotano",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "azul"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Bajas al sótano. La caja de mil novecientos noventa y seis ya está abierta."
+  },
+  {
+   "tipo": "foto1996",
+   "voz": "Treinta alumnos. En tu sitio, una niña con gafas. Detrás, con la mano en su hombro: él. Igual que hoy."
+  },
+  {
+   "tipo": "foto1996",
+   "modo": "dorso",
+   "cuando": 0.15,
+   "tension": true,
+   "pills": [
+    [
+     "DETRÁS DE LA FOTO",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Detrás pone: «La que sobra se queda para siempre». Y la firma de la directora."
+  },
+  {
+   "tipo": "directora",
+   "fondo": "sotano",
+   "movil": true,
+   "tension": true,
+   "pills": [
+    [
+     "LA DIRECTORA",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Se enciende la luz. La directora baja la escalera: «Yo también conté dos veces»."
+  },
+  {
+   "tipo": "bajan_clase",
+   "cuando": 0.1,
+   "tension": true,
+   "pills": [
+    [
+     "«…VEINTINUEVE, TREINTA»",
+     "rojo"
+    ]
+   ],
+   "voz": "Detrás bajan tus compañeros, todos a la vez, contando con su voz. Te señalan: «Treinta»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "sotano",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Gracias.",
+    "Ya me puedo ir."
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "ERA ELLA",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el móvil. El número desconocido. Y la directora, delante de ti, escribe: «Gracias. Ya me puedo ir»."
+  },
+  {
+   "tipo": "foto2026",
+   "cuando": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "AL DÍA SIGUIENTE",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Al día siguiente, nueva foto. En tu sitio, una niña nueva. Y detrás, pálida, con la mano en su hombro… estás tú. Sonriendo."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "El dentista: un diente de más",
+    "imagen": "clase"
+   },
+   "B": {
+    "titulo": "La autoescuela: la calle 0",
+    "imagen": "sotano"
+   },
+   "voz": "Fin de El colegio. Elige la próxima historia. La A: el dentista, con un diente de más. O la B: la autoescuela, con una calle que no existe. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú habrías bajado al sótano? En la foto de 1996 también eran 30… y la que sobraba era la directora. 📸\nEL COLEGIO · Parte 3 · FINAL. Antes: rompiste la foto y la que sobraba pasaste a ser tú. Tú eliges la próxima historia: escribe A o B, o vota con ❤️ en el comentario A o B. Guárdalo y envíaselo a quien siempre sale cortado en las fotos de clase.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas",
+ "comentario_A": "🅰️ La A · El dentista: tu radiografía tiene un diente de más (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · La autoescuela: el coche frena solo en una calle que no existe (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.9
+ },
+ "final": true
+}

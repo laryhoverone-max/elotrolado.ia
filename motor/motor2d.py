@@ -15,7 +15,7 @@ Para una historia en otro sitio, añade aquí una función esc_xxx y regístrala
 import json, math, os, random, re, subprocess, sys
 from multiprocessing import Pool
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -436,6 +436,8 @@ def fondo(nom, t):
         img = _hotel(t, off=260)
     elif nom == "clase":
         img = _clase(t)
+    elif nom == "sotano":
+        img = _sotano(t, linterna=False, luz=1.0)
     elif nom == "mar":
         cielo(img, t, sol=(880, 300)); mar(img, t, 1000, 1250); barandilla(img, 1250)
     else:
@@ -4530,11 +4532,20 @@ def esc_clase(e, t, k):
 
 def esc_directora(e, t, k):
     """La directora entra en clase sonriendo (cara de mala, gafas, chaqueta morada, carpeta con la foto)."""
-    img = Image.new("RGB", (W, H)); _pared_clase(img, t); img = img.filter(ImageFilter.GaussianBlur(5))
+    if e.get("fondo") == "sotano":
+        img = _sotano(t, linterna=False, luz=ease((k-0.05)/0.08)).filter(ImageFilter.GaussianBlur(4)); _escalera(img)
+    else:
+        img = Image.new("RGB", (W, H)); _pared_clase(img, t); img = img.filter(ImageFilter.GaussianBlur(5))
     a = ease(k/0.55); s = 0.9+0.75*a; pie = 1230+520*a; m = malo(); top = pie-755*s
     cuerpo(img, 540, top, s, m, fase=t*5.5, anda=1.0 if k < 0.55 else 0.0, mira=(0, 0.1), sonrisa=0.4+0.55*ease((k-0.3)/0.3), cierre=parpadeo(t, 3.4), t=t)
     hy = top+95*s; _gafas_finas(img, 540, hy+82*s*0.02, 82*s)
     d = ImageDraw.Draw(img); bx, by = 540-150*s, top+(95+300)*s
+    if e.get("movil"):  # en vez de la carpeta, el móvil encendido en la mano
+        bx = 540+150*s
+        d.rounded_rectangle([bx-34*s, by-110*s, bx+34*s, by+10*s], radius=int(10*s), fill=(30, 30, 36))
+        d.rounded_rectangle([bx-26*s, by-100*s, bx+26*s, by], radius=int(6*s), fill=(160, 220, 255))
+        d.ellipse([bx-30*s, by-20*s, bx+30*s, by+40*s], fill=T(m["piel"]))
+        return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
     d.rounded_rectangle([bx-70*s, by-100*s, bx+70*s, by+10*s], radius=int(8*s), fill=(250, 250, 250), outline=(60, 60, 70), width=max(2, int(4*s)))
     d.rectangle([bx-56*s, by-86*s, bx+56*s, by-10*s], fill=(120, 180, 230))
     for i in range(3):
@@ -4542,7 +4553,7 @@ def esc_directora(e, t, k):
     d.ellipse([bx+20*s, by-50*s, bx+70*s, by], fill=T(m["piel"]))
     return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
 
-def _foto(t, k, final=False, roto=0.0, cambio=False, celo=False, mano=True):
+def _foto(t, k, final=False, roto=0.0, cambio=False, celo=False, mano=True, nueva=None):
     """Tus manos sujetan la foto de clase: 3 filas de 10. El que sobra, detrás de ti, con la mano en tu hombro."""
     img = Image.new("RGB", (W, H)); degradado(img, COL_MESA, COL_MESA_O); d = ImageDraw.Draw(img)
     oy = math.sin(t*1.5)*6; x0, y0, x1, y1 = 70, 330+oy, 1010, 1260+oy
@@ -4565,13 +4576,13 @@ def _foto(t, k, final=False, roto=0.0, cambio=False, celo=False, mano=True):
                 continue
             sp = prota() if es_tu else sob if es_sobra else gente(17, fila*10+i)
             malo_f = es_sobra
-            if cambio and es_tu: sp, malo_f = sob, True  # él en tu sitio
-            elif cambio and es_sobra: sp, malo_f = dict(prota(), piel=(226, 228, 222), piel_s=(196, 198, 194), camiseta=(120, 124, 130)), False  # tú, pálida, detrás
+            if cambio and es_tu: sp, malo_f = (nueva, False) if nueva else (sob, True)  # él (o una niña nueva) en tu sitio
+            elif cambio and es_sobra: sp, malo_f = dict(prota(), piel=(226, 228, 222), piel_s=(196, 198, 194), camiseta=(120, 124, 130)), bool(nueva)  # tú, pálida, detrás
             pd.rounded_rectangle([x-r*1.3, yy+r*0.8, x+r*1.3, yy+r*4.2], radius=int(r), fill=T(sp.get("camiseta", (120, 120, 160))))
             mir = (0.0, 0.2)
             if es_sobra and final: mir = (0.0, 0.9)
-            if cambio and es_sobra: mir = (0.0, 0.9)
-            cabeza(ph, x, yy, r, dict(sp, malo=True) if malo_f else sp, mira=mir, cierre=0.0, sonrisa=(0.95 if (final or cambio) else 0.6) if malo_f else 0.5, miedo=1.0 if (cambio and es_sobra) else 0.0)
+            if cambio and es_sobra: mir = (0.0, 0.2) if nueva else (0.0, 0.9)
+            cabeza(ph, x, yy, r, dict(sp, malo=True) if malo_f else sp, mira=mir, cierre=0.0, sonrisa=(0.95 if (final or cambio) else 0.6) if malo_f else 0.5, miedo=1.0 if (cambio and es_sobra and not nueva) else 0.0)
             pd = ImageDraw.Draw(ph)
     # la mano del que sobra en tu hombro
     hx = 50+tu_i*(pw-100)/9+10
@@ -4633,6 +4644,29 @@ def esc_celo(e, t, k):
     """Opción A (P2): pegas los trozos con celo."""
     img, _ = _foto(t, 1.0, roto=1.0, celo=True, mano=False); return zoom(img, 1.05, 0.5, 0.45)
 
+def _sotano(t, linterna=True, luz=0.0):
+    """Fondo del sótano: estanterías con cajas por años. Sin linterna y con luz=1, la bombilla del techo encendida."""
+    img = Image.new("RGB", (W, H)); degradado(img, (120, 110, 100), (70, 62, 58)); d = ImageDraw.Draw(img)
+    for f in range(4):
+        y = 260+f*330; d.rectangle([40, y+200, 1040, y+222], fill=(110, 76, 44))
+        for i in range(6):
+            x = 60+i*165; hh = 150+(i*37+f*53) % 40
+            d.rectangle([x, y+200-hh, x+140, y+200], fill=(214, 178, 120), outline=(150, 116, 70), width=4)
+            d.text((x+70, y+200-hh/2), str(1990+((i+f*6) % 12)), font=F(FX, 34), fill=(90, 60, 30), anchor="mm")
+    if not linterna:
+        osc = 0.75*(1-luz)
+        img = Image.blend(img, Image.new("RGB", (W, H), (10, 8, 8)), osc); d = ImageDraw.Draw(img)
+        d.line([(540, 0), (540, 90)], fill=(40, 40, 40), width=6)
+        d.ellipse([505, 80, 575, 160], fill=(255, 240, 170) if luz > 0.5 else (90, 90, 80))
+    return img
+
+def _escalera(img):
+    d = ImageDraw.Draw(img)
+    for j in range(9):  # escalera que baja desde arriba a la izquierda
+        x = 20+j*40; y = 300+j*120
+        d.polygon([(x, y), (x+300, y), (x+300, y+40), (x, y+40)], fill=(150, 140, 128))
+        d.rectangle([x, y+40, x+300, y+120], fill=(96, 88, 80))
+
 def esc_sotano(e, t, k):
     """Opción B (P2): el sótano del colegio, cajas de fotos viejas y una foto en sepia «1996 · 30 ALUMNOS» bajo tu linterna."""
     img = Image.new("RGB", (W, H)); degradado(img, (120, 110, 100), (70, 62, 58)); d = ImageDraw.Draw(img)
@@ -4669,6 +4703,91 @@ def esc_vuelta(e, t, k):
 ESC.update({"clase": esc_clase, "directora": esc_directora, "fotoclase": esc_fotoclase, "rompe": esc_rompe, "vuelta": esc_vuelta,
             "mitad": esc_mitad, "celo": esc_celo, "sotano": esc_sotano})
 MINI_Y.update({"mitad": 520, "celo": 520, "sotano": 560})
+
+def esc_foto1996(e, t, k):
+    """La foto de 1996 en sepia, en tus manos. modo normal: círculo en la niña de gafas (en tu sitio) y en él, detrás.
+    modo 'dorso': le das la vuelta (en "cuando") y se lee «La que sobra se queda» con la firma de la directora."""
+    img = _sotano(t, linterna=False, luz=0.0).filter(ImageFilter.GaussianBlur(8)); d = ImageDraw.Draw(img)
+    oy = math.sin(t*1.5)*6; x0, y0, x1, y1 = 80, 380+oy, 1000, 1240+oy
+    q = e.get("cuando", 0.25); dorso = e.get("modo") == "dorso" and k > q
+    golpe = max(0, 1-abs(k-q)/0.05) if e.get("modo") == "dorso" else 0
+    d.rectangle([x0, y0, x1, y1], fill=(236, 222, 190), outline=(120, 90, 60), width=8)
+    if not dorso:
+        ph = Image.new("RGB", (int(x1-x0-60), int(y1-y0-160))); pw, phh = ph.size
+        degradado(ph, (190, 160, 120), (150, 116, 80), 0, phh)
+        pos = {}
+        for fila, (yy, r) in enumerate(((120, 28), (240, 31), (370, 35))):
+            for i in range(10):
+                x = 46+i*(pw-92)/9
+                if fila == 1 and i == 4: x += 18
+                if fila == 2 and i == 4: sp = {"piel": (240, 205, 180), "piel_s": (210, 172, 148), "pelo": (60, 40, 30), "peinado": "largo", "camiseta": (200, 200, 200)}
+                elif fila == 1 and i == 4: sp = dict(_sobra(), malo=True)
+                else: sp = gente(96, fila*10+i)
+                ImageDraw.Draw(ph).rounded_rectangle([x-r*1.3, yy+r*0.8, x+r*1.3, yy+r*4.2], radius=int(r), fill=T(sp.get("camiseta", (120, 120, 160))))
+                cabeza(ph, x, yy, r, sp, mira=(0, 0.2), cierre=0.0, sonrisa=0.95 if sp.get("malo") else 0.5, miedo=0.0)
+                pos[(fila, i)] = (x, yy, r)
+        x, yy, r = pos[(2, 4)]; _gafas_finas(ph, x, yy+r*0.05, r)
+        hx = pos[(1, 4)][0]-8; ImageDraw.Draw(ph).rounded_rectangle([hx-4, 370+35*0.9, hx+30, 370+35*1.6], radius=10, fill=_sobra()["piel"])
+        ph = ImageOps.colorize(ph.convert("L"), (60, 36, 20), (246, 226, 190))
+        img.paste(ph, (int(x0+30), int(y0+30))); d = ImageDraw.Draw(img)
+        d.text((540, y1-62), "1996 · 30 ALUMNOS", font=F(FX, 52), fill=(90, 60, 30), anchor="mm")
+        a = ease((k-0.35)/0.1)
+        for (fi, ii), col in (((2, 4), (255, 214, 40)), ((1, 4), (255, 50, 50))):
+            if a <= 0: break
+            x, yy, r = pos[(fi, ii)]; cx, cy = x0+30+x, y0+30+yy+r; rr = (r*2.2+6*math.sin(t*8))
+            d.ellipse([cx-rr, cy-rr*1.2, cx+rr, cy+rr*1.2], outline=col, width=int(8*a)+1)
+        fx, fy = (x0+30+pos[(2, 4)][0])/W, (y0+30+pos[(2, 4)][1])/H
+        z = 1.04+0.9*ease((k-0.5)/0.4)
+    else:
+        f = F(FB, 54)
+        for j, l in enumerate(("La que sobra", "se queda en el colegio", "para siempre.")):
+            d.text((540, y0+240+j*90), l, font=f, fill=(50, 40, 90), anchor="mm")
+        a = ease((k-q-0.25)/0.2)
+        if a > 0:
+            d.text((540, y0+600), "— M. Sanz, 1996", font=F(FX, 50), fill=(50, 40, 90), anchor="mm")
+            d.line([(330, y0+650), (330+420*a, y0+650+math.sin(t)*4)], fill=(50, 40, 90), width=5)
+        fx, fy, z = 0.5, 0.45, 1.04+0.2*ease((k-q)/0.6)
+    sp = prota(); piel = T(sp.get("piel", (176, 118, 84))); manga = T(sp.get("camiseta", (88, 70, 118)))
+    for sx in (-1, 1):
+        hx = 540+sx*440+math.sin(t*36)*4*sx; hy = 1180+oy
+        d.line([(hx+sx*120, H+40), (hx+sx*20, hy+60)], fill=manga, width=170)
+        d.rounded_rectangle([hx-80, hy-40, hx+80, hy+120], radius=60, fill=piel)
+    return rojo(zoom(img, z, fx, fy, dx=math.sin(t*40)*10*golpe), e, k, q, 0.14)
+
+def esc_bajan_clase(e, t, k):
+    """Giro de grupo: tus compañeros bajan la escalera del sótano en fila, a la vez, con cara de malo, y cuentan: a ti te dicen «30»."""
+    img = _sotano(t, linterna=False, luz=1.0).filter(ImageFilter.GaussianBlur(3)); _escalera(img)
+    q = e.get("cuando", 0.15); n = 6
+    for j in range(n):
+        a = ease((k-q-j*0.05)/0.35)
+        x = 120+j*40+a*(140+j*95); y = 300+j*120*(1-a*0.2)+a*(700-j*40)
+        s = 0.55+0.25*a
+        cuerpo(img, x, y, s, dict(gente(41, j), malo=True), fase=t*6+j, anda=1.0 if a < 1 else 0.0, mira=(0.3, 0.3), sonrisa=0.9, cierre=0.0, t=t)
+    d = ImageDraw.Draw(img); c = (k-q-0.25)/0.45
+    for j in range(n):
+        if c*n > j:
+            x = 120+j*40+(140+j*95); y = 300+j*120*0.8+(700-j*40)-60
+            d.ellipse([x-50, y-50, x+50, y+50], fill=(255, 220, 60), outline=(40, 30, 20), width=5)
+            d.text((x, y), str(24+j), font=F(FX, 54), fill=(40, 30, 20), anchor="mm")
+    if c > 1.0:  # el treinta eres tú: señalan a cámara
+        a = ease((c-1.0)/0.15)
+        d.text((540, 560), "30", font=F(FX, int(260*a)+1), fill=(255, 70, 60), anchor="mm", stroke_width=10, stroke_fill=(30, 10, 10))
+    golpe = max(0, 1-abs(c-1.05)/0.08)
+    return rojo(zoom(img, 1.03+0.12*ease(k)+0.05*golpe, 0.5, 0.55, dx=math.sin(t*40)*10*golpe), e, k, q+0.3, 0.14)
+
+def esc_foto2026(e, t, k):
+    """Al día siguiente: la foto nueva. En tu sitio, una niña nueva; detrás, pálida, con jersey gris y la mano en su hombro, tú, sonriendo."""
+    nueva = {"piel": (200, 150, 110), "piel_s": (170, 122, 88), "pelo": (200, 90, 40), "peinado": "largo", "camiseta": (90, 170, 120)}
+    q = e.get("cuando", 0.4)
+    img, (fx, fy) = _foto(t, k, cambio=k > q, nueva=nueva)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([340, 140, 740, 280], radius=40, fill=(255, 70, 60))
+    d.text((540, 210), "30 / 30", font=F(FX, 90), fill=(255, 255, 255), anchor="mm")
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.05+1.2*ease((k-q)/0.5), fx/W, (fy-60)/H, dx=math.sin(t*40)*8*golpe), e, k, q, 0.14)
+
+ESC.update({"foto1996": esc_foto1996, "bajan_clase": esc_bajan_clase, "foto2026": esc_foto2026})
+MINI_Y.update({"foto1996": 520, "bajan_clase": 700, "foto2026": 520})
 
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")

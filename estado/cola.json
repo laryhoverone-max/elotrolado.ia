@@ -1094,6 +1094,19 @@
         "A": "17927059923525898",
         "B": "18097853339710237"
       }
+    },
+    {
+      "slug": "colegio_p3",
+      "serie": "El colegio",
+      "parte": 3,
+      "publicar": "2026-12-25 19:00",
+      "estado": "pendiente",
+      "estilo": "2d-dia",
+      "video": "videos/colegio_p3.mp4",
+      "miniatura": "videos/colegio_p3.jpg",
+      "guion": "guiones/colegio_p3.json",
+      "opcion_elegida": "B (3 ❤️ en el comentario B + comentario «Bbbbbbbbbb», frente a 1 ❤️ en la A, datos del análisis de las 11:50)",
+      "nota": "FINAL. Hecho por la ejecución de las 14:50 del 25-dic tras publicar hotel_p3 (voz 483 créditos, 62,7 s; vídeo 64,5 s). Escenas nuevas en motor2d: foto1996 (normal/dorso), bajan_clase, foto2026; directora con fondo sotano y móvil; fondo «sotano». Próxima historia a votar: A El dentista / B La autoescuela."
     }
   ]
 }
