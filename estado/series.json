@@ -2024,6 +2024,89 @@
     "A": "Próxima historia: El dentista (tu radiografía tiene un diente de más)",
     "B": "Próxima historia: La autoescuela (el coche frena solo en una calle que no existe)"
    }
+  },
+  {
+   "serie": "Nochebuena",
+   "slug": "nochebuena",
+   "paleta": "nochebuena-rojo-crema-verde",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "protagonista": {
+    "sexo": "hombre",
+    "piel": [
+     240,
+     196,
+     170
+    ],
+    "piel_s": [
+     214,
+     164,
+     138
+    ],
+    "pelo": [
+     196,
+     84,
+     34
+    ],
+    "peinado": "rizos",
+    "chaqueta": null,
+    "camiseta": [
+     30,
+     140,
+     80
+    ],
+    "pantalon": [
+     50,
+     50,
+     70
+    ]
+   },
+   "malo": {
+    "sexo": "mujer",
+    "piel": [
+     236,
+     204,
+     184
+    ],
+    "piel_s": [
+     208,
+     170,
+     150
+    ],
+    "pelo": [
+     226,
+     226,
+     232
+    ],
+    "peinado": "rizos",
+    "chaqueta": [
+     200,
+     30,
+     44
+    ],
+    "camiseta": [
+     250,
+     250,
+     250
+    ],
+    "pantalon": [
+     60,
+     40,
+     50
+    ],
+    "malo": true
+   },
+   "aliado": "Número desconocido que escribe al móvil (aún sin cara).",
+   "trama": "Cena de Nochebuena en casa de la abuela: 11 platos y 10 personas; la silla de más está vacía pero su copa está medio vacía. Regla de la abuela: «El plato de más no se toca. Es para el que viene» y tú te comiste una gamba de ese plato. La abuela (pelo blanco rizado, gafas, rebeca roja, cara de mala): «¿Quién ha probado el plato de él?». Móvil: «No te sientes en esa silla. Antes de las doce, sal por la cocina. Y no abras a nadie». Giro de grupo: la familia deja los cubiertos a la vez, se gira y dice con la voz de la abuela «Ya ha llegado»; solo tu primo pequeño (pelirrojo, camiseta amarilla) llora. Giro final: la tarjeta del plato de más, en blanco, ahora pone «Para ti». Suena el timbre.",
+   "final_P1": {
+    "A": "Sales por la ventana de la cocina antes de las doce",
+    "B": "Abres la puerta a quien llama"
+   },
+   "nota": "Elegida en el final de La biblioteca (A: 1 ❤️ frente a 0). P1 en cola para el 26-dic 12:00. Escenas en motor2d: mesa_nb (modo giro), plato_mas, abuela_nb, tarjeta_nb, cocina_nb, puerta_nb; fondo 'nochebuena'. Cerrar en 3 partes.",
+   "comentarios": {},
+   "ultima_publicacion": null
   }
  ]
 }

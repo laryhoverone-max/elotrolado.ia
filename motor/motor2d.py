@@ -4789,6 +4789,235 @@ def esc_foto2026(e, t, k):
 ESC.update({"foto1996": esc_foto1996, "bajan_clase": esc_bajan_clase, "foto2026": esc_foto2026})
 MINI_Y.update({"foto1996": 520, "bajan_clase": 700, "foto2026": 520})
 
+# ======================================================================== escenas: Nochebuena (25-dic)
+NB_PARED, NB_PARED_O = (250, 226, 196), (236, 196, 160)
+NB_MANTEL, NB_MANTEL_O = (214, 40, 52), (176, 26, 40)
+NB_SUELO = (176, 112, 70)
+MINI_Y.update({"mesa_nb": 820, "plato_mas": 600, "abuela_nb": 380, "tarjeta_nb": 560, "cocina_nb": 520, "puerta_nb": 300})
+
+def _abuela(): return malo()
+
+def _pared_nb(img, t, hora="23:40"):
+    degradado(img, NB_PARED, NB_PARED_O, 0, 900); d = ImageDraw.Draw(img)
+    # ventana de noche con nieve
+    d.rounded_rectangle([90, 180, 400, 640], radius=20, fill=(250, 250, 250))
+    d.rectangle([110, 200, 380, 620], fill=(40, 60, 130))
+    rg = rnd(77)
+    for _ in range(34):
+        x = 110+rg.random()*270; y = 200+((rg.random()*420+t*(30+rg.random()*30)) % 420)
+        r_ = 3+rg.random()*4; d.ellipse([x-r_, y-r_, x+r_, y+r_], fill=(250, 250, 255))
+    d.line([(245, 200), (245, 620)], fill=(250, 250, 250), width=10); d.line([(110, 410), (380, 410)], fill=(250, 250, 250), width=10)
+    # reloj
+    d.ellipse([480, 120, 620, 260], fill=(250, 250, 250), outline=(120, 70, 40), width=10)
+    d.line([(550, 190), (550, 142)], fill=(30, 30, 30), width=7); d.line([(550, 190), (528, 214)], fill=(200, 40, 40), width=5)
+    d.rounded_rectangle([470, 280, 630, 340], radius=16, fill=(40, 30, 30)); d.text((550, 310), hora, font=F(FX, 40), fill=(255, 220, 90), anchor="mm")
+    # árbol de Navidad con luces que parpadean
+    for i, (w, y) in enumerate(((120, 330), (170, 470), (220, 620), (260, 780))):
+        d.polygon([(860, y-150), (860-w, y), (860+w, y)], fill=(40, 150, 80) if i % 2 == 0 else (30, 130, 70))
+    d.rectangle([840, 780, 880, 860], fill=(120, 70, 40))
+    d.polygon([(860, 150), (875, 190), (915, 190), (882, 214), (895, 254), (860, 230), (825, 254), (838, 214), (805, 190), (845, 190)], fill=(255, 210, 40))
+    luces = [(255, 80, 80), (255, 220, 60), (80, 170, 255), (250, 250, 250)]
+    for j in range(26):
+        rj = rnd(j*7+3); yy = 230+rj.random()*540; ww = 30+(yy-180)/600*230
+        xx = 860+(rj.random()*2-1)*ww*0.8; on = (math.sin(t*3+j*1.7) > -0.2)
+        d.ellipse([xx-9, yy-9, xx+9, yy+9], fill=luces[j % 4] if on else (90, 90, 90))
+    # guirnalda de luces en la pared
+    for j in range(18):
+        x = 40+j*60; y = 70+math.sin(j*0.7)*14; on = (math.sin(t*4+j*2.1) > -0.3)
+        d.ellipse([x-10, y-10, x+10, y+10], fill=luces[j % 4] if on else (110, 100, 90))
+    d.line([(40+j*60, 70+math.sin(j*0.7)*14) for j in range(18)], fill=(60, 90, 50), width=4)
+    d.rectangle([0, 900, W, H], fill=NB_SUELO)
+    for j in range(10): d.line([(0, 910+j*j*12), (W, 910+j*j*12)], fill=(150, 92, 56), width=4)
+    return d
+
+def _plato(d, x, y, s, comida=True, falta=False, tarjeta=None, copa=1.0, t=0.0):
+    d.ellipse([x-95*s, y-40*s, x+95*s, y+40*s], fill=(246, 246, 246), outline=(200, 200, 206), width=max(2, int(4*s)))
+    d.ellipse([x-60*s, y-24*s, x+60*s, y+24*s], fill=(236, 236, 240))
+    if comida:
+        for i in range(3):
+            if falta and i == 1:
+                d.arc([x-30*s+i*24*s, y-16*s, x-2*s+i*24*s, y+12*s], 200, 520, fill=(200, 180, 170), width=max(1, int(3*s)))
+                continue
+            d.arc([x-34*s+i*24*s, y-16*s, x-4*s+i*24*s, y+14*s], 200, 520, fill=(244, 120, 70), width=max(3, int(9*s)))
+    # copa
+    cx, cy = x+120*s, y-40*s
+    d.polygon([(cx-22*s, cy-60*s), (cx+22*s, cy-60*s), (cx+12*s, cy-10*s), (cx-12*s, cy-10*s)], fill=(230, 236, 246))
+    lv = cy-10*s-(50*s)*copa
+    d.polygon([(cx-12*s-10*s*copa, lv), (cx+12*s+10*s*copa, lv), (cx+12*s, cy-10*s), (cx-12*s, cy-10*s)], fill=(170, 30, 50))
+    d.line([(cx, cy-10*s), (cx, cy+14*s)], fill=(220, 226, 236), width=max(2, int(4*s)))
+    if tarjeta is not None:
+        d.rounded_rectangle([x-46*s, y-92*s, x+46*s, y-50*s], radius=int(6*s), fill=(255, 250, 236), outline=(200, 160, 60), width=max(1, int(3*s)))
+        if tarjeta: d.text((x, y-71*s), tarjeta, font=F(FX, max(8, int(22*s))), fill=(170, 20, 30), anchor="mm")
+
+def _asientos():
+    """Asientos: (lado, i, x, y, s). lado -1 izquierda, 1 derecha, 0 cabecera del fondo."""
+    out = [(0, 0, 540, 930, 0.42)]
+    for lado in (-1, 1):
+        for i in range(5):
+            f = (i+0.5)/5; y = 920+(1780-920)*f; s = 0.45+0.55*f
+            edge = 540+lado*(120+300*f)
+            out.append((lado, i, edge+lado*60*s, y, s))
+    return out
+
+def _mesa_nb(t, k, giro=0.0, cuenta=0.0, vacia_ocupada=False):
+    img = Image.new("RGB", (W, H)); _pared_nb(img, t)
+    asi = _asientos(); tu_pos = None
+    orden = sorted(asi, key=lambda a: a[3])
+    for lado, i, x, y, s in orden:
+        ym = y+30*s
+        if lado == -1 and i == 4:  # la silla de más: vacía
+            d = ImageDraw.Draw(img)
+            d.rounded_rectangle([x-70*s, ym-300*s, x+70*s, ym+40*s], radius=int(30*s), fill=(130, 74, 40))
+            d.rounded_rectangle([x-50*s, ym-280*s, x+50*s, ym-40*s], radius=int(24*s), fill=(160, 96, 56))
+            continue
+        if lado == 0:
+            sp = _abuela(); n = 50
+            _alumno(img, x, ym, s, sp, t, n, malo_=True, miedo=0.0, mira=(-0.5, 0.5) if giro > 0.5 else (0, 0.2))
+            hy = ym-290*s; _gafas_finas(img, x, hy+2, 74*s)
+            continue
+        if lado == -1 and i == 3:
+            tu_pos = (x, ym-290*s)
+            _alumno(img, x, ym, s, prota(), t, 99, miedo=0.3+0.7*giro, mira=(math.sin(t*1.4)*0.9, 0.1) if giro > 0.5 else (0.7, 0.5))
+            continue
+        nino = (lado == 1 and i == 2)
+        sp = gente(25, (lado+2)*10+i)
+        if nino:
+            sp = dict(sp, camiseta=(250, 200, 60), pelo=(200, 120, 50), peinado="rizos")
+            hy = _alumno(img, x, ym, s*0.72, sp, t, 7, miedo=0.9*giro, mira=(0, 1) if giro > 0.5 else (-0.4, 0.3))
+            if giro > 0.5:  # lágrimas
+                d = ImageDraw.Draw(img); r = 74*s*0.72
+                for sx in (-1, 1):
+                    gy = hy+r*0.3+((t*0.9+sx*0.3) % 1)*r*0.8
+                    d.ellipse([x+sx*r*0.36-r*0.07, gy-r*0.1, x+sx*r*0.36+r*0.07, gy+r*0.1], fill=(120, 190, 255))
+            continue
+        tgt = (-0.9 if lado == 1 else 0.6, 0.5)
+        _alumno(img, x, ym, s, sp, t, (lado+2)*10+i, levanta=0.25*giro, malo_=giro > 0.5,
+                miedo=0.0 if giro > 0.5 else 0.1, mira=tgt if giro > 0.5 else (math.sin(t*0.5+i)*0.5, 0.4))
+    d = ImageDraw.Draw(img)
+    d.polygon([(420, 880), (660, 880), (960, 1800), (120, 1800)], fill=NB_MANTEL)
+    d.polygon([(120, 1800), (960, 1800), (970, 1860), (110, 1860)], fill=NB_MANTEL_O)
+    for f in (0.3, 0.6):  # centro de mesa: velas
+        y = 880+920*f; s = 0.5+0.5*f
+        d.rounded_rectangle([540-16*s, y-90*s, 540+16*s, y], radius=int(6*s), fill=(250, 246, 230))
+        fl = 1+0.15*math.sin(t*13+f*9)
+        d.ellipse([540-12*s, y-90*s-34*s*fl, 540+12*s, y-90*s], fill=(255, 200, 60))
+        brillo(img, 540, y-110*s, int(80*s), (255, 220, 140), 0.25); d = ImageDraw.Draw(img)
+    platos = []
+    for lado, i, x, y, s in sorted(asi, key=lambda a: a[3]):
+        if lado == 0: px, py, ss = 540, 925, 0.4
+        else:
+            f = (i+0.5)/5; edge = 540+lado*(120+300*f); px, py, ss = edge-lado*85*s, y+20*s, s*0.85
+        extra = (lado == -1 and i == 4)
+        _plato(d, px, py, ss, falta=extra, tarjeta=("" if extra else None), copa=0.45 if extra else 0.9, t=t)
+        platos.append((px, py, ss, extra))
+    if cuenta > 0:
+        ordn = sorted(platos, key=lambda p: (p[1], p[0]))
+        ordn = [p for p in ordn if not p[3]]+[p for p in ordn if p[3]]
+        for j, (px, py, ss, extra) in enumerate(ordn):
+            a = ease((cuenta-j/11)/0.08)
+            if a <= 0: continue
+            r = 44*max(0.6, ss)*a; by = py-70*ss
+            d.ellipse([px-r, by-r, px+r, by+r], fill=(230, 40, 50) if extra else (255, 220, 60), outline=(40, 30, 20), width=4)
+            d.text((px, by), str(j+1), font=F(FX, int(52*max(0.6, ss)*a)+1), fill=(255, 255, 255) if extra else (40, 30, 20), anchor="mm")
+    if giro > 0.5 and tu_pos:  # bocadillo de toda la familia
+        a = ease((giro-0.5)/0.3)
+        capa(img, lambda d_: d_.rounded_rectangle([170, 400-30*(1-a), 910, 560-30*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
+        d = ImageDraw.Draw(img)
+        d.text((540, 480-30*(1-a)), "«YA HA LLEGADO»", font=F(FX, 64), fill=(200, 20, 30), anchor="mm")
+    return img
+
+def esc_mesa_nb(e, t, k):
+    """La cena: 11 platos y 10 personas. modo 'giro': todos dejan los cubiertos, se giran hacia ti y dicen «Ya ha llegado» (menos el primo pequeño)."""
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.2); a = ease((k-q)/0.06); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _mesa_nb(t, k, giro=0.5+0.5*a if k > q else 0.0)
+        if k > q: img = _mesa_nb(t, k, giro=min(1.0, 0.5+0.5*ease((k-q)/0.3)))
+        return rojo(zoom(img, 1.04+0.12*ease(k)+0.05*golpe, 0.35, 0.6, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
+    img = _mesa_nb(t, k, cuenta=max(0.0, (k-0.05)/0.4))
+    return zoom(img, 1.02+0.1*ease(k), 0.4, 0.55, dx=math.sin(t*0.7)*12)
+
+def esc_plato_mas(e, t, k):
+    """Primer plano del plato de más: tarjeta en blanco, copa medio vacía, falta una gamba… y tu mano con la cola."""
+    img = Image.new("RGB", (W, H)); degradado(img, NB_MANTEL, NB_MANTEL_O); d = ImageDraw.Draw(img)
+    oy = math.sin(t*1.3)*6
+    _plato(d, 470, 920+oy, 3.3, falta=True, tarjeta="", copa=0.45, t=t)
+    for sx in (-1, 1):  # cubiertos
+        d.rounded_rectangle([470+sx*390-14, 760+oy, 470+sx*390+14, 1120+oy], radius=12, fill=(210, 214, 222))
+    sp = prota(); piel = T(sp.get("piel", (230, 180, 150))); manga = T(sp.get("camiseta", (40, 140, 80)))
+    a = ease(k/0.25); hx, hy = 860-200*a, 1650-260*a
+    d.line([(1150, 2000), (hx+60, hy+70)], fill=manga, width=170)
+    d.ellipse([hx-75, hy-75, hx+75, hy+75], fill=piel)
+    d.arc([hx-70, hy-110, hx-10, hy-50], 200, 500, fill=(244, 120, 70), width=16)  # cola de gamba entre los dedos
+    if e.get("tension"):
+        pass
+    return rojo(zoom(img, 1.0+0.15*ease(k), 0.5, 0.5), e, k, 0.6)
+
+def esc_abuela_nb(e, t, k):
+    """La abuela entra desde la cocina con la bandeja (cara de mala, gafas, rebeca roja)."""
+    img = _mesa_nb(t, 0.0).filter(ImageFilter.GaussianBlur(6))
+    a = ease(k/0.55); s = 0.9+0.75*a; pie = 1230+520*a; m = _abuela(); top = pie-755*s
+    cuerpo(img, 540, top, s, m, fase=t*5, anda=1.0 if k < 0.55 else 0.0, mira=(0, 0.1), sonrisa=0.4+0.55*ease((k-0.3)/0.3), cierre=parpadeo(t, 3.4), t=t)
+    hy = top+95*s; _gafas_finas(img, 540, hy+2, 82*s)
+    d = ImageDraw.Draw(img); by = top+(95+330)*s
+    d.ellipse([540-200*s, by-40*s, 540+200*s, by+40*s], fill=(210, 214, 222), outline=(150, 150, 160), width=max(2, int(5*s)))
+    d.ellipse([540-130*s, by-110*s, 540+130*s, by+10*s], fill=(200, 120, 50))  # el pavo
+    d.ellipse([540-90*s, by-100*s, 540+20*s, by-50*s], fill=(230, 160, 80))
+    for sx in (-1, 1): d.ellipse([540+sx*180*s-26*s, by-20*s, 540+sx*180*s+26*s, by+26*s], fill=T(m["piel"]))
+    return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def esc_tarjeta_nb(e, t, k):
+    """La tarjeta del plato de más, que estaba en blanco, se escribe sola: «Para ti». Y suena el timbre."""
+    img = Image.new("RGB", (W, H)); degradado(img, NB_MANTEL, NB_MANTEL_O); d = ImageDraw.Draw(img)
+    q = e.get("cuando", 0.62)
+    golpe = max(0, 1-abs(k-q)/0.06)
+    oy = math.sin(t*1.5)*5; x0, y0, x1, y1 = 140, 560+oy, 940, 1060+oy
+    d.rounded_rectangle([x0+16, y0+20, x1+16, y1+20], radius=30, fill=(120, 16, 26))
+    d.rounded_rectangle([x0, y0, x1, y1], radius=30, fill=(255, 250, 236), outline=(200, 160, 60), width=12)
+    d.text((540, y0+80), "· NOCHEBUENA ·", font=F(FX, 44), fill=(200, 160, 60), anchor="mm")
+    txt = "Para ti"; n = int(len(txt)*ease((k-0.3)/0.25)+0.001)
+    if n > 0: d.text((540, y0+280), txt[:n], font=F(FX, 150), fill=(180, 16, 30), anchor="mm")
+    if k > q:
+        a = ease((k-q)/0.08)
+        for j in range(3):
+            rr = 80+((t*200+j*70) % 220)
+            d.arc([540-rr, 1500-rr, 540+rr, 1500+rr], 200, 340, fill=(255, 230, 120), width=8)
+        d.text((540, 1380), "DING DONG", font=F(FX, int(110*(0.6+0.4*a))), fill=(255, 230, 80), anchor="mm", stroke_width=8, stroke_fill=(40, 10, 10))
+    return rojo(zoom(img, 1.0+0.1*ease(k)+0.04*golpe, 0.5, 0.45, dx=math.sin(t*45)*12*golpe), e, k, q, 0.16)
+
+def esc_cocina_nb(e, t, k):
+    """Opción A: la ventana de la cocina abierta, de noche, con nieve (y el reloj a las 23:58)."""
+    img = Image.new("RGB", (W, H)); degradado(img, (220, 236, 240), (180, 206, 214)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([200, 260, 880, 900], radius=20, fill=(250, 250, 250)); d.rectangle([230, 290, 850, 870], fill=(30, 50, 110))
+    rg = rnd(5)
+    for _ in range(40):
+        x = 230+rg.random()*620; y = 290+((rg.random()*580+t*40) % 580); r_ = 4+rg.random()*5
+        d.ellipse([x-r_, y-r_, x+r_, y+r_], fill=(250, 250, 255))
+    d.polygon([(850, 290), (1020, 220), (1020, 940), (850, 870)], fill=(200, 230, 250))  # hoja abierta
+    d.rectangle([0, 900, W, 1100], fill=(240, 240, 236)); d.rectangle([0, 1100, W, H], fill=(90, 150, 170))
+    for i in range(4): d.ellipse([300+i*130, 960, 380+i*130, 1040], fill=(60, 60, 66))  # fogones
+    d.text((540, 200), "23:58", font=F(FX, 70), fill=(200, 30, 40), anchor="mm")
+    return zoom(img, 1.02+0.06*k, 0.5, 0.4)
+
+def esc_puerta_nb(e, t, k):
+    """Opción B: la puerta de casa con corona; detrás del cristal, una silueta que espera."""
+    img = Image.new("RGB", (W, H)); degradado(img, NB_PARED, NB_PARED_O); d = ImageDraw.Draw(img)
+    d.rectangle([0, 1250, W, H], fill=NB_SUELO)
+    d.rounded_rectangle([300, 240, 780, 1260], radius=20, fill=(120, 60, 34)); d.rounded_rectangle([340, 280, 740, 1260], radius=16, fill=(150, 80, 44))
+    d.rounded_rectangle([400, 320, 680, 640], radius=14, fill=(230, 236, 210))
+    capa(img, lambda d_: [d_.ellipse([490, 380, 590, 480], fill=(20, 20, 26, 200)), d_.rounded_rectangle([450, 460, 630, 640], radius=40, fill=(20, 20, 26, 200))], blur=10)
+    d = ImageDraw.Draw(img)
+    d.ellipse([440, 680, 640, 880], outline=(40, 140, 70), width=36)
+    d.ellipse([520, 840, 560, 880], fill=(220, 30, 40))
+    d.ellipse([690, 760, 726, 796], fill=(230, 190, 60))
+    return zoom(img, 1.02+0.06*k, 0.5, 0.35)
+
+ESC.update({"mesa_nb": esc_mesa_nb, "plato_mas": esc_plato_mas, "abuela_nb": esc_abuela_nb, "tarjeta_nb": esc_tarjeta_nb,
+            "cocina_nb": esc_cocina_nb, "puerta_nb": esc_puerta_nb})
+_fondo_antes_nb = fondo
+def fondo(nom, t):
+    if nom == "nochebuena": return _mesa_nb(t, 0.0)
+    return _fondo_antes_nb(nom, t)
+
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
 def limpia(s): return re.sub(r"\s+", " ", TAG.sub("", s)).strip()

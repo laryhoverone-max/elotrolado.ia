@@ -1,0 +1,167 @@
+{
+ "serie": "Nochebuena",
+ "parte": 1,
+ "salida": "nochebuena_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   196,
+   170
+  ],
+  "piel_s": [
+   214,
+   164,
+   138
+  ],
+  "pelo": [
+   196,
+   84,
+   34
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   30,
+   140,
+   80
+  ],
+  "pantalon": [
+   50,
+   50,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   236,
+   204,
+   184
+  ],
+  "piel_s": [
+   208,
+   170,
+   150
+  ],
+  "pelo": [
+   226,
+   226,
+   232
+  ],
+  "peinado": "rizos",
+  "chaqueta": [
+   200,
+   30,
+   44
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   60,
+   40,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "mesa_nb",
+   "pills": [
+    [
+     "11 PLATOS · 10 PERSONAS",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] En la mesa de Nochebuena hay once platos. Y sois diez. La silla de más está vacía… pero su copa, no."
+  },
+  {
+   "tipo": "plato_mas",
+   "pills": [
+    [
+     "EL PLATO DE MÁS",
+     "naranja"
+    ]
+   ],
+   "voz": "La regla de la abuela: «El plato de más no se toca. Es para el que viene». Y tú te has comido una gamba de ese plato."
+  },
+  {
+   "tipo": "abuela_nb",
+   "tension": true,
+   "pills": [
+    [
+     "LA ABUELA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] La abuela sale de la cocina sonriendo: «¿Quién ha probado el plato de él?». Nadie contesta. Pero ella ya te mira."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "nochebuena",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "No te sientes en esa silla.",
+    "Antes de las doce, sal por la cocina.",
+    "Y no abras a nadie."
+   ],
+   "pills": [
+    [
+     "ANTES DE LAS 12",
+     "rojo"
+    ]
+   ],
+   "voz": "Te llega un mensaje: «No te sientes en esa silla. Antes de las doce, sal por la cocina. Y no abras a nadie»."
+  },
+  {
+   "tipo": "mesa_nb",
+   "modo": "giro",
+   "cuando": 0.2,
+   "tension": true,
+   "pills": [
+    [
+     "«YA HA LLEGADO»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Toda tu familia deja los cubiertos a la vez. Se giran hacia ti. Y dicen, con la voz de la abuela: «Ya ha llegado». Todos menos tu primo, que llora."
+  },
+  {
+   "tipo": "tarjeta_nb",
+   "cuando": 0.68,
+   "tension": true,
+   "pills": [
+    [
+     "PARA TI",
+     "rojo"
+    ]
+   ],
+   "voz": "La tarjeta del plato de más estaba en blanco. Ahora pone: «Para ti». Y suena el timbre."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Sales por la ventana de la cocina",
+    "imagen": "cocina_nb"
+   },
+   "B": {
+    "titulo": "Abres la puerta a quien llama",
+    "imagen": "puerta_nb"
+   },
+   "voz": "¿Qué haces? La A: sales por la ventana de la cocina. O la B: abres la puerta a quien llama. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú qué harías? En la mesa de Nochebuena hay 11 platos… y sois 10. 🎄\nNOCHEBUENA · Parte 1 (historia nueva, la elegisteis en el final de La biblioteca). Escribe A o B, o vota con ❤️ en el comentario A o B. Guárdalo para la parte 2 y envíaselo a quien siempre cuenta los platos de la cena.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #nochebuena",
+ "comentario_A": "🅰️ La A · Sales por la ventana de la cocina antes de las doce (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Abres la puerta a quien llama (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.7
+ }
+}

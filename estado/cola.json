@@ -1113,6 +1113,19 @@
     "A": "18034054571864464",
     "B": "18345807874277233"
    }
+  },
+  {
+   "slug": "nochebuena_p1",
+   "serie": "Nochebuena",
+   "parte": 1,
+   "publicar": "2026-12-26 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/nochebuena_p1.mp4",
+   "miniatura": "videos/nochebuena_p1.jpg",
+   "guion": "guiones/nochebuena_p1.json",
+   "opcion_elegida": "Historia nueva elegida en el final de La biblioteca: A Nochebuena (1 ❤️ frente a 0)",
+   "nota": "Hecho por la ejecución de las 18:50 del 25-dic tras publicar colegio_p3 (voz 443 créditos, 59,5 s; vídeo 61,4 s)."
   }
  ]
 }
