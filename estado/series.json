@@ -2030,9 +2030,11 @@
    "slug": "nochebuena",
    "paleta": "nochebuena-rojo-crema-verde",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "17929240803466014"
+   },
    "protagonista": {
     "sexo": "hombre",
     "piel": [
@@ -2104,9 +2106,14 @@
     "A": "Sales por la ventana de la cocina antes de las doce",
     "B": "Abres la puerta a quien llama"
    },
-   "nota": "Elegida en el final de La biblioteca (A: 1 ❤️ frente a 0). P1 en cola para el 26-dic 12:00. Escenas en motor2d: mesa_nb (modo giro), plato_mas, abuela_nb, tarjeta_nb, cocina_nb, puerta_nb; fondo 'nochebuena'. Cerrar en 3 partes.",
-   "comentarios": {},
-   "ultima_publicacion": null
+   "nota": "Elegida en el final de La biblioteca (A: 1 ❤️ frente a 0). P1 publicada el 26-dic 12:00. Escenas en motor2d: mesa_nb (modo giro), plato_mas, abuela_nb, tarjeta_nb, cocina_nb, puerta_nb; fondo 'nochebuena'. Cerrar en 3 partes.",
+   "comentarios": {
+    "1": {
+     "A": "18397405618229906",
+     "B": "18133816297918444"
+    }
+   },
+   "ultima_publicacion": "2026-12-26 12:00"
   }
  ]
 }

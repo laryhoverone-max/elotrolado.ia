@@ -1119,13 +1119,19 @@
    "serie": "Nochebuena",
    "parte": 1,
    "publicar": "2026-12-26 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/nochebuena_p1.mp4",
    "miniatura": "videos/nochebuena_p1.jpg",
    "guion": "guiones/nochebuena_p1.json",
    "opcion_elegida": "Historia nueva elegida en el final de La biblioteca: A Nochebuena (1 ❤️ frente a 0)",
-   "nota": "Hecho por la ejecución de las 18:50 del 25-dic tras publicar colegio_p3 (voz 443 créditos, 59,5 s; vídeo 61,4 s)."
+   "nota": "Hecho por la ejecución de las 18:50 del 25-dic tras publicar colegio_p3 (voz 443 créditos, 59,5 s; vídeo 61,4 s).",
+   "media_id": "17929240803466014",
+   "publicado_a": "2026-12-26 12:00",
+   "comentarios": {
+    "A": "18397405618229906",
+    "B": "18133816297918444"
+   }
   }
  ]
 }
