@@ -5018,6 +5018,264 @@ def fondo(nom, t):
     if nom == "nochebuena": return _mesa_nb(t, 0.0)
     return _fondo_antes_nb(nom, t)
 
+
+# ======================================================================== escenas: El dentista (26-dic)
+DT_PARED, DT_PARED_O = (232, 220, 250), (206, 190, 238)
+DT_TURQ, DT_TURQ_O = (60, 196, 192), (40, 160, 158)
+DT_SUELO = (210, 240, 238)
+MINI_Y.update({"radiografia": 560, "sala_dent": 700, "dentista": 380, "espejo_dent": 560, "pinzas_dent": 600, "puerta3_dent": 380})
+
+def _diente(d, x, y, w, h, col=(250, 250, 246), raiz=False, abajo=False):
+    d.rounded_rectangle([x-w/2, y-h/2, x+w/2, y+h/2], radius=int(w*0.4), fill=col)
+    if raiz:
+        sg = -1 if not abajo else 1
+        d.polygon([(x-w*0.35, y-sg*h*0.3), (x+w*0.35, y-sg*h*0.3), (x, y-sg*h*1.05)], fill=col)
+
+def _pared_dent(img, t, ventana=True):
+    degradado(img, DT_PARED, DT_PARED_O, 0, 1150); d = ImageDraw.Draw(img)
+    if ventana:
+        d.rounded_rectangle([90, 200, 420, 640], radius=20, fill=(255, 255, 255))
+        degradado_ = [(150, 210, 250), (200, 236, 255)]
+        for j in range(20):
+            c = tuple(int(degradado_[0][i]+(degradado_[1][i]-degradado_[0][i])*j/19) for i in range(3))
+            d.rectangle([110, 220+j*20, 400, 240+j*20], fill=c)
+        for i, cx in enumerate((180, 330)):
+            xx = cx+math.sin(t*0.3+i)*20
+            d.ellipse([xx-50, 300+i*60, xx+50, 340+i*60], fill=(255, 255, 255))
+        d.line([(255, 220), (255, 620)], fill=(255, 255, 255), width=10); d.line([(110, 420), (400, 420)], fill=(255, 255, 255), width=10)
+    # cartel del diente sonriente
+    d.rounded_rectangle([500, 170, 760, 470], radius=24, fill=(255, 255, 255), outline=DT_TURQ, width=10)
+    bob = math.sin(t*2)*6
+    _diente(d, 630, 300+bob, 140, 150, raiz=True)
+    for sx in (-1, 1): d.ellipse([630+sx*30-9, 280+bob-9, 630+sx*30+9, 280+bob+9], fill=(40, 40, 50))
+    d.arc([595, 290+bob, 665, 340+bob], 20, 160, fill=(40, 40, 50), width=7)
+    d.text((630, 430), "¡SONRÍE!", font=F(FX, 34), fill=DT_TURQ_O, anchor="mm")
+    # reloj
+    d.ellipse([830, 180, 990, 340], fill=(255, 255, 255), outline=(120, 100, 170), width=10)
+    d.line([(910, 260), (910, 208)], fill=(30, 30, 30), width=7)
+    a = t*1.2; d.line([(910, 260), (910+math.sin(a)*60, 260-math.cos(a)*60)], fill=(220, 50, 50), width=4)
+    d.rectangle([0, 1150, W, H], fill=DT_SUELO)
+    for j in range(1, 9): d.line([(0, 1150+j*j*12), (W, 1150+j*j*12)], fill=(176, 220, 218), width=4)
+    for j in range(-6, 7): d.line([(540+j*90, 1150), (540+j*300, H)], fill=(176, 220, 218), width=4)
+    return d
+
+def _maceta(d, x, y, t, mancha=0.0):
+    for i in range(6):
+        a = -1.3+i*0.52+math.sin(t*1.5+i)*0.05
+        d.ellipse([x+math.cos(a-1.57)*0-40+math.sin(a)*90, y-260+abs(math.cos(a))*60, x+40+math.sin(a)*90, y-150+abs(math.cos(a))*60], fill=(60, 160, 80) if i % 2 else (40, 140, 70))
+    d.polygon([(x-90, y-140), (x+90, y-140), (x+70, y), (x-70, y)], fill=(220, 120, 80))
+    d.rectangle([x-96, y-160, x+96, y-130], fill=(200, 100, 64))
+    if mancha > 0:
+        d.ellipse([x-60, y-162, x+60*mancha, y-136], fill=(250, 140, 190))
+        for j in range(3):
+            gy = y-130+((t*0.8+j*0.33) % 1)*120
+            d.ellipse([x-50+j*40-7, gy-10, x-50+j*40+7, gy+10], fill=(250, 140, 190))
+
+def _boca_abierta(img, x, hy, r, t, brilla=True):
+    d = ImageDraw.Draw(img)
+    d.ellipse([x-r*0.44, hy+r*0.32, x+r*0.44, hy+r*1.0], fill=(110, 24, 36))
+    d.chord([x-r*0.42, hy+r*0.3, x+r*0.42, hy+r*0.62], 180, 360, fill=(250, 250, 246))
+    if brilla:
+        gx, gy = x+r*0.04, hy+r*0.46
+        brillo(img, gx, gy, int(r*0.7), (255, 220, 120), 0.7+0.3*math.sin(t*8))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([gx-r*0.07, gy-r*0.1, gx+r*0.07, gy+r*0.12], radius=int(r*0.05), fill=(255, 236, 140))
+
+def _sala_dent(t, k=0.5, giro=0.0, tu=True):
+    img = Image.new("RGB", (W, H)); _pared_dent(img, t); d = ImageDraw.Draw(img)
+    _maceta(d, 960, 1200, t, mancha=1.0 if tu else 0.0)
+    filas = (((170, 400, 640), 1050, 0.62), ((230, 560, 860), 1480, 0.95))
+    for fila, (xs, ym, s) in enumerate(filas):
+        d = ImageDraw.Draw(img)
+        for x in xs:  # respaldos de las sillas turquesa
+            d.rounded_rectangle([x-115*s, ym-330*s, x+115*s, ym+30*s], radius=int(40*s), fill=DT_TURQ)
+            d.rounded_rectangle([x-95*s, ym-310*s, x+95*s, ym-60*s], radius=int(30*s), fill=DT_TURQ_O)
+        for i, x in enumerate(xs):
+            n = fila*10+i
+            es_tu = tu and fila == 1 and i == 2
+            nina = fila == 1 and i == 0
+            if es_tu:
+                hy = _alumno(img, x, ym, s, prota(), t, 99, miedo=0.4, mira=(0.6, 0.3))
+                continue
+            if nina:
+                sp = {"piel": (236, 200, 176), "piel_s": (210, 168, 146), "pelo": (230, 180, 60), "peinado": "largo", "camiseta": (240, 110, 160)}
+                hy = _alumno(img, x, ym+30*s, s*0.72, sp, t, 7, miedo=0.9*giro+0.2, mira=(0.9, 0.2) if giro > 0.5 else None)
+                r = 74*s*0.72
+                if giro > 0.5:  # se tapa la boca
+                    d = ImageDraw.Draw(img)
+                    for sx in (-1, 1): d.ellipse([x+sx*r*0.22-r*0.3, hy+r*0.35, x+sx*r*0.22+r*0.3, hy+r*0.95], fill=sp["piel"])
+                continue
+            sp = gente(52, n)
+            hy = _alumno(img, x, ym, s, sp, t, n, levanta=0.15*giro, malo_=giro > 0.5, miedo=0.1,
+                         mira=((540-x)/900, 0.3) if giro > 0.5 else None)
+            r = 74*s
+            if giro > 0.5:
+                _boca_abierta(img, x, hy-130*s*0.15, r, t+n)
+            else:  # vasito de enjuague rosa
+                d = ImageDraw.Draw(img)
+                cx, cy = x+r*0.9, hy+r*1.7+math.sin(t*1.2+n)*6
+                d.polygon([(cx-r*0.22, cy-r*0.3), (cx+r*0.22, cy-r*0.3), (cx+r*0.16, cy+r*0.3), (cx-r*0.16, cy+r*0.3)], fill=(255, 255, 255))
+                d.polygon([(cx-r*0.2, cy-r*0.1), (cx+r*0.2, cy-r*0.1), (cx+r*0.16, cy+r*0.3), (cx-r*0.16, cy+r*0.3)], fill=(250, 140, 190))
+                d.ellipse([cx-r*0.16, cy+r*0.2, cx+r*0.16, cy+r*0.4], fill=sp["piel"])
+    return img
+
+def esc_sala_dent(e, t, k):
+    """Sala de espera: todos con su vasito de enjuague rosa; tú lo has escupido en la maceta. modo 'giro': todos abren la boca a la vez y brilla el mismo diente de más (menos la niña, que se tapa la boca)."""
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.2); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _sala_dent(t, k, giro=min(1.0, 0.5+0.5*ease((k-q)/0.3)) if k > q else 0.0, tu=False)
+        return rojo(zoom(img, 1.04+0.12*ease(k)+0.05*golpe, 0.45, 0.55, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
+    img = _sala_dent(t, k)
+    return zoom(img, 1.02+0.1*ease(k), 0.6, 0.6, dx=math.sin(t*0.7)*12)
+
+def _radiografia(img, t, cuenta=1.0, marca=1.0):
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([60, 360, 1020, 1060], radius=30, fill=(236, 240, 246))
+    d.rounded_rectangle([90, 390, 990, 1030], radius=20, fill=(14, 22, 40))
+    capa(img, lambda d_: d_.ellipse([180, 470, 900, 990], fill=(120, 150, 190, 60)), blur=40)
+    d = ImageDraw.Draw(img)
+    pos = []
+    for fila, (yc, sg) in enumerate(((640, -1), (820, 1))):
+        for i in range(16):
+            f = (i-7.5)/7.5; x = 540+f*370; y = yc+sg*(-abs(f)**2*70)
+            w = 40 if abs(f) < 0.3 else 44
+            pos.append((x, y, w, 96 if abs(f) < 0.6 else 84, sg))
+    for x, y, w, h, sg in pos:
+        _diente(d, x, y, w, h, col=(214, 224, 236), raiz=True, abajo=sg > 0)
+    ex, ey = 552, 540  # el diente de más, metido en el hueso por encima de los incisivos
+    _diente(d, ex, ey, 38, 70, col=(240, 246, 255), raiz=True)
+    n = int(33*cuenta)
+    orden = sorted(range(32), key=lambda j: (j // 16, j % 16))
+    for j in range(min(n, 32)):
+        x, y, w, h, sg = pos[orden[j]]
+        d.ellipse([x-12, y-12, x+12, y+12], fill=(80, 200, 255))
+    if n >= 33:
+        a = ease(marca)
+        rr = 70+10*math.sin(t*6)
+        d.ellipse([ex-rr, ey-rr, ex+rr, ey+rr], outline=(255, 60, 60), width=10)
+        brillo(img, ex, ey, 120, (255, 80, 80), 0.3*a); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([300, 220, 780, 330], radius=50, fill=(30, 30, 44))
+    d.text((540, 275), f"DIENTES: {n}", font=F(FX, 64), fill=(255, 80, 80) if n >= 33 else (255, 255, 255), anchor="mm")
+    d.text((540, 1100), "PACIENTE: TÚ", font=F(FX, 44), fill=(80, 60, 130), anchor="mm")
+
+def esc_radiografia(e, t, k):
+    """La radiografía en el negatoscopio: se cuentan los dientes uno a uno… y salen 33. El de más, en rojo."""
+    img = Image.new("RGB", (W, H)); _pared_dent(img, t, ventana=False)
+    img = img.filter(ImageFilter.GaussianBlur(6))
+    c = 1.0 if not e.get("cuenta") else min(1.0, 0.03+k/0.55)
+    _radiografia(img, t, cuenta=c, marca=(k-0.55)/0.2)
+    golpe = max(0, 1-abs(k-0.58)/0.05)
+    return rojo(zoom(img, 1.0+0.25*ease((k-0.5)/0.5)+0.03*golpe, 0.51, 0.3, dx=math.sin(t*40)*8*golpe), dict(e, tension=True), k, 0.55, 0.1)
+
+def _consulta_dent(img, t):
+    _pared_dent(img, t, ventana=True); d = ImageDraw.Draw(img)
+    # sillón de dentista y lámpara
+    d.rounded_rectangle([620, 760, 1060, 900], radius=50, fill=DT_TURQ)
+    d.rounded_rectangle([900, 560, 1040, 860], radius=50, fill=DT_TURQ_O)
+    d.rectangle([800, 900, 860, 1150], fill=(200, 200, 210))
+    d.line([(160, 0), (160, 300), (380, 420)], fill=(200, 200, 210), width=18)
+    d.ellipse([320, 380, 460, 480], fill=(250, 250, 250), outline=(180, 180, 190), width=8)
+    brillo(img, 390, 440, 140, (255, 250, 220), 0.4)
+
+def esc_dentista(e, t, k):
+    """El dentista (bata blanca, cara de malo) se acerca con la radiografía y sonríe con la boca cerrada."""
+    img = Image.new("RGB", (W, H)); _consulta_dent(img, t); img = img.filter(ImageFilter.GaussianBlur(5))
+    a = ease(k/0.5); s = 0.9+0.75*a; anda = 1.0 if k < 0.5 else 0.0; fase = t*5
+    m = malo(); top = 1230+520*a-755*s
+    cuerpo(img, 540, top, s, m, fase=fase, anda=anda, mira=(0, 0.1), sonrisa=0.1, cierre=parpadeo(t, 3.4), t=t)
+    bob = abs(math.sin(fase))*10*s*anda; hy = top+95*s-bob; r = 82*s; cx = 540+0.1*6*s
+    d = ImageDraw.Draw(img)
+    d.ellipse([cx-r*0.36, hy+r*0.47, cx+r*0.36, hy+r*0.86], fill=T(m["piel"]))
+    sw = 0.3+0.15*ease((k-0.35)/0.3)
+    d.arc([cx-r*sw*1.4, hy+r*0.25, cx+r*sw*1.4, hy+r*0.72], 15, 165, fill=(90, 30, 34), width=max(3, int(r*0.08)))
+    # mascarilla bajada al cuello
+    d.rounded_rectangle([cx-r*0.55, hy+r*1.05, cx+r*0.55, hy+r*1.4], radius=int(r*0.15), fill=(150, 220, 230))
+    # radiografía en la mano
+    hx, hyy = 540-98*s, hy+345*s
+    d.rounded_rectangle([hx-120*s, hyy-200*s, hx+40*s, hyy-20*s], radius=int(10*s), fill=(20, 28, 48))
+    for i in range(8):
+        d.rounded_rectangle([hx-105*s+i*18*s, hyy-140*s, hx-93*s+i*18*s, hyy-110*s], radius=int(4*s), fill=(214, 224, 236))
+    d.ellipse([hx-48*s, hyy-178*s, hx-28*s, hyy-158*s], outline=(255, 60, 60), width=max(2, int(4*s)))
+    return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def esc_espejo_dent(e, t, k):
+    """Primer plano de tu boca en el espejo: el diente de más… abre un ojo."""
+    img = Image.new("RGB", (W, H)); degradado(img, DT_PARED, DT_PARED_O); d = ImageDraw.Draw(img)
+    for j in range(0, W, 120):
+        for i in range(0, H, 120): d.rectangle([j+3, i+3, j+117, i+117], outline=(214, 200, 240), width=3)
+    q = e.get("cuando", 0.62); golpe = max(0, 1-abs(k-q)/0.06)
+    d.rounded_rectangle([90, 260, 990, 1300], radius=40, fill=(200, 210, 220))
+    d.rounded_rectangle([120, 290, 960, 1270], radius=30, fill=(226, 236, 244))
+    sp = prota(); piel, piel_s = T(sp["piel"]), T(sp["piel_s"])
+    oy = math.sin(t*1.4)*6; ab = 0.5+0.5*ease(k/0.3)
+    d.ellipse([140, 330+oy, 940, 1250+oy], fill=piel)
+    d.ellipse([260, 520+oy, 820, 1080+oy], fill=piel_s)
+    cy = 790+oy; hb = 150*ab
+    d.ellipse([300, cy-hb-40, 780, cy+hb+40], fill=(190, 70, 80))  # labios
+    d.ellipse([330, cy-hb, 750, cy+hb], fill=(80, 16, 28))
+    for i in range(6):
+        x = 380+i*64
+        if i in (2, 3): x += (-1 if i == 2 else 1)*20
+        _diente(d, x+16, cy-hb+40, 56, 72)
+        _diente(d, x+16, cy+hb-34, 52, 60)
+    ex, ey = 540, cy-hb+60
+    _diente(d, ex, ey, 60, 96, col=(255, 252, 236))
+    if k > q:
+        a = ease((k-q)/0.12)
+        d.ellipse([ex-27, ey-18*a, ex+27, ey+18*a], fill=(255, 255, 255))
+        if a > 0.3:
+            pr = 14*a
+            px = ex+math.sin(t*3)*6
+            d.ellipse([px-pr, ey-pr, px+pr, ey+pr], fill=(200, 30, 40))
+            d.ellipse([px-pr*0.5, ey-pr*0.5, px+pr*0.5, ey+pr*0.5], fill=(10, 10, 10))
+    else:
+        d.arc([ex-22, ey-6, ex+22, ey+10], 10, 170, fill=(150, 140, 120), width=4)
+    return rojo(zoom(img, 1.0+0.12*ease(k)+0.25*ease((k-q)/0.2)+0.04*golpe, 0.5, (ey-0)/H, dx=math.sin(t*45)*12*golpe), e, k, q, 0.16)
+
+def esc_pinzas_dent(e, t, k):
+    """Opción A: la bandeja del dentista con las pinzas de extraer, bajo la lámpara."""
+    img = Image.new("RGB", (W, H)); degradado(img, DT_PARED, DT_PARED_O); d = ImageDraw.Draw(img)
+    brillo(img, 540, 300, 400, (255, 250, 220), 0.4); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([120, 640, 960, 1100], radius=30, fill=(200, 206, 216))
+    d.rounded_rectangle([150, 670, 930, 1070], radius=24, fill=DT_TURQ)
+    ang = math.sin(t*2)*0.04
+    for sg in (-1, 1):
+        a = ang+sg*0.12
+        x0, y0 = 540, 1000
+        x1, y1 = x0+math.sin(a)*360, y0-math.cos(a)*300
+        d.line([(x0+sg*40, y0), (x1, y1)], fill=(220, 224, 232), width=34)
+        d.line([(x1, y1), (x1-sg*30, y1-80)], fill=(200, 204, 214), width=30)
+    d.ellipse([500, 780, 580, 860], fill=(160, 164, 176))
+    for i, x in enumerate((240, 840)):
+        d.line([(x, 700), (x, 1040)], fill=(210, 214, 222), width=16)
+        d.ellipse([x-26, 690, x+26, 742], fill=(210, 214, 222))
+    return zoom(img, 1.02+0.06*k, 0.5, 0.45)
+
+def esc_puerta3_dent(e, t, k):
+    """Opción B: el pasillo y la puerta 3 de rayos X, con la luz amarilla encendida."""
+    img = Image.new("RGB", (W, H)); degradado(img, DT_PARED, DT_PARED_O); d = ImageDraw.Draw(img)
+    d.rectangle([0, 1250, W, H], fill=DT_SUELO)
+    d.rounded_rectangle([300, 300, 780, 1260], radius=16, fill=(250, 250, 252), outline=(150, 140, 180), width=12)
+    d.rounded_rectangle([360, 420, 720, 620], radius=20, fill=(250, 210, 40))
+    d.ellipse([480, 450, 600, 570], fill=(30, 30, 30)); d.ellipse([522, 492, 558, 528], fill=(250, 210, 40))
+    for a0 in (0, 120, 240): d.pieslice([480, 450, 600, 570], a0+30, a0+90, fill=(250, 210, 40))
+    d.ellipse([528, 498, 552, 522], fill=(30, 30, 30))
+    d.text((540, 760), "3", font=F(FX, 220), fill=(80, 60, 130), anchor="mm")
+    d.text((540, 920), "RAYOS X", font=F(FX, 70), fill=(80, 60, 130), anchor="mm")
+    on = math.sin(t*6) > 0
+    d.ellipse([500, 190, 580, 270], fill=(255, 200, 40) if on else (120, 100, 60))
+    if on: brillo(img, 540, 230, 120, (255, 220, 80), 0.4)
+    d = ImageDraw.Draw(img)
+    d.ellipse([700, 820, 740, 860], fill=(180, 180, 190))
+    return zoom(img, 1.02+0.06*k, 0.5, 0.35)
+
+ESC.update({"sala_dent": esc_sala_dent, "radiografia": esc_radiografia, "dentista": esc_dentista, "espejo_dent": esc_espejo_dent,
+            "pinzas_dent": esc_pinzas_dent, "puerta3_dent": esc_puerta3_dent})
+_fondo_antes_dt = fondo
+def fondo(nom, t):
+    if nom == "dentista": return _sala_dent(t, 0.5)
+    return _fondo_antes_dt(nom, t)
+
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
 def limpia(s): return re.sub(r"\s+", " ", TAG.sub("", s)).strip()

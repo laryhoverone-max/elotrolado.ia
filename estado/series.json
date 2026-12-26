@@ -2114,6 +2114,89 @@
     }
    },
    "ultima_publicacion": "2026-12-26 12:00"
+  },
+  {
+   "serie": "El dentista",
+   "slug": "dentista",
+   "paleta": "dentista-lila-turquesa",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "protagonista": {
+    "sexo": "mujer",
+    "piel": [
+     198,
+     146,
+     104
+    ],
+    "piel_s": [
+     170,
+     118,
+     80
+    ],
+    "pelo": [
+     26,
+     22,
+     30
+    ],
+    "peinado": "largo",
+    "chaqueta": [
+     250,
+     196,
+     60
+    ],
+    "camiseta": [
+     70,
+     60,
+     140
+    ],
+    "pantalon": [
+     40,
+     46,
+     70
+    ]
+   },
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     238,
+     210,
+     190
+    ],
+    "piel_s": [
+     210,
+     176,
+     156
+    ],
+    "pelo": [
+     110,
+     80,
+     60
+    ],
+    "peinado": "corto",
+    "chaqueta": null,
+    "camiseta": [
+     250,
+     250,
+     252
+    ],
+    "pantalon": [
+     60,
+     180,
+     180
+    ],
+    "malo": true
+   },
+   "aliado": "Número desconocido por el móvil («Puerta 3, rayos X. Corre»); la niña rubia de camiseta rosa que se tapa la boca es la única excepción.",
+   "trama": "Clínica dental, de día. Tu radiografía tiene 33 dientes y tú solo tienes 32 (el de más está metido en el hueso, encima de los incisivos). Regla rota: la enfermera dio a todos un vasito de enjuague rosa («Enjuaga y traga») y tú lo escupiste en la maceta. El dentista (bata blanca, mascarilla al cuello, cara de malo) sonríe con la boca cerrada: «¿No te has tragado el enjuague? Entonces lo vas a notar». Móvil: «No abras la boca. Ese diente no es tuyo. Puerta 3, rayos X. Corre». Giro de grupo: todos los pacientes abren la boca a la vez y todos tienen el mismo diente de más brillando; solo una niña se tapa la boca y te mira. Giro final: en el espejo, el diente de más tiene un ojo… y se abre.",
+   "final_P1": {
+    "A": "Te arrancas el diente de más con las pinzas del dentista",
+    "B": "Coges a la niña y corréis a la puerta 3 de rayos X"
+   },
+   "nota": "Historia nueva elegida en el final de El colegio (A: 3 ❤️ frente a 1). P1 en cola para el 26-dic 15:00. Escenas en motor2d: radiografia (cuenta), sala_dent (modo giro), dentista, espejo_dent, pinzas_dent, puerta3_dent; fondo 'dentista'. Cerrar en 3 partes.",
+   "comentarios": {},
+   "ultima_publicacion": null
   }
  ]
 }
