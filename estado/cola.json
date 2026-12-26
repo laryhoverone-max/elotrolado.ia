@@ -1138,13 +1138,19 @@
    "serie": "El dentista",
    "parte": 1,
    "publicar": "2026-12-26 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/dentista_p1.mp4",
    "miniatura": "videos/dentista_p1.jpg",
    "guion": "guiones/dentista_p1.json",
    "opcion_elegida": "Historia nueva elegida en el final de El colegio: A El dentista (3 ❤️ frente a 1)",
-   "nota": "Hecho por la ejecución de las 11:50 del 26-dic tras publicar nochebuena_p1 (voz 474 créditos, 62,0 s; vídeo 63,8 s)."
+   "nota": "Hecho por la ejecución de las 11:50 del 26-dic tras publicar nochebuena_p1 (voz 474 créditos, 62,0 s; vídeo 63,8 s).",
+   "media_id": "18124267772589561",
+   "publicado_a": "2026-12-26 15:00",
+   "comentarios": {
+    "A": "17982837465172825",
+    "B": "18041261324906145"
+   }
   }
  ]
 }

@@ -2120,9 +2120,11 @@
    "slug": "dentista",
    "paleta": "dentista-lila-turquesa",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "18124267772589561"
+   },
    "protagonista": {
     "sexo": "mujer",
     "piel": [
@@ -2195,8 +2197,13 @@
     "B": "Coges a la niña y corréis a la puerta 3 de rayos X"
    },
    "nota": "Historia nueva elegida en el final de El colegio (A: 3 ❤️ frente a 1). P1 en cola para el 26-dic 15:00. Escenas en motor2d: radiografia (cuenta), sala_dent (modo giro), dentista, espejo_dent, pinzas_dent, puerta3_dent; fondo 'dentista'. Cerrar en 3 partes.",
-   "comentarios": {},
-   "ultima_publicacion": null
+   "comentarios": {
+    "1": {
+     "A": "17982837465172825",
+     "B": "18041261324906145"
+    }
+   },
+   "ultima_publicacion": "2026-12-26 15:00"
   }
  ]
 }
