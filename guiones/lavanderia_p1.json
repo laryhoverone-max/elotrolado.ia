@@ -1,0 +1,172 @@
+{
+ "serie": "La lavandería",
+ "parte": 1,
+ "salida": "lavanderia_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   120,
+   80,
+   56
+  ],
+  "piel_s": [
+   96,
+   62,
+   42
+  ],
+  "pelo": [
+   20,
+   18,
+   18
+  ],
+  "peinado": "corto",
+  "gorra": [
+   40,
+   70,
+   200
+  ],
+  "chaqueta": null,
+  "camiseta": [
+   236,
+   90,
+   70
+  ],
+  "pantalon": [
+   50,
+   54,
+   74
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   238,
+   206,
+   184
+  ],
+  "piel_s": [
+   210,
+   172,
+   150
+  ],
+  "pelo": [
+   150,
+   150,
+   156
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   40,
+   70,
+   200
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   40,
+   46,
+   70
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "secadora",
+   "pills": [
+    [
+     "TU NOMBRE",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Sacas la ropa de la secadora. Nada es tuyo. Pero todo lleva tu nombre bordado."
+  },
+  {
+   "tipo": "lavanderia",
+   "pills": [
+    [
+     "NO ABRAS HASTA QUE PARE",
+     "naranja"
+    ]
+   ],
+   "voz": "El cartel lo dice bien grande: «No abras la puerta hasta que pare del todo». Tú tenías prisa. La abriste con el tambor todavía girando."
+  },
+  {
+   "tipo": "encargada",
+   "tension": true,
+   "pills": [
+    [
+     "LA ENCARGADA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] La encargada deja de doblar toallas. Te mira la camiseta y sonríe: «¿La abriste girando? Entonces ya te ha medido»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "lavanderia",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "No te pongas esa ropa.",
+    "Es para cuando ya no estés.",
+    "Máquina 7. Cuando pare, corre."
+   ],
+   "pills": [
+    [
+     "MÁQUINA 7",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el móvil: «No te pongas esa ropa. Es para cuando ya no estés. Máquina siete. Cuando pare, corre»."
+  },
+  {
+   "tipo": "lavanderia",
+   "modo": "giro",
+   "cuando": 0.2,
+   "tension": true,
+   "pills": [
+    [
+     "TODAS SE PARAN",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Todas las lavadoras se paran a la vez. La gente se gira hacia ti y dice con una sola voz: «Pruébatela». Todos menos un señor mayor, que no aparta la vista de su lavadora."
+  },
+  {
+   "tipo": "tambor_mano",
+   "cuando": 0.55,
+   "tension": true,
+   "pills": [
+    [
+     "LLEVA TU RELOJ",
+     "rojo"
+    ]
+   ],
+   "voz": "Miras dentro de su lavadora. Entre la espuma hay una mano que golpea el cristal. Y lleva tu reloj."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Abres la lavadora y tiras de la mano",
+    "imagen": "abre_lav"
+   },
+   "B": {
+    "titulo": "Corres a la máquina 7",
+    "imagen": "maquina7"
+   },
+   "voz": "¿Qué haces? La A: abres esa lavadora y tiras de la mano. O la B: corres a la máquina siete, como dice el móvil. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú qué harías? Sacas tu ropa de la secadora… nada es tuyo, pero todo lleva tu nombre. 🧺\nLA LAVANDERÍA · Parte 1 (historia nueva, la elegimos del final de El hotel). Escribe A o B, o vota con ❤️ en el comentario A o B. Guárdalo para la parte 2 y envíaselo a quien siempre abre la lavadora antes de tiempo.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #lavanderia",
+ "comentario_A": "🅰️ La A · Abres la lavadora del señor y tiras de la mano que lleva tu reloj (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Corres a la máquina 7, como dice el móvil (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 0,
+  "momento": 0.6
+ }
+}

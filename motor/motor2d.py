@@ -5276,6 +5276,149 @@ def fondo(nom, t):
     if nom == "dentista": return _sala_dent(t, 0.5)
     return _fondo_antes_dt(nom, t)
 
+# ======================================================================== escenas: La lavandería (26-dic)
+LV_PARED, LV_PARED_O = (250, 236, 120), (236, 210, 80)
+LV_AZUL, LV_AZUL_O = (40, 70, 200), (26, 48, 150)
+LV_SUELO = (236, 240, 250)
+MINI_Y.update({"secadora": 520, "lavanderia": 700, "encargada": 380, "tambor_mano": 520, "abre_lav": 520, "maquina7": 420})
+
+def _pared_lav(img, t):
+    degradado(img, LV_PARED, LV_PARED_O, 0, 1150); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([170, 150, 910, 420], radius=24, fill=LV_AZUL)
+    d.text((540, 235), "LAVANDERÍA", font=F(FX, 74), fill=(255, 255, 255), anchor="mm")
+    d.text((540, 340), "No abras hasta que pare", font=F(FX, 44), fill=(255, 230, 90), anchor="mm")
+    d.ellipse([940, 170, 1050, 280], fill=(255, 255, 255), outline=LV_AZUL_O, width=8)
+    a = t*1.1; d.line([(995, 225), (995+math.sin(a)*40, 225-math.cos(a)*40)], fill=(220, 50, 50), width=4)
+    for i in range(3):  # burbujas que suben
+        bx = 80+i*30+math.sin(t+i)*14; by = 700-((t*60+i*120) % 500)
+        d.ellipse([bx-14, by-14, bx+14, by+14], outline=(255, 255, 255), width=4)
+    d.rectangle([0, 1150, W, H], fill=LV_SUELO)
+    for j in range(-6, 7): d.line([(540+j*90, 1150), (540+j*300, H)], fill=(206, 214, 236), width=4)
+    for j in range(1, 9): d.line([(0, 1150+j*j*12), (W, 1150+j*j*12)], fill=(206, 214, 236), width=4)
+    return d
+
+def _lavadora(img, x, y, s, t, n=0, gira=1.0, num=None, mano=False, puerta=0.0, vacia=False, ropa=(236, 90, 70)):
+    d = ImageDraw.Draw(img); u = lambda v: v*s
+    d.rounded_rectangle([x-u(140), y-u(320), x+u(140), y], radius=int(u(22)), fill=(250, 250, 252), outline=(200, 206, 220), width=max(2, int(u(5))))
+    d.rectangle([x-u(140), y-u(320), x+u(140), y-u(260)], fill=(226, 232, 244))
+    d.ellipse([x+u(70), y-u(305), x+u(110), y-u(270)], fill=LV_AZUL)
+    if num is not None: d.text((x-u(80), y-u(290)), str(num), font=F(FX, max(10, int(u(40)))), fill=LV_AZUL_O, anchor="mm")
+    cy = y-u(140); R = u(100)
+    d.ellipse([x-R-u(14), cy-R-u(14), x+R+u(14), cy+R+u(14)], fill=(180, 188, 204))
+    d.ellipse([x-R, cy-R, x+R, cy+R], fill=(70, 120, 200) if not vacia else (40, 44, 56))
+    if not vacia:
+        a = t*7*gira+n
+        for j in range(5):  # ropa dando vueltas
+            aa = a+j*1.25; rr = R*0.55
+            c = ropa if j == 0 else [(250, 250, 250), (90, 200, 120), (250, 200, 60), (200, 120, 220)][j % 4]
+            d.ellipse([x+math.cos(aa)*rr-R*0.28, cy+math.sin(aa)*rr-R*0.2, x+math.cos(aa)*rr+R*0.28, cy+math.sin(aa)*rr+R*0.2], fill=c)
+        for j in range(6):  # espuma
+            aa = j*1.05+t*0.5; fy = cy+R*0.45+math.sin(aa)*R*0.1
+            d.ellipse([x-R*0.9+j*R*0.32-R*0.2, fy-R*0.2, x-R*0.9+j*R*0.32+R*0.2, fy+R*0.2], fill=(240, 246, 255))
+    if mano:
+        sp = prota(); piel = T(sp.get("piel", (120, 80, 56)))
+        hx = x+math.sin(t*9)*u(6); hy = cy-u(10)
+        d.rounded_rectangle([hx-u(42), hy-u(50), hx+u(42), hy+u(60)], radius=int(u(26)), fill=piel)
+        for i in range(4): d.rounded_rectangle([hx-u(40)+i*u(21), hy-u(100), hx-u(22)+i*u(21), hy-u(40)], radius=int(u(9)), fill=piel)
+        d.rounded_rectangle([hx-u(50), hy+u(50), hx+u(50), hy+u(80)], radius=int(u(8)), fill=(30, 30, 36))
+        d.ellipse([hx-u(26), hy+u(40), hx+u(26), hy+u(92)], fill=(220, 190, 80), outline=(30, 30, 36), width=max(2, int(u(5))))
+    d.ellipse([x-R, cy-R, x+R, cy+R], outline=(255, 255, 255), width=max(2, int(u(6))))
+    if puerta > 0:  # puerta abierta hacia la izquierda
+        w = R*2*(1-puerta*0.8)
+        d.ellipse([x-R-u(14)-w*0.1-R*puerta*1.6, cy-R-u(14), x-R-u(14)-w*0.1-R*puerta*1.6+w+u(28), cy+R+u(14)], fill=(180, 188, 204))
+    return cy
+
+def _lavanderia(t, k=0.5, giro=0.0, tu=True):
+    img = Image.new("RGB", (W, H)); _pared_lav(img, t)
+    for i, x in enumerate((150, 400, 650, 900)):  # fila de lavadoras al fondo
+        _lavadora(img, x, 1120, 0.78, t, n=i, gira=0.0 if giro > 0.5 else 1.0, num=4+i)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([60, 1260, 1020, 1330], radius=20, fill=LV_AZUL_O)  # banco
+    gente_ = ((160, 1520, 0.9), (420, 1520, 0.9), (690, 1520, 0.9))
+    for i, (x, ym, s) in enumerate(gente_):
+        sp = gente(63, i)
+        if i == 2:
+            sp = {"piel": (226, 190, 160), "piel_s": (196, 158, 130), "pelo": (230, 230, 236), "peinado": "corto", "camiseta": (120, 90, 60), "pantalon": (60, 60, 70)}
+            _alumno(img, x, ym, s, sp, t, 40+i, miedo=0.7, mira=(0.0, -0.9) if giro > 0.5 else None)
+            continue
+        _alumno(img, x, ym, s, sp, t, 40+i, levanta=0.15*giro, malo_=giro > 0.5, mira=((940-x)/900, 0.25) if giro > 0.5 else None)
+    if tu:
+        sp = prota()
+        cuerpo(img, 930, 1880-650*0.95, 0.95, sp, mira=(-0.4, 0.2), miedo=0.5+0.4*giro, cierre=parpadeo(t, 3.1), t=t)
+        d = ImageDraw.Draw(img)  # cesta con la ropa con tu nombre
+        d.rounded_rectangle([780, 1610, 1000, 1760], radius=20, fill=(250, 250, 250), outline=(200, 206, 220), width=6)
+        d.text((890, 1680), "TU NOMBRE", font=F(FX, 30), fill=(220, 50, 50), anchor="mm")
+    return img
+
+def esc_lavanderia(e, t, k):
+    """La lavandería: fila de lavadoras girando, gente esperando, el cartel «No abras hasta que pare». modo 'giro': las lavadoras se paran a la vez y todos se giran hacia ti (menos el señor mayor)."""
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.2); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _lavanderia(t, k, giro=1.0 if k > q else 0.0)
+        return rojo(zoom(img, 1.04+0.12*ease(k)+0.05*golpe, 0.45, 0.6, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
+    img = _lavanderia(t, k)
+    return zoom(img, 1.02+0.1*ease(k), 0.5, 0.45, dx=math.sin(t*0.7)*12)
+
+def esc_secadora(e, t, k):
+    """Primer plano: sacas la ropa de la secadora y cada prenda lleva tu nombre bordado."""
+    img = Image.new("RGB", (W, H)); _pared_lav(img, t); img = img.filter(ImageFilter.GaussianBlur(6))
+    cy = _lavadora(img, 540, 1300, 2.4, t, gira=max(0.0, 1-k*3), vacia=False)
+    d = ImageDraw.Draw(img)
+    for i, (col, dx) in enumerate((((236, 90, 70), -200), ((90, 200, 120), 40), ((250, 250, 250), 240))):
+        a = ease((k-0.12-i*0.12)/0.25)
+        if a <= 0: continue
+        x = 540+dx*a*1.1; y = cy-60-a*330+math.sin(t*2+i)*10
+        d.polygon([(x-170, y-120), (x-60, y-160), (x+60, y-160), (x+170, y-120), (x+140, y-40), (x+100, y-60), (x+100, y+180), (x-100, y+180), (x-100, y-60), (x-140, y-40)], fill=col, outline=(40, 40, 50))
+        d.rounded_rectangle([x-90, y+40, x+90, y+100], radius=12, fill=(255, 255, 255))
+        d.text((x, y+70), "TU NOMBRE", font=F(FX, 26), fill=(220, 40, 40), anchor="mm")
+    golpe = max(0, 1-abs(k-0.7)/0.05)
+    return rojo(zoom(img, 1.0+0.12*ease(k)+0.03*golpe, 0.5, 0.4, dx=math.sin(t*40)*8*golpe), dict(e, tension=True), k, 0.65, 0.1)
+
+def esc_encargada(e, t, k):
+    """La encargada (bata azul, cara de mala) deja de doblar toallas y se acerca sonriendo."""
+    img = Image.new("RGB", (W, H)); _pared_lav(img, t)
+    for i, x in enumerate((150, 400, 650, 900)): _lavadora(img, x, 1120, 0.78, t, n=i, num=4+i)
+    img = img.filter(ImageFilter.GaussianBlur(5))
+    a = ease(k/0.5); s = 0.9+0.75*a; anda = 1.0 if k < 0.5 else 0.0; fase = t*5
+    m = malo(); top = 1230+520*a-755*s
+    cuerpo(img, 540, top, s, m, fase=fase, anda=anda, mira=(0, 0.1), sonrisa=0.9, cierre=parpadeo(t, 3.4), t=t)
+    d = ImageDraw.Draw(img)
+    bx, by = 540, top+430*s  # toalla doblada en las manos
+    d.rounded_rectangle([bx-130*s, by-30*s, bx+130*s, by+50*s], radius=int(12*s), fill=(250, 200, 60))
+    d.line([(bx-130*s, by+10*s), (bx+130*s, by+10*s)], fill=(230, 170, 40), width=max(2, int(5*s)))
+    return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def esc_tambor_mano(e, t, k):
+    """Primer plano de la lavadora del señor: entre la espuma, una mano golpea el cristal… y lleva tu reloj."""
+    img = Image.new("RGB", (W, H)); _pared_lav(img, t); img = img.filter(ImageFilter.GaussianBlur(8))
+    q = e.get("cuando", 0.55); golpe = max(0, 1-abs(k-q)/0.06)
+    _lavadora(img, 540+math.sin(t*30)*6*golpe, 1460, 2.6, t, gira=0.25, mano=k > q*0.6)
+    return rojo(zoom(img, 1.0+0.1*ease(k)+0.2*ease((k-q)/0.25)+0.04*golpe, 0.5, 0.5, dx=math.sin(t*45)*12*golpe), e, k, q, 0.16)
+
+def esc_abre_lav(e, t, k):
+    """Opción A: la puerta de la lavadora abierta, la mano asomando."""
+    img = Image.new("RGB", (W, H)); _pared_lav(img, t)
+    _lavadora(img, 540, 1280, 2.0, t, gira=0.1, mano=True, puerta=1.0)
+    return zoom(img, 1.02+0.06*k, 0.5, 0.45)
+
+def esc_maquina7(e, t, k):
+    """Opción B: la máquina 7, vacía y con la puerta abierta, con una luz verde parpadeando."""
+    img = Image.new("RGB", (W, H)); _pared_lav(img, t)
+    _lavadora(img, 540, 1300, 2.0, t, vacia=True, num=7, puerta=0.6)
+    d = ImageDraw.Draw(img)
+    d.text((540, 540), "7", font=F(FX, 180), fill=LV_AZUL_O, anchor="mm")
+    on = math.sin(t*6) > 0
+    d.ellipse([700, 560, 780, 640], fill=(60, 220, 100) if on else (40, 100, 60))
+    if on: brillo(img, 740, 600, 120, (80, 255, 120), 0.4)
+    return zoom(img, 1.02+0.06*k, 0.5, 0.4)
+
+ESC.update({"lavanderia": esc_lavanderia, "secadora": esc_secadora, "encargada": esc_encargada, "tambor_mano": esc_tambor_mano,
+            "abre_lav": esc_abre_lav, "maquina7": esc_maquina7})
+_fondo_antes_lv = fondo
+def fondo(nom, t):
+    if nom == "lavanderia": return _lavanderia(t, 0.5)
+    return _fondo_antes_lv(nom, t)
+
 # ======================================================================== textos (ABAJO)
 TAG = re.compile(r"\[[^\]]*\]")
 def limpia(s): return re.sub(r"\s+", " ", TAG.sub("", s)).strip()

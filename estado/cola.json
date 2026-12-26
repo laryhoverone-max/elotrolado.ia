@@ -1151,6 +1151,19 @@
     "A": "17982837465172825",
     "B": "18041261324906145"
    }
+  },
+  {
+   "slug": "lavanderia_p1",
+   "serie": "La lavandería",
+   "parte": 1,
+   "publicar": "2026-12-26 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/lavanderia_p1.mp4",
+   "miniatura": "videos/lavanderia_p1.jpg",
+   "guion": "guiones/lavanderia_p1.json",
+   "opcion_elegida": "Historia nueva elegida del final de El hotel: B La lavandería (0-0, sin votos; elegida por Claude)",
+   "nota": "Hecho por la ejecución de las 14:50 del 26-dic tras publicar dentista_p1 (voz 467 créditos, 60,5 s)."
   }
  ]
 }

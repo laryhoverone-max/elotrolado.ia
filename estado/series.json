@@ -2204,6 +2204,92 @@
     }
    },
    "ultima_publicacion": "2026-12-26 15:00"
+  },
+  {
+   "serie": "La lavandería",
+   "slug": "lavanderia",
+   "paleta": "lavanderia-limon-cobalto",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "protagonista": {
+    "sexo": "hombre",
+    "piel": [
+     120,
+     80,
+     56
+    ],
+    "piel_s": [
+     96,
+     62,
+     42
+    ],
+    "pelo": [
+     20,
+     18,
+     18
+    ],
+    "peinado": "corto",
+    "gorra": [
+     40,
+     70,
+     200
+    ],
+    "chaqueta": null,
+    "camiseta": [
+     236,
+     90,
+     70
+    ],
+    "pantalon": [
+     50,
+     54,
+     74
+    ]
+   },
+   "malo": {
+    "sexo": "mujer",
+    "piel": [
+     238,
+     206,
+     184
+    ],
+    "piel_s": [
+     210,
+     172,
+     150
+    ],
+    "pelo": [
+     150,
+     150,
+     156
+    ],
+    "peinado": "corto",
+    "chaqueta": [
+     40,
+     70,
+     200
+    ],
+    "camiseta": [
+     250,
+     250,
+     250
+    ],
+    "pantalon": [
+     40,
+     46,
+     70
+    ],
+    "malo": true
+   },
+   "aliado": "Número desconocido por el móvil («Máquina 7. Cuando pare, corre»); el señor mayor de pelo blanco que no aparta la vista de su lavadora es la única excepción.",
+   "trama": "Lavandería de barrio, de día (paredes amarillo limón, azul cobalto). Sacas tu ropa de la secadora: nada es tuyo pero todo lleva tu nombre bordado. Regla rota: el cartel «No abras la puerta hasta que pare del todo» y tú la abriste con el tambor girando. La encargada (pelo gris corto, bata azul, cara de mala) deja de doblar toallas: «¿La abriste girando? Entonces ya te ha medido». Móvil: «No te pongas esa ropa. Es para cuando ya no estés. Máquina 7. Cuando pare, corre». Giro de grupo: todas las lavadoras se paran a la vez y la gente dice con una sola voz «Pruébatela»; solo un señor mayor no aparta la vista de su lavadora. Giro final: dentro de su lavadora, entre la espuma, una mano golpea el cristal… y lleva tu reloj.",
+   "final_P1": {
+    "A": "Abres la lavadora del señor y tiras de la mano",
+    "B": "Corres a la máquina 7, como dice el móvil"
+   },
+   "nota": "Historia nueva elegida del final de El hotel (A El gimnasio / B La lavandería: 0-0, sin votos; elegida por Claude: objeto cotidiano con detalle imposible, y El gimnasio ya existió). Escenas: secadora, lavanderia (+giro), encargada, tambor_mano, abre_lav, maquina7 (+ fondo lavanderia)."
   }
  ]
 }
