@@ -2210,9 +2210,11 @@
    "slug": "lavanderia",
    "paleta": "lavanderia-limon-cobalto",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "18132110266910386"
+   },
    "protagonista": {
     "sexo": "hombre",
     "piel": [
@@ -2289,7 +2291,14 @@
     "A": "Abres la lavadora del señor y tiras de la mano",
     "B": "Corres a la máquina 7, como dice el móvil"
    },
-   "nota": "Historia nueva elegida del final de El hotel (A El gimnasio / B La lavandería: 0-0, sin votos; elegida por Claude: objeto cotidiano con detalle imposible, y El gimnasio ya existió). Escenas: secadora, lavanderia (+giro), encargada, tambor_mano, abre_lav, maquina7 (+ fondo lavanderia)."
+   "nota": "Historia nueva elegida del final de El hotel (A El gimnasio / B La lavandería: 0-0, sin votos; elegida por Claude: objeto cotidiano con detalle imposible, y El gimnasio ya existió). Escenas: secadora, lavanderia (+giro), encargada, tambor_mano, abre_lav, maquina7 (+ fondo lavanderia). P1 publicada el 26-dic 19:00.",
+   "comentarios": {
+    "1": {
+     "A": "18235612573328724",
+     "B": "17902753836411819"
+    }
+   },
+   "ultima_publicacion": "2026-12-26 19:00"
   }
  ]
 }
