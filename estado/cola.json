@@ -1202,13 +1202,19 @@
    "serie": "La lavandería",
    "parte": 2,
    "publicar": "2026-12-27 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/lavanderia_p2.mp4",
    "miniatura": "videos/lavanderia_p2.jpg",
    "guion": "guiones/lavanderia_p2.json",
    "opcion_elegida": "B: corres a la máquina 7 (11 ❤️ frente a 2)",
-   "nota": "Hecho por la ejecución de las 14:50 del 27-dic tras publicar dentista_p2 (voz 444 créditos, 56,5 s; vídeo 58,3 s)."
+   "nota": "Hecho por la ejecución de las 14:50 del 27-dic tras publicar dentista_p2 (voz 444 créditos, 56,5 s; vídeo 58,3 s).",
+   "media_id": "18142991896631807",
+   "publicado_a": "2026-12-27 19:00",
+   "comentarios": {
+    "A": "18040354769667187",
+    "B": "18160282156522671"
+   }
   }
  ]
 }
