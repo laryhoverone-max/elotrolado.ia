@@ -5760,6 +5760,95 @@ def fondo(nom, t):
     return _fondo_antes_dt2(nom, t)
 
 
+# ======================================================================== escenas: La lavandería P2 (27-dic)
+MINI_Y.update({"tunel_lav": 420, "trastienda_lav": 560})
+TR_PARED, TR_PARED_O = (120, 150, 230), (80, 104, 190)
+
+def esc_tunel_lav(e, t, k):
+    """Dentro de la máquina 7: no hay tambor, hay un pasillo redondo (anillos de goma) que avanza hacia una luz amarilla."""
+    img = Image.new("RGB", (W, H)); degradado(img, (40, 54, 120), (20, 26, 60), 0, H); d = ImageDraw.Draw(img)
+    cx, cy = 540+math.sin(t*1.3)*30, 820
+    av = t*0.9
+    for j in range(14, -1, -1):
+        f = ((j - (av % 1.0)) / 14.0)
+        if f <= 0: continue
+        r = 60+1400*f*f
+        col = (int(180-110*(1-f)), int(188-120*(1-f)), int(214-100*(1-f)))
+        d.ellipse([cx-r, cy-r*1.05, cx+r, cy+r*1.05], outline=col, width=max(4, int(40*f)))
+    brillo(img, cx, cy, 160, (255, 230, 90), 0.7+0.2*math.sin(t*3)); d = ImageDraw.Draw(img)
+    d.ellipse([cx-60, cy-62, cx+60, cy+62], fill=(255, 236, 120))
+    # el borde de la puerta de la lavadora, muy cerca, al principio
+    a = 1-ease(k/0.35)
+    if a > 0:
+        R = 700+900*(1-a)
+        d.ellipse([540-R, 960-R, 540+R, 960+R], outline=(250, 250, 252), width=int(60*a)+2)
+    sp = prota(); s = 0.9; top = 1950-755*s+math.sin(t*6)*8
+    espaldas(img, 540, top+95*s, s, sp, fase=t*6, anda=1.0)
+    return zoom(img, 1.02+0.1*ease(k), 0.5, 0.45, dx=math.sin(t*0.9)*10)
+
+def _bolsa(d, x, y, s, t, nom, fecha, tuya=False, resp=0.0, n=0):
+    u = lambda v: v*s
+    b = math.sin(t*3.2+n*0.7)*u(14)*resp
+    col = (250, 250, 252) if not tuya else (255, 236, 120)
+    d.rounded_rectangle([x-u(80)-b*0.5, y-u(150)-b, x+u(80)+b*0.5, y], radius=int(u(30)), fill=col, outline=(150, 160, 190), width=max(2, int(u(4))))
+    d.polygon([(x-u(26), y-u(150)-b), (x+u(26), y-u(150)-b), (x+u(10), y-u(185)-b), (x-u(10), y-u(185)-b)], fill=col, outline=(150, 160, 190))
+    d.rounded_rectangle([x-u(64), y-u(96), x+u(64), y-u(38)], radius=int(u(8)), fill=(255, 255, 255), outline=(220, 50, 50) if tuya else (180, 186, 204), width=max(2, int(u(3))))
+    d.text((x, y-u(80)), nom, font=F(FX, max(10, int(u(20)))), fill=(220, 40, 40) if tuya else (60, 66, 90), anchor="mm")
+    d.text((x, y-u(54)), fecha, font=F(FX, max(10, int(u(17)))), fill=(220, 40, 40) if tuya else (110, 116, 140), anchor="mm")
+
+NOMBRES_TR = [("MARTA", "3 MAR"), ("LUIS", "12 ENE"), ("ANA", "9 JUL"), ("PEDRO", "30 SEP"), ("SOFÍA", "1 MAY"), ("JUAN", "22 OCT"),
+              ("ELENA", "5 FEB"), ("RAÚL", "18 AGO"), ("CARMEN", "2 ABR"), ("DIEGO", "27 NOV"), ("LUCÍA", "14 JUN"), ("SEÑOR", "AYER")]
+
+def _trastienda(t, resp=0.0, tu=True, vibra=0.0):
+    img = Image.new("RGB", (W, H)); degradado(img, TR_PARED, TR_PARED_O, 0, 1250); d = ImageDraw.Draw(img)
+    d.rectangle([0, 1250, W, H], fill=(214, 220, 236))
+    for j in range(1, 9): d.line([(0, 1250+j*j*10), (W, 1250+j*j*10)], fill=(190, 198, 220), width=4)
+    # bombilla colgando que se balancea
+    bx = 540+math.sin(t*1.2)*40
+    d.line([(540, 0), (bx, 120)], fill=(30, 30, 40), width=4); d.ellipse([bx-26, 110, bx+26, 162], fill=(255, 240, 150))
+    brillo(img, bx, 136, 200, (255, 240, 150), 0.35); d = ImageDraw.Draw(img)
+    i = 0
+    for fila, y in enumerate((520, 860, 1200)):
+        d.rectangle([40, y, 1040, y+26], fill=(140, 96, 60)); d.rectangle([40, y+26, 1040, y+36], fill=(110, 74, 46))
+        for c in range(4):
+            x = 170+c*246
+            if fila == 2 and c == 1:
+                _bolsa(d, x+math.sin(t*50)*10*vibra, y, 1.25, t, "TU NOMBRE", "HOY", tuya=True)
+                if vibra > 0:
+                    for r in (40, 70): d.arc([x-r-90, y-120-r, x-90+r, y-120+r], 120, 240, fill=(220, 40, 40), width=6)
+            else:
+                nom, f = NOMBRES_TR[i % len(NOMBRES_TR)]
+                _bolsa(d, x, y, 1.25, t, nom, f, resp=resp, n=i)
+            i += 1
+    # la máquina 7 vista por detrás: el agujero redondo en la pared por el que entraste
+    d.ellipse([820, 1260, 1060, 1500], fill=(30, 34, 50), outline=(250, 250, 252), width=12)
+    d.text((940, 1380), "7", font=F(FX, 80), fill=(80, 90, 120), anchor="mm")
+    if tu:
+        sp = prota()
+        cuerpo(img, 300, 1900-755*0.95, 0.95, sp, mira=(0.3, -0.5), miedo=0.6+0.4*resp, cierre=parpadeo(t, 3.3), t=t)
+    return img
+
+def esc_trastienda_lav(e, t, k):
+    """Detrás de la pared: un cuarto con estanterías de bolsas de ropa doblada, cada una con nombre y fecha; la tuya (amarilla) pone HOY.
+    modo 'vibra': tu bolsa vibra (hay un móvil dentro). modo 'giro': todas las bolsas respiran a la vez, menos la tuya."""
+    m = e.get("modo"); q = e.get("cuando", 0.3)
+    if m == "vibra":
+        img = _trastienda(t, vibra=1.0 if k > q else 0.0)
+        return rojo(zoom(img, 1.05+0.35*ease((k-q)/0.4), 0.37, 0.72), e, k, q, 0.1)
+    if m == "giro":
+        golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _trastienda(t, resp=ease((k-q)/0.15))
+        return rojo(zoom(img, 1.04+0.12*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
+    img = _trastienda(t)
+    return zoom(img, 1.02+0.14*ease(k), 0.4, 0.7, dx=math.sin(t*0.7)*10)
+
+ESC.update({"tunel_lav": esc_tunel_lav, "trastienda_lav": esc_trastienda_lav})
+_fondo_antes_lv2 = fondo
+def fondo(nom, t):
+    if nom == "trastienda": return _trastienda(t, tu=False)
+    return _fondo_antes_lv2(nom, t)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":
