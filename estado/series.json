@@ -2135,10 +2135,11 @@
    "slug": "dentista",
    "paleta": "dentista-lila-turquesa",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18124267772589561"
+    "1": "18124267772589561",
+    "2": "18217055221365727"
    },
    "protagonista": {
     "sexo": "mujer",
@@ -2216,9 +2217,21 @@
     "1": {
      "A": "17982837465172825",
      "B": "18041261324906145"
+    },
+    "2": {
+     "A": "18404354275201854",
+     "B": "18127023949960313"
     }
    },
-   "ultima_publicacion": "2026-12-26 15:00"
+   "ultima_publicacion": "2026-12-27 15:00",
+   "final_P2": {
+    "A": "Atas el diente a la puerta y tiras",
+    "B": "Le abres al dentista para que te lo saque «gratis»"
+   },
+   "votos_pendientes": {
+    "A": "Atas el diente a la puerta y tiras",
+    "B": "Le abres al dentista para que te lo saque «gratis»"
+   }
   },
   {
    "serie": "La lavandería",
