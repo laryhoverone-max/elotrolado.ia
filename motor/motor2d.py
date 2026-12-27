@@ -5657,6 +5657,109 @@ def fondo(nom, t):
     if nom == "nochebuena_fuera": return esc_fuera_nb({}, t, 0.0)
     return _fondo_antes_nb2(nom, t)
 
+# ======================================================================== escenas: El dentista P2 (27-dic)
+MINI_Y.update({"rayosx_dent": 520, "golpes_dent": 600, "hilo_dent": 520})
+DT_NINA = {"piel": (236, 200, 176), "piel_s": (210, 168, 146), "pelo": (230, 180, 60), "peinado": "largo", "camiseta": (240, 110, 160), "pantalon": (60, 70, 120)}
+
+def _sonrisa_hueco(img, cx, cy, r):
+    d = ImageDraw.Draw(img)
+    d.rectangle([cx-r*0.3, cy+r*0.48, cx+r*0.3, cy+r*0.78], fill=T(DT_NINA["piel"]))
+    d.chord([cx-r*0.4, cy+r*0.3, cx+r*0.4, cy+r*0.8], 0, 180, fill=(90, 24, 34))
+    d.chord([cx-r*0.36, cy+r*0.3, cx+r*0.36, cy+r*0.62], 0, 180, fill=(250, 250, 246))
+    d.rectangle([cx+r*0.02, cy+r*0.52, cx+r*0.14, cy+r*0.66], fill=(30, 10, 14))  # el hueco
+
+def esc_rayosx_dent(e, t, k):
+    """Sala de rayos X: en la pantalla, tu calavera; el diente de más tiene una raíz larguísima que sube hasta detrás del ojo y se mueve.
+    modo 'nina': la niña, al lado, sonríe por primera vez: le falta un diente."""
+    img = Image.new("RGB", (W, H)); degradado(img, (200, 190, 236), (170, 156, 220), 0, H); d = ImageDraw.Draw(img)
+    d.rectangle([0, 1300, W, H], fill=DT_SUELO)
+    x0, y0, x1, y1 = 120, 220, 960, 1080
+    d.rounded_rectangle([x0-26, y0-26, x1+26, y1+26], radius=30, fill=(60, 60, 80))
+    d.rounded_rectangle([x0, y0, x1, y1], radius=20, fill=(10, 18, 34))
+    cx, cy = 540, 600
+    capa(img, lambda d_: [d_.ellipse([cx-260, cy-320, cx+260, cy+200], fill=(200, 220, 240, 110)),
+                          d_.rounded_rectangle([cx-170, cy+120, cx+170, cy+380], radius=80, fill=(200, 220, 240, 110))], blur=6)
+    d = ImageDraw.Draw(img)
+    for sx in (-1, 1): d.ellipse([cx+sx*110-70, cy-120, cx+sx*110+70, cy+10], fill=(10, 18, 34))  # cuencas
+    d.polygon([(cx, cy+40), (cx-30, cy+110), (cx+30, cy+110)], fill=(10, 18, 34))
+    for i in range(10):
+        _diente(d, cx-180+i*40, cy+180, 30, 50, col=(220, 232, 244))
+    # raíz del diente de más: sube serpenteando hasta detrás del ojo derecho
+    ex, ey = cx+20, cy+150; pts = []
+    for j in range(24):
+        f = j/23; ang = math.sin(t*3+f*6)*20*f
+        pts.append((ex+f*90+ang, ey-f*230))
+    d.line(pts, fill=(255, 80, 80), width=10, joint="curve")
+    _diente(d, ex, ey, 34, 56, col=(255, 90, 90))
+    brillo(img, pts[-1][0], pts[-1][1], 70, (255, 80, 80), 0.5+0.3*math.sin(t*6)); d = ImageDraw.Draw(img)
+    d.text((x0+30, y0+20), "RX · 15:42", font=F(FX, 38), fill=(140, 220, 255))
+    if math.sin(t*4) > 0: d.ellipse([x1-70, y0+26, x1-40, y0+56], fill=(255, 60, 60))
+    if e.get("modo") == "nina":
+        a = ease(k/0.3); s = 0.7; top = 1880-755*s
+        nx = 1150-330*a
+        cuerpo(img, nx, top, s, DT_NINA, fase=t*5, anda=1.0 if k < 0.3 else 0.0, mira=(0, 0.2), miedo=0.0, cierre=parpadeo(t, 3.1), t=t)
+        if k > e.get("cuando", 0.5):
+            _sonrisa_hueco(img, nx, top+95*s, 82*s)
+        sp = prota(); st = 0.8; tt = 2000-755*st
+        cuerpo(img, 240, tt, st, sp, mira=(0.8, -0.3), miedo=0.8, cierre=parpadeo(t, 2.7), t=t)
+        return rojo(zoom(img, 1.02+0.08*ease(k), 0.5, 0.6), e, k, 0.6)
+    return rojo(zoom(img, 1.0+0.25*ease(k), 0.55, 0.28), e, k, 0.5)
+
+def esc_golpes_dent(e, t, k):
+    """La puerta 3 por dentro: detrás del cristal se agolpan los pacientes. modo giro: pegan la cara al cristal a la vez, con la boca abierta y el diente brillando: «ABRE LA BOCA»."""
+    img = Image.new("RGB", (W, H)); degradado(img, (200, 190, 236), (170, 156, 220), 0, H); d = ImageDraw.Draw(img)
+    d.rectangle([0, 1500, W, H], fill=DT_SUELO)
+    q = e.get("cuando", 0.3); g = ease((k-q)/0.08) if k > q else 0.0; golpe = max(0, 1-abs(k-q-0.02)/0.05)
+    d.rounded_rectangle([160, 140, 920, 1520], radius=20, fill=(250, 250, 252), outline=(150, 140, 180), width=14)
+    wx0, wy0, wx1, wy1 = 230, 220, 850, 1000
+    d.rectangle([wx0, wy0, wx1, wy1], fill=(220, 210, 240))
+    cab = [(330, 400), (540, 360), (750, 410), (400, 680), (680, 700), (540, 860)]
+    capa_img = img; img = img.copy()
+    for n, (x, y) in enumerate(cab):
+        r = 100+25*g; yy = y+math.sin(t*2+n)*8*(1-g)
+        sp = gente(52, n+3)
+        if g > 0.5:
+            cara(img, x, yy, r, dict(sp, malo=True), mira=(0, 0.2), sonrisa=0.0)
+            _boca_abierta(img, x, yy-r*0.15, r, t+n)
+        else:
+            capa(img, lambda d_, x=x, yy=yy, r=r: d_.ellipse([x-r, yy-r, x+r, yy+r], fill=(60, 50, 90, 150)), blur=14)
+    capa_img.paste(img.crop((wx0, wy0, wx1, wy1)), (wx0, wy0)); img = capa_img
+    # cristal esmerilado
+    capa(img, lambda d_: d_.rectangle([wx0, wy0, wx1, wy1], fill=(240, 236, 255, int(140-90*g))))
+    d = ImageDraw.Draw(img)
+    for j in range(5): d.line([(wx0+40+j*130, wy0+20), (wx0+j*130, wy0+140)], fill=(255, 255, 255), width=6)
+    d.rectangle([wx0, wy0, wx1, wy1], outline=(150, 140, 180), width=12)
+    d.ellipse([780, 1080, 840, 1140], fill=(190, 190, 200))
+    d.text((540, 1250), "3", font=F(FX, 160), fill=(80, 60, 130), anchor="mm")
+    if g > 0.5:
+        a = ease((k-q-0.05)/0.1)
+        capa(img, lambda d_: d_.rounded_rectangle([140, 1560-20*(1-a), 940, 1700-20*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
+        d = ImageDraw.Draw(img); d.text((540, 1630-20*(1-a)), "«ABRE LA BOCA»", font=F(FX, 66), fill=(200, 20, 30), anchor="mm")
+    return rojo(zoom(img, 1.02+0.08*ease(k)+0.06*golpe, 0.5, 0.4, dx=math.sin(t*45)*14*golpe), e, k, q, 0.16)
+
+def esc_hilo_dent(e, t, k):
+    """Opción A: un hilo rojo atado al pomo de la puerta 3, tenso, que va hasta tu boca."""
+    img = Image.new("RGB", (W, H)); degradado(img, (200, 190, 236), (170, 156, 220), 0, H); d = ImageDraw.Draw(img)
+    d.rectangle([0, 1500, W, H], fill=DT_SUELO)
+    d.rounded_rectangle([560, 140, 1080, 1520], radius=20, fill=(250, 250, 252), outline=(150, 140, 180), width=14)
+    d.text((820, 600), "3", font=F(FX, 200), fill=(80, 60, 130), anchor="mm")
+    px, py = 640, 900; d.ellipse([px-36, py-36, px+36, py+36], fill=(190, 190, 200))
+    sp = prota(); s = 0.95; top = 1900-755*s
+    cuerpo(img, 260, top, s, sp, mira=(0.8, 0.0), miedo=0.9, cierre=0.0, t=t)
+    hy = top+95*s; r = 82*s
+    d = ImageDraw.Draw(img)
+    d.ellipse([262-r*0.2, hy+r*0.48, 262+r*0.2, hy+r*0.78], fill=(70, 20, 26))
+    tens = math.sin(t*5)*4
+    d.line([(262, hy+r*0.62), ((262+px)/2, (hy+r*0.62+py)/2+tens), (px, py)], fill=(220, 30, 40), width=6, joint="curve")
+    return zoom(img, 1.02+0.06*k, 0.4, 0.45)
+
+ESC.update({"rayosx_dent": esc_rayosx_dent, "golpes_dent": esc_golpes_dent, "hilo_dent": esc_hilo_dent})
+_fondo_antes_dt2 = fondo
+def fondo(nom, t):
+    if nom == "rayosx": return esc_rayosx_dent({}, t, 0.0)
+    return _fondo_antes_dt2(nom, t)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":

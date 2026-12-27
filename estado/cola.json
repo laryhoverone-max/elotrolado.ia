@@ -1183,6 +1183,13 @@
     "A": "17939510718422716",
     "B": "17923130655499121"
    }
+  },
+  {
+   "slug": "dentista_p2",
+   "serie": "El dentista",
+   "parte": 2,
+   "publicar": "2026-12-27 15:00",
+   "estado": "pendiente"
   }
  ]
 }
