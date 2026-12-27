@@ -2030,10 +2030,11 @@
    "slug": "nochebuena",
    "paleta": "nochebuena-rojo-crema-verde",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "17929240803466014"
+    "1": "17929240803466014",
+    "2": "17984373707921072"
    },
    "protagonista": {
     "sexo": "hombre",
@@ -2113,7 +2114,17 @@
      "B": "18133816297918444"
     }
    },
-   "ultima_publicacion": "2026-12-26 12:00"
+   "ultima_publicacion": "2026-12-27 12:07",
+   "voto_P1": "A: ventana de la cocina (25 ❤️ frente a 2)",
+   "final_P2": {
+    "A": "Corres calle abajo con la niña",
+    "B": "Entras y te terminas el plato de más"
+   },
+   "comentarios_P2": {
+    "A": "17939510718422716",
+    "B": "17923130655499121"
+   },
+   "trama_P2": "Sales por la ventana a las 23:58; desde la nieve ves que en tu silla hay otro tú. Mensaje: cada año alguien come del plato de más y se queda fuera para siempre. A las 12 la gente que está de pie en la nieve delante de cada casa se gira y dice «Bienvenido», menos una niña que te hace señas. La abuela abre: «Si te lo terminas, te devolvemos tu silla». La P3 será el FINAL."
   },
   {
    "serie": "El dentista",
