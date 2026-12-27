@@ -1,0 +1,158 @@
+{
+ "serie": "Nochebuena",
+ "parte": 2,
+ "salida": "nochebuena_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   196,
+   170
+  ],
+  "piel_s": [
+   214,
+   164,
+   138
+  ],
+  "pelo": [
+   196,
+   84,
+   34
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   30,
+   140,
+   80
+  ],
+  "pantalon": [
+   50,
+   50,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   236,
+   204,
+   184
+  ],
+  "piel_s": [
+   208,
+   170,
+   150
+  ],
+  "pelo": [
+   226,
+   226,
+   232
+  ],
+  "peinado": "rizos",
+  "chaqueta": [
+   200,
+   30,
+   44
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   60,
+   40,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "cocina_nb",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Saltas por la ventana de la cocina y caes en la nieve. Dentro, el reloj marca las doce menos dos."
+  },
+  {
+   "tipo": "fuera_nb",
+   "modo": "doble",
+   "cuando": 0.55,
+   "tension": true,
+   "pills": [
+    [
+     "TU SILLA",
+     "rojo"
+    ]
+   ],
+   "voz": "Desde la calle ves el comedor. Tu familia sigue cenando, tranquila. Y en tu silla hay alguien sentado. Eres tú."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "nochebuena_fuera",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Ya tienen a otro tú.",
+    "Cada año alguien come del plato de más.",
+    "Y se queda fuera para siempre."
+   ],
+   "pills": [
+    [
+     "SE QUEDA FUERA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil: «Ya tienen a otro tú. Cada año alguien come del plato de más. Y se queda fuera para siempre»."
+  },
+  {
+   "tipo": "calle_nb",
+   "modo": "giro",
+   "cuando": 0.42,
+   "tension": true,
+   "pills": [
+    [
+     "00:00",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Miras la calle. Delante de cada casa hay alguien de pie en la nieve, mirando una ventana. Dan las doce. Se giran todos a la vez y dicen: «Bienvenido». Todos menos una niña, que te hace señas."
+  },
+  {
+   "tipo": "abre_nb",
+   "tension": true,
+   "pills": [
+    [
+     "LA ABUELA",
+     "rojo"
+    ]
+   ],
+   "voz": "Entonces se abre la puerta de tu casa. La abuela sale con el plato de más: «Pasa, cariño. Si te lo terminas, te devolvemos tu silla»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Corres calle abajo con la niña",
+    "imagen": "calle_nb"
+   },
+   "B": {
+    "titulo": "Entras y te terminas el plato",
+    "imagen": "plato_mas"
+   },
+   "voz": "¿Qué haces? La A: corres calle abajo con la niña. O la B: entras y te terminas el plato de más. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú qué harías? Saltas a la nieve… y en tu silla de Nochebuena hay alguien sentado: tú. 🎄\nNOCHEBUENA · Parte 2 (ganó la A: la ventana de la cocina). Escribe A o B, o vota con ❤️ en el comentario A o B. Guárdalo para la parte 3 y envíaselo a quien siempre se come lo que no es suyo.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #nochebuena",
+ "comentario_A": "🅰️ La A · Corres calle abajo con la niña que te hace señas (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Entras y te terminas el plato de más para recuperar tu silla (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.75
+ }
+}

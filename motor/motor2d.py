@@ -5547,6 +5547,116 @@ def miniatura(g, out):
     d.text((W/2, y+265), "TÚ ELIGES · A o B", font=F(FX, 44), fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(14, 14, 22))
     img.save(out, "JPEG", quality=92)
 
+# ======================================================================== escenas: Nochebuena P2 (27-dic)
+MINI_Y.update({"fuera_nb": 380, "calle_nb": 760, "abre_nb": 360})
+NB_CIELO, NB_CIELO_O = (60, 92, 170), (120, 150, 210)
+NB_NIEVE = (246, 248, 255)
+
+def _nieve(img, t, seed=11, n=60, y0=0, y1=None):
+    d = ImageDraw.Draw(img); y1 = y1 or H; rg = rnd(seed)
+    for _ in range(n):
+        x = rg.random()*W; v = 40+rg.random()*50
+        y = y0+((rg.random()*(y1-y0)+t*v) % (y1-y0)); r_ = 4+rg.random()*6
+        x += math.sin(t*1.3+y*0.01)*12
+        d.ellipse([x-r_, y-r_, x+r_, y+r_], fill=NB_NIEVE)
+
+def _casa(img, x0, x1, ytecho, ysuelo, color, t, ventana=None, puerta=True):
+    d = ImageDraw.Draw(img)
+    d.polygon([(x0-30, ytecho), ((x0+x1)/2, ytecho-200), (x1+30, ytecho)], fill=(170, 60, 50))
+    d.polygon([(x0-30, ytecho), ((x0+x1)/2, ytecho-200), (x1+30, ytecho), (x1+30, ytecho+18), (x0-30, ytecho+18)], outline=NB_NIEVE, width=14)
+    d.rectangle([x0, ytecho, x1, ysuelo], fill=color)
+    return d
+
+def esc_fuera_nb(e, t, k):
+    """Desde la calle nevada miras el comedor por la ventana: tu familia cena y en tu silla estás TÚ. Tú, en la nieve, abajo a la izquierda."""
+    img = Image.new("RGB", (W, H)); degradado(img, NB_CIELO, NB_CIELO_O, 0, H)
+    d = _casa(img, 60, 1020, 420, 1500, (250, 232, 200), t)
+    # ventana grande con el comedor dentro
+    wx0, wy0, wx1, wy1 = 150, 560, 930, 1300
+    d.rounded_rectangle([wx0-24, wy0-24, wx1+24, wy1+24], radius=20, fill=(250, 250, 250))
+    dentro = _mesa_nb(t, 0.0).resize((W//2, H//2)).crop((0, 300, 540, 960))
+    dentro = dentro.resize((wx1-wx0, wy1-wy0))
+    img.paste(dentro, (wx0, wy0)); brillo(img, 540, 930, 420, (255, 220, 150), 0.18); d = ImageDraw.Draw(img)
+    d.line([((wx0+wx1)//2, wy0), ((wx0+wx1)//2, wy1)], fill=(250, 250, 250), width=14)
+    d.line([(wx0, (wy0+wy1)//2), (wx1, (wy0+wy1)//2)], fill=(250, 250, 250), width=14)
+    d.rectangle([wx0-40, wy1+24, wx1+40, wy1+60], fill=NB_NIEVE)
+    # flecha que señala tu silla (el doble)
+    if e.get("modo") == "doble":
+        a = ease((k-e.get("cuando", 0.45))/0.1)
+        if a > 0:
+            px, py = wx0+int((wx1-wx0)*0.14), wy0+int((wy1-wy0)*0.58)
+            d.ellipse([px-90*a, py-90*a, px+90*a, py+90*a], outline=(230, 30, 40), width=12)
+            d.text((px+150, py-130), "¿TÚ?", font=F(FX, int(80*a)+1), fill=(255, 230, 80), anchor="mm", stroke_width=8, stroke_fill=(40, 10, 10))
+    # suelo de nieve
+    d.rectangle([0, 1500, W, H], fill=NB_NIEVE)
+    for j in range(6): d.ellipse([-100+j*240, 1460+(j % 2)*30, 200+j*240, 1560+(j % 2)*30], fill=NB_NIEVE)
+    # tú, en la nieve, mirando la ventana
+    s = 0.62; top = 1980-755*s
+    cuerpo(img, 230, top, s, prota(), fase=t*3, mira=(0.6, -0.8), cierre=parpadeo(t, 2.9), miedo=0.7, t=t)
+    _nieve(img, t)
+    return rojo(zoom(img, 1.02+0.14*ease(k), 0.42, 0.5, dx=math.sin(t*0.6)*10), e, k, 0.55)
+
+def esc_calle_nb(e, t, k):
+    """La calle: delante de cada casa hay alguien de pie en la nieve mirando su ventana. modo 'giro': a las 12 se giran a la vez y dicen «Bienvenido»; una niña no, te hace señas."""
+    img = Image.new("RGB", (W, H)); degradado(img, NB_CIELO, NB_CIELO_O, 0, H)
+    colores = [(250, 220, 190), (200, 226, 240), (240, 200, 210), (220, 236, 200)]
+    for i, (x0, x1) in enumerate(((-60, 300), (330, 700), (730, 1140))):
+        d = _casa(img, x0, x1, 560, 1150, colores[i], t)
+        d.rounded_rectangle([x0+70, 680, x1-70, 900], radius=14, fill=(255, 214, 120), outline=(250, 250, 250), width=12)
+        d.ellipse([(x0+x1)/2-30, 780-30, (x0+x1)/2+30, 780+30], fill=(200, 60, 50))  # silueta de plato en la ventana
+        d.rounded_rectangle([(x0+x1)/2-50, 950, (x0+x1)/2+50, 1150], radius=10, fill=(120, 60, 34))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 1150, W, H], fill=NB_NIEVE)
+    q = e.get("cuando", 0.35); giro = e.get("modo") == "giro" and k > q
+    reloj = "00:00" if giro else "23:59"
+    d.rounded_rectangle([390, 120, 690, 220], radius=24, fill=(40, 30, 30)); d.text((540, 170), reloj, font=F(FX, 66), fill=(255, 220, 90), anchor="mm")
+    gente_ = [(130, 1500, 0.55), (420, 1450, 0.5), (700, 1480, 0.53), (950, 1520, 0.57), (270, 1760, 0.7), (820, 1790, 0.72)]
+    for j, (x, pie, s) in enumerate(sorted(gente_, key=lambda g: g[1])):
+        sp = gente(31, j)
+        nina = (j == 2)
+        if nina: sp = dict(sp, camiseta=(250, 200, 60), pelo=(80, 50, 30), peinado="coleta")
+        if giro and not nina: sp = dict(sp, malo=True)
+        ss = s*(0.75 if nina else 1.0); top = pie-755*ss
+        if giro:
+            m = (0, 0.2) if not nina else (math.sin(t*6)*0.6, 0.2)
+        else:
+            m = (math.sin(t*0.4+j)*0.3, -0.9)
+        cuerpo(img, x, top, ss, sp, fase=t*3+j, mira=m, cierre=0.0 if (giro and not nina) else parpadeo(t, 3+j*0.2, j*0.3),
+               miedo=0.8 if nina else 0.2, t=t, sonrisa=0.85 if (giro and not nina) else None,
+               pose="saluda" if (giro and nina) else "de_pie")
+    if giro:
+        a = ease((k-q)/0.12)
+        capa(img, lambda d_: d_.rounded_rectangle([150, 300-30*(1-a), 930, 450-30*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
+        d = ImageDraw.Draw(img); d.text((540, 375-30*(1-a)), "«BIENVENIDO»", font=F(FX, 70), fill=(200, 20, 30), anchor="mm")
+    _nieve(img, t, seed=23)
+    golpe = max(0, 1-abs(k-q-0.02)/0.05) if e.get("modo") == "giro" else 0
+    return rojo(zoom(img, 1.02+0.1*ease(k)+0.05*golpe, 0.5, 0.62, dx=math.sin(t*40)*10*golpe+math.sin(t*0.7)*10), e, k, q, 0.14)
+
+def esc_abre_nb(e, t, k):
+    """La puerta de casa se abre: la abuela, con cara de mala, te ofrece el plato de más: «Pasa. Te hemos guardado el sitio»."""
+    img = Image.new("RGB", (W, H)); degradado(img, NB_CIELO, NB_CIELO_O, 0, H)
+    d = _casa(img, 40, 1040, 160, 1450, (250, 232, 200), t)
+    d.rounded_rectangle([250, 300, 830, 1450], radius=24, fill=(120, 60, 34))
+    a = ease(k/0.25); hx = 290+int(500*a)
+    d.rectangle([290, 340, 790, 1450], fill=(255, 214, 140))  # luz de dentro
+    brillo(img, 540, 900, 500, (255, 230, 160), 0.3); d = ImageDraw.Draw(img)
+    m = _abuela(); s = 1.15; top = 1500-755*s
+    cuerpo(img, 540, top, s, m, fase=t*2, mira=(0, 0.2), sonrisa=0.9, cierre=parpadeo(t, 3.6), t=t)
+    _gafas_finas(img, 540, top+95*s+2, 82*s)
+    d = ImageDraw.Draw(img); by = top+430*s
+    _plato(d, 540, by, 1.4, falta=True, tarjeta="Para ti", copa=0.45, t=t)
+    # hoja de la puerta que se abre
+    if hx < 790: d.rectangle([hx, 340, 790, 1450], fill=(150, 80, 44))
+    d.rectangle([0, 1450, W, H], fill=NB_NIEVE)
+    _nieve(img, t, seed=41)
+    return rojo(zoom(img, 1.0+0.16*ease((k-0.3)/0.7), 0.5, 0.42), e, k, 0.4)
+
+ESC.update({"fuera_nb": esc_fuera_nb, "calle_nb": esc_calle_nb, "abre_nb": esc_abre_nb})
+_fondo_antes_nb2 = fondo
+def fondo(nom, t):
+    if nom == "nochebuena_fuera": return esc_fuera_nb({}, t, 0.0)
+    return _fondo_antes_nb2(nom, t)
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":
@@ -5555,3 +5665,4 @@ if __name__ == "__main__":
     if "--muestras" in a:
         i = a.index("--muestras"); ms = [float(x) for x in a[i+1].split(",")]; a = a[:i]+a[i+2:]
     render(a[0], a[1], a[2], ms)
+
