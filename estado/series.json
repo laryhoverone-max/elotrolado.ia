@@ -2341,7 +2341,7 @@
     "A": "Abres la lavadora del señor y tiras de la mano",
     "B": "Corres a la máquina 7, como dice el móvil"
    },
-   "nota": "Historia nueva elegida del final de El hotel (A El gimnasio / B La lavandería: 0-0, sin votos; elegida por Claude: objeto cotidiano con detalle imposible, y El gimnasio ya existió). Escenas: secadora, lavanderia (+giro), encargada, tambor_mano, abre_lav, maquina7 (+ fondo lavanderia). P1 publicada el 26-dic 19:00. P2 publicada el 27-dic 19:00 (ganó la B de la P1: máquina 7).",
+   "nota": "Historia nueva elegida del final de El hotel (A El gimnasio / B La lavandería: 0-0, sin votos; elegida por Claude: objeto cotidiano con detalle imposible, y El gimnasio ya existió). Escenas: secadora, lavanderia (+giro), encargada, tambor_mano, abre_lav, maquina7 (+ fondo lavanderia). P1 publicada el 26-dic 19:00. P2 publicada el 27-dic 19:00 (ganó la B de la P1: máquina 7). P3 hecha el 28-dic (A: te pones la ropa; giro: la bata de la encargada lleva la etiqueta «SEÑOR · AYER»: la ropa son personas). Escenas nuevas: ponerse_lav (+modo aprieta), etiqueta_lav. Cerrar en la P4 con final potente.",
    "comentarios": {
     "1": {
      "A": "18235612573328724",
@@ -2357,7 +2357,11 @@
     "A": "Te pones la ropa con tu nombre para engañar a la encargada",
     "B": "Rompes la pared y sacas la mano de la lavadora del señor"
    },
-   "voto_P2": "1-1 (empate)"
+   "voto_P2": "1-1 (empate, sin comentarios); elegida A por Claude",
+   "final_P3": {
+    "A": "Te arrancas la camiseta antes de que te apriete más",
+    "B": "Le arrancas la bata a la encargada para soltar al señor"
+   }
   }
  ]
 }

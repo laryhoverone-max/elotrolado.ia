@@ -1252,6 +1252,19 @@
     "A": "17925633870242964",
     "B": "18152469946577827"
    }
+  },
+  {
+   "slug": "lavanderia_p3",
+   "serie": "La lavandería",
+   "parte": 3,
+   "publicar": "2026-12-28 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/lavanderia_p3.mp4",
+   "miniatura": "videos/lavanderia_p3.jpg",
+   "guion": "guiones/lavanderia_p3.json",
+   "opcion_elegida": "A: te pones la ropa con tu nombre (1-1, empate y sin comentarios; elegida por Claude)",
+   "nota": "Hecho por la ejecución de las 14:50 del 28-dic tras publicar dentista_p3 (voz 484 créditos, 63,3 s). No es final: cerrar en la P4."
   }
  ]
 }

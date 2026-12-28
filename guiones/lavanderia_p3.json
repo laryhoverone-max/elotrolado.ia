@@ -1,0 +1,185 @@
+{
+ "serie": "La lavandería",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   120,
+   80,
+   56
+  ],
+  "piel_s": [
+   96,
+   62,
+   42
+  ],
+  "pelo": [
+   20,
+   18,
+   18
+  ],
+  "peinado": "corto",
+  "gorra": [
+   40,
+   70,
+   200
+  ],
+  "chaqueta": null,
+  "camiseta": [
+   236,
+   90,
+   70
+  ],
+  "pantalon": [
+   50,
+   54,
+   74
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   238,
+   206,
+   184
+  ],
+  "piel_s": [
+   210,
+   172,
+   150
+  ],
+  "pelo": [
+   150,
+   150,
+   156
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   40,
+   70,
+   200
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   40,
+   46,
+   70
+  ],
+  "malo": true
+ },
+ "parte": 3,
+ "salida": "lavanderia_p3",
+ "escenas": [
+  {
+   "tipo": "ponerse_lav",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Te pones la camiseta con tu nombre. Te queda perfecta. Demasiado perfecta."
+  },
+  {
+   "tipo": "trastienda_lav",
+   "pills": [
+    [
+     "LA TUYA: HOY",
+     "rojo"
+    ]
+   ],
+   "voz": "Estás en el cuarto de atrás, entre bolsas de ropa con nombres. La tuya ponía: hoy. Ahora está vacía."
+  },
+  {
+   "tipo": "encargada",
+   "tension": true,
+   "pills": [
+    [
+     "«TE QUEDA BIEN»",
+     "rojo"
+    ]
+   ],
+   "voz": "La encargada te mira de arriba abajo y sonríe: «Te queda bien. Ya no tienes que probarte nada más»."
+  },
+  {
+   "tipo": "lavanderia",
+   "modo": "giro",
+   "cuando": 0.25,
+   "tension": true,
+   "pills": [
+    [
+     "«YA ESTÁ SECA»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Vuelves a la lavandería. Todas las lavadoras se paran a la vez y la gente dice con una sola voz: «Ya está seca». Solo el señor mayor tiembla."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "lavanderia",
+   "contacto": "Tú",
+   "mensajes": [
+    "¿Te la has puesto?",
+    "Mira su bata.",
+    "Lee la etiqueta."
+   ],
+   "pills": [
+    [
+     "ERES TÚ OTRA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el bolsillo. Eres tú otra vez: «¿Te la has puesto? Lee la etiqueta de su bata»."
+  },
+  {
+   "tipo": "etiqueta_lav",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«SEÑOR · AYER»",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] La etiqueta de su bata pone: Señor. Ayer. La bolsa del cuarto de atrás."
+  },
+  {
+   "tipo": "ponerse_lav",
+   "modo": "aprieta",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "TE APRIETA",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Y lo entiendes. La ropa no lleva tu nombre. La ropa eres tú. Y cada vez te aprieta más."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Te arrancas la camiseta",
+    "imagen": "ponerse_lav"
+   },
+   "B": {
+    "titulo": "Le arrancas la bata a ella",
+    "imagen": "etiqueta_lav"
+   },
+   "voz": "¿Qué haces? La A: te arrancas la camiseta antes de que te apriete más. O la B: le arrancas la bata a la encargada para soltar al señor. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú qué harías? La ropa no lleva tu nombre… la ropa eres tú. 🧺\nLA LAVANDERÍA · Parte 3 (ganó la A: te pones la ropa con tu nombre). Escribe A o B, o vota con ❤️ en el comentario A o B. Guárdalo para la parte 4 y envíaselo a quien nunca espera a que pare la lavadora.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #lavanderia",
+ "comentario_A": "🅰️ La A · Te arrancas la camiseta antes de que te apriete más (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le arrancas la bata a la encargada para soltar al señor (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 5,
+  "momento": 0.7
+ }
+}

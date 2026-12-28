@@ -5885,6 +5885,57 @@ def fondo(nom, t):
     return _fondo_antes_lv2(nom, t)
 
 
+# ======================================================================== escenas: La lavandería P3 (28-dic)
+MINI_Y.update({"ponerse_lav": 520, "etiqueta_lav": 560})
+
+def esc_ponerse_lav(e, t, k):
+    """Te pones la camiseta con tu nombre (etiqueta en el pecho). modo 'aprieta': la camiseta encoge y te aprieta (líneas de tensión, tinte rojo)."""
+    ap = e.get("modo") == "aprieta"; q = e.get("cuando", 0.35)
+    img = fondo("trastienda", t).filter(ImageFilter.GaussianBlur(7))
+    sp = dict(prota()); s = 1.55
+    top = 1960-755*s+60
+    f = ease((k-q)/0.5) if ap else 0.0
+    cuerpo(img, 540, top, s, sp, mira=(math.sin(t*1.3)*0.3, 0.6 if ap else 0.4), miedo=0.6+0.4*f, cierre=parpadeo(t, 2.9), t=t)
+    d = ImageDraw.Draw(img); u = lambda v: v*s; hy = top+u(95)
+    # etiqueta bordada en el pecho
+    ex, ey = 540, hy+u(190)
+    d.rounded_rectangle([ex-u(62), ey-u(22), ex+u(62), ey+u(22)], radius=int(u(6)), fill=(255, 255, 255), outline=(220, 50, 50), width=4)
+    d.text((ex, ey), "TU NOMBRE", font=F(FX, int(u(19))), fill=(220, 40, 40), anchor="mm")
+    if not ap:  # la camiseta cae sobre ti al principio
+        a = 1-ease(k/0.3)
+        if a > 0:
+            y = hy+u(110)-a*700
+            d.rounded_rectangle([540-u(80), y, 540+u(80), y+u(250)], radius=int(u(48)), fill=T(sp.get("camiseta", (236, 90, 70))))
+    else:  # la tela aprieta: pliegues que se cierran hacia dentro
+        for i in range(5):
+            yy = hy+u(130)+i*u(45)
+            w_ = u(78)*(1-0.12*f)+math.sin(t*9+i)*u(3)*f
+            d.line([(540-w_, yy), (540-w_+u(26)*f, yy+u(14))], fill=(150, 40, 30), width=max(3, int(u(4))))
+            d.line([(540+w_, yy), (540+w_-u(26)*f, yy+u(14))], fill=(150, 40, 30), width=max(3, int(u(4))))
+    golpe = max(0, 1-abs(k-q)/0.05) if ap else 0.0
+    out = zoom(img, 1.02+0.1*ease(k)+(0.12*f if ap else 0), 0.5, 0.42, dx=math.sin(t*0.8)*10+math.sin(t*40)*8*golpe)
+    return rojo(out, e, k, q, 0.16) if ap else out
+
+def esc_etiqueta_lav(e, t, k):
+    """Primer plano de la bata azul de la encargada: la etiqueta cosida pone «SEÑOR · AYER» (la bolsa del señor mayor)."""
+    img = Image.new("RGB", (W, H)); _pared_lav(img, t); img = img.filter(ImageFilter.GaussianBlur(8))
+    m = malo(); s = 3.2; top = 960-(95+190)*s
+    cuerpo(img, 540, top, s, m, mira=(0, 0.2), sonrisa=0.9, cierre=parpadeo(t, 3.4), t=t)
+    d = ImageDraw.Draw(img)
+    q = e.get("cuando", 0.35); a = ease((k-q)/0.2)
+    ex, ey = 540+math.sin(t*1.1)*6, 960
+    d.rounded_rectangle([ex-200, ey-80, ex+200, ey+80], radius=18, fill=(255, 255, 255), outline=(150, 160, 190), width=8)
+    d.text((ex, ey-28), "SEÑOR", font=F(FX, 64), fill=(60, 66, 90) if a < 0.5 else (220, 40, 40), anchor="mm")
+    d.text((ex, ey+36), "AYER", font=F(FX, 48), fill=(110, 116, 140) if a < 0.5 else (220, 40, 40), anchor="mm")
+    for i in range(8):  # puntadas
+        d.line([(ex-200+i*57, ey-92), (ex-180+i*57, ey-92)], fill=(250, 200, 60), width=6)
+        d.line([(ex-200+i*57, ey+92), (ex-180+i*57, ey+92)], fill=(250, 200, 60), width=6)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.0+0.25*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*40)*10*golpe), e, k, q, 0.14)
+
+ESC.update({"ponerse_lav": esc_ponerse_lav, "etiqueta_lav": esc_etiqueta_lav})
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":
