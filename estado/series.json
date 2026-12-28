@@ -2030,11 +2030,12 @@
    "slug": "nochebuena",
    "paleta": "nochebuena-rojo-crema-verde",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
-   "estado": "activa",
+   "ultima_parte": 3,
+   "estado": "terminada",
    "media_ids": {
     "1": "17929240803466014",
-    "2": "17984373707921072"
+    "2": "17984373707921072",
+    "3": "18221150068361652"
    },
    "protagonista": {
     "sexo": "hombre",
@@ -2116,9 +2117,13 @@
     "2": {
      "A": "17939510718422716",
      "B": "17923130655499121"
+    },
+    "3": {
+     "A": "18124975106517761",
+     "B": "17991038387892111"
     }
    },
-   "ultima_publicacion": "2026-12-27 12:04",
+   "ultima_publicacion": "2026-12-28 12:01",
    "voto_P1": "A: ventana de la cocina (25 ❤️ frente a 2)",
    "final_P2": {
     "A": "Corres calle abajo con la niña",
@@ -2128,7 +2133,13 @@
     "A": "17939510718422716",
     "B": "17923130655499121"
    },
-   "trama_P2": "Sales por la ventana a las 23:58; desde la nieve ves que en tu silla hay otro tú. Mensaje: cada año alguien come del plato de más y se queda fuera para siempre. A las 12 la gente que está de pie en la nieve delante de cada casa se gira y dice «Bienvenido», menos una niña que te hace señas. La abuela abre: «Si te lo terminas, te devolvemos tu silla». La P3 será el FINAL."
+   "trama_P2": "Sales por la ventana a las 23:58; desde la nieve ves que en tu silla hay otro tú. Mensaje: cada año alguien come del plato de más y se queda fuera para siempre. A las 12 la gente que está de pie en la nieve delante de cada casa se gira y dice «Bienvenido», menos una niña que te hace señas. La abuela abre: «Si te lo terminas, te devolvemos tu silla». La P3 será el FINAL.",
+   "voto_P2": "A: corres con la niña (6 ❤️ frente a 2)",
+   "trama_P3": "Corres con la niña; ella lleva 70 años fuera (se comió el plato en 1956). Te lleva a tu puerta; la abuela la ve: «Tú no». La niña: «Hola, yo»: la abuela de verdad es la niña; la de dentro le quitó la silla. La niña entra, tu doble cierra la cortina y la falsa abuela queda fuera contigo: «Solo hay que esperar a que alguien se coma tu plato». FIN.",
+   "final_P3": {
+    "A": "Nochevieja: 13 uvas en tu plato",
+    "B": "El portal: tu llave abre el 4.º C, un piso que no existe"
+   }
   },
   {
    "serie": "El dentista",
@@ -2231,7 +2242,8 @@
    "votos_pendientes": {
     "A": "Atas el diente a la puerta y tiras",
     "B": "Le abres al dentista para que te lo saque «gratis»"
-   }
+   },
+   "voto_P2": "0-0 (sin votos)"
   },
   {
    "serie": "La lavandería",
@@ -2331,11 +2343,12 @@
      "B": "18160282156522671"
     }
    },
-   "ultima_publicacion": "2026-12-26 19:00",
+   "ultima_publicacion": "2026-12-27 19:00",
    "final_P2": {
     "A": "Te pones la ropa con tu nombre para engañar a la encargada",
     "B": "Rompes la pared y sacas la mano de la lavadora del señor"
-   }
+   },
+   "voto_P2": "1-1 (empate)"
   }
  ]
 }

@@ -1221,12 +1221,18 @@
    "serie": "Nochebuena",
    "parte": 3,
    "publicar": "2026-12-28 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/nochebuena_p3.mp4",
    "miniatura": "videos/nochebuena_p3.jpg",
    "guion": "guiones/nochebuena_p3.json",
-   "opcion_elegida": "A: corres calle abajo con la niña (6 ❤️ frente a 2)"
+   "opcion_elegida": "A: corres calle abajo con la niña (6 ❤️ frente a 2)",
+   "media_id": "18221150068361652",
+   "publicado_a": "2026-12-28 12:01",
+   "comentarios": {
+    "A": "18124975106517761",
+    "B": "17991038387892111"
+   }
   }
  ]
 }
