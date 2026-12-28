@@ -1,0 +1,175 @@
+{
+ "serie": "Nochebuena",
+ "parte": 3,
+ "salida": "nochebuena_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   196,
+   170
+  ],
+  "piel_s": [
+   214,
+   164,
+   138
+  ],
+  "pelo": [
+   196,
+   84,
+   34
+  ],
+  "peinado": "rizos",
+  "chaqueta": null,
+  "camiseta": [
+   30,
+   140,
+   80
+  ],
+  "pantalon": [
+   50,
+   50,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   236,
+   204,
+   184
+  ],
+  "piel_s": [
+   208,
+   170,
+   150
+  ],
+  "pelo": [
+   226,
+   226,
+   232
+  ],
+  "peinado": "rizos",
+  "chaqueta": [
+   200,
+   30,
+   44
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   60,
+   40,
+   50
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "calle_nb",
+   "modo": "giro",
+   "cuando": 0.02,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Corres calle abajo detrás de la niña. A tu espalda cruje la nieve: te siguen todos, a la vez."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "nochebuena_fuera",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Soy yo, la niña.",
+    "Llevo 70 años fuera.",
+    "Me comí el plato en el 56."
+   ],
+   "tension": true,
+   "pills": [
+    [
+     "70 AÑOS FUERA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil. Y la niña mueve los labios a la vez: «Llevo setenta años fuera. Me comí el plato en el cincuenta y seis»."
+  },
+  {
+   "tipo": "abre_nb",
+   "tension": true,
+   "pills": [
+    [
+     "«TÚ NO»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Te lleva hasta tu puerta. Sale la abuela con el plato. Ve a la niña… y se le borra la sonrisa: «Tú no»."
+  },
+  {
+   "tipo": "mesa_nb",
+   "modo": "giro",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "ERA ELLA",
+     "rojo"
+    ]
+   ],
+   "voz": "La niña sonríe: «Hola, yo». La abuela de verdad es ella. La de dentro le quitó la silla. Y la familia se gira a la vez."
+  },
+  {
+   "tipo": "fuera_nb",
+   "modo": "doble",
+   "cuando": 0.5,
+   "tension": true,
+   "pills": [
+    [
+     "TU SILLA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] La niña entra y se sienta. Tu doble te sonríe desde tu silla… y cierra la cortina."
+  },
+  {
+   "tipo": "calle_nb",
+   "modo": "giro",
+   "cuando": 0.05,
+   "tension": true,
+   "pills": [
+    [
+     "AHORA ESPERAS TÚ",
+     "rojo"
+    ]
+   ],
+   "voz": "A tu lado, en la nieve, ahora está la abuela: «Tranquilo. Solo hay que esperar a que alguien se coma tu plato»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Nochevieja: 13 uvas en tu plato",
+    "imagen": "plato_mas"
+   },
+   "B": {
+    "titulo": "El portal: tu llave abre el 4.º C",
+    "imagen": "puerta_nb"
+   },
+   "voz": "Fin de Nochebuena. La A: Nochevieja, con trece uvas en tu plato. O la B: el portal, con un piso que no existe. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú habrías corrido con la niña? En Nochebuena siempre sobra un plato… y la abuela no era la abuela. 🎄\nNOCHEBUENA · Parte 3 · FINAL. Tú eliges la próxima historia: escribe A o B, o vota con ❤️ en el comentario A o B. Guárdalo y envíaselo a quien siempre se come lo que no es suyo en las cenas familiares.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #nochebuena",
+ "comentario_A": "🅰️ La A · Nochevieja: en tu plato hay 13 uvas y no 12 (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · El portal: tu llave abre el 4.º C, un piso que no existe (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.75
+ },
+ "final": true
+}
