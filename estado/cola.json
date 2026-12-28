@@ -1239,13 +1239,19 @@
    "serie": "El dentista",
    "parte": 3,
    "publicar": "2026-12-28 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/dentista_p3.mp4",
    "miniatura": "videos/dentista_p3.jpg",
    "guion": "guiones/dentista_p3.json",
    "opcion_elegida": "A: atas el diente a la puerta y tiras (0-0, sin votos; elegida por Claude)",
-   "nota": "Hecho por la ejecución de las 11:50 del 28-dic tras publicar nochebuena_p3 (voz 435 créditos, 55,9 s). FINAL de la serie."
+   "nota": "Hecho por la ejecución de las 11:50 del 28-dic tras publicar nochebuena_p3 (voz 435 créditos, 55,9 s). FINAL de la serie.",
+   "media_id": "18174692101473422",
+   "publicado": "2026-12-28 15:00",
+   "comentarios": {
+    "A": "17925633870242964",
+    "B": "18152469946577827"
+   }
   }
  ]
 }

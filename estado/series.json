@@ -2146,11 +2146,12 @@
    "slug": "dentista",
    "paleta": "dentista-lila-turquesa",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
-   "estado": "activa",
+   "ultima_parte": 3,
+   "estado": "terminada",
    "media_ids": {
     "1": "18124267772589561",
-    "2": "18217055221365727"
+    "2": "18217055221365727",
+    "3": "18174692101473422"
    },
    "protagonista": {
     "sexo": "mujer",
@@ -2232,18 +2233,26 @@
     "2": {
      "A": "18404354275201854",
      "B": "18127023949960313"
+    },
+    "3": {
+     "A": "17925633870242964",
+     "B": "18152469946577827"
     }
    },
-   "ultima_publicacion": "2026-12-27 15:00",
+   "ultima_publicacion": "2026-12-28 15:00",
    "final_P2": {
     "A": "Atas el diente a la puerta y tiras",
     "B": "Le abres al dentista para que te lo saque «gratis»"
    },
    "votos_pendientes": {
-    "A": "Atas el diente a la puerta y tiras",
-    "B": "Le abres al dentista para que te lo saque «gratis»"
+    "A": "Historia nueva: El tren (tu billete es para el vagón 0, que no existe)",
+    "B": "Historia nueva: La piscina (hoy hay una calle de más, y está vacía)"
    },
-   "voto_P2": "0-0 (sin votos)"
+   "voto_P2": "0-0 (sin votos); elegida A por Claude",
+   "final_P3": {
+    "A": "Historia nueva: El tren (tu billete es para el vagón 0, que no existe)",
+    "B": "Historia nueva: La piscina (hoy hay una calle de más, y está vacía)"
+   }
   },
   {
    "serie": "La lavandería",
