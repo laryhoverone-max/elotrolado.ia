@@ -1,0 +1,170 @@
+{
+ "serie": "El dentista",
+ "parte": 3,
+ "salida": "dentista_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   198,
+   146,
+   104
+  ],
+  "piel_s": [
+   170,
+   118,
+   80
+  ],
+  "pelo": [
+   26,
+   22,
+   30
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   250,
+   196,
+   60
+  ],
+  "camiseta": [
+   70,
+   60,
+   140
+  ],
+  "pantalon": [
+   40,
+   46,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   238,
+   210,
+   190
+  ],
+  "piel_s": [
+   210,
+   176,
+   156
+  ],
+  "pelo": [
+   110,
+   80,
+   60
+  ],
+  "peinado": "corto",
+  "chaqueta": null,
+  "camiseta": [
+   250,
+   250,
+   252
+  ],
+  "pantalon": [
+   60,
+   180,
+   180
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "hilo_dent",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Atas el hilo al diente de más y al pomo de la puerta tres. Cuentas hasta tres… y das una patada a la puerta."
+  },
+  {
+   "tipo": "diente_mano",
+   "cuando": 0.55,
+   "tension": true,
+   "pills": [
+    [
+     "TIENE UN OJO",
+     "rojo"
+    ]
+   ],
+   "voz": "Sale de golpe. En tu mano, un diente con una raíz larga como un dedo. Y en la punta… un ojo que se abre."
+  },
+  {
+   "tipo": "golpes_dent",
+   "modo": "giro",
+   "cuando": 0.15,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Detrás del cristal, los pacientes dejan de sonreír a la vez. Se tapan la boca. Y gritan con una sola voz.",
+   "grito": "«¡AAAAH!»"
+  },
+  {
+   "tipo": "movil",
+   "fondo": "rayosx",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Lo has hecho.",
+    "Ahora despierta."
+   ],
+   "pills": [
+    [
+     "DESPIERTA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil: «Lo has hecho. Ahora despierta»."
+  },
+  {
+   "tipo": "dentista",
+   "tension": true,
+   "pills": [
+    [
+     "EL DENTISTA",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Parpadeas. Estás en el sillón. Nunca te levantaste. El dentista se quita la mascarilla: «Ya está. Te lo he puesto»."
+  },
+  {
+   "tipo": "espejo_dent",
+   "cuando": 0.55,
+   "tension": true,
+   "pills": [
+    [
+     "33",
+     "rojo"
+    ]
+   ],
+   "voz": "Te da el espejo. Cuentas tus dientes. Treinta y tres. Y el de más… te guiña un ojo."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "El tren: tu billete es del vagón 0",
+    "imagen": "puerta3_dent"
+   },
+   "B": {
+    "titulo": "La piscina: una calle de más",
+    "imagen": "sala_dent"
+   },
+   "voz": "Fin de El dentista. Elige la próxima historia. La A: el tren, con un billete para el vagón cero. O la B: la piscina, con una calle de más. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú te lo habrías arrancado? El diente de más tenía un ojo… y nunca te levantaste del sillón. 🦷\nEL DENTISTA · Parte 3 · FINAL. Tú eliges la próxima historia: escribe A o B, o vota con ❤️ en el comentario A o B. Guárdalo y envíaselo a quien le da pánico el dentista.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #dentista",
+ "comentario_A": "🅰️ La A · El tren: tu billete es para el vagón 0, que no existe (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · La piscina: hoy hay una calle de más, y está vacía (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 1,
+  "momento": 0.85
+ },
+ "final": true
+}

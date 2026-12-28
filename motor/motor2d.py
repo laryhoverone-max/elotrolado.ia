@@ -5734,7 +5734,7 @@ def esc_golpes_dent(e, t, k):
     if g > 0.5:
         a = ease((k-q-0.05)/0.1)
         capa(img, lambda d_: d_.rounded_rectangle([140, 1560-20*(1-a), 940, 1700-20*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
-        d = ImageDraw.Draw(img); d.text((540, 1630-20*(1-a)), "«ABRE LA BOCA»", font=F(FX, 66), fill=(200, 20, 30), anchor="mm")
+        d = ImageDraw.Draw(img); d.text((540, 1630-20*(1-a)), e.get("grito", "«ABRE LA BOCA»"), font=F(FX, 66), fill=(200, 20, 30), anchor="mm")
     return rojo(zoom(img, 1.02+0.08*ease(k)+0.06*golpe, 0.5, 0.4, dx=math.sin(t*45)*14*golpe), e, k, q, 0.16)
 
 def esc_hilo_dent(e, t, k):
@@ -5754,6 +5754,42 @@ def esc_hilo_dent(e, t, k):
     return zoom(img, 1.02+0.06*k, 0.4, 0.45)
 
 ESC.update({"rayosx_dent": esc_rayosx_dent, "golpes_dent": esc_golpes_dent, "hilo_dent": esc_hilo_dent})
+
+def esc_diente_mano(e, t, k):
+    """El Dentista P3: en la palma de tu mano, el diente de más recién arrancado, con una raíz larguísima. En la punta de la raíz, un ojo que se abre y te mira."""
+    img = Image.new("RGB", (W, H)); degradado(img, (200, 190, 236), (170, 156, 220), 0, H); d = ImageDraw.Draw(img)
+    sp = prota(); piel, piel_s = T(sp["piel"]), T(sp["piel_s"])
+    oy = math.sin(t*1.6)*8
+    # la mano abierta (palma y dedos)
+    d.rounded_rectangle([170, 900+oy, 910, 1800+oy], radius=220, fill=piel)
+    for i, (x, l) in enumerate(((230, 380), (390, 470), (550, 490), (710, 440))):
+        d.rounded_rectangle([x, 900+oy-l, x+130, 1000+oy], radius=65, fill=piel)
+        d.line([(x+20, 900+oy-l*0.45), (x+110, 900+oy-l*0.45)], fill=piel_s, width=5)
+    d.rounded_rectangle([820, 1150+oy, 1060, 1360+oy], radius=100, fill=piel)  # pulgar
+    d.arc([300, 1150+oy, 800, 1650+oy], 200, 330, fill=piel_s, width=8)
+    # la raíz, larga y curvada, con un poco de sangre
+    q = e.get("cuando", 0.45)
+    cx, cy = 540, 1020+oy
+    pts = [(cx+math.sin(j*0.35+t*2)*30*(j/10), cy-40-j*48) for j in range(11)]
+    d.line([(cx, cy)]+pts, fill=(236, 196, 186), width=44, joint="curve")
+    d.line([(cx, cy)]+pts, fill=(200, 60, 70), width=10, joint="curve")
+    _diente(d, cx, cy+40, 190, 240, col=(255, 252, 236))
+    ex, ey = pts[-1]
+    d.ellipse([ex-60, ey-60, ex+60, ey+60], fill=(236, 196, 186))
+    a = ease((k-q)/0.12) if k > q else 0.0
+    if a > 0:
+        d.ellipse([ex-46, ey-30*a, ex+46, ey+30*a], fill=(255, 255, 255))
+        if a > 0.3:
+            pr = 22*a; px = ex+math.sin(t*2.5)*10
+            d.ellipse([px-pr, ey-pr, px+pr, ey+pr], fill=(200, 30, 40))
+            d.ellipse([px-pr*0.5, ey-pr*0.5, px+pr*0.5, ey+pr*0.5], fill=(10, 10, 10))
+    else:
+        d.arc([ex-40, ey-10, ex+40, ey+16], 10, 170, fill=(150, 110, 100), width=6)
+    golpe = max(0, 1-abs(k-q)/0.06)
+    return rojo(zoom(img, 1.0+0.1*ease(k)+0.2*ease((k-q)/0.25)+0.04*golpe, 0.5, 0.45, dx=math.sin(t*45)*12*golpe), e, k, q, 0.16)
+
+ESC.update({"diente_mano": esc_diente_mano})
+MINI_Y.update({"diente_mano": 1300})
 _fondo_antes_dt2 = fondo
 def fondo(nom, t):
     if nom == "rayosx": return esc_rayosx_dent({}, t, 0.0)

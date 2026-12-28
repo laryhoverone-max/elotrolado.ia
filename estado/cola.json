@@ -1233,6 +1233,19 @@
     "A": "18124975106517761",
     "B": "17991038387892111"
    }
+  },
+  {
+   "slug": "dentista_p3",
+   "serie": "El dentista",
+   "parte": 3,
+   "publicar": "2026-12-28 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/dentista_p3.mp4",
+   "miniatura": "videos/dentista_p3.jpg",
+   "guion": "guiones/dentista_p3.json",
+   "opcion_elegida": "A: atas el diente a la puerta y tiras (0-0, sin votos; elegida por Claude)",
+   "nota": "Hecho por la ejecución de las 11:50 del 28-dic tras publicar nochebuena_p3 (voz 435 créditos, 55,9 s). FINAL de la serie."
   }
  ]
 }
