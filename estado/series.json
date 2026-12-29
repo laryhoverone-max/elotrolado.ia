@@ -2478,9 +2478,11 @@
    "slug": "piscina",
    "paleta": "piscina-coral-azul (azulejos coral, agua azul, corcheras rojo/blanco/amarillo)",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
+   "media_ids": {
+    "1": "18133821922856779"
+   },
    "protagonista": {
     "sexo": "hombre",
     "piel": [
@@ -2551,7 +2553,18 @@
     "A": "Nadas hasta la escalera roja (como dice el móvil)",
     "B": "Pasas bajo la corchera y sigues al niño de los manguitos"
    },
-   "nota": "Historia nueva elegida del final de El dentista / La lavandería (A El tren / B La piscina; sin votos al hacerla: elegida por Claude). P1 en cola para el 29-dic 19:00."
+   "nota": "Historia nueva elegida del final de El dentista / La lavandería (A El tren / B La piscina; sin votos al hacerla: elegida por Claude). P1 en cola para el 29-dic 19:00.",
+   "comentarios": {
+    "1": {
+     "A": "18133457047889472",
+     "B": "17968849929267089"
+    }
+   },
+   "opciones_final": {
+    "A": "Nadas hasta la escalera roja, como dice el móvil",
+    "B": "Pasas por debajo de la corchera y sigues al niño"
+   },
+   "ultima_publicacion": "2026-12-29 19:00"
   }
  ]
 }
