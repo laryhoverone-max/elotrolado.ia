@@ -216,7 +216,7 @@ def cabeza_piscina(d, img, x, y, r, sp, mira, sonrisa):
 def _piscina(t, k, giro, doble=0.0):
     img = Image.new("RGB", (W, H)); cielo(img, t); mar(img, t, 880, 1000); barandilla(img, 1000)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 1000, W, H], fill=MADERA)
+    d.rectangle([0, 1000, W, H], fill=(206, 156, 104))
     d.polygon([(140, 1060), (940, 1060), (1120, 1880), (-40, 1880)], fill=(240, 240, 236))
     d.polygon([(170, 1080), (910, 1080), (1080, 1860), (0, 1860)], fill=AGUA)
     for i in range(7):
@@ -5891,7 +5891,8 @@ MINI_Y.update({"ponerse_lav": 520, "etiqueta_lav": 560})
 def esc_ponerse_lav(e, t, k):
     """Te pones la camiseta con tu nombre (etiqueta en el pecho). modo 'aprieta': la camiseta encoge y te aprieta (líneas de tensión, tinte rojo)."""
     ap = e.get("modo") == "aprieta"; q = e.get("cuando", 0.35)
-    img = fondo("trastienda", t).filter(ImageFilter.GaussianBlur(7))
+    rasga = e.get("modo") == "rasga"; ap = ap or rasga
+    img = fondo(e.get("fondo", "trastienda"), t).filter(ImageFilter.GaussianBlur(7))
     sp = dict(prota()); s = 1.55
     top = 1960-755*s+60
     f = ease((k-q)/0.5) if ap else 0.0
@@ -5901,11 +5902,19 @@ def esc_ponerse_lav(e, t, k):
     ex, ey = 540, hy+u(190)
     d.rounded_rectangle([ex-u(62), ey-u(22), ex+u(62), ey+u(22)], radius=int(u(6)), fill=(255, 255, 255), outline=(220, 50, 50), width=4)
     d.text((ex, ey), "TU NOMBRE", font=F(FX, int(u(19))), fill=(220, 40, 40), anchor="mm")
-    if not ap:  # la camiseta cae sobre ti al principio
+    if not ap and e.get("cae", True):  # la camiseta cae sobre ti al principio
         a = 1-ease(k/0.3)
         if a > 0:
             y = hy+u(110)-a*700
             d.rounded_rectangle([540-u(80), y, 540+u(80), y+u(250)], radius=int(u(48)), fill=T(sp.get("camiseta", (236, 90, 70))))
+    if rasga and k > q:  # la camiseta se rasga por el medio: zigzag con piel debajo
+        r_ = ease((k-q)/0.25); pts = []
+        for i in range(9):
+            yy = hy+u(120)+i*u(28)*r_; pts.append((540+(u(14) if i % 2 else -u(14))*r_*1.6, yy))
+        if len(pts) > 2:
+            d.polygon(pts+[(540+u(4), pts[-1][1]), (540-u(4), pts[0][1])], fill=T(sp.get("piel", (120, 80, 56))))
+            d.line(pts, fill=(120, 30, 20), width=max(3, int(u(5))))
+    if not ap: pass
     else:  # la tela aprieta: pliegues que se cierran hacia dentro
         for i in range(5):
             yy = hy+u(130)+i*u(45)
@@ -5925,8 +5934,9 @@ def esc_etiqueta_lav(e, t, k):
     q = e.get("cuando", 0.35); a = ease((k-q)/0.2)
     ex, ey = 540+math.sin(t*1.1)*6, 960
     d.rounded_rectangle([ex-200, ey-80, ex+200, ey+80], radius=18, fill=(255, 255, 255), outline=(150, 160, 190), width=8)
-    d.text((ex, ey-28), "SEÑOR", font=F(FX, 64), fill=(60, 66, 90) if a < 0.5 else (220, 40, 40), anchor="mm")
-    d.text((ex, ey+36), "AYER", font=F(FX, 48), fill=(110, 116, 140) if a < 0.5 else (220, 40, 40), anchor="mm")
+    l1, l2 = e.get("texto", ["SEÑOR", "AYER"])
+    d.text((ex, ey-28), l1, font=F(FX, 64), fill=(60, 66, 90) if a < 0.5 else (220, 40, 40), anchor="mm")
+    d.text((ex, ey+36), l2, font=F(FX, 48), fill=(110, 116, 140) if a < 0.5 else (220, 40, 40), anchor="mm")
     for i in range(8):  # puntadas
         d.line([(ex-200+i*57, ey-92), (ex-180+i*57, ey-92)], fill=(250, 200, 60), width=6)
         d.line([(ex-200+i*57, ey+92), (ex-180+i*57, ey+92)], fill=(250, 200, 60), width=6)

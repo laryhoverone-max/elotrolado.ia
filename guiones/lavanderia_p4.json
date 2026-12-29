@@ -1,0 +1,181 @@
+{
+ "serie": "La lavandería",
+ "parte": 4,
+ "salida": "lavanderia_p4",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   120,
+   80,
+   56
+  ],
+  "piel_s": [
+   96,
+   62,
+   42
+  ],
+  "pelo": [
+   20,
+   18,
+   18
+  ],
+  "peinado": "corto",
+  "gorra": [
+   40,
+   70,
+   200
+  ],
+  "chaqueta": null,
+  "camiseta": [
+   236,
+   90,
+   70
+  ],
+  "pantalon": [
+   50,
+   54,
+   74
+  ]
+ },
+ "malo": {
+  "sexo": "mujer",
+  "piel": [
+   238,
+   206,
+   184
+  ],
+  "piel_s": [
+   210,
+   172,
+   150
+  ],
+  "pelo": [
+   150,
+   150,
+   156
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   40,
+   70,
+   200
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   40,
+   46,
+   70
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "ponerse_lav",
+   "modo": "rasga",
+   "cuando": 0.55,
+   "tension": true,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] La camiseta con tu nombre te aprieta cada vez más. Tiras con todas tus fuerzas. Se rasga… y grita con tu voz."
+  },
+  {
+   "tipo": "lavanderia",
+   "modo": "giro",
+   "cuando": 0.2,
+   "tension": true,
+   "pills": [
+    [
+     "«LO HAS ROTO»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Todas las lavadoras se paran a la vez. La gente se gira hacia ti y dice, con una sola voz: «Lo has roto». Solo el señor mayor sonríe."
+  },
+  {
+   "tipo": "encargada",
+   "tension": true,
+   "pills": [
+    [
+     "LA ENCARGADA",
+     "rojo"
+    ]
+   ],
+   "voz": "La encargada recoge los trozos del suelo y los mete en una bolsa: «Si no te la pones tú, se la pone otro»."
+  },
+  {
+   "tipo": "etiqueta_lav",
+   "texto": [
+    "TU NOMBRE",
+    "MAÑANA"
+   ],
+   "cuando": 0.4,
+   "tension": true,
+   "pills": [
+    [
+     "«MAÑANA»",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Miras la etiqueta de su bata. Ya no pone «Señor. Ayer». Pone tu nombre. Y debajo: mañana."
+  },
+  {
+   "tipo": "ponerse_lav",
+   "fondo": "lavanderia",
+   "cae": false,
+   "pills": [
+    [
+     "SIN UN ROTO",
+     "rojo"
+    ]
+   ],
+   "voz": "Sales corriendo. Te ves en el cristal de la puerta… y llevas la camiseta otra vez. Entera. Sin un solo roto."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "lavanderia",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Ya eres de la lavandería.",
+    "Vuelve mañana.",
+    "Trae la ropa sucia."
+   ],
+   "pills": [
+    [
+     "FIN",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el bolsillo: «Ya eres de la lavandería. Vuelve mañana. Y trae la ropa sucia». Fin."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Subes al tren aunque tu billete sea para el vagón 0",
+    "imagen": "metro_vagon"
+   },
+   "B": {
+    "titulo": "Te tiras a la calle de más de la piscina",
+    "imagen": "piscina"
+   },
+   "voz": "Aquí acaba La lavandería. ¿Qué haces ahora? La A: subes al tren, aunque tu billete sea para el vagón cero. O la B: te tiras a la calle de más de la piscina. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú qué harías? Te arrancas la camiseta… y grita con tu voz. 🧺\nLA LAVANDERÍA · Parte 4, FINAL (ganó la A: te arrancas la camiseta). ¿Qué haces ahora, A o B? Vota con ❤️ en el comentario A o B y decide la próxima historia. Envíaselo a quien deja la ropa días en la lavadora.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #lavanderia",
+ "comentario_A": "🅰️ La A · Subes al tren aunque tu billete sea para el vagón 0 (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te tiras a la calle de más de la piscina (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.7
+ }
+}
