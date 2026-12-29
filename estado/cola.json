@@ -1296,13 +1296,19 @@
    "serie": "La lavandería",
    "parte": 4,
    "publicar": "2026-12-29 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/lavanderia_p4.mp4",
    "miniatura": "videos/lavanderia_p4.jpg",
    "guion": "guiones/lavanderia_p4.json",
    "opcion_elegida": "A: te arrancas la camiseta (4 ❤️ frente a 0)",
-   "nota": "FINAL. Hecho por la ejecución de las 11:50 del 29-dic tras publicar nochevieja_p1 (voz 473 créditos, 63,6 s; vídeo 65,4 s). Final A/B de acción que elige la próxima historia: A El tren (vagón 0) / B La piscina (calle de más)."
+   "nota": "FINAL. Hecho por la ejecución de las 11:50 del 29-dic tras publicar nochevieja_p1 (voz 473 créditos, 63,6 s; vídeo 65,4 s). Final A/B de acción que elige la próxima historia: A El tren (vagón 0) / B La piscina (calle de más).",
+   "media_id": "18141000016667064",
+   "publicado_a": "2026-12-29 15:00",
+   "comentarios": {
+    "A": "17995363230089402",
+    "B": "18356162107283784"
+   }
   }
  ]
 }

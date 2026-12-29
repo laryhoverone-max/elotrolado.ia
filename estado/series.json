@@ -2261,12 +2261,13 @@
    "slug": "lavanderia",
    "paleta": "lavanderia-limon-cobalto",
    "estilo": "2d-dia",
-   "ultima_parte": 3,
-   "estado": "activa",
+   "ultima_parte": 4,
+   "estado": "terminada",
    "media_ids": {
     "1": "18132110266910386",
     "2": "18142991896631807",
-    "3": "17912179863672536"
+    "3": "17912179863672536",
+    "4": "18141000016667064"
    },
    "protagonista": {
     "sexo": "hombre",
@@ -2357,9 +2358,13 @@
     "3": {
      "A": "18228536821349364",
      "B": "18113964590361747"
+    },
+    "4": {
+     "A": "17995363230089402",
+     "B": "18356162107283784"
     }
    },
-   "ultima_publicacion": "2026-12-28 19:00",
+   "ultima_publicacion": "2026-12-29 15:00",
    "final_P2": {
     "A": "Te pones la ropa con tu nombre para engañar a la encargada",
     "B": "Rompes la pared y sacas la mano de la lavadora del señor"
@@ -2370,8 +2375,8 @@
     "B": "Le arrancas la bata a la encargada para soltar al señor"
    },
    "opciones_final": {
-    "A": "Te arrancas la camiseta antes de que te apriete más",
-    "B": "Le arrancas la bata a la encargada para soltar al señor"
+    "A": "Subes al tren aunque tu billete sea para el vagón 0 (= El tren)",
+    "B": "Te tiras a la calle de más de la piscina (= La piscina)"
    }
   },
   {
