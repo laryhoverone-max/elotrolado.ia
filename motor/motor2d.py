@@ -5935,6 +5935,228 @@ def esc_etiqueta_lav(e, t, k):
 
 ESC.update({"ponerse_lav": esc_ponerse_lav, "etiqueta_lav": esc_etiqueta_lav})
 
+# ======================================================================== escenas: Nochevieja (29-dic)
+NV_CIELO, NV_CIELO_O = (96, 44, 190), (250, 120, 150)
+NV_TORRE, NV_TORRE_O = (240, 200, 120), (214, 166, 90)
+NV_SUELO, NV_SUELO_O = (246, 214, 150), (222, 184, 116)
+MINI_Y.update({"uvas_nv": 520, "reloj_nv": 420, "vendedor_nv": 380, "plaza_nv": 760, "portal_nv": 420, "gorro_nv": 380})
+
+def _reloj_nv(d, cx, cy, R, h=11, m=59.0, rojo_=False):
+    d.ellipse([cx-R-14, cy-R-14, cx+R+14, cy+R+14], fill=(120, 70, 30))
+    d.ellipse([cx-R, cy-R, cx+R, cy+R], fill=(255, 250, 236) if not rojo_ else (255, 214, 214))
+    for i in range(12):
+        a = i/12*2*math.pi; r0 = R*0.82
+        d.line([(cx+math.sin(a)*r0, cy-math.cos(a)*r0), (cx+math.sin(a)*R*0.95, cy-math.cos(a)*R*0.95)], fill=(60, 40, 30), width=max(2, int(R*0.05)))
+    am = m/60*2*math.pi; ah = ((h % 12)+m/60)/12*2*math.pi
+    d.line([(cx, cy), (cx+math.sin(ah)*R*0.5, cy-math.cos(ah)*R*0.5)], fill=(30, 30, 30), width=max(3, int(R*0.08)))
+    d.line([(cx, cy), (cx+math.sin(am)*R*0.8, cy-math.cos(am)*R*0.8)], fill=(200, 30, 40), width=max(2, int(R*0.05)))
+    d.ellipse([cx-R*0.07, cy-R*0.07, cx+R*0.07, cy+R*0.07], fill=(30, 30, 30))
+
+def _fuegos(img, t, n=5):
+    d = ImageDraw.Draw(img)
+    cols = [(255, 220, 60), (120, 230, 255), (255, 110, 200), (140, 255, 140), (255, 160, 60)]
+    for j in range(n):
+        per = 2.2+j*0.37; f = ((t+j*0.9) % per)/per
+        rg = rnd(j*13+int((t+j*0.9)/per)); x = 80+rg.random()*920; y = 120+rg.random()*420
+        if f < 0.7:
+            r = 30+150*ease(f/0.7); al = 1-f/0.7
+            c = tuple(int(cc*al+NV_CIELO[i]*(1-al)) for i, cc in enumerate(cols[j % 5]))
+            for i in range(14):
+                a = i/14*2*math.pi
+                d.line([(x+math.cos(a)*r*0.55, y+math.sin(a)*r*0.55), (x+math.cos(a)*r, y+math.sin(a)*r)], fill=c, width=6)
+
+def _plaza_fondo(img, t, h=11, m=59.0, luces=True, rojo_=False):
+    degradado(img, NV_CIELO, NV_CIELO_O, 0, 1050)
+    if luces: _fuegos(img, t)
+    d = ImageDraw.Draw(img)
+    # edificios a los lados
+    for x0, x1, y0, c in ((0, 300, 520, (250, 150, 90)), (780, 1080, 560, (90, 190, 200))):
+        d.rectangle([x0, y0, x1, 1060], fill=c)
+        for i in range(3):
+            for j in range(4):
+                wx = x0+30+i*90; wy = y0+40+j*120
+                on = luces and (math.sin(t*0.7+i*3+j*5) > -0.6)
+                d.rounded_rectangle([wx, wy, wx+56, wy+80], radius=8, fill=(255, 236, 140) if on else (60, 60, 90))
+    # portal azul (izquierda)
+    d.rounded_rectangle([90, 860, 220, 1060], radius=40, fill=(40, 90, 230))
+    d.ellipse([140, 950, 156, 966], fill=(255, 220, 60))
+    # la torre del reloj
+    d.rectangle([380, 220, 700, 1060], fill=NV_TORRE)
+    d.rectangle([380, 220, 410, 1060], fill=NV_TORRE_O)
+    d.polygon([(360, 230), (540, 60), (720, 230)], fill=(200, 60, 60))
+    _reloj_nv(d, 540, 420, 120, h, m, rojo_)
+    d.rounded_rectangle([420, 600, 660, 690], radius=20, fill=(60, 30, 90))
+    d.text((540, 645), "%02d:%02d" % (23 if h == 11 else 0, int(m) % 60), font=F(FX, 56), fill=(255, 220, 90), anchor="mm")
+    d.rounded_rectangle([450, 860, 630, 1060], radius=60, fill=(130, 80, 40))
+    # guirnalda de bombillas
+    luzc = [(255, 80, 80), (255, 220, 60), (80, 200, 255), (160, 255, 120)]
+    for j in range(19):
+        x = j*60; y = 100+math.sin(j*0.6)*22
+        on = luces and (math.sin(t*4+j*2.1) > -0.3)
+        d.ellipse([x-11, y-11, x+11, y+11], fill=luzc[j % 4] if on else (90, 80, 100))
+    # suelo de la plaza
+    d.rectangle([0, 1060, W, H], fill=NV_SUELO)
+    for j in range(-6, 7): d.line([(540+j*90, 1060), (540+j*320, H)], fill=NV_SUELO_O, width=4)
+    for j in range(1, 10): d.line([(0, 1060+j*j*11), (W, 1060+j*j*11)], fill=NV_SUELO_O, width=4)
+    if not luces:
+        img.paste(Image.blend(img, Image.new("RGB", (W, H), (10, 10, 30)), 0.6))
+    return ImageDraw.Draw(img)
+
+def _vaso_uvas(d, x, y, s, n=12, t=0.0):
+    """Vasito de plástico con n uvas (y = base)."""
+    u = lambda v: v*s
+    d.polygon([(x-u(70), y-u(170)), (x+u(70), y-u(170)), (x+u(52), y), (x-u(52), y)], fill=(236, 244, 255), outline=(170, 190, 220))
+    pos = []
+    for i in range(n):
+        fila = i // 4; col = i % 4
+        gx = x-u(45)+col*u(30)+(u(15) if fila % 2 else 0)-(u(8) if fila % 2 and col == 3 else 0)
+        gy = y-u(25)-fila*u(30)
+        pos.append((gx, gy))
+    for i, (gx, gy) in enumerate(pos):
+        c = (130, 200, 70) if i < 12 else (170, 60, 150)
+        d.ellipse([gx-u(17), gy-u(19), gx+u(17), gy+u(19)], fill=c, outline=(70, 120, 40) if i < 12 else (110, 30, 100), width=max(1, int(u(3))))
+        d.ellipse([gx-u(8), gy-u(12), gx-u(2), gy-u(4)], fill=(230, 255, 210))
+    d.line([(x-u(70), y-u(170)), (x+u(70), y-u(170))], fill=(170, 190, 220), width=max(2, int(u(5))))
+
+def _gorro(d, x, hy, r):
+    d.chord([x-r*1.05, hy-r*1.25, x+r*1.05, hy+r*0.55], 180, 360, fill=(220, 30, 40))
+    d.rounded_rectangle([x-r*1.08, hy-r*0.5, x+r*1.08, hy-r*0.28], radius=int(r*0.1)+1, fill=(250, 250, 250))
+    d.ellipse([x-r*0.28, hy-r*1.45, x+r*0.28, hy-r*0.9], fill=(250, 250, 250))
+
+def _copa(d, x, y, s):
+    u = lambda v: v*s
+    d.polygon([(x-u(18), y-u(90)), (x+u(18), y-u(90)), (x+u(10), y-u(20)), (x-u(10), y-u(20))], fill=(255, 220, 90), outline=(230, 236, 246))
+    d.line([(x, y-u(20)), (x, y+u(20))], fill=(230, 236, 246), width=max(2, int(u(5))))
+    d.line([(x-u(16), y+u(20)), (x+u(16), y+u(20))], fill=(230, 236, 246), width=max(2, int(u(5))))
+
+CHICA_NV = {"sexo": "mujer", "piel": (240, 205, 180), "piel_s": (210, 172, 148), "pelo": (230, 150, 60), "peinado": "largo", "camiseta": (40, 160, 120), "pantalon": (40, 40, 60)}
+
+def _plaza_nv(t, k=0.5, giro=0.0, tu=True, luces=True):
+    img = Image.new("RGB", (W, H)); _plaza_fondo(img, t, luces=luces)
+    filas = (((110, 300, 490, 680, 870, 1010), 1240, 0.5, 70), ((170, 440, 720), 1500, 0.78, 80))
+    for fila, (xs, ym, s, n0) in enumerate(filas):
+        for i, x in enumerate(xs):
+            chica = (fila == 1 and i == 1)
+            if chica:
+                hy = _alumno(img, x, ym, s, CHICA_NV, t, 7, miedo=0.6*giro, mira=(math.sin(t*6)*0.7, 0.4) if giro > 0.5 else (0.2, 0.4))
+                _gorro(ImageDraw.Draw(img), x, hy, 74*s)
+                continue
+            sp = gente(29, n0+i)
+            hy = _alumno(img, x, ym, s, sp, t, n0+i, levanta=0.2*giro, malo_=giro > 0.5,
+                         mira=((930-x)/900, 0.3) if giro > 0.5 else (math.sin(t*0.5+i)*0.5, -0.3))
+            d = ImageDraw.Draw(img)
+            if giro > 0.5: _copa(d, x+95*s, hy-30*s-40*s*ease((giro-0.5)/0.3), s*1.2)
+            else: _copa(d, x+95*s, ym-120*s, s)
+    if tu:
+        sp = prota()
+        cuerpo(img, 930, 1880-650*0.95, 0.95, sp, mira=(-0.4, 0.2), miedo=0.4+0.5*giro, cierre=parpadeo(t, 3.1), t=t)
+        _vaso_uvas(ImageDraw.Draw(img), 820, 1760, 0.9, 13, t)
+    if giro > 0.5:
+        a = ease((giro-0.5)/0.3)
+        capa(img, lambda d_: d_.rounded_rectangle([120, 760-30*(1-a), 960, 920-30*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
+        ImageDraw.Draw(img).text((540, 840-30*(1-a)), "«POR EL QUE SE QUEDA»", font=F(FX, 58), fill=(200, 20, 30), anchor="mm")
+    return img
+
+def esc_plaza_nv(e, t, k):
+    """La plaza en Nochevieja: torre del reloj, fuegos, gente con copas. modo 'giro': todos levantan la copa a la vez, se giran hacia ti y dicen «Por el que se queda» (menos la chica del gorro rojo, que niega)."""
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.2); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _plaza_nv(t, k, giro=min(1.0, 0.5+0.5*ease((k-q)/0.3)) if k > q else 0.0)
+        return rojo(zoom(img, 1.04+0.12*ease(k)+0.05*golpe, 0.5, 0.6, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
+    img = _plaza_nv(t, k)
+    return zoom(img, 1.02+0.1*ease(k), 0.5, 0.5, dx=math.sin(t*0.7)*12)
+
+def esc_uvas_nv(e, t, k):
+    """Primer plano: tu vasito tiene 13 uvas (la 13, morada); los de los demás, 12."""
+    img = Image.new("RGB", (W, H)); _plaza_fondo(img, t); img = img.filter(ImageFilter.GaussianBlur(7))
+    d = ImageDraw.Draw(img)
+    for x, sc in ((170, 1.1), (910, 1.1)):
+        _vaso_uvas(d, x, 1180, sc, 12, t)
+        d.rounded_rectangle([x-60, 1210, x+60, 1280], radius=30, fill=(50, 160, 100)); d.text((x, 1245), "12", font=F(FX, 48), fill=(255, 255, 255), anchor="mm")
+    sp = prota(); piel = T(sp.get("piel", (168, 112, 78)))
+    by = 1500+math.sin(t*2)*8
+    d.rounded_rectangle([370, by-60, 710, by+260], radius=120, fill=piel)  # la mano que sujeta el vaso
+    _vaso_uvas(d, 540, by+40, 2.6, 13, t)
+    for i in range(4): d.rounded_rectangle([395+i*78, by-20, 455+i*78, by+150], radius=28, fill=piel)
+    a = ease((k-0.45)/0.12)
+    if a > 0:
+        r = 90*a; d.ellipse([820-r, 860-r, 820+r, 860+r], fill=(220, 40, 50), outline=(255, 255, 255), width=8)
+        d.text((820, 860), "13", font=F(FX, int(100*a)+1), fill=(255, 255, 255), anchor="mm")
+    golpe = max(0, 1-abs(k-0.5)/0.05)
+    return zoom(img, 1.0+0.1*ease(k)+0.04*golpe, 0.5, 0.6, dx=math.sin(t*40)*8*golpe)
+
+def esc_reloj_nv(e, t, k):
+    """La torre del reloj. Normal: cuenta las campanadas 1..12 y una 13 en rojo. modo 'otra': las agujas vuelven atrás a las 23:59 y aparece tu vasito con 13 uvas."""
+    img = Image.new("RGB", (W, H))
+    if e.get("modo") == "otra":
+        q = e.get("cuando", 0.3); a = ease((k-q)/0.15)
+        m = 60.0-a*1.0 if k > q else 60.0
+        _plaza_fondo(img, t, h=0 if k <= q else 11, m=0.0 if k <= q else 59.0, rojo_=k > q)
+        d = ImageDraw.Draw(img)
+        if k > q:
+            d.rounded_rectangle([190, 900, 890, 1030], radius=40, fill=(220, 40, 50))
+            d.text((540, 965), "OTRA VEZ 23:59", font=F(FX, 72), fill=(255, 255, 255), anchor="mm")
+        b = ease((k-0.6)/0.15)
+        if b > 0: _vaso_uvas(d, 540, 1600-330*b, 1.5, 13, t)
+        golpe = max(0, 1-abs(k-q)/0.05)
+        return rojo(zoom(img, 1.25-0.1*ease(k)+0.05*golpe, 0.5, 0.3, dx=math.sin(t*45)*12*golpe), e, k, q, 0.16)
+    n = int(min(13, max(0, (k-0.08)/0.62*13)))
+    m = 59.0+min(1.0, n/12.0)
+    _plaza_fondo(img, t, h=11 if n < 12 else 0, m=59.0 if n < 12 else 0.0, rojo_=n >= 13)
+    d = ImageDraw.Draw(img)
+    if n > 0:
+        trece = n >= 13
+        fr = ((k-0.08)/0.62*13) % 1
+        r = 110+20*(1-fr)
+        d.ellipse([540-r, 900-r, 540+r, 900+r], fill=(220, 40, 50) if trece else (255, 220, 60), outline=(255, 255, 255), width=10)
+        d.text((540, 900), str(n), font=F(FX, 130), fill=(255, 255, 255) if trece else (60, 30, 20), anchor="mm")
+        d.text((540, 1070), "¡DONG!", font=F(FX, 70), fill=(255, 255, 255), anchor="mm")
+        for i in range(min(n, 12)):  # uvas comidas
+            x = 120+i*76; d.ellipse([x-24, 1170-26, x+24, 1170+26], fill=(130, 200, 70), outline=(70, 120, 40), width=4)
+        if trece:
+            d.ellipse([540-40, 1250-44, 540+40, 1250+44], fill=(170, 60, 150), outline=(110, 30, 100), width=5)
+    golpe = max(0, 1-abs(k-0.72)/0.05)
+    return rojo(zoom(img, 1.1+0.12*ease(k)+0.04*golpe, 0.5, 0.35, dx=math.sin(t*45)*10*golpe), dict(e, tension=True), k, 0.7, 0.14)
+
+def esc_vendedor_nv(e, t, k):
+    """El señor de las uvas (chaqueta roja, gorro de fiesta, cara de malo) se acerca entre la gente con la bandeja de vasitos."""
+    img = _plaza_nv(t, 0.0, tu=False).filter(ImageFilter.GaussianBlur(6))
+    a = ease(k/0.5); s = 0.9+0.75*a; m = malo(); top = 1230+520*a-755*s
+    cuerpo(img, 540, top, s, m, fase=t*5, anda=1.0 if k < 0.5 else 0.0, mira=(0, 0.1), sonrisa=0.9, cierre=parpadeo(t, 3.4), t=t)
+    d = ImageDraw.Draw(img); hy = top+95*s
+    d.polygon([(540, hy-220*s), (540-62*s, hy-70*s), (540+62*s, hy-70*s)], fill=(250, 200, 40))  # gorro de fiesta
+    for j in range(3): d.line([(540-50*s+j*8*s, hy-90*s-j*40*s), (540+50*s-j*8*s, hy-90*s-j*40*s)], fill=(200, 40, 160), width=max(2, int(8*s)))
+    d.ellipse([540-16*s, hy-240*s, 540+16*s, hy-208*s], fill=(255, 255, 255))
+    by = top+430*s
+    d.rounded_rectangle([540-200*s, by-20*s, 540+200*s, by+30*s], radius=int(12*s), fill=(160, 110, 60))
+    for i in range(4): _vaso_uvas(d, 540-150*s+i*100*s, by-20*s, 0.45*s, 12, t)
+    return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def esc_portal_nv(e, t, k):
+    """Opción A: las luces de la plaza apagadas y el portal azul con la puerta entreabierta y luz dentro."""
+    img = Image.new("RGB", (W, H)); _plaza_fondo(img, t, luces=False)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([330, 700, 750, 1500], radius=200, fill=(40, 90, 230))
+    d.rounded_rectangle([380, 760, 700, 1500], radius=170, fill=(255, 236, 150))
+    brillo(img, 540, 1100, 360, (255, 230, 150), 0.35); d = ImageDraw.Draw(img)
+    d.polygon([(540, 760), (700, 800), (700, 1500), (540, 1500)], fill=(30, 70, 200))
+    return zoom(img, 1.02+0.06*k, 0.5, 0.5)
+
+def esc_gorro_nv(e, t, k):
+    """Opción B: la chica del gorro rojo, con la copa sin tocar, te hace un gesto para que la sigas."""
+    img = _plaza_nv(t, 0.0, tu=False).filter(ImageFilter.GaussianBlur(6))
+    s = 1.4; top = 1880-755*s
+    cuerpo(img, 540, top, s, CHICA_NV, mira=(0.3, 0.1), miedo=0.5, cierre=parpadeo(t, 2.9), t=t)
+    _gorro(ImageDraw.Draw(img), 540, top+95*s, 82*s)
+    return zoom(img, 1.02+0.06*k, 0.5, 0.4)
+
+ESC.update({"plaza_nv": esc_plaza_nv, "uvas_nv": esc_uvas_nv, "reloj_nv": esc_reloj_nv, "vendedor_nv": esc_vendedor_nv,
+            "portal_nv": esc_portal_nv, "gorro_nv": esc_gorro_nv})
+_fondo_antes_nv = fondo
+def fondo(nom, t):
+    if nom == "nochevieja": return _plaza_nv(t, 0.5, tu=False)
+    return _fondo_antes_nv(nom, t)
+
 
 if __name__ == "__main__":
     a = sys.argv[1:]
