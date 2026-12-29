@@ -1309,6 +1309,19 @@
     "A": "17995363230089402",
     "B": "18356162107283784"
    }
+  },
+  {
+   "slug": "piscina_p1",
+   "serie": "La piscina",
+   "parte": 1,
+   "publicar": "2026-12-29 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/piscina_p1.mp4",
+   "miniatura": "videos/piscina_p1.jpg",
+   "guion": "guiones/piscina_p1.json",
+   "opcion_elegida": "P1 (historia NUEVA; final de El dentista 0-0 y de La lavandería recién publicado: elegida por Claude la B, La piscina)",
+   "nota": "Hecho por la ejecución de las 14:50 del 29-dic tras publicar lavanderia_p4 (voz 481 créditos, 66,0 s; vídeo 67,8 s). Escenas nuevas: calles_pm, salto_pm, socorrista_pm, piscina_pm (+giro), fondo_pm, escalera_pm, nino_pm; fondo piscina_pm."
   }
  ]
 }

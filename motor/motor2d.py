@@ -6168,6 +6168,248 @@ def fondo(nom, t):
     return _fondo_antes_nv(nom, t)
 
 
+# ======================================================================== escenas: La piscina (29-dic) — piscina municipal cubierta, coral y azul
+MINI_Y.update({"calles_pm": 820, "salto_pm": 640, "socorrista_pm": 380, "piscina_pm": 820, "fondo_pm": 640, "escalera_pm": 900, "nino_pm": 700})
+PM_PARED, PM_PARED_O = (250, 160, 130), (236, 128, 104)
+PM_AGUA, PM_AGUA_L, PM_AGUA_O = (34, 150, 226), (120, 210, 250), (20, 96, 180)
+PM_BORDE = (246, 240, 228)
+PM_SUELO = (238, 214, 180)
+
+def _pared_pm(img, t):
+    degradado(img, PM_PARED, PM_PARED_O, 0, 900); d = ImageDraw.Draw(img)
+    for j in range(0, 900, 60): d.line([(0, j), (W, j)], fill=(255, 186, 160), width=2)
+    for i in range(0, W, 60): d.line([(i, 0), (i, 900)], fill=(255, 186, 160), width=2)
+    for i, x in enumerate((40, 380, 720)):  # ventanales con sol
+        d.rounded_rectangle([x, 60, x+320, 330], radius=18, fill=(150, 210, 250), outline=(255, 255, 255), width=10)
+        d.line([(x+160, 60), (x+160, 330)], fill=(255, 255, 255), width=8)
+        nx = x+40+(t*12+i*90) % 260
+        d.ellipse([nx-40, 130, nx+40, 170], fill=(255, 255, 255))
+    d.rounded_rectangle([250, 380, 830, 500], radius=24, fill=(30, 60, 140))
+    d.text((540, 440), "PISCINA MUNICIPAL", font=F(FX, 52), fill=(255, 255, 255), anchor="mm")
+    brillo(img, 540, 200, 420, (255, 240, 200), 0.25)
+    return ImageDraw.Draw(img)
+
+def _vaso_pm(img, t, giro=0.0, tu=True, nueve=1.0, cuenta=0.0, nino_seña=0.0):
+    """Piscina en perspectiva (la ves desde un lado), 9 calles; la 9 a la derecha, más oscura."""
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 900, W, H], fill=PM_SUELO)
+    yt, yb = 960, 1880
+    xl_t, xr_t, xl_b, xr_b = 170, 910, -80, 1160
+    d.polygon([(xl_t-30, yt-30), (xr_t+30, yt-30), (xr_b+60, yb+40), (xl_b-60, yb+40)], fill=PM_BORDE)
+    d.polygon([(xl_t, yt), (xr_t, yt), (xr_b, yb), (xl_b, yb)], fill=PM_AGUA)
+    n = 9
+    def xat(f, y):
+        a = (y-yt)/(yb-yt); return (xl_t+(xr_t-xl_t)*f)*(1-a)+(xl_b+(xr_b-xl_b)*f)*a
+    # la calle 9, más oscura y verdosa
+    f8 = 8/9
+    d.polygon([(xat(f8, yt), yt), (xr_t, yt), (xr_b, yb), (xat(f8, yb), yb)], fill=tuple(int(c*(1-0.35*nueve)+o*0.35*nueve) for c, o in zip(PM_AGUA, (10, 70, 90))))
+    for j in range(6):  # reflejos
+        yy = yt+60+j*140+math.sin(t*1.5+j)*8
+        d.line([(xat(0, yy)+20, yy), (xat(1, yy)-20, yy)], fill=PM_AGUA_L, width=3)
+    for i in range(1, n):  # corcheras
+        f = i/n; col = (220, 40, 40) if i == 8 else (250, 250, 250)
+        for s in range(30):
+            y = yt+(yb-yt)*s/30; r = 5+10*(y-yt)/(yb-yt)
+            d.ellipse([xat(f, y)-r, y-r*0.7, xat(f, y)+r, y+r*0.7], fill=col if s % 2 else (240, 200, 40) if i != 8 else (250, 250, 250))
+    for i in range(n):  # números en la pared de enfrente
+        x = xat((i+0.5)/n, yt-60)
+        c = (220, 40, 40) if i == 8 else (30, 60, 140)
+        r = 26 if i < 8 else 26+10*math.sin(t*5)*nueve
+        d.ellipse([x-r, yt-75-r, x+r, yt-75+r], fill=c)
+        d.text((x, yt-75), str(i+1), font=F(FX, 34), fill=(255, 255, 255), anchor="mm")
+    # nadadores (cabeza con gorro y gafas) en las calles 1..8
+    rg = rnd(77)
+    nadadores = []
+    for i in range(8):
+        y = yt+120+((t*(30+rg.random()*20)+rg.random()*700) % 700) if giro < 0.5 else yt+200+rg.random()*480
+        nadadores.append((i, y))
+    for i, y in sorted(nadadores, key=lambda z: z[1]):
+        a = (y-yt)/(yb-yt); r = 28+52*a
+        x = xat((i+0.5)/9, y)
+        sp = gente(88, i)
+        nino = (i == 7)
+        if nino:
+            sp = {"piel": (200, 150, 110), "piel_s": (170, 122, 88), "pelo": (40, 30, 26), "peinado": "corto"}
+            r *= 0.8
+        gorro = [(250, 200, 40), (230, 60, 140), (60, 120, 220), (250, 250, 250), (60, 180, 100), (250, 120, 40), (150, 90, 210), (250, 250, 250)][i]
+        bob = math.sin(t*2+i)*4
+        if giro < 0.5 and not nino:  # brazada
+            br = math.sin(t*4+i)
+            d.ellipse([x+br*r*1.4-r*0.35, y-r*0.9-abs(br)*r*0.6, x+br*r*1.4+r*0.35, y-r*0.2], fill=T(sp["piel"]))
+        mal = giro > 0.5 and not nino
+        cara(img, x, y+bob, r, dict(sp, malo=mal, gorra=None, peinado="calvo") if True else sp,
+             mira=((xat(8.5/9, y)-x)/600, 0.2) if giro > 0.5 else (0.0, -0.5), cierre=0.0 if mal else parpadeo(t, 2.5+i*0.2),
+             sonrisa=0.85 if mal else None, miedo=0.6 if nino else 0.2)
+        d = ImageDraw.Draw(img)
+        d.chord([x-r*1.06, y+bob-r*1.2, x+r*1.06, y+bob+r*0.2], 180, 360, fill=gorro)
+        if not (giro > 0.5):  # gafas puestas
+            for sx in (-1, 1):
+                d.ellipse([x+sx*r*0.36-r*0.26, y+bob-r*0.2, x+sx*r*0.36+r*0.26, y+bob+r*0.22], fill=(40, 40, 60), outline=(250, 120, 40), width=max(2, int(r*0.08)))
+        elif not nino:  # gafas en la frente
+            for sx in (-1, 1):
+                d.ellipse([x+sx*r*0.36-r*0.2, y+bob-r*0.75, x+sx*r*0.36+r*0.2, y+bob-r*0.45], fill=(40, 40, 60))
+        if nino:  # manguitos naranjas y brazo que señala
+            for sx in (-1, 1):
+                d.ellipse([x+sx*r*1.2-r*0.4, y+bob+r*0.5, x+sx*r*1.2+r*0.4, y+bob+r*1.1], fill=(250, 130, 30), outline=(200, 90, 20), width=3)
+            if nino_seña > 0:
+                hx = x+r*1.8*nino_seña; hy = y+bob-r*0.3
+                d.line([(x+r*0.8, y+bob+r*0.4), (hx, hy)], fill=T(sp["piel"]), width=int(r*0.3))
+        d.rectangle([x-r*1.3, y+bob+r*0.9, x+r*1.3, y+bob+r*1.3], fill=PM_AGUA if i < 8 else PM_AGUA)
+        d.line([(x-r*1.2, y+bob+r*0.9), (x+r*1.2, y+bob+r*0.9)], fill=PM_AGUA_L, width=3)
+    if tu:  # tú, en la calle 9
+        y = 1560; r = 80; x = min(960, xat(8.5/9, y))
+        sp = prota()
+        cara(img, x, y+math.sin(t*2)*5, r, sp, mira=(-0.7, 0.1) if giro > 0.5 else (-0.3, 0.3), miedo=0.4+0.5*giro, cierre=parpadeo(t, 3.0))
+        d = ImageDraw.Draw(img)
+        d.rectangle([x-r*1.4, y+r*0.9, x+r*1.4, y+r*1.4], fill=(20, 110, 140))
+        d.line([(x-r*1.3, y+r*0.9), (x+r*1.3, y+r*0.9)], fill=PM_AGUA_L, width=4)
+    return d
+
+def _sala_pm(t, giro=0.0, tu=True, nino_seña=0.0, silla=True):
+    img = Image.new("RGB", (W, H)); _pared_pm(img, t)
+    d = ImageDraw.Draw(img)
+    if silla:  # silla alta del socorrista, a la derecha
+        d.line([(960, 520), (1000, 900)], fill=(250, 250, 250), width=14); d.line([(1060, 520), (1040, 900)], fill=(250, 250, 250), width=14)
+        d.rounded_rectangle([930, 460, 1080, 530], radius=14, fill=(220, 40, 40))
+    # escalera roja (izquierda, al fondo)
+    for sx in (0, 40): d.arc([150+sx, 900, 230+sx, 1000], 180, 360, fill=(220, 40, 40), width=10)
+    _vaso_pm(img, t, giro=giro, tu=tu, nino_seña=nino_seña)
+    return img
+
+def esc_calles_pm(e, t, k):
+    """La piscina municipal: ocho calles con gente nadando… y una novena, más oscura, vacía. El 9 late en rojo."""
+    img = _sala_pm(t, tu=False)
+    d = ImageDraw.Draw(img)
+    a = ease((k-0.45)/0.15)
+    if a > 0:
+        r = 110*a; d.ellipse([900-r, 1300-r, 900+r, 1300+r], fill=(220, 40, 50), outline=(255, 255, 255), width=10)
+        d.text((900, 1300), "9", font=F(FX, int(150*a)+1), fill=(255, 255, 255), anchor="mm")
+    golpe = max(0, 1-abs(k-0.5)/0.05)
+    return zoom(img, 1.02+0.14*ease(k)+0.04*golpe, 0.62, 0.55, dx=math.sin(t*0.7)*12+math.sin(t*40)*8*golpe)
+
+def esc_salto_pm(e, t, k):
+    """Tú en el poyete 9, te tiras de cabeza (salpicón) y aparece el cartel «CALLE 9 · PROHIBIDO TIRARSE»."""
+    img = Image.new("RGB", (W, H)); _pared_pm(img, t); _vaso_pm(img, t, tu=False)
+    img = img.filter(ImageFilter.GaussianBlur(4))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([380, 1330, 700, 1480], radius=14, fill=(250, 250, 250), outline=(200, 200, 200), width=6)  # poyete
+    d.text((540, 1405), "9", font=F(FX, 90), fill=(220, 40, 40), anchor="mm")
+    q = 0.35
+    if k < q:
+        s = 0.9; top = 1340-760*s-60*ease(k/q)
+        cuerpo(img, 540, top+80*ease((k-0.2)/0.15), s, prota(), mira=(0, 0.4), miedo=0.1, cierre=parpadeo(t, 2.4), t=t, sonrisa=0.5)
+    else:
+        f = (k-q)/0.25
+        if f < 1:
+            for i in range(14):
+                a = i/14*math.pi; rr = 60+260*ease(f)
+                x = 540+math.cos(a)*rr; y = 1500-math.sin(a)*rr*1.3+300*f*f
+                d.ellipse([x-26*(1-f)-6, y-26*(1-f)-6, x+26*(1-f)+6, y+26*(1-f)+6], fill=(200, 240, 255))
+        for i in range(8):  # burbujas
+            bx = 540+math.sin(i*2.1)*160; by = 1800-((t*160+i*90) % 500)
+            d.ellipse([bx-16, by-16, bx+16, by+16], outline=(255, 255, 255), width=4)
+    a = ease((k-0.6)/0.12)
+    if a > 0:
+        y0 = 560+(1-a)*60
+        d.rounded_rectangle([140, y0, 940, y0+300], radius=30, fill=(255, 255, 255), outline=(220, 40, 40), width=14)
+        d.text((540, y0+95), "CALLE 9", font=F(FX, 96), fill=(220, 40, 40), anchor="mm")
+        d.text((540, y0+215), "PROHIBIDO TIRARSE", font=F(FX, 62), fill=(30, 30, 40), anchor="mm")
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return zoom(img, 1.0+0.1*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*40)*10*golpe)
+
+def esc_socorrista_pm(e, t, k):
+    """El socorrista (gorra amarilla, camiseta roja, cara de malo, silbato) baja de la silla y se acerca hasta el borde."""
+    img = _sala_pm(t, tu=False, silla=False).filter(ImageFilter.GaussianBlur(6))
+    a = ease(k/0.5); s = 0.9+0.75*a; m = malo(); top = 1230+520*a-755*s
+    cuerpo(img, 540, top, s, m, fase=t*5, anda=1.0 if k < 0.5 else 0.0, mira=(0, 0.3), sonrisa=0.9, cierre=parpadeo(t, 3.4), t=t)
+    d = ImageDraw.Draw(img)
+    d.text((540, top+420*s), "SOCORRISTA", font=F(FX, max(10, int(34*s))), fill=(255, 255, 255), anchor="mm")
+    hy = top+95*s  # silbato colgando
+    d.line([(540-40*s, hy+120*s), (540, hy+200*s), (540+40*s, hy+120*s)], fill=(30, 30, 30), width=max(2, int(4*s)))
+    d.rounded_rectangle([540-22*s, hy+195*s, 540+30*s, hy+225*s], radius=int(10*s), fill=(250, 250, 250))
+    return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def esc_piscina_pm(e, t, k):
+    """La piscina. modo 'giro': todos los nadadores se paran a la vez, se suben las gafas y se giran hacia ti: «Nada con nosotros». El niño de los manguitos señala la corchera."""
+    if e.get("modo") == "giro":
+        q = e.get("cuando", 0.2); golpe = max(0, 1-abs(k-q-0.03)/0.05)
+        img = _sala_pm(t, giro=1.0 if k > q else 0.0, nino_seña=ease((k-0.7)/0.1))
+        if k > q:
+            a = ease((k-q-0.05)/0.15)
+            capa(img, lambda d_: d_.rounded_rectangle([120, 640-30*(1-a), 960, 800-30*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
+            ImageDraw.Draw(img).text((540, 720-30*(1-a)), "«NADA CON NOSOTROS»", font=F(FX, 60), fill=(200, 20, 30), anchor="mm")
+        return rojo(zoom(img, 1.04+0.1*ease(k)+0.05*golpe, 0.55, 0.62, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
+    img = _sala_pm(t)
+    return zoom(img, 1.02+0.1*ease(k), 0.55, 0.6, dx=math.sin(t*0.7)*12)
+
+def esc_fondo_pm(e, t, k):
+    """Bajo el agua, mirando al fondo de tu calle: alguien nada boca arriba a tu ritmo, con tu bañador… y tu cara."""
+    img = Image.new("RGB", (W, H)); degradado(img, (40, 170, 230), (16, 80, 150), 0, H)
+    d = ImageDraw.Draw(img)
+    for j in range(-8, 9): d.line([(540+j*90, 0), (540+j*200, H)], fill=(60, 150, 210), width=3)  # azulejos del fondo
+    for j in range(1, 14): d.line([(0, j*j*11), (W, j*j*11)], fill=(60, 150, 210), width=3)
+    d.rounded_rectangle([500, 0, 580, H], radius=20, fill=(20, 40, 90))  # línea negra del fondo
+    d.text((540, 300), "9", font=F(FX, 120), fill=(220, 40, 40), anchor="mm")
+    for i in range(7):  # rayos de luz
+        x = 100+i*150+math.sin(t*0.6+i)*40
+        capa(img, lambda d_, x=x: d_.polygon([(x, 0), (x+70, 0), (x+200, H), (x+120, H)], fill=(255, 255, 255, 26)))
+    q = e.get("cuando", 0.35); a = ease((k-0.05)/0.3)
+    # el doble, tumbado boca arriba (de lado en pantalla), sube poco a poco
+    tmp = Image.new("RGB", (W, H), (0, 255, 0))
+    sp = dict(prota()); sp["malo"] = k > q+0.25
+    cuerpo(tmp, 540, 960-0.5*755*1.4, 1.4, sp, fase=t*3, anda=0.6, mira=(0, 0) if k < q else (0, 0.0), miedo=0.0, cierre=0.0, t=t, sonrisa=0.6 if sp["malo"] else 0.2)
+    rot = tmp.rotate(90, expand=False, center=(540, 960), fillcolor=(0, 255, 0))
+    arr = np.array(rot).astype(int)
+    m = ~((arr[..., 0] < 40) & (arr[..., 1] > 215) & (arr[..., 2] < 40))
+    mask = Image.fromarray((m*255).astype(np.uint8))
+    off = int(160-160*a+math.sin(t*1.5)*14)
+    ov = Image.new("RGB", (W, H), (16, 80, 150)); ov.paste(rot, (130, off))
+    mk = Image.new("L", (W, H), 0); mk.paste(mask, (130, off))
+    tinte = Image.blend(ov, Image.new("RGB", (W, H), (30, 120, 190)), 0.35)
+    img.paste(tinte, (0, 0), mk)
+    d = ImageDraw.Draw(img)
+    for i in range(10):
+        bx = 300+math.sin(i*1.7)*300; by = H-((t*140+i*170) % H)
+        d.ellipse([bx-12, by-12, bx+12, by+12], outline=(220, 245, 255), width=3)
+    golpe = max(0, 1-abs(k-(q+0.25))/0.05)
+    return rojo(zoom(img, 1.0+0.6*ease((k-0.2)/0.6)+0.05*golpe, 0.5-0.2*ease((k-0.2)/0.6), 0.5, dx=math.sin(t*40)*10*golpe), e, k, q+0.2, 0.18)
+
+def esc_escalera_pm(e, t, k):
+    """Opción A: la escalera roja al final de la calle 9."""
+    img = Image.new("RGB", (W, H)); _pared_pm(img, t)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 900, W, H], fill=PM_BORDE); d.rectangle([0, 1100, W, H], fill=PM_AGUA)
+    for i in range(5): d.line([(0, 1160+i*140+math.sin(t*1.5+i)*8), (W, 1160+i*140)], fill=PM_AGUA_L, width=4)
+    for sx in (380, 700):
+        d.arc([sx-120, 760, sx+40, 1000], 180, 360, fill=(220, 40, 40), width=34)
+        d.rectangle([sx+6, 880, sx+40, 1700], fill=(220, 40, 40))
+    for j in range(4): d.rounded_rectangle([400, 1200+j*130, 740, 1230+j*130], radius=10, fill=(200, 200, 210))
+    d.text((540, 650), "9", font=F(FX, 150), fill=(220, 40, 40), anchor="mm")
+    return zoom(img, 1.02+0.06*k, 0.5, 0.5)
+
+def esc_nino_pm(e, t, k):
+    """Opción B: el niño de los manguitos te espera al otro lado de la corchera roja y blanca."""
+    img = Image.new("RGB", (W, H)); _pared_pm(img, t)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 900, W, H], fill=PM_AGUA)
+    for s in range(24):
+        x = s*48; d.ellipse([x-24, 1180, x+24, 1220], fill=(220, 40, 40) if s % 2 else (250, 250, 250))
+    sp = {"piel": (200, 150, 110), "piel_s": (170, 122, 88), "pelo": (40, 30, 26), "peinado": "corto"}
+    x, y = 540, 1000+math.sin(t*2)*8
+    cara(img, x, y, 120, sp, mira=(0.3, 0.2), miedo=0.6, cierre=parpadeo(t, 2.8))
+    d = ImageDraw.Draw(img)
+    for sx in (-1, 1): d.ellipse([x+sx*170-60, y+80, x+sx*170+60, y+170], fill=(250, 130, 30), outline=(200, 90, 20), width=6)
+    d.rectangle([x-200, y+120, x+200, y+200], fill=PM_AGUA)
+    return zoom(img, 1.02+0.06*k, 0.5, 0.5)
+
+ESC.update({"calles_pm": esc_calles_pm, "salto_pm": esc_salto_pm, "socorrista_pm": esc_socorrista_pm, "piscina_pm": esc_piscina_pm,
+            "fondo_pm": esc_fondo_pm, "escalera_pm": esc_escalera_pm, "nino_pm": esc_nino_pm})
+_fondo_antes_pm = fondo
+def fondo(nom, t):
+    if nom == "piscina_pm": return _sala_pm(t, tu=False)
+    return _fondo_antes_pm(nom, t)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":

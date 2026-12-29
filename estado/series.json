@@ -2472,6 +2472,86 @@
     "B": "Brindas con ellos y sigues a la chica del gorro rojo"
    },
    "ultima_publicacion": "2026-12-29 12:04"
+  },
+  {
+   "serie": "La piscina",
+   "slug": "piscina",
+   "paleta": "piscina-coral-azul (azulejos coral, agua azul, corcheras rojo/blanco/amarillo)",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "protagonista": {
+    "sexo": "hombre",
+    "piel": [
+     240,
+     205,
+     180
+    ],
+    "piel_s": [
+     210,
+     172,
+     148
+    ],
+    "pelo": [
+     214,
+     170,
+     80
+    ],
+    "peinado": "corto",
+    "camiseta": [
+     0,
+     170,
+     140
+    ],
+    "pantalon": [
+     240,
+     110,
+     40
+    ]
+   },
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     150,
+     100,
+     70
+    ],
+    "piel_s": [
+     120,
+     76,
+     52
+    ],
+    "pelo": [
+     20,
+     18,
+     18
+    ],
+    "peinado": "corto",
+    "gorra": [
+     250,
+     200,
+     40
+    ],
+    "camiseta": [
+     220,
+     40,
+     40
+    ],
+    "pantalon": [
+     200,
+     30,
+     30
+    ],
+    "malo": true
+   },
+   "aliado": "Número desconocido por el móvil («No toques el fondo. Haz nueve largos y sal por la escalera roja. Yo me quedé en el ocho»); el niño con manguitos es la única excepción del giro de grupo.",
+   "trama": "Piscina municipal cubierta, de día. Tiene 8 calles; hoy hay una 9.ª, más oscura, la única libre. Regla rota: te tiras de cabeza y luego ves el cartel «Calle 9 · Prohibido tirarse». El socorrista (gorra amarilla, camiseta roja, cara de malo): «De la nueve no se sale nadando». Giro de grupo: todos los nadadores se paran, se suben las gafas y dicen «Nada con nosotros»; el niño de los manguitos señala la corchera. Giro final: en el fondo de tu calle alguien nada boca arriba a tu ritmo, con tu bañador y tu cara.",
+   "final_P1": {
+    "A": "Nadas hasta la escalera roja (como dice el móvil)",
+    "B": "Pasas bajo la corchera y sigues al niño de los manguitos"
+   },
+   "nota": "Historia nueva elegida del final de El dentista / La lavandería (A El tren / B La piscina; sin votos al hacerla: elegida por Claude). P1 en cola para el 29-dic 19:00."
   }
  ]
 }
