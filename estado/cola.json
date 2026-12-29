@@ -1278,10 +1278,18 @@
    "parte": 1,
    "estilo": "2d-dia",
    "publicar": "2026-12-29 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "video": "videos/nochevieja_p1.mp4",
    "miniatura": "videos/nochevieja_p1.jpg",
-   "guion": "guiones/nochevieja_p1.json"
+   "guion": "guiones/nochevieja_p1.json",
+   "media_id": "18127112795604113",
+   "publicado_a": "2026-12-29 12:04",
+   "comentarios": {
+    "A": "18022516796747816",
+    "B": "18609576847068854"
+   },
+   "opcion_elegida": "P1 (historia nueva; final de Nochebuena 0-0, elegida por Claude: Nochevieja por la fecha)",
+   "nota": "Voz 471 créditos, 63,5 s; vídeo 65,4 s. Escenas nuevas: uvas_nv, reloj_nv (+otra), vendedor_nv, plaza_nv (+giro), portal_nv, gorro_nv; fondo nochevieja."
   }
  ]
 }

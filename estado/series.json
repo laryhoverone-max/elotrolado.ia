@@ -2139,7 +2139,8 @@
    "final_P3": {
     "A": "Nochevieja: 13 uvas en tu plato",
     "B": "El portal: tu llave abre el 4.º C, un piso que no existe"
-   }
+   },
+   "votos_final": "0-0 (29-dic): nadie votó la historia siguiente"
   },
   {
    "serie": "El dentista",
@@ -2252,7 +2253,8 @@
    "final_P3": {
     "A": "Historia nueva: El tren (tu billete es para el vagón 0, que no existe)",
     "B": "Historia nueva: La piscina (hoy hay una calle de más, y está vacía)"
-   }
+   },
+   "votos_final": "0-0 (29-dic): nadie votó la historia siguiente"
   },
   {
    "serie": "La lavandería",
@@ -2378,9 +2380,16 @@
    "estado": "activa",
    "estilo": "2d-dia",
    "paleta": "nochevieja-morado-dorado (cielo violeta-rosa, torre dorada, fuegos)",
-   "ultima_parte": 0,
-   "media_ids": {},
-   "comentarios": {},
+   "ultima_parte": 1,
+   "media_ids": {
+    "1": "18127112795604113"
+   },
+   "comentarios": {
+    "1": {
+     "A": "18022516796747816",
+     "B": "18609576847068854"
+    }
+   },
    "protagonista": {
     "sexo": "mujer",
     "piel": [
@@ -2456,7 +2465,8 @@
    "final_P1": {
     "A": "Corres al portal azul cuando se apaguen las luces",
     "B": "Brindas con ellos y sigues a la chica del gorro rojo"
-   }
+   },
+   "ultima_publicacion": "2026-12-29 12:04"
   }
  ]
 }
