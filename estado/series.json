@@ -2589,10 +2589,17 @@
    "slug": "zoo",
    "paleta": "zoo-selva-mostaza (cielo azul, árboles verdes, camino mostaza, jaula de roca con cristal y marco verde oscuro)",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
-   "comentarios": {},
+   "media_ids": {
+    "1": "18135599857882023"
+   },
+   "comentarios": {
+    "1": {
+     "A": "18115311808901874",
+     "B": "18190544410422692"
+    }
+   },
    "protagonista": {
     "sexo": "mujer",
     "piel": [
@@ -2667,7 +2674,8 @@
     "A": "Rompes el cristal con la piedra de la jaula",
     "B": "Te quedas quieta y finges ser un animal más"
    },
-   "nota": "Historia nueva elegida por Claude el 30-dic (ninguna serie 2D cumplía 18 h). P1 en cola para el 30-dic 19:00. Escenas en motor2d: cartel_zoo, cristal_zoo, cuidador_zoo, visitantes_zoo, dentro_zoo, piedra_zoo, quieta_zoo; fondo «zoo»."
+   "nota": "Historia nueva elegida por Claude el 30-dic (ninguna serie 2D cumplía 18 h). P1 publicada el 30-dic a las 19:00. Escenas en motor2d: cartel_zoo, cristal_zoo, cuidador_zoo, visitantes_zoo, dentro_zoo, piedra_zoo, quieta_zoo; fondo «zoo».",
+   "ultima_publicacion": "2026-12-30 19:00"
   }
  ]
 }

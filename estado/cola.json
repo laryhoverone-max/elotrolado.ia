@@ -1371,7 +1371,17 @@
    "serie": "El zoo",
    "parte": 1,
    "publicar": "2026-12-30 19:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "18135599857882023",
+   "publicado_a": "2026-12-30 19:00",
+   "comentarios": {
+    "A": "18115311808901874",
+    "B": "18190544410422692"
+   },
+   "estilo": "2d-dia",
+   "video": "videos/zoo_p1.mp4",
+   "miniatura": "videos/zoo_p1.jpg",
+   "guion": "guiones/zoo_p1.json"
   }
  ]
 }
