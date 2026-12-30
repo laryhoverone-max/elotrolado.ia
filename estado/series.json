@@ -2385,14 +2385,19 @@
    "estado": "activa",
    "estilo": "2d-dia",
    "paleta": "nochevieja-morado-dorado (cielo violeta-rosa, torre dorada, fuegos)",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "media_ids": {
-    "1": "18127112795604113"
+    "1": "18127112795604113",
+    "2": "17916981675570532"
    },
    "comentarios": {
     "1": {
      "A": "18022516796747816",
      "B": "18609576847068854"
+    },
+    "2": {
+     "A": "17919174096286697",
+     "B": "17971548609247934"
     }
    },
    "protagonista": {
@@ -2465,13 +2470,17 @@
     "malo": true
    },
    "aliado": "Número desconocido por el móvil («Yo también me comí la trece»); la chica del gorro rojo es la única que no brinda.",
-   "trama": "Plaza mayor en Nochevieja, torre del reloj. A todos les dan un vasito con 12 uvas; el tuyo tiene 13. El reloj da una campanada 13 y te comes la uva 13 (regla rota sin querer). El señor de las uvas (chaqueta roja, gorro de fiesta, cara de malo): «¿Te has comido la trece? Esa no era para ti». Móvil: «No brindes. Cuando se apaguen las luces, corre al portal azul. Yo también me comí la trece». Giro de grupo: toda la plaza levanta la copa a la vez y dice «Por el que se queda», menos la chica del gorro rojo, que niega. Giro: el reloj vuelve a las 23:59 y en tu vasito vuelve a haber 13 uvas (bucle).",
+   "trama": "Plaza mayor en Nochevieja, torre del reloj. A todos les dan un vasito con 12 uvas; el tuyo tiene 13. El reloj da una campanada 13 y te comes la uva 13 (regla rota sin querer). El señor de las uvas (chaqueta roja, gorro de fiesta, cara de malo): «¿Te has comido la trece? Esa no era para ti». Móvil: «No brindes. Cuando se apaguen las luces, corre al portal azul. Yo también me comí la trece». Giro de grupo: toda la plaza levanta la copa a la vez y dice «Por el que se queda», menos la chica del gorro rojo, que niega. Giro: el reloj vuelve a las 23:59 y en tu vasito vuelve a haber 13 uvas (bucle). P2 (ganó la A, 22-0): corres al portal azul; 13 buzones con nombre y año, el último con tu nombre y 2026; móvil «Estoy en el piso trece. Sube. No mires atrás»; la plaza pegada al cristal cuenta hacia atrás; en el piso 13 está el señor de las uvas con el móvil: «Los mensajes te los mando yo»; por la ventana, la chica del gorro rojo agarrada a las agujas del reloj grita «¡Salta!». P3 (31-dic) cierra la serie.",
    "nota": "Historia nueva del 29-dic (opción A del final de Nochebuena, 0-0, elegida por Claude por la fecha). Plan: P2 el 30-dic, cierre el 31-dic.",
    "final_P1": {
     "A": "Corres al portal azul cuando se apaguen las luces",
     "B": "Brindas con ellos y sigues a la chica del gorro rojo"
    },
-   "ultima_publicacion": "2026-12-29 12:04"
+   "ultima_publicacion": "2026-12-30 12:00",
+   "final_P2": {
+    "A": "Saltas por la ventana a la torre del reloj, con la chica del gorro rojo",
+    "B": "Le metes la uva trece en la boca al señor de las uvas"
+   }
   },
   {
    "serie": "La piscina",
