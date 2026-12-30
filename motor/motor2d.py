@@ -6297,7 +6297,8 @@ def esc_salto_pm(e, t, k):
     q = 0.35
     if k < q:
         s = 0.9; top = 1340-760*s-60*ease(k/q)
-        cuerpo(img, 540, top+80*ease((k-0.2)/0.15), s, prota(), mira=(0, 0.4), miedo=0.1, cierre=parpadeo(t, 2.4), t=t, sonrisa=0.5)
+        quien = malo() if e.get("quien") == "malo" else prota()
+        cuerpo(img, 540, top+80*ease((k-0.2)/0.15), s, quien, mira=(0, 0.4), miedo=0.1, cierre=parpadeo(t, 2.4), t=t, sonrisa=0.9 if e.get("quien") == "malo" else 0.5)
     else:
         f = (k-q)/0.25
         if f < 1:
@@ -6313,7 +6314,7 @@ def esc_salto_pm(e, t, k):
         y0 = 560+(1-a)*60
         d.rounded_rectangle([140, y0, 940, y0+300], radius=30, fill=(255, 255, 255), outline=(220, 40, 40), width=14)
         d.text((540, y0+95), "CALLE 9", font=F(FX, 96), fill=(220, 40, 40), anchor="mm")
-        d.text((540, y0+215), "PROHIBIDO TIRARSE", font=F(FX, 62), fill=(30, 30, 40), anchor="mm")
+        d.text((540, y0+215), e.get("cartel", "PROHIBIDO TIRARSE"), font=F(FX, 62), fill=(30, 30, 40), anchor="mm")
     golpe = max(0, 1-abs(k-q)/0.05)
     return zoom(img, 1.0+0.1*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*40)*10*golpe)
 
@@ -6337,7 +6338,7 @@ def esc_piscina_pm(e, t, k):
         if k > q:
             a = ease((k-q-0.05)/0.15)
             capa(img, lambda d_: d_.rounded_rectangle([120, 640-30*(1-a), 960, 800-30*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
-            ImageDraw.Draw(img).text((540, 720-30*(1-a)), "«NADA CON NOSOTROS»", font=F(FX, 60), fill=(200, 20, 30), anchor="mm")
+            ImageDraw.Draw(img).text((540, 720-30*(1-a)), e.get("texto", "«NADA CON NOSOTROS»"), font=F(FX, 60), fill=(200, 20, 30), anchor="mm")
         return rojo(zoom(img, 1.04+0.1*ease(k)+0.05*golpe, 0.55, 0.62, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
     img = _sala_pm(t)
     return zoom(img, 1.02+0.1*ease(k), 0.55, 0.6, dx=math.sin(t*0.7)*12)
@@ -6511,6 +6512,32 @@ def esc_torre_nv(e, t, k):
     return rojo(zoom(img, 1.05+0.1*ease(k)+0.05*golpe, 0.5, 0.25, dx=math.sin(t*45)*12*golpe), e, k, q, 0.16)
 
 ESC.update({"torre_nv": esc_torre_nv, "buzones_nv": esc_buzones_nv, "cristal_nv": esc_cristal_nv, "puerta13_nv": esc_puerta13_nv})
+
+# ---------- La piscina P2 ----------
+MINI_Y.update({"subir_pm": 420})
+def esc_subir_pm(e, t, k):
+    """Llegas a la escalera roja de la calle 9 y subes peldaño a peldaño, chorreando (te ves de cintura para arriba saliendo del agua)."""
+    img = Image.new("RGB", (W, H)); _pared_pm(img, t)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 900, W, H], fill=PM_BORDE); d.rectangle([0, 1150, W, H], fill=PM_AGUA)
+    for i in range(5): d.line([(0, 1210+i*140+math.sin(t*1.5+i)*8), (W, 1210+i*140)], fill=PM_AGUA_L, width=4)
+    d.text((540, 650), "9", font=F(FX, 150), fill=(220, 40, 40), anchor="mm")
+    sube = ease((k-0.25)/0.6)
+    s = 1.0; top = 1250-300*sube-95*s
+    cuerpo(img, 540, top, s, prota(), mira=(0, 0.5), miedo=0.5, cierre=parpadeo(t, 2.6), t=t)
+    d = ImageDraw.Draw(img)
+    yagua = 1150+math.sin(t*2)*6
+    d.rectangle([0, yagua+60, W, H], fill=PM_AGUA)
+    for i in range(4): d.line([(0, yagua+120+i*150), (W, yagua+120+i*150)], fill=PM_AGUA_L, width=4)
+    for sx in (330, 750):  # barras de la escalera, por delante
+        d.arc([sx-120, 760, sx+40, 1000], 180, 360, fill=(220, 40, 40), width=34)
+        d.rectangle([sx+6, 880, sx+40, 1750], fill=(220, 40, 40))
+    for i in range(10):  # gotas que caen
+        gx = 420+(i*53) % 240; gy = top+300+((t*500+i*97) % 500)
+        d.ellipse([gx-7, gy-12, gx+7, gy+12], fill=(200, 240, 255))
+    return zoom(img, 1.04+0.08*ease(k), 0.5, 0.5, dx=math.sin(t*0.7)*10)
+
+ESC.update({"subir_pm": esc_subir_pm})
 
 
 if __name__ == "__main__":

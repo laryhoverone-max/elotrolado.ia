@@ -1336,11 +1336,29 @@
    "publicar": "2026-12-30 12:00",
    "estado": "publicado",
    "media_id": "17916981675570532",
-   "publicado": "2026-12-30 12:00",
    "comentarios": {
     "A": "17919174096286697",
     "B": "17971548609247934"
-   }
+   },
+   "estilo": "2d-dia",
+   "video": "videos/nochevieja_p2.mp4",
+   "miniatura": "videos/nochevieja_p2.jpg",
+   "guion": "guiones/nochevieja_p2.json",
+   "opcion_elegida": "A (22 ❤️ frente a 0)",
+   "publicado_a": "2026-12-30 12:00"
+  },
+  {
+   "slug": "piscina_p2",
+   "serie": "piscina",
+   "parte": 2,
+   "publicar": "2026-12-30 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/piscina_p2.mp4",
+   "miniatura": "videos/piscina_p2.jpg",
+   "guion": "guiones/piscina_p2.json",
+   "opcion_elegida": "A (escalera roja, 4 ❤️ frente a 1)",
+   "nota": "Hecho en la ejecución de las 11:50 del 30-dic."
   }
  ]
 }
