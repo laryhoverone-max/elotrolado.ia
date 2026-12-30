@@ -1,0 +1,166 @@
+{
+ "serie": "El zoo",
+ "parte": 1,
+ "salida": "zoo_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "paleta": "zoo-selva-mostaza",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   120,
+   78,
+   54
+  ],
+  "piel_s": [
+   96,
+   60,
+   40
+  ],
+  "pelo": [
+   180,
+   60,
+   40
+  ],
+  "peinado": "rizos",
+  "camiseta": [
+   250,
+   196,
+   40
+  ],
+  "pantalon": [
+   40,
+   90,
+   160
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   196,
+   168
+  ],
+  "piel_s": [
+   204,
+   164,
+   138
+  ],
+  "pelo": [
+   120,
+   120,
+   120
+  ],
+  "peinado": "corto",
+  "gorra": [
+   70,
+   110,
+   40
+  ],
+  "camiseta": [
+   110,
+   140,
+   60
+  ],
+  "pantalon": [
+   90,
+   70,
+   40
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "cartel_zoo",
+   "pills": [
+    [
+     "JAULA 31",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] En la jaula treinta y uno del zoo hay un cartel nuevo: «Ser humano». Y dentro hay alguien con tu ropa."
+  },
+  {
+   "tipo": "cristal_zoo",
+   "pills": [
+    [
+     "NO GOLPEE EL CRISTAL",
+     "naranja"
+    ]
+   ],
+   "voz": "Está de espaldas. Golpeas el cristal sin pensar. Debajo pone: «No golpee el cristal. Se da la vuelta»."
+  },
+  {
+   "tipo": "cuidador_zoo",
+   "tension": true,
+   "pills": [
+    [
+     "EL CUIDADOR",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Un cuidador se acerca con unas llaves y sonríe: «Lo has despertado. Ahora uno de los dos tiene que estar dentro»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "zoo",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "No le mires a los ojos.",
+    "Sal por la puerta de los flamencos.",
+    "Yo estoy en la treinta."
+   ],
+   "pills": [
+    [
+     "NO LE MIRES",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el móvil: «No le mires a los ojos. Sal por la puerta de los flamencos. Yo estoy en la treinta»."
+  },
+  {
+   "tipo": "visitantes_zoo",
+   "cuando": 0.18,
+   "tension": true,
+   "pills": [
+    [
+     "«SONRÍE»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Todos los visitantes se paran a la vez, te apuntan con el móvil y dicen, con una sola voz: «Sonríe». Todos menos una niña con un globo rojo, que niega con la cabeza."
+  },
+  {
+   "tipo": "dentro_zoo",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "ESTÁS DENTRO",
+     "rojo"
+    ]
+   ],
+   "voz": "Parpadeas. Ahora el cristal está delante de tu cara. Estás dentro. Y fuera, con tu ropa, la otra golpea el cristal."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Rompes el cristal con la piedra",
+    "imagen": "piedra_zoo"
+   },
+   "B": {
+    "titulo": "Te quedas quieta y finges ser un animal",
+    "imagen": "quieta_zoo"
+   },
+   "voz": "¿Qué haces? La A: rompes el cristal con la piedra de la jaula. O la B: te quedas quieta y finges ser un animal más. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú qué harías? En el zoo hay una jaula 31… y el cartel dice «Ser humano». 🦒\nEL ZOO · Parte 1 (historia nueva). ¿A o B? Vota con ❤️ en el comentario A o B, o escríbelo. Guárdalo para la parte 2 (sale mañana, 31 de diciembre) y envíaselo a quien siempre golpea el cristal.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #zoo",
+ "comentario_A": "🅰️ La A · Rompes el cristal con la piedra de la jaula (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Te quedas quieta y finges ser un animal más (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 2,
+  "momento": 0.85
+ }
+}

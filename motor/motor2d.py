@@ -6540,6 +6540,259 @@ def esc_subir_pm(e, t, k):
 ESC.update({"subir_pm": esc_subir_pm})
 
 
+# ======================================================================== escenas: El zoo (30-dic) — zoo de día, selva verde y mostaza
+MINI_Y.update({"cartel_zoo": 520, "cristal_zoo": 560, "cuidador_zoo": 380, "visitantes_zoo": 560, "dentro_zoo": 560, "piedra_zoo": 900, "quieta_zoo": 700})
+ZOO_HOJA, ZOO_HOJA_O, ZOO_HOJA_L = (70, 160, 70), (40, 112, 50), (130, 200, 80)
+ZOO_CAMINO, ZOO_CAMINO_O = (232, 190, 90), (206, 160, 66)
+ZOO_MARCO = (40, 70, 50)
+ZOO_ROCA, ZOO_ROCA_O = (176, 150, 120), (140, 116, 92)
+
+def _arboles_zoo(d, t, y=900, n=7, seed=5):
+    rg = rnd(seed)
+    for i in range(n):
+        x = -60+i*(W+120)/(n-1)+rg.uniform(-40, 40); r = rg.uniform(120, 190); yy = y-rg.uniform(0, 80)
+        sw = math.sin(t*0.9+i)*6
+        d.rectangle([x-16, yy, x+16, y+120], fill=(120, 80, 40))
+        for dx, dy, rr in ((0, -r*0.6, 1.0), (-r*0.6, -r*0.2, 0.8), (r*0.6, -r*0.25, 0.8)):
+            d.ellipse([x+dx+sw-r*rr, yy+dy-r*rr*0.8, x+dx+sw+r*rr, yy+dy+r*rr*0.8], fill=ZOO_HOJA if i % 2 else ZOO_HOJA_O)
+        d.ellipse([x+sw-r*0.4, yy-r*1.1, x+sw+r*0.1, yy-r*0.7], fill=ZOO_HOJA_L)
+
+def _jirafa(d, x, y, s, t):
+    c, m = (240, 190, 70), (170, 100, 40)
+    cab = math.sin(t*0.8)*10*s
+    d.line([(x, y), (x+40*s, y-260*s)], fill=c, width=int(34*s))
+    d.ellipse([x+10*s+cab, y-300*s, x+90*s+cab, y-250*s], fill=c)
+    for j in range(4): d.ellipse([x+8*s+j*8*s, y-60*s-j*55*s, x+26*s+j*8*s, y-40*s-j*55*s], fill=m)
+    d.line([(x+40*s+cab, y-300*s), (x+40*s+cab, y-325*s)], fill=m, width=int(8*s))
+
+def _zoo_fondo(img, t, suelo=1450):
+    cielo(img, t, sol=(880, 190)); d = ImageDraw.Draw(img)
+    _jirafa(d, 900, 820, 1.0, t)
+    _arboles_zoo(d, t, 880)
+    d.rectangle([0, 960, W, H], fill=(120, 190, 80))
+    d.polygon([(0, suelo), (W, suelo), (W, H), (0, H)], fill=ZOO_CAMINO)
+    for j in range(6): d.line([(0, suelo+20+j*j*14), (W, suelo+20+j*j*14)], fill=ZOO_CAMINO_O, width=3)
+    return ImageDraw.Draw(img)
+
+def _cartel_zoo(d, x, y, w, h, titulo, sub=None, col=(250, 196, 40)):
+    d.rounded_rectangle([x-w/2, y-h/2, x+w/2, y+h/2], radius=22, fill=(110, 70, 36), outline=(70, 44, 20), width=8)
+    d.rounded_rectangle([x-w/2+16, y-h/2+16, x+w/2-16, y+h/2-16], radius=14, fill=col)
+    if sub:
+        d.text((x, y-h*0.16), titulo, font=F(FX, int(h*0.3)), fill=(40, 30, 20), anchor="mm")
+        d.text((x, y+h*0.2), sub, font=F(FX, int(h*0.2)), fill=(40, 30, 20), anchor="mm")
+    else:
+        d.text((x, y), titulo, font=F(FX, int(h*0.42)), fill=(40, 30, 20), anchor="mm")
+
+def _recinto(img, t, x0, y0, x1, y1, piedra=True):
+    """Interior de la jaula: pared de roca, plantas de plástico, una piedra en el suelo."""
+    d = ImageDraw.Draw(img)
+    d.rectangle([x0, y0, x1, y1], fill=ZOO_ROCA)
+    rg = rnd(3)
+    for _ in range(14):
+        cx, cy = rg.uniform(x0, x1), rg.uniform(y0, y1-200); r = rg.uniform(40, 110)
+        d.ellipse([cx-r, cy-r*0.7, cx+r, cy+r*0.7], fill=ZOO_ROCA_O)
+    d.rectangle([x0, y1-(y1-y0)*0.22, x1, y1], fill=(196, 170, 120))
+    for i, px in enumerate((x0+60, x1-70)):
+        for j in range(5):
+            a = -2.4+j*0.45+math.sin(t*1.2+i+j)*0.05
+            d.line([(px, y1-(y1-y0)*0.18), (px+math.cos(a)*170, y1-(y1-y0)*0.18+math.sin(a)*170)], fill=ZOO_HOJA, width=22)
+    if piedra:
+        d.ellipse([x1-330, y1-140, x1-160, y1-40], fill=(120, 110, 100), outline=(80, 74, 66), width=6)
+    return d
+
+def _cristal(img, x0, y0, x1, y1, t, grietas=0.0, golpe=None):
+    capa(img, lambda d_: d_.rectangle([x0, y0, x1, y1], fill=(180, 230, 255, 46)))
+    for j in range(3):
+        xx = x0+120+j*260+math.sin(t*0.5)*20
+        capa(img, lambda d_, xx=xx: d_.polygon([(xx, y0), (xx+70, y0), (xx-200, y1), (xx-270, y1)], fill=(255, 255, 255, 40)))
+    d = ImageDraw.Draw(img)
+    if golpe:
+        gx, gy, f = golpe
+        for r in (40, 90, 140):
+            rr = r*(0.5+f); a = int(200*(1-f))
+            if a > 0: capa(img, lambda d_, rr=rr, a=a: d_.ellipse([gx-rr, gy-rr*0.8, gx+rr, gy+rr*0.8], outline=(255, 255, 255, a), width=6))
+    if grietas > 0:
+        gx, gy = (x0+x1)/2, (y0+y1)/2
+        rg = rnd(12)
+        for i in range(9):
+            a = i/9*2*math.pi+rg.uniform(-0.2, 0.2); L = (150+rg.uniform(0, 300))*grietas
+            px, py = gx, gy
+            for sgm in range(4):
+                nx = px+math.cos(a+rg.uniform(-0.3, 0.3))*L/4; ny = py+math.sin(a+rg.uniform(-0.3, 0.3))*L/4
+                d.line([(px, py), (nx, ny)], fill=(255, 255, 255), width=5); px, py = nx, ny
+    d = ImageDraw.Draw(img)
+    for xx in (x0, x1): d.rectangle([xx-20, y0-20, xx+20, y1+20], fill=ZOO_MARCO)
+    d.rectangle([x0-20, y0-24, x1+20, y0+4], fill=ZOO_MARCO); d.rectangle([x0-20, y1-4, x1+20, y1+24], fill=ZOO_MARCO)
+    return ImageDraw.Draw(img)
+
+def _puno(d, x, y, s, piel):
+    d.rounded_rectangle([x-60*s, y-50*s, x+60*s, y+60*s], radius=int(34*s), fill=piel)
+    for j in range(3): d.line([(x-40*s+j*40*s, y-46*s), (x-40*s+j*40*s, y-14*s)], fill=tuple(max(0, c-35) for c in piel), width=max(2, int(5*s)))
+    d.rounded_rectangle([x-50*s, y+40*s, x+50*s, y+400*s], radius=int(40*s), fill=T(prota().get("camiseta", (250, 196, 40))))
+
+def _jaula31(t, k=0.5, cartel=1.0, doble_gira=0.0, piedra=True):
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t)
+    x0, y0, x1, y1 = 110, 560, 970, 1500
+    d = _recinto(img, t, x0, y0, x1, y1, piedra=piedra)
+    s = 0.95; hy = 1460-650*s
+    sp = dict(prota())
+    if doble_gira < 0.5:
+        espaldas(img, 520, hy, s, sp, fase=0, anda=0.0)
+    else:
+        sp["malo"] = True; cuerpo(img, 520, hy-95*s, s, sp, mira=(0, 0.2), sonrisa=0.8, cierre=parpadeo(t, 3.4), t=t)
+    _cristal(img, x0, y0, x1, y1, t)
+    d = ImageDraw.Draw(img)
+    _cartel_zoo(d, 540, 470, 300, 130, "31", col=(250, 196, 40))
+    if cartel > 0:
+        yy = 1600+(1-cartel)*120
+        _cartel_zoo(d, 540, yy, 640, 200, "SER HUMANO", "Homo sapiens · NO DAR DE COMER", col=(250, 240, 210))
+    return img
+
+def esc_cartel_zoo(e, t, k):
+    """El zoo de día. La jaula 31 con un cartel nuevo: «SER HUMANO». Dentro, de espaldas, alguien con tu ropa."""
+    a = ease((k-0.3)/0.12)
+    img = _jaula31(t, k, cartel=a)
+    golpe = max(0, 1-abs(k-0.32)/0.05)
+    return zoom(img, 1.0+0.22*ease(k)+0.04*golpe, 0.5, 0.5+0.1*ease(k), dx=math.sin(t*0.7)*10+math.sin(t*40)*8*golpe)
+
+def esc_cristal_zoo(e, t, k):
+    """Primer plano del cristal: la de dentro, de espaldas. Tu puño golpea el cristal dos veces. Debajo: «NO GOLPEE EL CRISTAL · SE DA LA VUELTA»."""
+    img = _jaula31(t, k, cartel=0.0)
+    img = zoom(img, 1.55, 0.5, 0.58)
+    d = ImageDraw.Draw(img)
+    golpes = (0.18, 0.3)
+    gf = None
+    for g in golpes:
+        if g <= k < g+0.1: gf = (560, 900, (k-g)/0.1)
+    if gf: _cristal(img, -40, -40, -30, -30, t, golpe=gf)
+    if 0.1 < k < 0.42:
+        cerca = max([max(0, 1-abs(k-g)/0.03) for g in golpes])
+        _puno(d, 600, 1000-cerca*40, 1.6-cerca*0.25, T(prota().get("piel", (120, 78, 54))))
+    a = ease((k-0.55)/0.12)
+    if a > 0:
+        yy = 1500+(1-a)*150
+        d.rounded_rectangle([90, yy, 990, yy+300], radius=30, fill=(255, 255, 255), outline=(220, 40, 40), width=14)
+        d.text((540, yy+100), "NO GOLPEE EL CRISTAL", font=F(FX, 70), fill=(220, 40, 40), anchor="mm")
+        d.text((540, yy+210), "SE DA LA VUELTA", font=F(FX, 64), fill=(30, 30, 40), anchor="mm")
+    golpe = max([max(0, 1-abs(k-g)/0.04) for g in golpes])
+    return zoom(img, 1.0+0.06*ease(k)+0.03*golpe, 0.5, 0.5, dx=math.sin(t*45)*10*golpe)
+
+def esc_cuidador_zoo(e, t, k):
+    """El cuidador (gorra verde, cara de malo) se acerca por el camino con un manojo de llaves que tintinea."""
+    img = _jaula31(t, k, cartel=1.0).filter(ImageFilter.GaussianBlur(6))
+    a = ease(k/0.5); s = 0.9+0.75*a; m = malo(); top = 1260+520*a-755*s
+    cuerpo(img, 540, top, s, m, fase=t*5, anda=1.0 if k < 0.5 else 0.0, mira=(0, 0.3), sonrisa=0.9, cierre=parpadeo(t, 3.4), t=t, pose="saluda" if k > 0.55 else "de_pie")
+    d = ImageDraw.Draw(img)
+    hy = top+95*s
+    kx, ky = 540+98*s+6*s, hy+345*s  # llaves en la mano izquierda (la del público)
+    kx = 540-98*s-6*s
+    d.ellipse([kx-34*s, ky-10*s, kx+34*s, ky+58*s], outline=(200, 170, 60), width=max(2, int(8*s)))
+    for j in range(4):
+        ang = -0.6+j*0.4+math.sin(t*8+j)*0.15
+        ex, ey = kx+math.sin(ang)*90*s, ky+40*s+math.cos(ang)*90*s
+        d.line([(kx, ky+50*s), (ex, ey)], fill=(210, 210, 200), width=max(2, int(12*s)))
+        d.rectangle([ex-12*s, ey-6*s, ex+12*s, ey+8*s], fill=(210, 210, 200))
+    return rojo(zoom(img, 1.0+0.18*ease((k-0.4)/0.6), 0.5, 0.36), e, k, 0.5)
+
+def _nina_zoo(img, x, top, s, t, niega=0.0):
+    sp = {"piel": (236, 196, 160), "piel_s": (206, 166, 132), "pelo": (230, 190, 90), "peinado": "largo", "camiseta": (240, 110, 170), "pantalon": (60, 60, 120)}
+    mx = math.sin(t*7)*0.9*niega
+    cuerpo(img, x, top, s, sp, mira=(mx, 0.1), miedo=0.8, cierre=parpadeo(t, 2.3), t=t)
+    d = ImageDraw.Draw(img); hy = top+95*s
+    hx, hyy = x+104*s, hy+345*s
+    bx, by = hx+30*s+math.sin(t*1.3)*14, hy-330*s
+    d.line([(hx, hyy), (bx, by+70*s)], fill=(250, 250, 250), width=3)
+    d.ellipse([bx-62*s, by-80*s, bx+62*s, by+70*s], fill=(230, 30, 40)); d.ellipse([bx-30*s, by-56*s, bx-6*s, by-20*s], fill=(255, 140, 140))
+
+def esc_visitantes_zoo(e, t, k):
+    """Giro de grupo: todos los visitantes se paran a la vez, te apuntan con el móvil (cara de malo): «SONRÍE». Menos la niña del globo rojo, que niega."""
+    q = e.get("cuando", 0.18)
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t, suelo=1180)
+    giro = k > q
+    filas = (((150, 400, 680, 930), 1000, 0.62), ((230, 540, 850), 1150, 0.9))
+    for fila, (xs, top0, s) in enumerate(filas):
+        for i, x in enumerate(xs):
+            if fila == 1 and i == 1:
+                _nina_zoo(img, x, top0+260*s, s*0.72, t, niega=1.0 if k > q+0.5 else 0.0); continue
+            sp = dict(gente(52, fila*5+i))
+            if giro: sp["malo"] = True
+            fase = t*5+i
+            xx = x+(0 if giro else math.sin(t*0.6+i)*40)
+            cuerpo(img, xx, top0, s, sp, fase=fase, anda=0.0 if giro else 0.8, pose="movil" if giro else "de_pie",
+                   mira=(0, 0.2) if giro else (math.sin(t*0.7+i)*0.8, 0.0), sonrisa=0.85 if giro else None,
+                   cierre=0.0 if giro else parpadeo(t, 2.6+i*0.3), t=t)
+            if giro:
+                d = ImageDraw.Draw(img); hy = top0+95*s
+                fx, fy = xx+40*s, hy+150*s-70*s
+                fl = max(0, math.sin(t*9+i*1.7))
+                if fl > 0.92: brillo(img, fx, fy, 120*s, (255, 255, 255), 0.8)
+    d = ImageDraw.Draw(img)
+    if giro:
+        a = ease((k-q-0.05)/0.15)
+        capa(img, lambda d_: d_.rounded_rectangle([220, 520-30*(1-a), 860, 680-30*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
+        ImageDraw.Draw(img).text((540, 600-30*(1-a)), "«SONRÍE»", font=F(FX, 76), fill=(200, 20, 30), anchor="mm")
+    golpe = max(0, 1-abs(k-q-0.03)/0.05)
+    return rojo(zoom(img, 1.04+0.12*ease(k)+0.05*golpe, 0.5, 0.62, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
+
+def esc_dentro_zoo(e, t, k):
+    """Parpadeas y estás DENTRO de la jaula, mirando a través del cristal: fuera, la otra (tu ropa, cara de malo) golpea el cristal; detrás, los visitantes con el móvil."""
+    q = e.get("cuando", 0.3)
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t, suelo=1250)
+    for i, x in enumerate((140, 330, 760, 950)):
+        sp = dict(gente(52, i), malo=True)
+        cuerpo(img, x, 1000, 0.55, sp, pose="movil", mira=(0, 0.2), sonrisa=0.85, t=t)
+    gs = [q+0.2, q+0.32]
+    cerca = max([max(0, 1-abs(k-g)/0.04) for g in gs])
+    sp = dict(prota(), malo=True)
+    cuerpo(img, 540, 760, 1.3, sp, pose="saluda" if k > q+0.45 else "de_pie", mira=(0, 0.3), sonrisa=0.9, cierre=parpadeo(t, 3.6), t=t)
+    d = ImageDraw.Draw(img)
+    if q+0.1 < k < q+0.42:
+        _puno(d, 700, 1150+cerca*30, 1.1+cerca*0.2, T(prota().get("piel", (120, 78, 54))))
+    gf = None
+    for g in gs:
+        if g <= k < g+0.1: gf = (640, 1080, (k-g)/0.1)
+    _cristal(img, 60, 120, 1020, 1800, t, golpe=gf)
+    d = ImageDraw.Draw(img)
+    # cartel del revés visto desde dentro
+    d.rounded_rectangle([300, 1830, 780, 1920], radius=16, fill=(250, 240, 210))
+    d.text((540, 1875), "OMANUH RES", font=F(FX, 52), fill=(40, 30, 20), anchor="mm")
+    # parpadeo: negro al principio
+    if k < q:
+        f = 1-abs((k/q)*2-1)
+        img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), min(1, 0.4+f*0.6) if k < q*0.8 else f)
+    golpe = cerca
+    return rojo(zoom(img, 1.02+0.08*ease(k)+0.04*golpe, 0.5, 0.45, dx=math.sin(t*45)*10*golpe), e, k, q+0.15, 0.16)
+
+def esc_piedra_zoo(e, t, k):
+    """Opción A: la piedra de la jaula y el cristal que empieza a rajarse."""
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t)
+    _recinto(img, t, 0, 0, W, H, piedra=False)
+    d = ImageDraw.Draw(img)
+    d.ellipse([280, 980, 800, 1300], fill=(120, 110, 100), outline=(80, 74, 66), width=10)
+    d.ellipse([360, 1020, 560, 1120], fill=(150, 140, 130))
+    _cristal(img, 40, 40, 1040, 900, t, grietas=0.8)
+    return zoom(img, 1.02+0.06*k, 0.5, 0.5)
+
+def esc_quieta_zoo(e, t, k):
+    """Opción B: tú dentro de la jaula, sentada en la roca, muy quieta, como un animal más."""
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t)
+    x0, y0, x1, y1 = 110, 560, 970, 1500
+    _recinto(img, t, x0, y0, x1, y1, piedra=False)
+    d = ImageDraw.Draw(img)
+    d.ellipse([340, 1260, 740, 1460], fill=(150, 130, 110))
+    sentado(img, 540, 1300, 0.7, prota(), t, mira=(0, 0.3), miedo=0.7, cierre=0.0)
+    _cristal(img, x0, y0, x1, y1, t)
+    _cartel_zoo(ImageDraw.Draw(img), 540, 470, 300, 130, "31")
+    return zoom(img, 1.02+0.06*k, 0.5, 0.55)
+
+ESC.update({"cartel_zoo": esc_cartel_zoo, "cristal_zoo": esc_cristal_zoo, "cuidador_zoo": esc_cuidador_zoo, "visitantes_zoo": esc_visitantes_zoo,
+            "dentro_zoo": esc_dentro_zoo, "piedra_zoo": esc_piedra_zoo, "quieta_zoo": esc_quieta_zoo})
+_fondo_antes_zoo = fondo
+def fondo(nom, t):
+    if nom == "zoo": return _jaula31(t, cartel=1.0)
+    return _fondo_antes_zoo(nom, t)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":
