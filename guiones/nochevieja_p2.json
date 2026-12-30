@@ -1,0 +1,172 @@
+{
+ "serie": "Nochevieja",
+ "parte": 2,
+ "salida": "nochevieja_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   168,
+   112,
+   78
+  ],
+  "piel_s": [
+   140,
+   90,
+   60
+  ],
+  "pelo": [
+   30,
+   24,
+   28
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   120,
+   50,
+   170
+  ],
+  "camiseta": [
+   250,
+   200,
+   50
+  ],
+  "pantalon": [
+   40,
+   40,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   196,
+   170
+  ],
+  "piel_s": [
+   204,
+   164,
+   140
+  ],
+  "pelo": [
+   190,
+   190,
+   196
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   220,
+   60,
+   50
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   50,
+   40,
+   60
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "portal_nv",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Se apagan las luces y corres al portal azul. Te comiste la uva trece y el reloj volvió atrás. La puerta está abierta."
+  },
+  {
+   "tipo": "buzones_nv",
+   "tension": true,
+   "pills": [
+    [
+     "13 BUZONES",
+     "rojo"
+    ]
+   ],
+   "voz": "Dentro hay trece buzones, cada uno con un nombre y un año. El último lleva tu nombre. Y pone: dos mil veintiséis."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "nochevieja",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Estoy en el piso trece.",
+    "Sube.",
+    "No mires atrás."
+   ],
+   "pills": [
+    [
+     "PISO 13",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el móvil: «Estoy en el piso trece. Sube. No mires atrás»."
+  },
+  {
+   "tipo": "cristal_nv",
+   "cuando": 0.2,
+   "tension": true,
+   "pills": [
+    [
+     "«DOCE… ONCE…»",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Miras atrás. Toda la plaza está pegada al cristal. Cuentan a la vez, hacia atrás: «Doce… once… diez…»."
+  },
+  {
+   "tipo": "puerta13_nv",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "EL DE LAS UVAS",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] En el piso trece, la puerta se abre sola. Dentro está el señor de las uvas, con un móvil en la mano: «Los mensajes te los mando yo»."
+  },
+  {
+   "tipo": "torre_nv",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "«¡SALTA!»",
+     "rojo"
+    ]
+   ],
+   "voz": "Por la ventana, el reloj vuelve a las doce menos un minuto. Agarrada a las agujas está la chica del gorro rojo: «¡Salta!»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Saltas por la ventana a la torre del reloj",
+    "imagen": "gorro_nv"
+   },
+   "B": {
+    "titulo": "Le metes la uva trece en la boca al señor",
+    "imagen": "uvas_nv"
+   },
+   "voz": "¿Qué haces? La A: saltas a la torre con la chica. O la B: le metes la uva trece en la boca al señor. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "¿Tú qué harías? Corres al portal… y en el buzón 13 está tu nombre. 🍇🕛\nNOCHEVIEJA · Parte 2 (ganó la A: corres al portal azul). ¿A o B? Vota con ❤️ en el comentario A o B, o escríbelo. Guárdalo para la parte 3 (mañana, 31 de diciembre) y envíaselo a quien se va a comer las uvas contigo.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #nochevieja #uvas",
+ "comentario_A": "🅰️ La A · Saltas por la ventana a la torre del reloj, con la chica (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le metes la uva trece en la boca al señor de las uvas (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.7
+ }
+}

@@ -6409,6 +6409,109 @@ def fondo(nom, t):
     if nom == "piscina_pm": return _sala_pm(t, tu=False)
     return _fondo_antes_pm(nom, t)
 
+# ---------- Nochevieja P2: dentro del portal azul ----------
+MINI_Y.update({"torre_nv": 420, "buzones_nv": 420, "cristal_nv": 420, "puerta13_nv": 380})
+NV_PORTAL, NV_PORTAL_O = (60, 110, 220), (40, 84, 180)
+
+def _portal_dentro(img, t):
+    degradado(img, (70, 120, 230), (30, 60, 150), 0, H)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 1500, W, H], fill=(230, 200, 140))
+    for j in range(1, 8): d.line([(0, 1500+j*j*9), (W, 1500+j*j*9)], fill=(206, 172, 110), width=4)
+    # bombilla del techo que parpadea
+    on = math.sin(t*9) > -0.7
+    d.line([(540, 0), (540, 90)], fill=(30, 30, 40), width=6)
+    d.ellipse([500, 80, 580, 160], fill=(255, 240, 160) if on else (120, 120, 100))
+    if on: brillo(img, 540, 120, 300, (255, 240, 170), 0.25)
+    return ImageDraw.Draw(img)
+
+def esc_buzones_nv(e, t, k):
+    """Dentro del portal azul: 13 buzones con nombre y año (1999, 2004…); el último, tu nombre y 2026, que se ilumina en rojo."""
+    img = Image.new("RGB", (W, H)); d = _portal_dentro(img, t)
+    anos = ["1987", "1991", "1995", "1999", "2002", "2004", "2008", "2011", "2015", "2018", "2021", "2024", "2026"]
+    nombres = ["MARTA", "LUIS", "ANA", "PEDRO", "SARA", "JOSÉ", "ELENA", "RAÚL", "CARLA", "TONI", "NURIA", "IVÁN", "TÚ"]
+    d.rounded_rectangle([110, 230, 970, 1340], radius=30, fill=(150, 110, 60))
+    for i in range(13):
+        fila, col = (i // 3, i % 3) if i < 12 else (4, 1)
+        x = 190+col*250; y = 280+fila*210
+        ult = i == 12; on = ult and k > 0.55
+        d.rounded_rectangle([x, y, x+200, y+170], radius=16, fill=(220, 40, 50) if on else (210, 170, 90), outline=(90, 60, 30), width=6)
+        d.rectangle([x+30, y+110, x+170, y+124], fill=(60, 40, 20))
+        d.text((x+100, y+40), nombres[i], font=F(FX, 40), fill=(255, 255, 255) if on else (60, 40, 20), anchor="mm")
+        d.text((x+100, y+82), anos[i], font=F(FX, 34), fill=(255, 230, 230) if on else (90, 60, 30), anchor="mm")
+    if k > 0.55: brillo(img, 540, 1205, 220, (255, 80, 80), 0.3*min(1, (k-0.55)/0.1))
+    golpe = max(0, 1-abs(k-0.57)/0.05)
+    # zoom hacia el último buzón al final
+    z = 1.0+0.3*ease((k-0.5)/0.4)
+    return rojo(zoom(img, z+0.04*golpe, 0.5, 0.2+0.4*ease((k-0.5)/0.4), dx=math.sin(t*40)*8*golpe), e, k, 0.55)
+
+def esc_cristal_nv(e, t, k):
+    """Desde dentro del portal: toda la plaza pegada al cristal de la puerta, con cara de malo, contando hacia atrás a la vez."""
+    q = e.get("cuando", 0.2)
+    img = Image.new("RGB", (W, H)); _plaza_fondo(img, t, luces=False)
+    a = ease((k-q)/0.2) if k > q else 0.0
+    for fila, (xs, ym, s) in enumerate((((170, 420, 670, 920), 1000, 0.9), ((300, 560, 820), 1380, 1.15))):
+        for i, x in enumerate(xs):
+            ym2 = ym+(1-a)*300
+            _alumno(img, x, ym2, s, gente(31, fila*5+i), t, 90+fila*5+i, malo_=a > 0.3, mira=(0, 0.2))
+    d = ImageDraw.Draw(img)
+    # marco de la puerta (azul) y reflejo del cristal
+    d.rectangle([0, 0, 90, H], fill=NV_PORTAL_O); d.rectangle([W-90, 0, W, H], fill=NV_PORTAL_O)
+    d.rectangle([0, 0, W, 150], fill=NV_PORTAL); d.rectangle([0, 1640, W, H], fill=NV_PORTAL)
+    d.rectangle([520, 150, 560, 1640], fill=NV_PORTAL_O)
+    capa(img, lambda d_: d_.polygon([(150, 150), (330, 150), (90, 900), (90, 600)], fill=(255, 255, 255, 50)))
+    d = ImageDraw.Draw(img)
+    if k > q+0.1:
+        n = max(10, 12-int((k-q-0.1)/0.12))
+        d.rounded_rectangle([240, 1680, 840, 1860], radius=50, fill=(255, 255, 255))
+        d.text((540, 1770), "«%s…»" % ["UNO", "DOS", "TRES", "CUATRO", "CINCO", "SEIS", "SIETE", "OCHO", "NUEVE", "DIEZ", "ONCE", "DOCE"][n-1], font=F(FX, 80), fill=(200, 20, 30), anchor="mm")
+    golpe = max(0, 1-abs(k-q-0.04)/0.05)
+    return rojo(zoom(img, 1.03+0.08*ease(k)+0.05*golpe, 0.5, 0.45, dx=math.sin(t*40)*10*golpe), e, k, q, 0.16)
+
+def esc_puerta13_nv(e, t, k):
+    """Piso 13: la puerta se abre sola y dentro está el señor de las uvas (cara de malo) con tu móvil en la mano."""
+    img = Image.new("RGB", (W, H)); d = _portal_dentro(img, t)
+    q = e.get("cuando", 0.25); a = ease((k-q)/0.25) if k > q else 0.0
+    d.rounded_rectangle([250, 380, 830, 1520], radius=20, fill=(130, 80, 40))
+    d.rectangle([290, 420, 790, 1520], fill=(255, 220, 140))  # luz de dentro
+    d.rounded_rectangle([420, 250, 660, 350], radius=20, fill=(220, 40, 50)); d.text((540, 300), "13", font=F(FX, 80), fill=(255, 255, 255), anchor="mm")
+    if a > 0:
+        m = malo(); s = 1.05; top = 1520-755*s+40
+        cuerpo(img, 540, top, s, m, mira=(0, 0.1), sonrisa=0.9, cierre=parpadeo(t, 3.4), t=t)
+        d = ImageDraw.Draw(img); hy = top+95*s
+        d.polygon([(540, hy-220*s), (540-62*s, hy-70*s), (540+62*s, hy-70*s)], fill=(250, 200, 40))
+        d.ellipse([540-16*s, hy-240*s, 540+16*s, hy-208*s], fill=(255, 255, 255))
+        mx, my = 700, top+420*s
+        d.rounded_rectangle([mx-50, my-90, mx+50, my+90], radius=16, fill=(30, 30, 40))
+        d.rounded_rectangle([mx-40, my-78, mx+40, my+70], radius=10, fill=(120, 220, 255))
+        for j in range(3): d.rounded_rectangle([mx-32, my-66+j*44, mx+20, my-36+j*44], radius=8, fill=(255, 255, 255))
+    # la hoja de la puerta que se abre
+    w = int(500*(1-a)); 
+    if w > 4:
+        d = ImageDraw.Draw(img)
+        d.rectangle([290, 420, 290+w, 1520], fill=(150, 96, 50), outline=(100, 60, 30), width=6)
+        d.ellipse([290+w-60, 960, 290+w-30, 990], fill=(255, 220, 60))
+    golpe = max(0, 1-abs(k-q-0.05)/0.05)
+    return rojo(zoom(img, 1.0+0.15*ease(k)+0.04*golpe, 0.5, 0.4, dx=math.sin(t*40)*8*golpe), e, k, q)
+
+def esc_torre_nv(e, t, k):
+    """Por la ventana: el reloj de la torre vuelve a las 23:59 y la chica del gorro rojo está agarrada a las agujas, gritando «¡Salta!»."""
+    q = e.get("cuando", 0.3)
+    img = Image.new("RGB", (W, H)); _plaza_fondo(img, t, h=0 if k <= q else 11, m=0.0 if k <= q else 59.0, rojo_=k > q)
+    sp = dict(CHICA_NV); s = 0.42; sw = math.sin(t*3)*6
+    cuerpo(img, 600+sw, 300, s, sp, mira=(-0.3, 0.2), miedo=0.8, cierre=parpadeo(t, 2.5), t=t)
+    d = ImageDraw.Draw(img); _gorro(d, 600+sw, 300+95*s, 74*s)
+    if k > q+0.15:
+        d.rounded_rectangle([640, 170, 1000, 290], radius=40, fill=(255, 255, 255))
+        d.text((820, 230), "«¡SALTA!»", font=F(FX, 64), fill=(200, 20, 30), anchor="mm")
+    # marco de la ventana
+    d.rectangle([0, 0, W, 60], fill=(130, 80, 40)); d.rectangle([0, 0, 50, H], fill=(130, 80, 40)); d.rectangle([W-50, 0, W, H], fill=(130, 80, 40))
+    d.rectangle([0, 1580, W, H], fill=(130, 80, 40)); d.rectangle([520, 0, 560, 1580], fill=(110, 66, 30))
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.05+0.1*ease(k)+0.05*golpe, 0.5, 0.25, dx=math.sin(t*45)*12*golpe), e, k, q, 0.16)
+
+ESC.update({"torre_nv": esc_torre_nv, "buzones_nv": esc_buzones_nv, "cristal_nv": esc_cristal_nv, "puerta13_nv": esc_puerta13_nv})
+
 
 if __name__ == "__main__":
     a = sys.argv[1:]
