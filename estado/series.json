@@ -2487,10 +2487,11 @@
    "slug": "piscina",
    "paleta": "piscina-coral-azul (azulejos coral, agua azul, corcheras rojo/blanco/amarillo)",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18133821922856779"
+    "1": "18133821922856779",
+    "2": "18103019267393143"
    },
    "protagonista": {
     "sexo": "hombre",
@@ -2567,13 +2568,21 @@
     "1": {
      "A": "18133457047889472",
      "B": "17968849929267089"
+    },
+    "2": {
+     "A": "18130946134936975",
+     "B": "18157894657512317"
     }
    },
    "opciones_final": {
-    "A": "Nadas hasta la escalera roja, como dice el móvil",
-    "B": "Pasas por debajo de la corchera y sigues al niño"
+    "A": "Tocas el silbato y sacas al niño de la nueve",
+    "B": "Te tiras a la nueve a por el que tiene tu cara"
    },
-   "ultima_publicacion": "2026-12-29 19:00"
+   "ultima_publicacion": "2026-12-30 15:00",
+   "final_P2": {
+    "A": "Tocas el silbato y sacas al niño de la nueve",
+    "B": "Te tiras a la nueve a por el que tiene tu cara"
+   }
   }
  ]
 }

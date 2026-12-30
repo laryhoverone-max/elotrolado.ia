@@ -1352,13 +1352,19 @@
    "serie": "piscina",
    "parte": 2,
    "publicar": "2026-12-30 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/piscina_p2.mp4",
    "miniatura": "videos/piscina_p2.jpg",
    "guion": "guiones/piscina_p2.json",
    "opcion_elegida": "A (escalera roja, 4 ❤️ frente a 1)",
-   "nota": "Hecho en la ejecución de las 11:50 del 30-dic."
+   "nota": "Hecho en la ejecución de las 11:50 del 30-dic.",
+   "media_id": "18103019267393143",
+   "publicado_a": "2026-12-30 15:00",
+   "comentarios": {
+    "A": "18130946134936975",
+    "B": "18157894657512317"
+   }
   }
  ]
 }
