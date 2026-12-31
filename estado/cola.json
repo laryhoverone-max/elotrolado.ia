@@ -1382,6 +1382,25 @@
    "video": "videos/zoo_p1.mp4",
    "miniatura": "videos/zoo_p1.jpg",
    "guion": "guiones/zoo_p1.json"
+  },
+  {
+   "slug": "nochevieja_p3",
+   "serie": "nochevieja",
+   "parte": 3,
+   "publicar": "2026-12-31 12:00",
+   "estado": "publicado",
+   "estilo": "2d-dia",
+   "video": "videos/nochevieja_p3.mp4",
+   "miniatura": "videos/nochevieja_p3.jpg",
+   "guion": "guiones/nochevieja_p3.json",
+   "opcion_elegida": "A (saltas a la torre, 2 ❤️ frente a 0)",
+   "nota": "FINAL. Hecho en la ejecución de las 11:50 del 31-dic (voz 511 créditos, 70,7 s; vídeo 72,6 s). Escena nueva agujas_nv.",
+   "media_id": "17977391733203200",
+   "publicado_a": "2026-12-31 12:08",
+   "comentarios": {
+    "A": "17908482189674134",
+    "B": "18086558786749270"
+   }
   }
  ]
 }
