@@ -1439,6 +1439,18 @@
     "A": "18195290860415590",
     "B": "18027103826747908"
    }
+  },
+  {
+   "slug": "aeropuerto_p1",
+   "serie": "El aeropuerto",
+   "parte": 1,
+   "publicar": "2027-01-01 12:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/aeropuerto_p1.mp4",
+   "miniatura": "videos/aeropuerto_p1.jpg",
+   "guion": "guiones/aeropuerto_p1.json",
+   "nota": "Historia NUEVA hecha el 31-dic a las ~19:45 por la ejecución de las 18:50 (El zoo P3 no cumple 18 h hasta las 13:00 del 1-ene). 66,1 s."
   }
  ]
 }
