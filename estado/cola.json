@@ -1401,6 +1401,19 @@
     "A": "17908482189674134",
     "B": "18086558786749270"
    }
+  },
+  {
+   "slug": "piscina_p3",
+   "serie": "piscina",
+   "parte": 3,
+   "publicar": "2026-12-31 15:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/piscina_p3.mp4",
+   "miniatura": "videos/piscina_p3.jpg",
+   "guion": "guiones/piscina_p3.json",
+   "opcion_elegida": "A (tocas el silbato y sacas al niño, 2 ❤️ frente a 0)",
+   "nota": "FINAL. Hecho en la ejecución de las 11:50 del 31-dic tras publicar nochevieja_p3 (voz 466 créditos, 55,6 s; vídeo 57,4 s). Escena nueva silbato_pm; socorrista_pm acepta \"quien\":\"doble\"."
   }
  ]
 }

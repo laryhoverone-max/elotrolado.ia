@@ -6321,7 +6321,7 @@ def esc_salto_pm(e, t, k):
 def esc_socorrista_pm(e, t, k):
     """El socorrista (gorra amarilla, camiseta roja, cara de malo, silbato) baja de la silla y se acerca hasta el borde."""
     img = _sala_pm(t, tu=False, silla=False).filter(ImageFilter.GaussianBlur(6))
-    a = ease(k/0.5); s = 0.9+0.75*a; m = malo(); top = 1230+520*a-755*s
+    a = ease(k/0.5); s = 0.9+0.75*a; m = dict(prota(), malo=True) if e.get("quien") == "doble" else malo(); top = 1230+520*a-755*s
     cuerpo(img, 540, top, s, m, fase=t*5, anda=1.0 if k < 0.5 else 0.0, mira=(0, 0.3), sonrisa=0.9, cierre=parpadeo(t, 3.4), t=t)
     d = ImageDraw.Draw(img)
     d.text((540, top+420*s), "SOCORRISTA", font=F(FX, max(10, int(34*s))), fill=(255, 255, 255), anchor="mm")
@@ -6837,6 +6837,30 @@ def esc_agujas_nv(e, t, k):
 
 ESC.update({"agujas_nv": esc_agujas_nv})
 
+
+# ---------- La piscina P3 (final) ----------
+MINI_Y.update({"silbato_pm": 380})
+def esc_silbato_pm(e, t, k):
+    """Tú, con el silbato del socorrista en la boca, soplando con todas tus fuerzas (ondas de sonido); detrás, la piscina desenfocada."""
+    img = _sala_pm(t, tu=False, silla=False).filter(ImageFilter.GaussianBlur(7))
+    s = 1.45; top = 1900-755*s
+    cuerpo(img, 540, top, s, prota(), mira=(0, 0.2), miedo=0.6, cierre=0.35, t=t)
+    d = ImageDraw.Draw(img); hy = top+95*s
+    d.line([(540-46*s, hy+40*s), (540, hy+200*s), (540+46*s, hy+40*s)], fill=(30, 30, 30), width=max(2, int(4*s)))
+    d.rounded_rectangle([540-26*s, hy+42*s, 540+48*s, hy+78*s], radius=int(12*s), fill=(250, 250, 250), outline=(160, 160, 170), width=4)
+    a = ease((k-0.25)/0.1)
+    if a > 0:
+        for i in range(4):
+            r = 60+((t*420+i*90) % 360)
+            al = max(0, 1-(r-60)/360)
+            c = (255, int(220*al+40*(1-al)), 60)
+            d.arc([540+48*s-r, hy+60*s-r, 540+48*s+r, hy+60*s+r], -50, 50, fill=c, width=10)
+            d.arc([540-26*s-r, hy+60*s-r, 540-26*s+r, hy+60*s+r], 130, 230, fill=c, width=10)
+        d.text((540, 300), "¡PIIIII!", font=F(FX, 120), fill=(255, 255, 255), anchor="mm", stroke_width=8, stroke_fill=(220, 40, 40))
+    golpe = max(0, 1-abs(k-0.27)/0.05)
+    return zoom(img, 1.02+0.08*ease(k)+0.05*golpe, 0.5, 0.35, dx=math.sin(t*45)*12*golpe)
+
+ESC.update({"silbato_pm": esc_silbato_pm})
 
 if __name__ == "__main__":
     a = sys.argv[1:]

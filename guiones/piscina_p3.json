@@ -1,0 +1,181 @@
+{
+ "serie": "La piscina",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "paleta": "piscina-coral-azul",
+ "protagonista": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   205,
+   180
+  ],
+  "piel_s": [
+   210,
+   172,
+   148
+  ],
+  "pelo": [
+   214,
+   170,
+   80
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   0,
+   170,
+   140
+  ],
+  "pantalon": [
+   240,
+   110,
+   40
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   150,
+   100,
+   70
+  ],
+  "piel_s": [
+   120,
+   76,
+   52
+  ],
+  "pelo": [
+   20,
+   18,
+   18
+  ],
+  "peinado": "corto",
+  "gorra": [
+   250,
+   200,
+   40
+  ],
+  "camiseta": [
+   220,
+   40,
+   40
+  ],
+  "pantalon": [
+   200,
+   30,
+   30
+  ],
+  "malo": true
+ },
+ "parte": 3,
+ "salida": "piscina_p3",
+ "escenas": [
+  {
+   "tipo": "silbato_pm",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Eres el nuevo socorrista y el niño se ha colado en la calle nueve. Soplas el silbato con todas tus fuerzas."
+  },
+  {
+   "tipo": "piscina_pm",
+   "modo": "giro",
+   "cuando": 0.25,
+   "texto": "«SHHH…»",
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Toda la piscina se para. Los nadadores se giran hacia ti a la vez y se llevan un dedo a la boca: «Shhh»."
+  },
+  {
+   "tipo": "salto_pm",
+   "cartel": "PROHIBIDO SALIR",
+   "tension": true,
+   "pills": [
+    [
+     "CALLE 9",
+     "rojo"
+    ]
+   ],
+   "voz": "Te tiras a la nueve. Agarras al niño del manguito y tiras hacia arriba."
+  },
+  {
+   "tipo": "fondo_pm",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "LO SUJETA DEL PIE",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Pesa demasiado. Abajo, el que tiene tu cara lo sujeta del pie. Y te sonríe."
+  },
+  {
+   "tipo": "subir_pm",
+   "pills": [
+    [
+     "ESCALERA ROJA",
+     "naranja"
+    ]
+   ],
+   "voz": "Tiras más fuerte. El pie se suelta. Salís por la escalera roja. El niño respira."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "piscina_pm",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Has sacado a alguien de la nueve.",
+    "Alguien tiene que ocupar su sitio.",
+    "Mírate."
+   ],
+   "pills": [
+    [
+     "«MÍRATE»",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el móvil: «Has sacado a alguien de la nueve. Alguien tiene que ocupar su sitio. Mírate»."
+  },
+  {
+   "tipo": "socorrista_pm",
+   "quien": "doble",
+   "tension": true,
+   "pills": [
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Estás otra vez dentro del agua, en la nueve. Y por el borde, con tu silbato, se acerca el que tiene tu cara."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Nadas nueve largos otra vez",
+    "imagen": "escalera_pm"
+   },
+   "B": {
+    "titulo": "Le arrancas el silbato a tu doble",
+    "imagen": "silbato_pm"
+   },
+   "voz": "Y aquí termina La piscina. ¿Qué haces? La A: nadas nueve largos otra vez. O la B: le arrancas el silbato a tu doble. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Sacas al niño de la calle 9… y alguien tiene que ocupar su sitio. 🏊‍♂️\nLA PISCINA · Parte 3, FINAL (ganó la A: tocas el silbato y sacas al niño). ¿A o B? Vota con ❤️ en el comentario A o B. ¿O tienes una C? Escríbela. Envíaselo a quien siempre se tira de cabeza.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #piscina",
+ "comentario_A": "🅰️ La A · Nadas nueve largos otra vez hasta la escalera roja (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le arrancas el silbato a tu doble (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.75
+ }
+}
