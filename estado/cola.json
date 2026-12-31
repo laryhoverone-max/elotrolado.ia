@@ -1420,6 +1420,19 @@
     "A": "18423248821090938",
     "B": "18003805533103034"
    }
+  },
+  {
+   "slug": "zoo_p2",
+   "serie": "El zoo",
+   "parte": 2,
+   "publicar": "2026-12-31 19:00",
+   "estado": "pendiente",
+   "estilo": "2d-dia",
+   "video": "videos/zoo_p2.mp4",
+   "miniatura": "videos/zoo_p2.jpg",
+   "guion": "guiones/zoo_p2.json",
+   "opcion_elegida": "A (rompes el cristal con la piedra, 1 ❤️ frente a 0)",
+   "nota": "Hecho el 31-dic a las 15:10 por la ejecución de las 14:50. 63,9 s."
   }
  ]
 }

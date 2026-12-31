@@ -1,0 +1,167 @@
+{
+ "serie": "El zoo",
+ "parte": 2,
+ "salida": "zoo_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "paleta": "zoo-selva-mostaza",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   120,
+   78,
+   54
+  ],
+  "piel_s": [
+   96,
+   60,
+   40
+  ],
+  "pelo": [
+   180,
+   60,
+   40
+  ],
+  "peinado": "rizos",
+  "camiseta": [
+   250,
+   196,
+   40
+  ],
+  "pantalon": [
+   40,
+   90,
+   160
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   196,
+   168
+  ],
+  "piel_s": [
+   204,
+   164,
+   138
+  ],
+  "pelo": [
+   120,
+   120,
+   120
+  ],
+  "peinado": "corto",
+  "gorra": [
+   70,
+   110,
+   40
+  ],
+  "camiseta": [
+   110,
+   140,
+   60
+  ],
+  "pantalon": [
+   90,
+   70,
+   40
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "rompe_zoo",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "tension": true,
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Coges la piedra y golpeas el cristal con todas tus fuerzas. Una vez. Dos. A la tercera, se raja entero."
+  },
+  {
+   "tipo": "vacio_zoo",
+   "pills": [
+    [
+     "JAULA 31 · ABIERTA",
+     "naranja"
+    ]
+   ],
+   "voz": "El cristal cae a trozos. Sales de un salto. Pero fuera ya no hay nadie. Ni visitantes. Ni la otra. Solo carteles."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "zoo_vacio",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Corre a los flamencos.",
+    "Y no mires dentro de las jaulas."
+   ],
+   "pills": [
+    [
+     "NO MIRES",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el móvil: «Corre a los flamencos. Y no mires dentro de las jaulas»."
+  },
+  {
+   "tipo": "jaulas_zoo",
+   "cuando": 0.6,
+   "tension": true,
+   "pills": [
+    [
+     "TODAS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Miras. En la veintiocho, en la veintinueve, en la treinta… en todas hay alguien con tu ropa. Y todas se giran a la vez: «Vuelve a tu jaula».",
+   "excepcion": true
+  },
+  {
+   "tipo": "treinta_zoo",
+   "tension": true,
+   "pills": [
+    [
+     "JAULA 30",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Todas menos la de la treinta. Tiene el móvil en la mano. Es la que te escribe. Y tiene tu cara… pero con el pelo blanco."
+  },
+  {
+   "tipo": "puerta_zoo",
+   "tension": true,
+   "cartel": "32",
+   "pills": [
+    [
+     "JAULA 32",
+     "rojo"
+    ]
+   ],
+   "voz": "En la puerta de los flamencos te espera el cuidador. Sonríe. Lleva un cartel nuevo bajo el brazo: «Jaula treinta y dos»."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Saltas la valla y corres",
+    "imagen": "puerta_zoo"
+   },
+   "B": {
+    "titulo": "Vuelves a sacar a la de la 30",
+    "imagen": "treinta_zoo"
+   },
+   "voz": "¿Qué haces? La A: saltas la valla de los flamencos y corres. O la B: vuelves a la treinta y la sacas a ella. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Rompes el cristal y sales… pero en las jaulas 28, 29 y 30 también estás tú. 🦩\nEL ZOO · Parte 2 (ganó la A: rompes el cristal con la piedra). ¿A o B? Vota con ❤️ en el comentario A o B. ¿O tienes una C? Escríbela. La parte 3 es el FINAL: guárdalo y envíaselo a quien siempre golpea el cristal.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #zoo",
+ "comentario_A": "🅰️ La A · Saltas la valla de los flamencos y corres (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Vuelves a la jaula 30 y la sacas a ella (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.8
+ }
+}

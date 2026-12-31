@@ -6862,6 +6862,155 @@ def esc_silbato_pm(e, t, k):
 
 ESC.update({"silbato_pm": esc_silbato_pm})
 
+
+# ---------- El zoo P2 (31-dic) ----------
+MINI_Y.update({"rompe_zoo": 600, "vacio_zoo": 700, "jaulas_zoo": 620, "treinta_zoo": 640, "puerta_zoo": 760})
+ZOO_CANAS = {"pelo": (236, 236, 240)}
+
+def _piedra_mano(d, x, y, s, piel):
+    d.rounded_rectangle([x-50*s, y+30*s, x+50*s, y+420*s], radius=int(40*s), fill=T(prota().get("camiseta", (250, 196, 40))))
+    d.ellipse([x-70*s, y-40*s, x+70*s, y+60*s], fill=piel)
+    d.ellipse([x-110*s, y-130*s, x+110*s, y+20*s], fill=(120, 110, 100), outline=(80, 74, 66), width=max(2, int(8*s)))
+    d.ellipse([x-70*s, y-110*s, x-10*s, y-70*s], fill=(150, 140, 130))
+
+def esc_rompe_zoo(e, t, k):
+    """Desde DENTRO de la jaula: golpeas el cristal con la piedra tres veces; la otra (fuera, cara de malo) deja de sonreír y retrocede; a la tercera el cristal cae."""
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t, suelo=1250)
+    golpes = (0.2, 0.4, 0.6)
+    n = sum(1 for g in golpes if k >= g)
+    atras = ease((k-0.42)/0.3)
+    sp = dict(prota(), malo=True)
+    cuerpo(img, 540+atras*120, 760+atras*120, 1.25-0.35*atras, sp, mira=(0, 0.3), sonrisa=0.9 if n < 2 else None,
+           miedo=0.9 if n >= 2 else 0.2, cierre=parpadeo(t, 3.6), t=t, anda=1.0 if 0.42 < k < 0.72 else 0.0, fase=t*5)
+    roto = ease((k-0.62)/0.12)
+    gf = None
+    for g in golpes:
+        if g <= k < g+0.1: gf = (560, 1000, (k-g)/0.1)
+    if roto < 1:
+        im2 = img.copy()
+        _cristal(im2, 60, 120, 1020, 1800, t, grietas=[0, 0.35, 0.7, 1.0][n], golpe=gf)
+        img = Image.blend(img, im2, 1-roto*0.85) if roto > 0 else im2
+    d = ImageDraw.Draw(img)
+    if roto > 0:  # trozos de cristal que caen
+        rg = rnd(77)
+        for i in range(26):
+            x = rg.uniform(80, 1000); y0 = rg.uniform(200, 1500); v = rg.uniform(900, 1700)
+            y = y0+v*roto*roto
+            if y > H: continue
+            w = rg.uniform(30, 90); a = rg.uniform(0, 6.28)+roto*3
+            pts = [(x+math.cos(a+j*2.1)*w, y+math.sin(a+j*2.1)*w*0.7) for j in range(3)]
+            capa(img, lambda d_, pts=pts: d_.polygon(pts, fill=(210, 240, 255, 150), outline=(255, 255, 255, 220)))
+        d = ImageDraw.Draw(img)
+    cerca = max([max(0, 1-abs(k-g)/0.04) for g in golpes])
+    if k < 0.66:
+        _piedra_mano(d, 800, 1350-cerca*160, 1.0+cerca*0.25, T(prota().get("piel", (120, 78, 54))))
+    golpe = max(cerca, max(0, 1-abs(k-0.64)/0.05))
+    return rojo(zoom(img, 1.02+0.08*ease(k)+0.05*golpe, 0.5, 0.45, dx=math.sin(t*45)*12*golpe, dy=math.sin(t*38)*6*golpe), e, k, 0.6, 0.2)
+
+def _poste_zoo(d, x, y, texto, flecha=1):
+    d.rectangle([x-10, y, x+10, y+420], fill=(110, 70, 36))
+    d.polygon([(x-200, y), (x+170, y), (x+200+0*flecha, y+45), (x+170, y+90), (x-200, y+90)] if flecha > 0 else
+              [(x-170, y), (x+200, y), (x+200, y+90), (x-170, y+90), (x-200, y+45)], fill=(250, 196, 40), outline=(110, 70, 36))
+    d.text((x, y+45), texto, font=F(FX, 40), fill=(40, 30, 20), anchor="mm")
+
+def esc_vacio_zoo(e, t, k):
+    """Sales de un salto: el zoo está VACÍO. Tú de espaldas en el camino, trozos de cristal en el suelo, poste «FLAMENCOS →»."""
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t, suelo=1200)
+    d = ImageDraw.Draw(img)
+    _poste_zoo(d, 800, 1000, "FLAMENCOS")
+    for i, x in enumerate((90, 330)):
+        d.rectangle([x-12, 1080, x+12, 1240], fill=(90, 90, 90))
+        d.rectangle([x-60, 1060, x+60, 1090], fill=(110, 70, 36))
+    rg = rnd(31)
+    for i in range(18):
+        x, y = rg.uniform(60, 1020), rg.uniform(1500, 1880); w = rg.uniform(14, 40)
+        capa(img, lambda d_, x=x, y=y, w=w: d_.polygon([(x-w, y), (x+w, y-w*0.4), (x+w*0.3, y+w*0.5)], fill=(210, 240, 255, 170)))
+    a = ease(k/0.7); s = 1.25-0.45*a
+    espaldas(img, 540+math.sin(t*0.9)*20, 1450-260*a, s, prota(), fase=t*6, anda=1.0 if k < 0.7 else 0.0)
+    d = ImageDraw.Draw(img)
+    if k > 0.55:
+        aa = ease((k-0.55)/0.12)
+        capa(img, lambda d_: d_.rounded_rectangle([250, 380, 830, 520], radius=50, fill=(255, 255, 255, int(235*aa))))
+        ImageDraw.Draw(img).text((540, 450), "NO HAY NADIE", font=F(FX, 64), fill=(200, 20, 30), anchor="mm")
+    return zoom(img, 1.05+0.15*ease(k), 0.5, 0.6, dx=math.sin(t*0.7)*14)
+
+def _jaula_peq(img, t, x0, y0, x1, y1, num, quien="doble", gira=0.0, s=0.5):
+    _recinto(img, t, x0, y0, x1, y1, piedra=False)
+    cx = (x0+x1)/2; sp = dict(prota())
+    if quien == "canas":
+        sp.update(ZOO_CANAS)
+        cuerpo(img, cx, y1-760*s, s, sp, pose="movil", mira=(0, 0.3), miedo=0.6, cierre=parpadeo(t, 2.9), t=t)
+    elif gira < 0.5:
+        espaldas(img, cx, y1-660*s, s, sp, fase=0, anda=0.0)
+    else:
+        sp["malo"] = True
+        cuerpo(img, cx, y1-760*s, s, sp, mira=(0, 0.3), sonrisa=0.85, cierre=0.0, t=t)
+    _cristal(img, x0, y0, x1, y1, t)
+    _cartel_zoo(ImageDraw.Draw(img), cx, y0-80, 200, 100, str(num))
+
+def esc_jaulas_zoo(e, t, k):
+    """Giro de grupo: jaulas 28, 29 y 30 en fila; en todas alguien con tu ropa, de espaldas; en 'cuando' se giran a la vez (cara de malo): «VUELVE A TU JAULA».
+    La de la 30 (con 'excepcion': true) no se gira: pelo blanco y el móvil en la mano."""
+    q = e.get("cuando", 0.35); exc = e.get("excepcion", False)
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t, suelo=1500)
+    g = 1.0 if k > q else 0.0
+    for i, (num, x0) in enumerate(((28, 30), (29, 380), (30, 730))):
+        quien = "canas" if (exc and num == 30 and k > q) else "doble"
+        _jaula_peq(img, t, x0, 700, x0+320, 1400, num, quien=quien, gira=g, s=0.62)
+    d = ImageDraw.Draw(img)
+    if k > q:
+        a = ease((k-q-0.04)/0.14)
+        capa(img, lambda d_: d_.rounded_rectangle([120, 1560-30*(1-a), 960, 1720-30*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
+        ImageDraw.Draw(img).text((540, 1640-30*(1-a)), e.get("texto", "«VUELVE A TU JAULA»"), font=F(FX, 64), fill=(200, 20, 30), anchor="mm")
+    golpe = max(0, 1-abs(k-q-0.02)/0.05)
+    return rojo(zoom(img, 1.02+0.1*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*12), e, k, q, 0.14)
+
+def esc_treinta_zoo(e, t, k):
+    """Primer plano de la jaula 30: la única que no se gira. Tu cara, pero con el pelo blanco; tiene el móvil en la mano y te mira. Su pantalla se enciende."""
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t)
+    x0, y0, x1, y1 = 60, 520, 1020, 1700
+    _recinto(img, t, x0, y0, x1, y1, piedra=False)
+    sp = dict(prota()); sp.update(ZOO_CANAS)
+    s = 1.15; top = 1760-755*s
+    cuerpo(img, 540, top, s, sp, pose="movil", mira=(0, 0.3), miedo=0.6, cierre=parpadeo(t, 2.9), t=t)
+    hy = top+95*s
+    fl = 0.5+0.5*math.sin(t*6)
+    if k > 0.45: brillo(img, 540+60*s, hy+190*s, 160, (140, 220, 255), 0.5+0.3*fl)
+    _cristal(img, x0, y0, x1, y1, t)
+    d = ImageDraw.Draw(img)
+    _cartel_zoo(d, 540, 430, 300, 130, "30")
+    return rojo(zoom(img, 1.0+0.3*ease(k), 0.5, 0.42, dx=math.sin(t*0.9)*10), e, k, 0.5, 0.3)
+
+def esc_puerta_zoo(e, t, k):
+    """La puerta de los flamencos (arco rosa, flamencos en el estanque). El cuidador (cara de malo) te espera con un cartel nuevo bajo el brazo: «32»."""
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t, suelo=1350)
+    d = ImageDraw.Draw(img)
+    d.ellipse([-100, 1180, 1180, 1420], fill=(90, 170, 220))
+    for i, x in enumerate((120, 260, 860, 980)):
+        y = 1290+math.sin(t*1.3+i)*6; c = (250, 130, 170)
+        d.line([(x, y), (x, y-110)], fill=(230, 100, 140), width=6)
+        d.ellipse([x-50, y-170, x+40, y-110], fill=c)
+        nx = x+20+math.sin(t*0.8+i)*10
+        d.line([(x+30, y-150), (nx, y-250)], fill=c, width=12); d.ellipse([nx-18, y-275, nx+22, y-240], fill=c)
+    d.rectangle([150, 560, 220, 1360], fill=(240, 120, 160)); d.rectangle([860, 560, 930, 1360], fill=(240, 120, 160))
+    d.rounded_rectangle([110, 470, 970, 600], radius=40, fill=(240, 120, 160), outline=(180, 70, 110), width=8)
+    d.text((540, 535), "FLAMENCOS · SALIDA", font=F(FX, 58), fill=(255, 255, 255), anchor="mm")
+    a = ease(k/0.4); s = 1.0+0.45*a; m = malo(); top = 1880-755*s
+    cuerpo(img, 540, top, s, m, mira=(0, 0.3), sonrisa=0.9, cierre=parpadeo(t, 3.4), t=t, pose="saluda" if k > 0.75 else "de_pie")
+    d = ImageDraw.Draw(img); hy = top+95*s
+    ca = ease((k-0.4)/0.15)
+    if ca > 0:
+        cx, cy = 540-210*s, hy+420*s
+        _cartel_zoo(d, cx, cy+(1-ca)*60, 300*s*0.9, 150*s*0.9, e.get("cartel", "32"), col=(250, 240, 210))
+    return rojo(zoom(img, 1.0+0.2*ease((k-0.3)/0.6), 0.5, 0.45, dx=math.sin(t*0.8)*10), e, k, 0.45, 0.2)
+
+ESC.update({"rompe_zoo": esc_rompe_zoo, "vacio_zoo": esc_vacio_zoo, "jaulas_zoo": esc_jaulas_zoo, "treinta_zoo": esc_treinta_zoo, "puerta_zoo": esc_puerta_zoo})
+_fondo_antes_zoo2 = fondo
+def fondo(nom, t):
+    if nom == "zoo_vacio":
+        img = Image.new("RGB", (W, H)); _zoo_fondo(img, t, suelo=1200); _poste_zoo(ImageDraw.Draw(img), 800, 1000, "FLAMENCOS"); return img
+    return _fondo_antes_zoo2(nom, t)
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":
