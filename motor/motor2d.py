@@ -6793,6 +6793,51 @@ def fondo(nom, t):
     return _fondo_antes_zoo(nom, t)
 
 
+# ---------- Nochevieja P3 (final) ----------
+MINI_Y.update({"agujas_nv": 1380})
+def esc_agujas_nv(e, t, k):
+    """Colgada del reloj de la torre (esfera enorme arriba), con la plaza muy abajo. Tú (izquierda) y la chica del gorro rojo (derecha) agarradas al borde.
+    modo 'cara': en 'cuando' se le cae el gorro y tiene tu cara y tu pelo. modo 'solo': la chica ya no está; el reloj vuelve a 23:59 en rojo y abajo pone «POR EL QUE SE QUEDA»."""
+    modo = e.get("modo", "normal"); q = e.get("cuando", 0.4)
+    img = Image.new("RGB", (W, H)); degradado(img, NV_CIELO, NV_CIELO_O, 0, H); _fuegos(img, t, 6)
+    d = ImageDraw.Draw(img)
+    # la plaza, muy abajo (luces pequeñitas y gente diminuta)
+    d.rectangle([0, 1640, W, H], fill=NV_SUELO)
+    for i in range(40):
+        rg = rnd(500+i); x = rg.random()*W; y = 1680+rg.random()*220
+        d.ellipse([x-7, y-7, x+7, y+7], fill=(40, 30, 60))
+        d.ellipse([x-5, y-22, x+5, y-10], fill=(230, 190, 160))
+    # la torre y la esfera
+    d.rectangle([140, 0, 940, 980], fill=NV_TORRE); d.rectangle([140, 0, 180, 980], fill=NV_TORRE_O)
+    rojo_ = modo == "solo" or (modo == "cara" and k > q+0.3)
+    _reloj_nv(d, 540, 470, 360, 11, 59.0, rojo_)
+    d.rectangle([120, 960, 960, 1000], fill=(120, 70, 30))  # cornisa a la que te agarras
+    sw = math.sin(t*2.4)*10
+    sp = prota()
+    cuerpo(img, 380+sw, 935, 0.82, sp, mira=(0.4, 0.3), miedo=0.9, cierre=parpadeo(t, 3.1), pose="trepa", t=t)
+    if modo != "solo":
+        a = ease((k-q)/0.1) if (modo == "cara" and k > q) else 0.0
+        ch = dict(CHICA_NV)
+        if a > 0.5:
+            for c in ("piel", "piel_s", "pelo", "peinado"):
+                if c in sp: ch[c] = sp[c]
+        cuerpo(img, 720-sw, 935, 0.82, ch, mira=(-0.5, 0.3), miedo=0.3 if a > 0.5 else 0.7, cierre=parpadeo(t, 2.7), pose="trepa", t=t,
+               sonrisa=0.6 if a > 0.5 else None)
+        d = ImageDraw.Draw(img); hy = 935+95*0.82
+        if a < 1: _gorro(d, 720-sw+a*260, hy+a*700, 74*0.82)  # el gorro se cae
+        if a > 0.5 and k > q+0.15:
+            d.rounded_rectangle([380, 1490, 980, 1610], radius=40, fill=(255, 255, 255))
+            d.text((680, 1550), e.get("texto", "«ME TOCA BAJAR»"), font=F(FX, 50), fill=(200, 20, 30), anchor="mm")
+    else:
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([170, 1450, 910, 1590], radius=50, fill=(255, 255, 255))
+        d.text((540, 1520), e.get("texto", "«POR EL QUE SE QUEDA»"), font=F(FX, 58), fill=(200, 20, 30), anchor="mm")
+    golpe = max(0, 1-abs(k-q)/0.05) if modo != "normal" else 0.0
+    return rojo(zoom(img, 1.02+0.1*ease(k)+0.05*golpe, 0.5, 0.55, dx=math.sin(t*45)*10*golpe+math.sin(t*0.9)*8), e, k, q, 0.15)
+
+ESC.update({"agujas_nv": esc_agujas_nv})
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":
@@ -6801,4 +6846,5 @@ if __name__ == "__main__":
     if "--muestras" in a:
         i = a.index("--muestras"); ms = [float(x) for x in a[i+1].split(",")]; a = a[:i]+a[i+2:]
     render(a[0], a[1], a[2], ms)
+
 

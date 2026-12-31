@@ -1,0 +1,175 @@
+{
+ "serie": "Nochevieja",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   168,
+   112,
+   78
+  ],
+  "piel_s": [
+   140,
+   90,
+   60
+  ],
+  "pelo": [
+   30,
+   24,
+   28
+  ],
+  "peinado": "largo",
+  "chaqueta": [
+   120,
+   50,
+   170
+  ],
+  "camiseta": [
+   250,
+   200,
+   50
+  ],
+  "pantalon": [
+   40,
+   40,
+   70
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   196,
+   170
+  ],
+  "piel_s": [
+   204,
+   164,
+   140
+  ],
+  "pelo": [
+   190,
+   190,
+   196
+  ],
+  "peinado": "corto",
+  "chaqueta": [
+   220,
+   60,
+   50
+  ],
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "pantalon": [
+   50,
+   40,
+   60
+  ],
+  "malo": true
+ },
+ "parte": 3,
+ "salida": "nochevieja_p3",
+ "escenas": [
+  {
+   "tipo": "torre_nv",
+   "cuando": 0.35,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · A",
+     "naranja"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la A! [serious] Saltas por la ventana y te agarras al reloj de la torre. Te comiste la uva trece, y esta noche no deja de repetirse."
+  },
+  {
+   "tipo": "agujas_nv",
+   "pills": [
+    [
+     "NADIE GRITA",
+     "rojo"
+    ]
+   ],
+   "voz": "La chica del gorro rojo cuelga a tu lado. Abajo, toda la plaza mira hacia arriba. Nadie grita. Sonríen."
+  },
+  {
+   "tipo": "reloj_nv",
+   "tension": true,
+   "pills": [
+    [
+     "CAMPANADA 13",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Empiezan las campanadas. Una. Dos. Tres. Con cada una, la cornisa cruje. Doce. Y suena la trece."
+  },
+  {
+   "tipo": "agujas_nv",
+   "modo": "cara",
+   "cuando": 0.3,
+   "tension": true,
+   "texto": "«AHORA TE TOCA»",
+   "pills": [
+    [
+     "TIENE TU CARA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Se le cae el gorro. Tiene tu pelo. Tiene tu cara. «Yo me comí la trece el año pasado. Llevo un año aquí colgada. Ahora te toca a ti»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "nochevieja",
+   "contacto": "Tú",
+   "mensajes": [
+    "Feliz año.",
+    "No te sueltes hasta la próxima Nochevieja.",
+    "O busca a alguien con trece uvas."
+   ],
+   "pills": [
+    [
+     "TU PROPIO NÚMERO",
+     "rojo"
+    ]
+   ],
+   "voz": "Se suelta y desaparece entre la gente. Te vibra el móvil. El mensaje viene de tu número: «Feliz año. No te sueltes hasta la próxima Nochevieja. O busca a alguien con trece uvas»."
+  },
+  {
+   "tipo": "agujas_nv",
+   "modo": "solo",
+   "cuando": 0.25,
+   "tension": true,
+   "texto": "«OTRA VEZ 23:59»",
+   "pills": [
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] El reloj vuelve a las doce menos un minuto. Abajo, el señor de las uvas reparte vasitos. Y uno de ellos tiene trece."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Te sueltas y caes a la plaza",
+    "imagen": "torre_nv"
+   },
+   "B": {
+    "titulo": "Le gritas al de las trece uvas: «¡No te la comas!»",
+    "imagen": "uvas_nv"
+   },
+   "voz": "¿Qué haces? La A: te sueltas y caes a la plaza. O la B: le gritas al de las trece uvas que no se la coma. Vota con un me gusta en la A o en la B, y sígueme. Feliz año."
+  }
+ ],
+ "caption": "Hoy es Nochevieja. Cuenta bien tus uvas. 🍇🕛\nNOCHEVIEJA · Parte 3, FINAL (ganó la A: saltas a la torre del reloj). ¿A o B? Vota con ❤️ en el comentario A o B, o escríbelo. Envíaselo a quien se va a comer las uvas contigo esta noche.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #nochevieja #uvas #felizaño",
+ "comentario_A": "🅰️ La A · Te sueltas y caes a la plaza (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le gritas al de las trece uvas que no se la coma (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 3,
+  "momento": 0.42
+ }
+}
