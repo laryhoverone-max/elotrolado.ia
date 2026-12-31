@@ -2612,15 +2612,20 @@
    "slug": "zoo",
    "paleta": "zoo-selva-mostaza (cielo azul, árboles verdes, camino mostaza, jaula de roca con cristal y marco verde oscuro)",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18135599857882023"
+    "1": "18135599857882023",
+    "2": "17959292274359109"
    },
    "comentarios": {
     "1": {
      "A": "18115311808901874",
      "B": "18190544410422692"
+    },
+    "2": {
+     "A": "18195290860415590",
+     "B": "18027103826747908"
     }
    },
    "protagonista": {
@@ -2688,17 +2693,21 @@
     "malo": true
    },
    "aliado": "Número desconocido por el móvil («No le mires a los ojos. Sal por la puerta de los flamencos. Yo estoy en la treinta»); la niña del globo rojo es la excepción del giro de grupo (niega con la cabeza).",
-   "trama": "Zoo de día. La jaula 31 es nueva y su cartel dice «SER HUMANO · Homo sapiens». Dentro, de espaldas, alguien con tu ropa (protagonista: chica de pelo rojo rizado, camiseta mostaza, vaquero azul). Regla rota: golpeas el cristal; debajo pone «No golpee el cristal. Se da la vuelta». El cuidador (gorra verde, cara de malo, llaves): «Lo has despertado. Ahora uno de los dos tiene que estar dentro». Giro de grupo: todos los visitantes se paran a la vez, te apuntan con el móvil y dicen «Sonríe»; la niña del globo rojo niega con la cabeza. Giro final: parpadeas y estás DENTRO de la jaula; fuera, la otra (tu ropa, cara de malo) golpea el cristal.",
+   "trama": "Zoo de día. La jaula 31 es nueva y su cartel dice «SER HUMANO · Homo sapiens». Dentro, de espaldas, alguien con tu ropa (protagonista: chica de pelo rojo rizado, camiseta mostaza, vaquero azul). Regla rota: golpeas el cristal; debajo pone «No golpee el cristal. Se da la vuelta». El cuidador (gorra verde, cara de malo, llaves): «Lo has despertado. Ahora uno de los dos tiene que estar dentro». Giro de grupo: todos los visitantes se paran a la vez, te apuntan con el móvil y dicen «Sonríe»; la niña del globo rojo niega con la cabeza. Giro final: parpadeas y estás DENTRO de la jaula; fuera, la otra (tu ropa, cara de malo) golpea el cristal. P2 (ganó la A, romper el cristal): fuera no hay nadie; en las jaulas 28, 29 y 30 hay alguien con tu ropa y todas se giran («Vuelve a tu jaula») menos la 30, que es la que te escribe (tu cara, pelo blanco). El cuidador espera en la salida con el cartel «Jaula 32». La P3 es el FINAL.",
    "final_P1": {
     "A": "Rompes el cristal con la piedra de la jaula",
     "B": "Te quedas quieta y finges ser un animal más"
    },
    "opciones_final": {
-    "A": "Rompes el cristal con la piedra de la jaula",
-    "B": "Te quedas quieta y finges ser un animal más"
+    "A": "Saltas la valla de los flamencos y corres",
+    "B": "Vuelves a la jaula 30 y la sacas a ella"
    },
    "nota": "Historia nueva elegida por Claude el 30-dic (ninguna serie 2D cumplía 18 h). P1 publicada el 30-dic a las 19:00. Escenas en motor2d: cartel_zoo, cristal_zoo, cuidador_zoo, visitantes_zoo, dentro_zoo, piedra_zoo, quieta_zoo; fondo «zoo».",
-   "ultima_publicacion": "2026-12-30 19:00"
+   "ultima_publicacion": "2026-12-31 19:00",
+   "final_P2": {
+    "A": "Saltas la valla de los flamencos y corres",
+    "B": "Vuelves a la jaula 30 y la sacas a ella"
+   }
   }
  ]
 }

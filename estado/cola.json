@@ -1426,13 +1426,19 @@
    "serie": "El zoo",
    "parte": 2,
    "publicar": "2026-12-31 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/zoo_p2.mp4",
    "miniatura": "videos/zoo_p2.jpg",
    "guion": "guiones/zoo_p2.json",
    "opcion_elegida": "A (rompes el cristal con la piedra, 1 ❤️ frente a 0)",
-   "nota": "Hecho el 31-dic a las 15:10 por la ejecución de las 14:50. 63,9 s."
+   "nota": "Hecho el 31-dic a las 15:10 por la ejecución de las 14:50. 63,9 s.",
+   "media_id": "17959292274359109",
+   "publicado_a": "2026-12-31 19:00",
+   "comentarios": {
+    "A": "18195290860415590",
+    "B": "18027103826747908"
+   }
   }
  ]
 }
