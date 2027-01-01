@@ -2714,10 +2714,17 @@
    "slug": "aeropuerto",
    "paleta": "aeropuerto-blanco-turquesa (terminal blanca, suelo gris, asientos turquesa, chaqueta naranja)",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
-   "comentarios": {},
+   "media_ids": {
+    "1": "18650748403010888"
+   },
+   "comentarios": {
+    "1": {
+     "A": "18125970470103107",
+     "B": "18021869177992318"
+    }
+   },
    "protagonista": {
     "sexo": "hombre",
     "piel": [
@@ -2798,7 +2805,7 @@
     "B": "Subes al avión y buscas a la del asiento uno"
    },
    "nota": "Historia nueva elegida por Claude el 31-dic (El zoo P3 no cumplía 18 h para las 12:00 del 1-ene). Escenas en motor2d: tarjeta_ae, panel_ae, azafata_ae (+chaqueta), ventana_ae, tripulacion_ae, cinta_ae, avion_ae; fondo «aeropuerto».",
-   "ultima_publicacion": null
+   "ultima_publicacion": "2027-01-01 12:00"
   }
  ]
 }

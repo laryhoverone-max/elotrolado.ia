@@ -1445,12 +1445,18 @@
    "serie": "El aeropuerto",
    "parte": 1,
    "publicar": "2027-01-01 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/aeropuerto_p1.mp4",
    "miniatura": "videos/aeropuerto_p1.jpg",
    "guion": "guiones/aeropuerto_p1.json",
-   "nota": "Historia NUEVA hecha el 31-dic a las ~19:45 por la ejecución de las 18:50 (El zoo P3 no cumple 18 h hasta las 13:00 del 1-ene). 66,1 s."
+   "nota": "Historia NUEVA hecha el 31-dic a las ~19:45 por la ejecución de las 18:50 (El zoo P3 no cumple 18 h hasta las 13:00 del 1-ene). 66,1 s.",
+   "media_id": "18650748403010888",
+   "publicado_a": "2027-01-01 12:00",
+   "comentarios": {
+    "A": "18125970470103107",
+    "B": "18021869177992318"
+   }
   }
  ]
 }
