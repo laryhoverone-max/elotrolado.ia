@@ -1,0 +1,175 @@
+{
+ "serie": "El zoo",
+ "parte": 3,
+ "salida": "zoo_p3",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "paleta": "zoo-selva-mostaza",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   120,
+   78,
+   54
+  ],
+  "piel_s": [
+   96,
+   60,
+   40
+  ],
+  "pelo": [
+   180,
+   60,
+   40
+  ],
+  "peinado": "rizos",
+  "camiseta": [
+   250,
+   196,
+   40
+  ],
+  "pantalon": [
+   40,
+   90,
+   160
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   232,
+   196,
+   168
+  ],
+  "piel_s": [
+   204,
+   164,
+   138
+  ],
+  "pelo": [
+   120,
+   120,
+   120
+  ],
+  "peinado": "corto",
+  "gorra": [
+   70,
+   110,
+   40
+  ],
+  "camiseta": [
+   110,
+   140,
+   60
+  ],
+  "pantalon": [
+   90,
+   70,
+   40
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "treinta_zoo",
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "naranja"
+    ]
+   ],
+   "tension": true,
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Das media vuelta y corres a la jaula treinta. Ella pega la mano al cristal."
+  },
+  {
+   "tipo": "saca_zoo",
+   "tension": true,
+   "pills": [
+    [
+     "JAULA 30",
+     "rojo"
+    ]
+   ],
+   "voz": "Coges una piedra. Un golpe. Dos. Tres. El cristal cae, y ella sale despacio."
+  },
+  {
+   "tipo": "juntas_zoo",
+   "texto": "«SIEMPRE SOMOS NOSOTRAS»",
+   "pills": [
+    [
+     "LA TREINTA",
+     "azul"
+    ]
+   ],
+   "voz": "Te agarra la mano. [nervous] «Yo fui la treinta. Tú eres la treinta y uno. Siempre somos nosotras»."
+  },
+  {
+   "tipo": "visitantes_zoo",
+   "cuando": 0.2,
+   "texto": "«UNA SE QUEDA»",
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] De golpe, el zoo se llena. Todos se paran a la vez y os apuntan con el móvil: «Una de las dos se queda»."
+  },
+  {
+   "tipo": "puerta_zoo",
+   "cartel": "32",
+   "tension": true,
+   "pills": [
+    [
+     "JAULA 32",
+     "rojo"
+    ]
+   ],
+   "voz": "En la salida os espera el cuidador con el cartel treinta y dos. Pero ella no se para."
+  },
+  {
+   "tipo": "encierra_zoo",
+   "tension": true,
+   "pills": [
+    [
+     "CUIDADOR",
+     "naranja"
+    ]
+   ],
+   "voz": "Le quita las llaves y lo encierra en la treinta y dos. El cartel nuevo dice: «Cuidador»."
+  },
+  {
+   "tipo": "gorra_zoo",
+   "cuando": 0.62,
+   "tension": true,
+   "pills": [
+    [
+     "FINAL",
+     "rojo"
+    ]
+   ],
+   "voz": "[serious] Fuera, te da las llaves y se va. Te pica la cabeza. Te tocas… [intense] y llevas puesta la gorra verde."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Abres todas las jaulas",
+    "imagen": "encierra_zoo"
+   },
+   "B": {
+    "titulo": "Cierras el zoo y tiras las llaves",
+    "imagen": "gorra_zoo"
+   },
+   "voz": "¿Qué haces con las llaves? La A: abres todas las jaulas. O la B: cierras el zoo y las tiras. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "La sacas de la jaula 30… y ahora las llaves del zoo son tuyas. 🔑\nEL ZOO · Parte 3 · FINAL (nadie votó la parte 2; elegí la B: vuelves a por la de la 30). ¿Qué harías tú con las llaves? ¿A o B? Vota con ❤️ en el comentario A o B, o escribe tu C. Envíaselo a esa amiga que siempre golpea el cristal de los animales.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #zoo",
+ "comentario_A": "🅰️ La A · Abres todas las jaulas (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Cierras el zoo y tiras las llaves (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 5,
+  "momento": 0.8
+ }
+}

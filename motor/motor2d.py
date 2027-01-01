@@ -6730,7 +6730,7 @@ def esc_visitantes_zoo(e, t, k):
     if giro:
         a = ease((k-q-0.05)/0.15)
         capa(img, lambda d_: d_.rounded_rectangle([220, 520-30*(1-a), 860, 680-30*(1-a)], radius=50, fill=(255, 255, 255, int(235*a))))
-        ImageDraw.Draw(img).text((540, 600-30*(1-a)), "«SONRÍE»", font=F(FX, 76), fill=(200, 20, 30), anchor="mm")
+        ImageDraw.Draw(img).text((540, 600-30*(1-a)), e.get("texto", "«SONRÍE»"), font=F(FX, 76), fill=(200, 20, 30), anchor="mm")
     golpe = max(0, 1-abs(k-q-0.03)/0.05)
     return rojo(zoom(img, 1.04+0.12*ease(k)+0.05*golpe, 0.5, 0.62, dx=math.sin(t*40)*10*golpe+math.sin(t*0.8)*8), e, k, q, 0.14)
 
@@ -7200,6 +7200,117 @@ def fondo(nom, t):
     if nom == "aeropuerto":
         img = Image.new("RGB", (W, H)); _terminal(img, t); _cartel_ae(ImageDraw.Draw(img), 540, 250, 420, 130, "PUERTA 0"); return img
     return _fondo_antes_ae(nom, t)
+
+# ---------- El zoo P3 (FINAL, 1-ene) ----------
+MINI_Y.update({"saca_zoo": 640, "juntas_zoo": 700, "encierra_zoo": 620, "gorra_zoo": 600})
+
+def _canas():
+    sp = dict(prota()); sp.update(ZOO_CANAS); return sp
+
+def esc_saca_zoo(e, t, k):
+    """Desde fuera de la jaula 30: golpeas el cristal con una piedra tres veces; se raja y cae; la del pelo blanco sale despacio hacia ti."""
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t)
+    x0, y0, x1, y1 = 60, 520, 1020, 1700
+    golpes = (0.15, 0.3, 0.45)
+    n = sum(1 for g in golpes if k >= g)
+    roto = ease((k-0.47)/0.12)
+    sale = ease((k-0.6)/0.35)
+    if sale < 0.3: _recinto(img, t, x0, y0, x1, y1, piedra=False)
+    else:
+        im2 = img.copy(); _recinto(im2, t, x0, y0, x1, y1, piedra=False)
+        img = Image.blend(im2, img, min(1, (sale-0.3)/0.7*0.0))
+    s = 1.05+0.35*sale; top = 1760+120*sale-755*s
+    cuerpo(img, 540, top, s, _canas(), fase=t*4, anda=1.0 if 0.6 < k < 0.95 else 0.0, mira=(0, 0.3), miedo=0.5 if k < 0.6 else 0.2,
+           sonrisa=0.5 if k > 0.7 else None, cierre=parpadeo(t, 2.9), t=t)
+    gf = None
+    for g in golpes:
+        if g <= k < g+0.1: gf = (540, 1100, (k-g)/0.1)
+    if roto < 1:
+        im2 = img.copy()
+        _cristal(im2, x0, y0, x1, y1, t, grietas=[0, 0.35, 0.7, 1.0][n], golpe=gf)
+        img = Image.blend(img, im2, 1-roto) if roto > 0 else im2
+    if roto > 0:
+        rg = rnd(91)
+        for i in range(24):
+            x = rg.uniform(80, 1000); yy0 = rg.uniform(500, 1500); v = rg.uniform(900, 1700)
+            y = yy0+v*roto*roto
+            if y > H: continue
+            w = rg.uniform(30, 90); a = rg.uniform(0, 6.28)+roto*3
+            pts = [(x+math.cos(a+j*2.1)*w, y+math.sin(a+j*2.1)*w*0.7) for j in range(3)]
+            capa(img, lambda d_, pts=pts: d_.polygon(pts, fill=(210, 240, 255, 150), outline=(255, 255, 255, 220)))
+    d = ImageDraw.Draw(img)
+    _cartel_zoo(d, 540, 430, 300, 130, "30")
+    cerca = max([max(0, 1-abs(k-g)/0.04) for g in golpes])
+    if k < 0.5:
+        _piedra_mano(d, 820, 1420-cerca*180, 1.0+cerca*0.25, T(prota().get("piel", (120, 78, 54))))
+    golpe = max(cerca, max(0, 1-abs(k-0.5)/0.05))
+    return rojo(zoom(img, 1.02+0.1*ease(k)+0.05*golpe, 0.5, 0.5, dx=math.sin(t*45)*12*golpe), e, k, 0.1, 0.16)
+
+def esc_juntas_zoo(e, t, k):
+    """Las dos de la mano por el camino vacío, hacia la cámara: tú (izquierda) y la del pelo blanco (derecha), que te habla."""
+    img = fondo("zoo_vacio", t)
+    a = ease(k); s = 0.95+0.35*a; pie = 1500+300*a
+    xa, xb = 360, 720
+    hx, hy = (xa+xb)/2, pie-755*s+95*s+235*s
+    cuerpo(img, xa, pie-755*s, s, dict(prota(), mano=(hx, hy), lado=1), fase=t*5, anda=1.0, pose="mano", mira=(0.6, 0.1), miedo=0.7, cierre=parpadeo(t, 2.6), t=t)
+    cuerpo(img, xb, pie-755*s, s, dict(_canas(), mano=(hx, hy), lado=-1), fase=t*5+math.pi, anda=1.0, pose="mano", mira=(-0.6, 0.1), miedo=0.3, cierre=parpadeo(t, 3.1), t=t)
+    if k > 0.35:
+        aa = ease((k-0.35)/0.12)
+        capa(img, lambda d_: d_.rounded_rectangle([170, 360, 910, 500], radius=50, fill=(255, 255, 255, int(235*aa))))
+        ImageDraw.Draw(img).text((540, 430), e.get("texto", "«SIEMPRE SOMOS NOSOTRAS»"), font=F(FX, 50), fill=(200, 20, 30), anchor="mm")
+    return rojo(zoom(img, 1.03+0.06*ease(k), 0.5, 0.55, dx=math.sin(t*0.9)*12, dy=math.sin(t*10)*4), e, k, 0.5, 0.12)
+
+def esc_encierra_zoo(e, t, k):
+    """La jaula 32: el cuidador (cara de malo, ahora con miedo) dentro, golpeando el cristal. Abajo se enciende el cartel «CUIDADOR · NO DAR DE COMER»."""
+    img = Image.new("RGB", (W, H)); _zoo_fondo(img, t)
+    x0, y0, x1, y1 = 60, 520, 1020, 1620
+    _recinto(img, t, x0, y0, x1, y1, piedra=False)
+    entra = ease(k/0.25)
+    m = dict(malo()); s = 1.05; top = 1700-755*s-60*(1-entra)
+    cuerpo(img, 540+math.sin(t*3)*30*(k > 0.3), top, s, m, pose="saluda" if k > 0.3 else "de_pie", mira=(0, 0.3), miedo=1.0, sonrisa=None, cierre=0.0, t=t)
+    golpes = (0.35, 0.5, 0.65)
+    gf = None
+    for g in golpes:
+        if g <= k < g+0.1: gf = (640, 900, (k-g)/0.1)
+    _cristal(img, x0, y0, x1, y1, t, golpe=gf)
+    d = ImageDraw.Draw(img)
+    _cartel_zoo(d, 540, 430, 300, 130, "32")
+    a = ease((k-0.4)/0.15)
+    if a > 0:
+        _cartel_zoo(d, 540, 1660+(1-a)*140, 760, 220, "CUIDADOR", "NO DAR DE COMER", col=(250, 240, 210))
+    golpe = max([max(0, 1-abs(k-g)/0.04) for g in golpes])
+    return rojo(zoom(img, 1.0+0.15*ease(k)+0.03*golpe, 0.5, 0.5, dx=math.sin(t*45)*8*golpe), e, k, 0.3, 0.12)
+
+def esc_gorra_zoo(e, t, k):
+    """Giro final: fuera del zoo. La del pelo blanco se aleja de espaldas; tú, con las llaves en la mano. En 'cuando' apareces con la gorra verde del cuidador y su sonrisa."""
+    q = e.get("cuando", 0.55)
+    img = fondo("zoo_vacio", t)
+    a = ease(k/0.6)
+    espaldas(img, 820, 1080-60*a, 0.7-0.2*a, _canas(), fase=t*5, anda=1.0)
+    sp = dict(prota())
+    g = k > q
+    if g: sp.update(gorra=malo().get("gorra", (70, 110, 40)), camiseta=malo().get("camiseta", (110, 140, 60)), malo=True)
+    s = 1.35; top = 1950-755*s
+    cuerpo(img, 420, top, s, sp, mira=(0.4 if not g else 0, 0.2), miedo=0.6 if not g else 0.0, sonrisa=0.9 if g else None,
+           cierre=parpadeo(t, 3.0) if not g else 0.0, t=t)
+    d = ImageDraw.Draw(img); hy = top+95*s
+    kx, ky = 420+98*s+10*s, hy+345*s
+    d.ellipse([kx-34*s, ky-10*s, kx+34*s, ky+58*s], outline=(200, 170, 60), width=max(2, int(8*s)))
+    for j in range(4):
+        ang = -0.6+j*0.4+math.sin(t*8+j)*0.15
+        ex, ey = kx+math.sin(ang)*90*s, ky+40*s+math.cos(ang)*90*s
+        d.line([(kx, ky+50*s), (ex, ey)], fill=(210, 210, 200), width=max(2, int(12*s)))
+    if g:
+        aa = ease((k-q-0.05)/0.12)
+        capa(img, lambda d_: d_.rounded_rectangle([230, 360, 850, 500], radius=50, fill=(255, 255, 255, int(235*aa))))
+        ImageDraw.Draw(img).text((540, 430), "LA CUIDADORA", font=F(FX, 62), fill=(200, 20, 30), anchor="mm")
+    golpe = max(0, 1-abs(k-q)/0.05)
+    img = zoom(img, 1.02+0.12*ease(k)+0.06*golpe, 0.45, 0.5, dx=math.sin(t*40)*10*golpe)
+    if abs(k-q) < 0.03: img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.6)
+    return rojo(img, e, k, q, 0.16)
+
+ESC.update({"saca_zoo": esc_saca_zoo, "juntas_zoo": esc_juntas_zoo, "encierra_zoo": esc_encierra_zoo, "gorra_zoo": esc_gorra_zoo})
+
 
 if __name__ == "__main__":
     a = sys.argv[1:]
