@@ -1463,7 +1463,18 @@
    "serie": "El zoo",
    "parte": 3,
    "publicar": "2027-01-01 15:00",
-   "estado": "pendiente"
+   "estado": "publicado",
+   "media_id": "18140470060664795",
+   "publicado_a": "2027-01-01 15:00",
+   "comentarios": {
+    "A": "17948948850098697",
+    "B": "17931569220203169"
+   },
+   "estilo": "2d-dia",
+   "video": "videos/zoo_p3.mp4",
+   "miniatura": "videos/zoo_p3.jpg",
+   "guion": "guiones/zoo_p3.json",
+   "opcion_elegida": "B (vuelves a la 30 y la sacas; nadie votó, 0-0, elegida por Claude)"
   }
  ]
 }

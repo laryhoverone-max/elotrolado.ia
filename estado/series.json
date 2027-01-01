@@ -2612,11 +2612,12 @@
    "slug": "zoo",
    "paleta": "zoo-selva-mostaza (cielo azul, árboles verdes, camino mostaza, jaula de roca con cristal y marco verde oscuro)",
    "estilo": "2d-dia",
-   "ultima_parte": 2,
-   "estado": "activa",
+   "ultima_parte": 3,
+   "estado": "terminada",
    "media_ids": {
     "1": "18135599857882023",
-    "2": "17959292274359109"
+    "2": "17959292274359109",
+    "3": "18140470060664795"
    },
    "comentarios": {
     "1": {
@@ -2626,6 +2627,10 @@
     "2": {
      "A": "18195290860415590",
      "B": "18027103826747908"
+    },
+    "3": {
+     "A": "17948948850098697",
+     "B": "17931569220203169"
     }
    },
    "protagonista": {
@@ -2699,11 +2704,11 @@
     "B": "Te quedas quieta y finges ser un animal más"
    },
    "opciones_final": {
-    "A": "Saltas la valla de los flamencos y corres",
-    "B": "Vuelves a la jaula 30 y la sacas a ella"
+    "A": "Abres todas las jaulas",
+    "B": "Cierras el zoo y tiras las llaves"
    },
    "nota": "Historia nueva elegida por Claude el 30-dic (ninguna serie 2D cumplía 18 h). P1 publicada el 30-dic a las 19:00. Escenas en motor2d: cartel_zoo, cristal_zoo, cuidador_zoo, visitantes_zoo, dentro_zoo, piedra_zoo, quieta_zoo; fondo «zoo».",
-   "ultima_publicacion": "2026-12-31 19:00",
+   "ultima_publicacion": "2027-01-01 15:00",
    "final_P2": {
     "A": "Saltas la valla de los flamencos y corres",
     "B": "Vuelves a la jaula 30 y la sacas a ella"
