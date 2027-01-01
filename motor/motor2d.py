@@ -7312,6 +7312,189 @@ def esc_gorra_zoo(e, t, k):
 ESC.update({"saca_zoo": esc_saca_zoo, "juntas_zoo": esc_juntas_zoo, "encierra_zoo": esc_encierra_zoo, "gorra_zoo": esc_gorra_zoo})
 
 
+# ======================================================================== escenas: La boda (1-ene-2027) — jardín de día, melocotón, verde oliva y crema
+MINI_Y.update({"ramo_bd": 560, "tarjeta_bd": 600, "novio_bd": 380, "invitados_bd": 620, "velo_bd": 520, "corre_bd": 640, "lanza_bd": 520})
+BD_CESPED, BD_CESPED_O = (120, 170, 70), (96, 146, 56)
+BD_OLIVA = (92, 110, 50)
+BD_MELO, BD_MELO_O = (250, 170, 130), (226, 130, 100)
+BD_CREMA = (252, 244, 226)
+
+def _flor(d, x, y, r, col=BD_MELO):
+    for a in range(5):
+        an = a*2*math.pi/5
+        d.ellipse([x+math.cos(an)*r*0.6-r*0.55, y+math.sin(an)*r*0.6-r*0.55, x+math.cos(an)*r*0.6+r*0.55, y+math.sin(an)*r*0.6+r*0.55], fill=col)
+    d.ellipse([x-r*0.35, y-r*0.35, x+r*0.35, y+r*0.35], fill=(250, 220, 120))
+
+def _arco(d, t, cx=540, base=1240, w=560, h=760, nombre="CARMEN & LUIS", cambia=0.0):
+    """Arco de flores del altar con el cartel de los novios (cambia = 0..1: el nombre se borra y pone el tuyo)."""
+    for sx in (-1, 1): d.rounded_rectangle([cx+sx*w/2-22, base-h+200, cx+sx*w/2+22, base], radius=12, fill=(240, 236, 226))
+    d.arc([cx-w/2-22, base-h-40, cx+w/2+22, base-h+440], 180, 360, fill=(240, 236, 226), width=44)
+    for i in range(26):
+        an = math.pi+i*math.pi/25
+        x, y = cx+math.cos(an)*(w/2+4), base-h+200+math.sin(an)*240
+        _flor(d, x, y, 34+4*math.sin(i*1.7+t*2), BD_MELO if i % 3 else (255, 240, 240))
+        d.ellipse([x-46, y+10, x-10, y+40], fill=BD_OLIVA)
+    for sx in (-1, 1):
+        for j in range(6): _flor(d, cx+sx*w/2, base-h+260+j*90, 28, BD_MELO if j % 2 else (255, 240, 240))
+    y = base-h+130
+    d.rounded_rectangle([cx-250, y-50, cx+250, y+50], radius=24, fill=BD_CREMA, outline=BD_MELO_O, width=6)
+    if cambia <= 0: txt, col = nombre, (120, 80, 60)
+    elif cambia < 0.5: txt, col = nombre[:max(0, int(len(nombre)*(1-cambia*2)))], (120, 80, 60)
+    else: txt, col = "TÚ & " + nombre.split("& ")[-1], (200, 30, 40)
+    d.text((cx, y), txt, font=F(FX, 44), fill=col, anchor="mm")
+
+def _jardin(img, t, suelo=1080, arco=True, sillas=True, nombre_cambia=0.0):
+    cielo(img, t, sol=(860, 240)); d = ImageDraw.Draw(img)
+    for i in range(9):  # setos y árboles oliva al fondo
+        x = i*140-40+math.sin(i*3.1)*30
+        d.ellipse([x-120, suelo-300-(i % 3)*40, x+120, suelo+20], fill=BD_OLIVA if i % 2 else (110, 130, 60))
+    d.rectangle([0, suelo, W, H], fill=BD_CESPED)
+    for j in range(8): d.line([(0, suelo+20+j*j*14), (W, suelo+20+j*j*14)], fill=BD_CESPED_O, width=3)
+    d.polygon([(500, suelo), (580, suelo), (760, H), (320, H)], fill=BD_CREMA)  # pasillo
+    for j in range(10):
+        y = suelo+30+j*j*11; w_ = 40+j*24
+        _flor(d, 540-w_-20, y, 8+j*1.6); _flor(d, 540+w_+20, y, 8+j*1.6)
+    if arco: _arco(d, t, base=suelo+20, cambia=nombre_cambia)
+    if sillas:
+        for fila, (y, s) in enumerate(((suelo+230, 0.7), (suelo+470, 0.9), (suelo+760, 1.1))):
+            for sx in (-1, 1):
+                for i in range(3):
+                    x = 540+sx*(150+i*150)*s
+                    d.rounded_rectangle([x-50*s, y-120*s, x+50*s, y], radius=int(16*s), fill=(250, 250, 246), outline=(220, 210, 190), width=4)
+                    d.rectangle([x-50*s, y-10*s, x+50*s, y+20*s], fill=(236, 230, 214))
+                    for lx in (-40, 40): d.rectangle([x+lx*s-5, y+20*s, x+lx*s+5, y+100*s], fill=(230, 222, 204))
+    return ImageDraw.Draw(img)
+
+def _novia(img, cx, top, s, t, fase=0.0, anda=0.0, mira=(0, 0), sonrisa=None, velo=1.0, pose="de_pie", descalza=False, miedo=0.3, cierre=None):
+    """Novia: vestido blanco con falda ancha y velo transparente."""
+    sp = {"piel": (236, 196, 166), "piel_s": (208, 164, 136), "pelo": (120, 70, 40), "peinado": "largo", "camiseta": (255, 255, 255), "pantalon": (250, 250, 250)}
+    u = lambda v: v*s; hy = top+u(95)-abs(math.sin(fase))*u(10)*anda
+    if velo > 0:
+        capa(img, lambda d_: d_.polygon([(cx-u(70), hy-u(60)), (cx+u(70), hy-u(60)), (cx+u(170), hy+u(520)), (cx-u(170), hy+u(520))], fill=(255, 255, 255, int(120*velo))))
+    cuerpo(img, cx, top, s, sp, fase=fase, anda=anda, mira=mira, sonrisa=sonrisa, pose=pose, t=t, miedo=miedo,
+           cierre=parpadeo(t, 3.1) if cierre is None else cierre)
+    d = ImageDraw.Draw(img)
+    sw = math.sin(fase)*u(20)*anda
+    d.polygon([(cx-u(76), hy+u(290)), (cx+u(76), hy+u(290)), (cx+u(190)+sw, hy+u(640)), (cx-u(190)+sw, hy+u(640))], fill=(255, 255, 255), outline=(226, 226, 232))
+    for j in range(3): d.line([(cx-u(40)+j*u(40), hy+u(310)), (cx-u(110)+j*u(110)+sw, hy+u(630))], fill=(232, 232, 238), width=max(2, int(u(5))))
+    d.rounded_rectangle([cx-u(80), hy+u(280), cx+u(80), hy+u(310)], radius=int(u(10)), fill=BD_MELO)
+    if velo > 0:
+        d.rounded_rectangle([cx-u(64), hy-u(86), cx+u(64), hy-u(60)], radius=int(u(10)), fill=(255, 255, 255))
+
+def _ramo(d, x, y, s, t, tarjeta=False):
+    d.polygon([(x-30*s, y+40*s), (x+30*s, y+40*s), (x+12*s, y+200*s), (x-12*s, y+200*s)], fill=BD_OLIVA)
+    d.ellipse([x-40*s, y+150*s, x+40*s, y+190*s], fill=(255, 255, 255))
+    for i in range(9):
+        an = i*2*math.pi/9; r = 70*s
+        _flor(d, x+math.cos(an)*r, y+math.sin(an)*r*0.7, 40*s, BD_MELO if i % 2 else (255, 236, 236))
+    _flor(d, x, y, 46*s, (255, 236, 236))
+    if tarjeta:
+        d.line([(x+20*s, y+160*s), (x+120*s, y+240*s)], fill=(200, 60, 60), width=max(2, int(5*s)))
+        d.rounded_rectangle([x+80*s, y+230*s, x+300*s, y+330*s], radius=int(12*s), fill=BD_CREMA, outline=(200, 60, 60), width=max(2, int(4*s)))
+
+def esc_ramo_bd(e, t, k):
+    """El ramo vuela por el aire y cae en tus manos. Detrás, la novia (velo) deja de sonreír."""
+    img = Image.new("RGB", (W, H)); _jardin(img, t, sillas=False)
+    q = e.get("cuando", 0.35)
+    _novia(img, 540, 620, 0.8, t, mira=(0, 0.2), sonrisa=0.9 if k < q else -0.4, pose="saluda" if k < q*0.5 else "de_pie")
+    sp = dict(prota()); cuerpo(img, 540, 1140, 1.25, sp, mira=(0, -0.8) if k < q else (0, 0.2), miedo=0.3 if k < q else 0.8, t=t, pose="prismaticos" if k > q else "de_pie")
+    d = ImageDraw.Draw(img)
+    a = ease(k/q)
+    rx = 540+math.sin(a*math.pi)*-180; ry = 700-math.sin(a*math.pi)*420+a*700
+    _ramo(d, rx, ry, 0.9+0.2*a, t)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.02+0.1*ease(k)+0.04*golpe, 0.5, 0.35+0.2*ease((k-q)/0.5), dx=math.sin(t*40)*8*golpe), e, k, q, 0.1)
+
+def esc_tarjeta_bd(e, t, k):
+    """Primer plano del ramo en tus manos con la tarjeta: «QUIEN LO COJA SE CASA HOY». Detrás, los invitados muy serios."""
+    img = Image.new("RGB", (W, H)); _jardin(img, t)
+    for i, x in enumerate((180, 400, 680, 900)):
+        sp = dict(gente(91, i)); cuerpo(img, x, 760, 0.7, sp, mira=(0, 0.2), sonrisa=-0.3, cierre=parpadeo(t, 2.4+i*0.4), t=t)
+    img = img.filter(ImageFilter.GaussianBlur(7)); d = ImageDraw.Draw(img)
+    _ramo(d, 420, 880, 2.1, t, tarjeta=True)
+    a = ease((k-0.15)/0.2)
+    if a > 0:
+        d.text((420+190*2.1, 880+255*2.1), "QUIEN LO COJA", font=F(FX, 40), fill=(200, 30, 40), anchor="mm")
+        d.text((420+190*2.1, 880+300*2.1), "SE CASA HOY", font=F(FX, 48), fill=(200, 30, 40), anchor="mm")
+    return rojo(zoom(img, 1.0+0.12*ease(k), 0.6, 0.6, dx=math.sin(t*0.8)*8), e, k, 0.55, 0.1)
+
+def esc_novio_bd(e, t, k):
+    """El novio (traje negro, cara de malo) deja el altar y viene hacia ti con la cajita del anillo abierta."""
+    img = Image.new("RGB", (W, H)); _jardin(img, t, sillas=False)
+    _novia(img, 540, 640, 0.6, t, mira=(0, 0.2), sonrisa=-0.4)
+    img = img.filter(ImageFilter.GaussianBlur(4))
+    a = ease(k/0.5); s = 0.8+0.7*a
+    cuerpo(img, 540+math.sin(t*0.5)*20, 900-360*a, s, malo(), fase=t*5, anda=1.0 if k < 0.5 else 0.0, mira=(0, 0.3), sonrisa=0.9, cierre=0.0, t=t)
+    d = ImageDraw.Draw(img)
+    b = ease((k-0.45)/0.2)
+    if b > 0:
+        bx, by = 540, 1500-40*b
+        d.rounded_rectangle([bx-110, by-40, bx+110, by+90], radius=20, fill=(150, 30, 50))
+        d.rounded_rectangle([bx-100, by-40-110*b, bx+100, by-40], radius=20, fill=(170, 40, 60))
+        d.ellipse([bx-44, by-44, bx+44, by+34], outline=(250, 210, 80), width=14)
+        brillo(img, bx+20, by-30, 90, (255, 255, 220), 0.5+0.4*math.sin(t*6))
+    return rojo(zoom(img, 1.0+0.14*ease((k-0.4)/0.6), 0.5, 0.42), e, k, 0.45)
+
+def esc_invitados_bd(e, t, k):
+    """Giro de grupo: los invitados se levantan A LA VEZ, se giran hacia ti y aplauden al mismo ritmo (cara de malo). Todas las invitadas llevan vestido de novia y velo. Menos una anciana de la última fila, que niega con la cabeza."""
+    q = e.get("cuando", 0.2)
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=900, sillas=False)
+    giro = k > q; vest = ease((k-q-0.25)/0.15)
+    filas = (((150, 390, 690, 930), 760, 0.6), ((120, 390, 690, 960), 980, 0.85))
+    for fila, (xs, top0, s) in enumerate(filas):
+        for i, x in enumerate(xs):
+            sube = 0 if giro else 60*s
+            if fila == 1 and i == 3:  # la anciana
+                sp = {"piel": (232, 196, 170), "piel_s": (204, 166, 140), "pelo": (230, 230, 236), "peinado": "rizos", "camiseta": (150, 120, 190), "pantalon": (90, 70, 110)}
+                cuerpo(img, x, top0+sube, s*0.9, sp, mira=(math.sin(t*7)*0.9 if k > q+0.5 else 0, 0.1), miedo=0.9, cierre=parpadeo(t, 2.2), t=t)
+                continue
+            mujer = (fila*4+i) % 2 == 0
+            fase = 0.0
+            if mujer and vest > 0:
+                _novia(img, x, top0+sube, s, t, mira=(0, 0.2), sonrisa=0.85 if giro else None, velo=vest, pose="tapa" if (giro and math.sin(t*8) > 0) else "de_pie", cierre=0.0)
+                continue
+            sp = dict(gente(63, fila*5+i))
+            if giro: sp["malo"] = True
+            cuerpo(img, x, top0+sube, s, sp, mira=(0, 0.2) if giro else (math.sin(t*0.7+i)*0.8, -0.2), sonrisa=0.85 if giro else None,
+                   pose="tapa" if (giro and math.sin(t*8) > 0) else "de_pie", cierre=0.0 if giro else parpadeo(t, 2.6+i*0.3), t=t)
+    if giro and math.sin(t*8) > 0.9: brillo(img, 540, 900, 500, (255, 255, 255), 0.15)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.04+0.12*ease(k)+0.05*golpe, 0.5+0.3*ease((k-0.7)/0.3), 0.6, dx=math.sin(t*40)*10*golpe), e, k, q, 0.14)
+
+def esc_velo_bd(e, t, k):
+    """La novia te pone su velo y se va corriendo por el pasillo, descalza, riéndose. En el arco, el nombre se borra y pone «TÚ & LUIS»."""
+    q = e.get("cuando", 0.55)
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=1000, nombre_cambia=ease((k-q)/0.2))
+    a = ease((k-0.15)/0.5)
+    _novia(img, 540+a*60, 840+a*500-a*a*200, 0.8+a*0.6, t, fase=t*9, anda=1.0 if k > 0.15 else 0.0, mira=(0.5, 0.1), sonrisa=1.0, velo=1.0 if k < 0.15 else 0.0, pose="saluda" if a > 0.5 else "de_pie", cierre=0.0)
+    if k > 0.1:  # el velo cae sobre ti: borde transparente arriba de la pantalla
+        b = ease((k-0.1)/0.2)
+        capa(img, lambda d_: d_.polygon([(0, 0), (W, 0), (W, int(260*b)), (0, int(380*b))], fill=(255, 255, 255, int(110*b))))
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.02+0.08*ease(k)+0.03*golpe, 0.5, 0.2+0.0*k, dx=math.sin(t*40)*8*golpe), e, k, q, 0.14)
+
+def esc_corre_bd(e, t, k):
+    """Opción A: corres por el jardín detrás de la novia, que se aleja descalza hacia el seto."""
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=1000, arco=False, sillas=False)
+    _novia(img, 540+math.sin(t*1.5)*80, 760, 0.6, t, fase=t*9, anda=1.0, mira=(0.6, 0.1), sonrisa=1.0, velo=0.0, cierre=0.0)
+    return zoom(img, 1.04+0.06*k, 0.5, 0.5, dy=math.sin(t*9)*8)
+
+def esc_lanza_bd(e, t, k):
+    """Opción B: el ramo vuela hacia las invitadas vestidas de novia."""
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=900, arco=False, sillas=False)
+    for i, x in enumerate((200, 540, 880)): _novia(img, x, 760, 0.7, t, mira=(0, -0.6), sonrisa=0.9, pose="tapa", cierre=0.0)
+    d = ImageDraw.Draw(img); _ramo(d, 540+math.sin(t*2)*60, 560+math.cos(t*2)*20, 0.9, t)
+    return zoom(img, 1.02+0.06*k, 0.5, 0.5)
+
+ESC.update({"ramo_bd": esc_ramo_bd, "tarjeta_bd": esc_tarjeta_bd, "novio_bd": esc_novio_bd, "invitados_bd": esc_invitados_bd,
+            "velo_bd": esc_velo_bd, "corre_bd": esc_corre_bd, "lanza_bd": esc_lanza_bd})
+_fondo_antes_bd = fondo
+def fondo(nom, t):
+    if nom == "boda":
+        img = Image.new("RGB", (W, H)); _jardin(img, t); return img
+    return _fondo_antes_bd(nom, t)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":

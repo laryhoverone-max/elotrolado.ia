@@ -2811,6 +2811,87 @@
    },
    "nota": "Historia nueva elegida por Claude el 31-dic (El zoo P3 no cumplía 18 h para las 12:00 del 1-ene). Escenas en motor2d: tarjeta_ae, panel_ae, azafata_ae (+chaqueta), ventana_ae, tripulacion_ae, cinta_ae, avion_ae; fondo «aeropuerto».",
    "ultima_publicacion": "2027-01-01 12:00"
+  },
+  {
+   "serie": "La boda",
+   "slug": "boda",
+   "paleta": "boda-melocoton-oliva (cielo azul, jardín verde, setos oliva, arco de flores melocotón, sillas y pasillo crema)",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "comentarios": {},
+   "protagonista": {
+    "sexo": "mujer",
+    "piel": [
+     206,
+     160,
+     120
+    ],
+    "piel_s": [
+     178,
+     132,
+     96
+    ],
+    "pelo": [
+     24,
+     20,
+     24
+    ],
+    "peinado": "largo",
+    "camiseta": [
+     150,
+     100,
+     200
+    ],
+    "pantalon": [
+     60,
+     50,
+     80
+    ]
+   },
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     240,
+     210,
+     186
+    ],
+    "piel_s": [
+     212,
+     178,
+     154
+    ],
+    "pelo": [
+     220,
+     190,
+     110
+    ],
+    "peinado": "corto",
+    "camiseta": [
+     250,
+     250,
+     250
+    ],
+    "chaqueta": [
+     30,
+     30,
+     36
+    ],
+    "pantalon": [
+     30,
+     30,
+     36
+    ],
+    "malo": true
+   },
+   "aliado": "Número desconocido por el móvil («No te pongas el anillo. Mira a las invitadas. Soy la de la última fila»): la anciana de pelo blanco de la última fila, la excepción del giro de grupo (niega con la cabeza).",
+   "trama": "Boda de día en un jardín (arco de flores «CARMEN & LUIS»). Protagonista: invitada de pelo negro largo, piel morena clara, camiseta lila. Regla rota sin querer: coges el ramo, y la tarjeta dice «Quien lo coja, se casa hoy». El novio (Luis: rubio, traje negro, cara de malo) deja a la novia y viene con el anillo: «Por fin. Esa ya no me servía». Giro de grupo: todos los invitados se levantan a la vez y aplauden al mismo ritmo; todas las invitadas llevan vestido de novia y velo (las novias anteriores); menos una anciana de la última fila que niega. Giro final: la novia te pone su velo y se va corriendo, descalza, riéndose; el arco pasa a poner «TÚ & LUIS».",
+   "opciones_final": {
+    "A": "Corres detrás de la novia antes de que salga del jardín",
+    "B": "Lanzas el ramo a otra invitada para que se case ella"
+   },
+   "nota": "Historia NUEVA creada el 1-ene-2027 a las 15:05 por la ejecución de las 14:50 (El aeropuerto P1 no cumple 18 h hasta las 06:00 del 2-ene). Escenas: ramo_bd, tarjeta_bd, novio_bd, invitados_bd, velo_bd, corre_bd, lanza_bd; fondo boda; ayudantes _jardin, _arco, _novia (vestido y velo), _ramo. Cerrar en 3 partes."
   }
  ]
 }

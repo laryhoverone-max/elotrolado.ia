@@ -1,0 +1,167 @@
+{
+ "serie": "La boda",
+ "parte": 1,
+ "salida": "boda_p1",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "paleta": "boda-melocoton-oliva",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   206,
+   160,
+   120
+  ],
+  "piel_s": [
+   178,
+   132,
+   96
+  ],
+  "pelo": [
+   24,
+   20,
+   24
+  ],
+  "peinado": "largo",
+  "camiseta": [
+   150,
+   100,
+   200
+  ],
+  "pantalon": [
+   60,
+   50,
+   80
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   210,
+   186
+  ],
+  "piel_s": [
+   212,
+   178,
+   154
+  ],
+  "pelo": [
+   220,
+   190,
+   110
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "chaqueta": [
+   30,
+   30,
+   36
+  ],
+  "pantalon": [
+   30,
+   30,
+   36
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "ramo_bd",
+   "cuando": 0.35,
+   "pills": [
+    [
+     "LA BODA",
+     "naranja"
+    ]
+   ],
+   "voz": "[serious] Coges el ramo de la novia sin querer. Y la novia deja de sonreír."
+  },
+  {
+   "tipo": "tarjeta_bd",
+   "pills": [
+    [
+     "SE CASA HOY",
+     "rojo"
+    ]
+   ],
+   "voz": "Atada al ramo hay una tarjeta: «Quien lo coja, se casa hoy». Te ríes. Nadie más se ríe."
+  },
+  {
+   "tipo": "novio_bd",
+   "tension": true,
+   "pills": [
+    [
+     "EL NOVIO",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] El novio deja a la novia sola en el altar y viene hacia ti con el anillo abierto. Sonríe demasiado: «Por fin. Esa ya no me servía»."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "boda",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "No te pongas el anillo.",
+    "Mira a las invitadas.",
+    "Soy la de la última fila."
+   ],
+   "pills": [
+    [
+     "NO TE LO PONGAS",
+     "rojo"
+    ]
+   ],
+   "voz": "Te vibra el móvil: «No te pongas el anillo. Mira a las invitadas. Soy la de la última fila»."
+  },
+  {
+   "tipo": "invitados_bd",
+   "cuando": 0.2,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Todos los invitados se levantan a la vez y aplauden al mismo ritmo. Y entonces lo ves: todas las invitadas llevan vestido de novia. Todas menos una anciana en la última fila, que te dice que no con la cabeza."
+  },
+  {
+   "tipo": "velo_bd",
+   "cuando": 0.6,
+   "tension": true,
+   "pills": [
+    [
+     "TÚ & LUIS",
+     "rojo"
+    ]
+   ],
+   "voz": "La novia se quita el velo, te lo pone a ti y se va corriendo, descalza, riéndose. En el arco de flores, su nombre se borra. Ahora pone el tuyo."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Corres detrás de la novia",
+    "imagen": "corre_bd"
+   },
+   "B": {
+    "titulo": "Lanzas el ramo a otra invitada",
+    "imagen": "lanza_bd"
+   },
+   "voz": "¿Qué haces? La A: corres detrás de la novia antes de que salga del jardín. O la B: lanzas el ramo a otra invitada, para que se case ella. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Cogiste el ramo sin querer… y en la tarjeta pone «Quien lo coja, se casa hoy». 💐\nLA BODA · Parte 1 (historia nueva). ¿A o B? Vota con ❤️ en el comentario A o B. ¿Tienes una C? Escríbela. Envíaselo a esa amiga que siempre se pelea por el ramo.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #boda",
+ "comentario_A": "🅰️ La A · Corres detrás de la novia antes de que salga del jardín (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Lanzas el ramo a otra invitada para que se case ella (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 4,
+  "momento": 0.85
+ }
+}
