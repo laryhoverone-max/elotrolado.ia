@@ -2817,10 +2817,17 @@
    "slug": "boda",
    "paleta": "boda-melocoton-oliva (cielo azul, jardín verde, setos oliva, arco de flores melocotón, sillas y pasillo crema)",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
-   "comentarios": {},
+   "media_ids": {
+    "1": "18132641278918930"
+   },
+   "comentarios": {
+    "1": {
+     "A": "17985323273922024",
+     "B": "18154015990605731"
+    }
+   },
    "protagonista": {
     "sexo": "mujer",
     "piel": [
@@ -2891,7 +2898,8 @@
     "A": "Corres detrás de la novia antes de que salga del jardín",
     "B": "Lanzas el ramo a otra invitada para que se case ella"
    },
-   "nota": "Historia NUEVA creada el 1-ene-2027 a las 15:05 por la ejecución de las 14:50 (El aeropuerto P1 no cumple 18 h hasta las 06:00 del 2-ene). Escenas: ramo_bd, tarjeta_bd, novio_bd, invitados_bd, velo_bd, corre_bd, lanza_bd; fondo boda; ayudantes _jardin, _arco, _novia (vestido y velo), _ramo. Cerrar en 3 partes."
+   "nota": "Historia NUEVA creada el 1-ene-2027 a las 15:05 por la ejecución de las 14:50 (El aeropuerto P1 no cumple 18 h hasta las 06:00 del 2-ene). Escenas: ramo_bd, tarjeta_bd, novio_bd, invitados_bd, velo_bd, corre_bd, lanza_bd; fondo boda; ayudantes _jardin, _arco, _novia (vestido y velo), _ramo. Cerrar en 3 partes.",
+   "publicada_ultima": "2027-01-01 19:00"
   }
  ]
 }

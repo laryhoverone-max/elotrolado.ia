@@ -1481,12 +1481,18 @@
    "serie": "La boda",
    "parte": 1,
    "publicar": "2027-01-01 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "estilo": "2d-dia",
    "video": "videos/boda_p1.mp4",
    "miniatura": "videos/boda_p1.jpg",
    "guion": "guiones/boda_p1.json",
-   "nota": "Historia NUEVA hecha el 1-ene a las ~15:30 por la ejecución de las 14:50 (El aeropuerto P1 no cumple 18 h hasta las 06:00 del 2-ene). Voz 984 créditos, 62,1 s; vídeo 63,9 s."
+   "nota": "Historia NUEVA hecha el 1-ene a las ~15:30 por la ejecución de las 14:50 (El aeropuerto P1 no cumple 18 h hasta las 06:00 del 2-ene). Voz 984 créditos, 62,1 s; vídeo 63,9 s.",
+   "media_id": "18132641278918930",
+   "publicado_a": "2027-01-01 19:00",
+   "comentarios": {
+    "A": "17985323273922024",
+    "B": "18154015990605731"
+   }
   }
  ]
 }
