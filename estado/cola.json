@@ -1511,10 +1511,12 @@
    "serie": "La boda",
    "parte": 2,
    "publicar": "2027-01-02 15:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "video": "videos/boda_p2.mp4",
    "miniatura": "videos/boda_p2.jpg",
-   "guion": "guiones/boda_p2.json"
+   "guion": "guiones/boda_p2.json",
+   "media_id": "18135921436836854",
+   "publicado": "2027-01-02 15:00"
   }
  ]
 }

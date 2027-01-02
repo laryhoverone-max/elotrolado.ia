@@ -2826,15 +2826,20 @@
    "slug": "boda",
    "paleta": "boda-melocoton-oliva (cielo azul, jardín verde, setos oliva, arco de flores melocotón, sillas y pasillo crema)",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18132641278918930"
+    "1": "18132641278918930",
+    "2": "18135921436836854"
    },
    "comentarios": {
     "1": {
      "A": "17985323273922024",
      "B": "18154015990605731"
+    },
+    "2": {
+     "A": "18118598975324324",
+     "B": "18167009470511104"
     }
    },
    "protagonista": {
@@ -2902,13 +2907,14 @@
     "malo": true
    },
    "aliado": "Número desconocido por el móvil («No te pongas el anillo. Mira a las invitadas. Soy la de la última fila»): la anciana de pelo blanco de la última fila, la excepción del giro de grupo (niega con la cabeza).",
-   "trama": "Boda de día en un jardín (arco de flores «CARMEN & LUIS»). Protagonista: invitada de pelo negro largo, piel morena clara, camiseta lila. Regla rota sin querer: coges el ramo, y la tarjeta dice «Quien lo coja, se casa hoy». El novio (Luis: rubio, traje negro, cara de malo) deja a la novia y viene con el anillo: «Por fin. Esa ya no me servía». Giro de grupo: todos los invitados se levantan a la vez y aplauden al mismo ritmo; todas las invitadas llevan vestido de novia y velo (las novias anteriores); menos una anciana de la última fila que niega. Giro final: la novia te pone su velo y se va corriendo, descalza, riéndose; el arco pasa a poner «TÚ & LUIS».",
+   "trama": "Boda de día en un jardín (arco de flores «CARMEN & LUIS»). Protagonista: invitada de pelo negro largo, piel morena clara, camiseta lila. Regla rota sin querer: coges el ramo, y la tarjeta dice «Quien lo coja, se casa hoy». El novio (Luis: rubio, traje negro, cara de malo) deja a la novia y viene con el anillo: «Por fin. Esa ya no me servía». Giro de grupo: todos los invitados se levantan a la vez y aplauden al mismo ritmo; todas las invitadas llevan vestido de novia y velo (las novias anteriores); menos una anciana de la última fila que niega. Giro final: la novia te pone su velo y se va corriendo, descalza, riéndose; el arco pasa a poner «TÚ & LUIS». P2 (B): lanzas el ramo; lo coge la anciana de la última fila y rejuvenece («Cuarenta años en la última fila. Gracias por soltarlo. Ahora te toca a ti»); los invitados te aplauden a ti menos el novio, que tiembla; tus manos se llenan de arrugas: el ramo le dio tus años. La P3 será el FINAL.",
    "opciones_final": {
-    "A": "Corres detrás de la novia antes de que salga del jardín",
-    "B": "Lanzas el ramo a otra invitada para que se case ella"
+    "A": "Corres y le arrancas el ramo a la anciana antes de que acabe la música",
+    "B": "Le pides ayuda al novio, que tiembla tanto como tú"
    },
    "nota": "Historia NUEVA creada el 1-ene-2027 a las 15:05 por la ejecución de las 14:50 (El aeropuerto P1 no cumple 18 h hasta las 06:00 del 2-ene). Escenas: ramo_bd, tarjeta_bd, novio_bd, invitados_bd, velo_bd, corre_bd, lanza_bd; fondo boda; ayudantes _jardin, _arco, _novia (vestido y velo), _ramo. Cerrar en 3 partes.",
-   "publicada_ultima": "2027-01-01 19:00"
+   "publicada_ultima": "2027-01-02 15:00",
+   "opcion_p1": "B (lanzar el ramo, 32 ❤️ + 2 comentarios frente a 2)"
   }
  ]
 }
