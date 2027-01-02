@@ -7685,6 +7685,194 @@ def esc_novio2_bd(e, t, k):
 ESC.update({"lanza2_bd": esc_lanza2_bd, "joven_bd": esc_joven_bd, "aplauden_bd": esc_aplauden_bd, "manos_bd": esc_manos_bd, "novio2_bd": esc_novio2_bd})
 
 
+
+# ======================================================================== escenas: El museo (2-ene-2027) — sala de museo de día, terracota, azul marino y dorado
+MINI_Y.update({"toca_mu": 520, "cartel_mu": 560, "guardia_mu": 380, "retratos_mu": 480, "marco_mu": 420, "toca2_mu": 520, "corre_mu": 600})
+MU_PARED, MU_PARED_O = (206, 112, 82), (184, 94, 68)
+MU_SUELO, MU_SUELO_L = (44, 56, 92), (62, 76, 118)
+MU_ORO, MU_ORO_O = (230, 184, 72), (170, 124, 40)
+MU_CREMA = (246, 236, 214)
+MU_DAMA = {"piel": (240, 206, 180), "piel_s": (214, 172, 146), "pelo": (150, 60, 30), "peinado": "largo", "camiseta": (40, 100, 80), "pantalon": (40, 60, 50)}
+MU_FONDOS = [(70, 86, 60), (96, 70, 50), (60, 70, 96), (110, 90, 50), (80, 60, 80), (56, 80, 80)]
+
+def _sala_mu(img, t, suelo=1250, cuadritos=True, puerta=False):
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, suelo], fill=MU_PARED)
+    for j in range(7): d.line([(j*180+40, 0), (j*180+40, suelo)], fill=MU_PARED_O, width=3)
+    d.rectangle([0, 0, W, 90], fill=MU_CREMA); d.rectangle([0, 90, W, 110], fill=MU_ORO_O)
+    for x in (200, 540, 880):  # focos del techo
+        d.polygon([(x-30, 110), (x+30, 110), (x+14, 150), (x-14, 150)], fill=(60, 60, 66))
+        capa(img, lambda d_, x=x: d_.polygon([(x-14, 150), (x+14, 150), (x+200, suelo), (x-200, suelo)], fill=(255, 246, 220, 38)), blur=20)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, suelo-120, W, suelo], fill=MU_CREMA); d.rectangle([0, suelo-126, W, suelo-114], fill=MU_ORO_O)
+    if puerta:
+        d.rectangle([400, suelo-620, 680, suelo], fill=(120, 74, 46)); d.rectangle([420, suelo-600, 660, suelo], fill=(140, 88, 56))
+        d.rectangle([530, suelo-600, 550, suelo], fill=(120, 74, 46)); d.ellipse([500, suelo-330, 520, suelo-310], fill=MU_ORO)
+        d.rounded_rectangle([430, suelo-700, 650, suelo-640], radius=14, fill=(40, 150, 80)); d.text((540, suelo-670), "SALIDA", font=F(FX, 34), fill=(255, 255, 255), anchor="mm")
+    elif cuadritos:
+        for i, (x0, y0, w_, h_) in enumerate(((60, 330, 240, 300), (780, 300, 250, 340))):
+            _marco_mu(d, x0, y0, x0+w_, y0+h_)
+            d.rectangle([x0+24, y0+24, x0+w_-24, y0+h_-24], fill=(130, 190, 220))
+            d.polygon([(x0+24, y0+h_-24), (x0+w_*0.45, y0+h_*0.45), (x0+w_-24, y0+h_-24)], fill=(80, 140, 80))
+            d.ellipse([x0+w_-90, y0+50, x0+w_-50, y0+90], fill=(250, 220, 90))
+    d.rectangle([0, suelo, W, H], fill=MU_SUELO)
+    for j in range(9): d.line([(540+(j-4)*60, suelo), (540+(j-4)*300, H)], fill=MU_SUELO_L, width=3)
+    for j in range(6): d.line([(0, suelo+j*j*22+10), (W, suelo+j*j*22+10)], fill=MU_SUELO_L, width=2)
+    d.rectangle([180, suelo+220, 900, suelo+250], fill=(150, 30, 40))  # cordón rojo
+    return ImageDraw.Draw(img)
+
+def _marco_mu(d, x0, y0, x1, y1, g=22):
+    d.rectangle([x0, y0, x1, y1], fill=MU_ORO); d.rectangle([x0+g*0.35, y0+g*0.35, x1-g*0.35, y1-g*0.35], outline=MU_ORO_O, width=max(2, int(g*0.2)))
+    d.rectangle([x0+g, y0+g, x1-g, y1-g], fill=MU_ORO_O)
+
+def _retrato(img, x0, y0, x1, y1, sp, t, fondo=(70, 86, 60), mira=(0, 0.3), cierre=0.0, sonrisa=None, miedo=0.2, gotas=0.0, vacio=False, g=None):
+    d = ImageDraw.Draw(img); w_ = x1-x0; g = g or max(12, int(w_*0.07))
+    _marco_mu(d, x0, y0, x1, y1, g)
+    d.rectangle([x0+g+4, y0+g+4, x1-g-4, y1-g-4], fill=fondo)
+    if vacio: return
+    cx, r = (x0+x1)/2, w_*0.2; cy = y0+(y1-y0)*0.42
+    d.chord([cx-r*2.1, cy+r*1.2, cx+r*2.1, y1-g+r*1.6], 180, 360, fill=T(sp.get("camiseta", (60, 60, 80))))
+    d.rectangle([cx-r*0.32, cy+r*0.6, cx+r*0.32, cy+r*1.35], fill=T(sp.get("piel_s", (140, 88, 62))))
+    cara(img, cx, cy, r, sp, miedo=miedo, mira=mira, cierre=cierre, sonrisa=sonrisa, gotas=gotas, t=t)
+    d = ImageDraw.Draw(img)
+    d.rectangle([x0, y1-g, x1, y1], fill=MU_ORO)  # el borde de abajo tapa el busto
+    d.rectangle([x0+g*0.35, y1-g, x1-g*0.35, y1-g*0.35], outline=MU_ORO_O, width=max(2, int(g*0.2)))
+
+def _mano_mu(d, tx, ty, s, manga):
+    """Brazo que entra desde abajo a la derecha y toca con el índice en (tx, ty)."""
+    pr = prota(); piel = T(pr.get("piel", (230, 190, 160)))
+    bx, by = tx+260*s, ty+700*s
+    d.line([(bx, by), (tx+60*s, ty+140*s)], fill=manga, width=int(110*s))
+    d.ellipse([tx-10*s, ty+40*s, tx+130*s, ty+190*s], fill=piel)
+    d.line([(tx+30*s, ty+80*s), (tx, ty)], fill=piel, width=int(34*s))
+    d.ellipse([tx-17*s, ty-17*s, tx+17*s, ty+17*s], fill=piel)
+
+def _ondas(img, x, y, k0, k):
+    if k <= k0: return
+    for j in range(3):
+        f = ((k-k0)*2.2-j*0.18)
+        if 0 < f < 1:
+            r = 20+f*300
+            capa(img, lambda d_, r=r, f=f: d_.ellipse([x-r, y-r*0.8, x+r, y+r*0.8], outline=(255, 250, 220, int(200*(1-f))), width=8))
+
+def esc_toca_mu(e, t, k):
+    """Tu dedo toca sin querer el retrato de una dama; el lienzo hace ondas como el agua y ella PARPADEA y te mira."""
+    q = e.get("cuando", 0.45)
+    img = Image.new("RGB", (W, H)); _sala_mu(img, t, cuadritos=False)
+    parp = 1.0 if q < k < q+0.05 else 0.0
+    vivo = k > q
+    _retrato(img, 150, 240, 930, 1300, MU_DAMA, t, mira=(math.sin(t*1.3)*0.3, 0.5) if vivo else (-0.6, 0.0), cierre=parp, miedo=0.1)
+    tx, ty = 640, 1080
+    a = ease(k/0.3)
+    _ondas(img, tx, ty, 0.3, k)
+    d = ImageDraw.Draw(img)
+    pr = prota(); manga = T(pr.get("chaqueta") or pr.get("camiseta", (200, 200, 60)))
+    _mano_mu(d, tx+(1-a)*160, ty+(1-a)*600, 1.1, manga)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.02+0.16*ease((k-0.3)/0.7)+0.04*golpe, 0.5, 0.42, dx=math.sin(t*40)*8*golpe), e, k, q, 0.1)
+
+def esc_cartel_mu(e, t, k):
+    """Primer plano de la placa: «NO TOCAR · La última persona que lo tocó sigue dentro». Detrás, desenfocado, el guardia serio."""
+    img = Image.new("RGB", (W, H)); _sala_mu(img, t)
+    cuerpo(img, 760, 560, 0.75, malo(), mira=(-0.4, 0.2), sonrisa=0.1, cierre=0.0, t=t)
+    img = img.filter(ImageFilter.GaussianBlur(7)); d = ImageDraw.Draw(img)
+    a = ease(k/0.15); y = 700+(1-a)*80
+    d.rounded_rectangle([110, y, 970, y+560], radius=30, fill=MU_CREMA, outline=MU_ORO_O, width=10)
+    d.text((540, y+110), "NO TOCAR", font=F(FX, 110), fill=(200, 30, 40), anchor="mm")
+    d.line([(200, y+200), (880, y+200)], fill=MU_ORO_O, width=4)
+    for j, lin in enumerate(("La última persona", "que lo tocó", "sigue dentro.")):
+        b = ease((k-0.25-j*0.1)/0.08)
+        if b > 0: d.text((540, y+290+j*80), lin, font=F(FB, 56), fill=tuple(int(40+(1-b)*200) for _ in range(3)), anchor="mm")
+    return rojo(zoom(img, 1.0+0.1*ease(k), 0.5, 0.6, dx=math.sin(t*0.8)*8), e, k, 0.6, 0.1)
+
+def esc_guardia_mu(e, t, k):
+    """El guardia (cara de malo) cierra la puerta con llave y viene hacia ti despacio, haciendo sonar las llaves."""
+    img = Image.new("RGB", (W, H)); _sala_mu(img, t, puerta=True)
+    d = ImageDraw.Draw(img)
+    if k < 0.22: brillo(img, 540, 920, 120, (255, 240, 180), 0.5*max(0, 1-abs(k-0.15)/0.05))
+    a = ease((k-0.2)/0.6); s = 0.6+0.9*a
+    top = 640-380*a
+    cuerpo(img, 540+math.sin(t*0.6)*16, top, s, malo(), fase=t*4, anda=1.0 if 0.2 < k < 0.8 else 0.0, mira=(0, 0.3), sonrisa=0.9, cierre=0.0, t=t)
+    d = ImageDraw.Draw(img)
+    hx, hy = 540+98*s+6*s, top+95*s+345*s
+    d.ellipse([hx-30*s, hy, hx+30*s, hy+60*s], outline=(200, 200, 206), width=max(2, int(8*s)))
+    for j in range(4):
+        an = 1.2+j*0.35+math.sin(t*10+j)*0.2
+        d.line([(hx, hy+50*s), (hx+math.cos(an)*70*s, hy+50*s+math.sin(an)*70*s)], fill=MU_ORO, width=max(2, int(12*s)))
+    return rojo(zoom(img, 1.0+0.12*ease((k-0.5)/0.5), 0.5, 0.4), e, k, 0.5)
+
+def esc_retratos_mu(e, t, k):
+    """Giro de grupo: los seis retratos de la pared giran los ojos hacia ti A LA VEZ (cara de malo) y dicen «SIÉNTATE». Todos menos la dama del cuadro que tocaste, que llora."""
+    q = e.get("cuando", 0.25)
+    img = Image.new("RGB", (W, H)); _sala_mu(img, t, suelo=1500, cuadritos=False)
+    giro = k > q
+    pos = [(70, 200), (390, 170), (710, 200), (70, 800), (390, 770), (710, 800)]
+    for i, (x0, y0) in enumerate(pos):
+        w_, h_ = 300, 420
+        if i == 4:
+            _retrato(img, x0, y0, x0+w_, y0+h_, MU_DAMA, t, fondo=MU_FONDOS[0], mira=(0, 0.4), miedo=1.0, gotas=1.0 if giro else 0.0, cierre=parpadeo(t, 2.0))
+            continue
+        sp = dict(gente(77, i))
+        if giro: sp["malo"] = True
+        mira0 = ((-0.8, 0), (0.8, -0.2), (-0.6, 0.3), (0.7, 0.2), (0, 0), (-0.8, -0.3))[i]
+        _retrato(img, x0, y0, x0+w_, y0+h_, sp, t, fondo=MU_FONDOS[(i+1) % 6], mira=(0, 0.45) if giro else mira0, sonrisa=0.1, cierre=0.0)
+    b = ease((k-q-0.08)/0.1)
+    if b > 0 and k < 0.75:
+        capa(img, lambda d_: d_.rounded_rectangle([200, 638, 880, 752], radius=50, fill=(255, 255, 255, int(235*b))))
+        ImageDraw.Draw(img).text((540, 695), "«SIÉNTATE»", font=F(FX, 76), fill=(200, 20, 30), anchor="mm")
+    golpe = max(0, 1-abs(k-q)/0.05)
+    fy = 0.45+0.25*ease((k-0.75)/0.25)
+    return rojo(zoom(img, 1.02+0.1*ease(k)+0.05*golpe+0.25*ease((k-0.75)/0.25), 0.5, fy, dx=math.sin(t*40)*10*golpe), e, k, q, 0.14)
+
+def esc_marco_mu(e, t, k):
+    """La dama ya no está en su cuadro: en el lienzo se pinta tu cara pincelada a pincelada. Y a tu lado aparece ella, con tu chaqueta puesta, sonriendo."""
+    q = e.get("cuando", 0.6)
+    vacio = Image.new("RGB", (W, H)); _sala_mu(vacio, t, cuadritos=False)
+    lleno = vacio.copy()
+    _retrato(vacio, 150, 240, 930, 1300, {}, t, vacio=True)
+    pr = dict(prota())
+    _retrato(lleno, 150, 240, 930, 1300, pr, t, mira=(0, 0.3), miedo=1.0, cierre=0.0)
+    n = int(110*ease(k/(q*0.9)))
+    mask = Image.new("L", (W, H), 0); md = ImageDraw.Draw(mask); rg = rnd(12)
+    for i in range(110):
+        x, y, an = rg.uniform(200, 880), rg.uniform(300, 1260), rg.uniform(-0.6, 0.6)
+        if i < n: md.line([(x-170*math.cos(an), y-170*math.sin(an)), (x+170*math.cos(an), y+170*math.sin(an))], fill=255, width=120)
+    if k >= q*0.9: md.rectangle([0, 0, W, H], fill=255)
+    img = Image.composite(lleno, vacio, mask.filter(ImageFilter.GaussianBlur(6)))
+    if k > 0.05:  # pincel invisible
+        if k < q*0.9: brillo(img, 540+math.sin(t*9)*220, 760+math.cos(t*7)*300, 60, (255, 250, 220), 0.5)
+    if k > q:
+        a = ease((k-q)/0.25)
+        dama = dict(MU_DAMA, chaqueta=T(pr.get("chaqueta") or (70, 110, 170)), malo=True)
+        cuerpo(img, 1300-a*460, 900, 1.2, dama, mira=(-0.5, 0.2), sonrisa=0.9, cierre=0.0, t=t)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.02+0.06*ease(k)+0.04*golpe, 0.5, 0.42, dx=math.sin(t*40)*10*golpe), e, k, q, 0.16)
+
+def esc_toca2_mu(e, t, k):
+    """Opción A: tu dedo se acerca al retrato de un señor mayor, que te mira esperando."""
+    img = Image.new("RGB", (W, H)); _sala_mu(img, t, cuadritos=False)
+    sp = {"piel": (226, 190, 160), "piel_s": (198, 158, 128), "pelo": (200, 200, 206), "peinado": "corto", "camiseta": (90, 40, 50)}
+    _retrato(img, 150, 240, 930, 1300, sp, t, fondo=(60, 70, 96), mira=(0, 0.5), miedo=0.6)
+    d = ImageDraw.Draw(img); pr = prota(); a = 0.6+0.4*math.sin(t*2)
+    _mano_mu(d, 640+(1-a)*100, 1080+(1-a)*300, 1.1, T(pr.get("chaqueta") or pr.get("camiseta", (200, 200, 60))))
+    return zoom(img, 1.04+0.04*k, 0.5, 0.45)
+
+def esc_corre_mu(e, t, k):
+    """Opción B: la dama, con tu chaqueta, corre hacia la puerta de SALIDA al fondo de la sala."""
+    img = Image.new("RGB", (W, H)); _sala_mu(img, t, puerta=True)
+    pr = prota(); dama = dict(MU_DAMA, chaqueta=T(pr.get("chaqueta") or (70, 110, 170)), malo=True)
+    cuerpo(img, 540+math.sin(t*1.5)*60, 760, 0.55, dama, fase=t*9, anda=1.0, mira=(0.5, 0.1), sonrisa=0.9, cierre=0.0, pose="corre", t=t)
+    return zoom(img, 1.04+0.06*k, 0.5, 0.5, dy=math.sin(t*9)*8)
+
+ESC.update({"toca_mu": esc_toca_mu, "cartel_mu": esc_cartel_mu, "guardia_mu": esc_guardia_mu, "retratos_mu": esc_retratos_mu,
+            "marco_mu": esc_marco_mu, "toca2_mu": esc_toca2_mu, "corre_mu": esc_corre_mu})
+_fondo_antes_mu = fondo
+def fondo(nom, t):
+    if nom == "museo":
+        img = Image.new("RGB", (W, H)); _sala_mu(img, t); return img
+    return _fondo_antes_mu(nom, t)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":

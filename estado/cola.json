@@ -1517,6 +1517,16 @@
    "guion": "guiones/boda_p2.json",
    "media_id": "18135921436836854",
    "publicado": "2027-01-02 15:00"
+  },
+  {
+   "slug": "museo_p1",
+   "serie": "El museo",
+   "parte": 1,
+   "publicar": "2027-01-02 19:00",
+   "estado": "pendiente",
+   "video": "videos/museo_p1.mp4",
+   "miniatura": "videos/museo_p1.jpg",
+   "guion": "guiones/museo_p1.json"
   }
  ]
 }

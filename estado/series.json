@@ -2915,6 +2915,97 @@
    "nota": "Historia NUEVA creada el 1-ene-2027 a las 15:05 por la ejecución de las 14:50 (El aeropuerto P1 no cumple 18 h hasta las 06:00 del 2-ene). Escenas: ramo_bd, tarjeta_bd, novio_bd, invitados_bd, velo_bd, corre_bd, lanza_bd; fondo boda; ayudantes _jardin, _arco, _novia (vestido y velo), _ramo. Cerrar en 3 partes.",
    "publicada_ultima": "2027-01-02 15:00",
    "opcion_p1": "B (lanzar el ramo, 32 ❤️ + 2 comentarios frente a 2)"
+  },
+  {
+   "serie": "El museo",
+   "slug": "museo",
+   "paleta": "museo-terracota-azul-dorado (paredes terracota, zócalo crema, suelo azul marino, marcos dorados, cordón rojo)",
+   "estilo": "2d-dia",
+   "ultima_parte": 0,
+   "estado": "activa",
+   "media_ids": {},
+   "comentarios": {},
+   "protagonista": {
+    "sexo": "hombre",
+    "piel": [
+     238,
+     200,
+     172
+    ],
+    "piel_s": [
+     210,
+     166,
+     138
+    ],
+    "pelo": [
+     170,
+     96,
+     40
+    ],
+    "peinado": "rizos",
+    "camiseta": [
+     248,
+     204,
+     60
+    ],
+    "chaqueta": [
+     70,
+     110,
+     170
+    ],
+    "pantalon": [
+     50,
+     56,
+     70
+    ]
+   },
+   "malo": {
+    "sexo": "hombre",
+    "piel": [
+     214,
+     170,
+     130
+    ],
+    "piel_s": [
+     186,
+     140,
+     104
+    ],
+    "pelo": [
+     150,
+     150,
+     156
+    ],
+    "peinado": "corto",
+    "gorra": [
+     30,
+     40,
+     70
+    ],
+    "camiseta": [
+     230,
+     230,
+     236
+    ],
+    "chaqueta": [
+     34,
+     46,
+     84
+    ],
+    "pantalon": [
+     34,
+     46,
+     84
+    ],
+    "malo": true
+   },
+   "aliado": "Número desconocido por el móvil («No mires a los cuadros a los ojos. Busca el marco vacío. Soy la del cuadro»): la dama pelirroja del retrato que tocaste. Resulta que te usó: sale del cuadro y tú te quedas dentro.",
+   "trama": "Museo de día. Protagonista: chico de pelo castaño rojizo rizado, camiseta amarilla y chaqueta vaquera azul. Regla rota sin querer: tocas un cuadro (una dama pelirroja de verde) y ella parpadea; la placa dice «No tocar. La última persona que lo tocó sigue dentro». El guardia (gorra y uniforme azul marino, pelo gris, cara de malo) cierra la puerta con llave: «Tranquilo. Ahora posas tú». Giro de grupo: los seis retratos giran los ojos a la vez y dicen «Siéntate», menos la dama, que llora. Giro final: su cuadro está vacío, una mano invisible pinta tu cara en el lienzo y ella, fuera, con tu chaqueta puesta: «Gracias por tocar. Llevaba cien años esperando».",
+   "opciones_final": {
+    "A": "Tocas otro retrato para cambiarte por el que hay dentro",
+    "B": "Corres detrás de ella antes de que salga del museo"
+   },
+   "nota": "Historia NUEVA creada el 2-ene-2027 a las 15:10 por la ejecución de las 14:50 (El aeropuerto P2 y La boda P2 no cumplen 18 h). Escenas: toca_mu, cartel_mu, guardia_mu, retratos_mu, marco_mu, toca2_mu, corre_mu; fondo museo; ayudantes _sala_mu, _marco_mu, _retrato, _mano_mu. Cerrar en 3 partes."
   }
  ]
 }
