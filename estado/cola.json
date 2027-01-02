@@ -1523,10 +1523,16 @@
    "serie": "El museo",
    "parte": 1,
    "publicar": "2027-01-02 19:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "video": "videos/museo_p1.mp4",
    "miniatura": "videos/museo_p1.jpg",
-   "guion": "guiones/museo_p1.json"
+   "guion": "guiones/museo_p1.json",
+   "media_id": "18124874701785675",
+   "publicado": "2027-01-02 19:00",
+   "comentarios": {
+    "A": "18665567599005667",
+    "B": "18666779569040507"
+   }
   }
  ]
 }

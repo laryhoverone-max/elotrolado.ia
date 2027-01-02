@@ -2921,10 +2921,17 @@
    "slug": "museo",
    "paleta": "museo-terracota-azul-dorado (paredes terracota, zócalo crema, suelo azul marino, marcos dorados, cordón rojo)",
    "estilo": "2d-dia",
-   "ultima_parte": 0,
+   "ultima_parte": 1,
    "estado": "activa",
-   "media_ids": {},
-   "comentarios": {},
+   "media_ids": {
+    "1": "18124874701785675"
+   },
+   "comentarios": {
+    "1": {
+     "A": "18665567599005667",
+     "B": "18666779569040507"
+    }
+   },
    "protagonista": {
     "sexo": "hombre",
     "piel": [
@@ -3005,7 +3012,8 @@
     "A": "Tocas otro retrato para cambiarte por el que hay dentro",
     "B": "Corres detrás de ella antes de que salga del museo"
    },
-   "nota": "Historia NUEVA creada el 2-ene-2027 a las 15:10 por la ejecución de las 14:50 (El aeropuerto P2 y La boda P2 no cumplen 18 h). Escenas: toca_mu, cartel_mu, guardia_mu, retratos_mu, marco_mu, toca2_mu, corre_mu; fondo museo; ayudantes _sala_mu, _marco_mu, _retrato, _mano_mu. Cerrar en 3 partes."
+   "nota": "Historia NUEVA creada el 2-ene-2027 a las 15:10 por la ejecución de las 14:50 (El aeropuerto P2 y La boda P2 no cumplen 18 h). Escenas: toca_mu, cartel_mu, guardia_mu, retratos_mu, marco_mu, toca2_mu, corre_mu; fondo museo; ayudantes _sala_mu, _marco_mu, _retrato, _mano_mu. Cerrar en 3 partes.",
+   "ultima_publicacion": "2027-01-02 19:00"
   }
  ]
 }
