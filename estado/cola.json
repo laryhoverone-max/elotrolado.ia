@@ -1493,6 +1493,16 @@
     "A": "17985323273922024",
     "B": "18154015990605731"
    }
+  },
+  {
+   "slug": "aeropuerto_p2",
+   "serie": "El aeropuerto",
+   "parte": 2,
+   "publicar": "2027-01-02 12:00",
+   "estado": "pendiente",
+   "video": "videos/aeropuerto_p2.mp4",
+   "miniatura": "videos/aeropuerto_p2.jpg",
+   "guion": "guiones/aeropuerto_p2.json"
   }
  ]
 }

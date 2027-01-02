@@ -7495,6 +7495,101 @@ def fondo(nom, t):
     return _fondo_antes_bd(nom, t)
 
 
+# ---------- El aeropuerto P2 (2-ene) ----------
+MINI_Y.update({"corre_cinta_ae": 640, "etiquetas_ae": 560, "salida_ae": 420, "naranjas_ae": 620, "dormido_ae": 1050})
+
+def _maleta(d, x, y, s, col, etiqueta=None):
+    d.rounded_rectangle([x-90*s, y-100*s, x+90*s, y+100*s], radius=int(26*s), fill=col)
+    d.rounded_rectangle([x-30*s, y-130*s, x+30*s, y-95*s], radius=int(10*s), outline=(40, 40, 46), width=max(2, int(8*s)))
+    if etiqueta:
+        d.rounded_rectangle([x-70*s, y-20*s, x+70*s, y+40*s], radius=int(8*s), fill=(255, 255, 255))
+        d.text((x, y+10*s), etiqueta, font=F(FX, int(26*s)), fill=(210, 30, 40), anchor="mm")
+
+def esc_corre_cinta_ae(e, t, k):
+    """Saltas a la cinta de las maletas y corres por encima entre maletas de colores; la cinta tira hacia atrás."""
+    img = Image.new("RGB", (W, H)); _terminal(img, t, asientos=False, avion=False); d = ImageDraw.Draw(img)
+    _cartel_ae(d, 540, 300, 460, 140, "SALIDA →", col=(40, 160, 80))
+    d.rounded_rectangle([-40, 1300, W+40, 1620], radius=60, fill=(60, 66, 76)); d.rectangle([-40, 1350, W+40, 1570], fill=(36, 40, 48))
+    for j in range(14):
+        xx = (j*90-t*300) % (W+90)-45; d.line([(xx, 1350), (xx, 1570)], fill=(54, 58, 68), width=4)
+    cols = [(220, 60, 60), (60, 120, 220), (250, 196, 40), (60, 170, 110), (180, 80, 180)]
+    for i in range(6):
+        x = (i*260-t*220) % (W+400)-200
+        if abs(x-540) < 140: continue
+        _maleta(d, x, 1290, 0.9, cols[i % 5], "TU NOMBRE" if k > 0.5 else None)
+    cuerpo(img, 540, 760+math.sin(t*12)*10, 0.75, prota(), fase=t*12, anda=1.0, mira=(0.2, -0.1), miedo=0.9, pose="corre", t=t)
+    return rojo(zoom(img, 1.04+0.06*k, 0.5, 0.55, dy=math.sin(t*12)*6), e, k, 0.6)
+
+def esc_etiquetas_ae(e, t, k):
+    """Primer plano de las maletas: todas llevan la misma etiqueta con tu nombre y «ASIENTO 0». Se van sumando una tras otra."""
+    img = Image.new("RGB", (W, H)); _terminal(img, t, asientos=False, avion=False)
+    img = img.filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(img)
+    cols = [(220, 60, 60), (60, 120, 220), (250, 196, 40), (60, 170, 110), (180, 80, 180), (240, 130, 40)]
+    n = int(1+11*ease(k/0.8))
+    for i in range(n):
+        x, y = 200+(i % 3)*340, 560+(i//3)*300
+        _maleta(d, x+math.sin(t*2+i)*6, y, 1.05, cols[i % 6], "ASIENTO 0")
+    return rojo(zoom(img, 1.0+0.08*ease(k), 0.5, 0.5), e, k, 0.5)
+
+def esc_salida_ae(e, t, k):
+    """Empujas la puerta de SALIDA, se abre con luz blanca… y al otro lado vuelve a estar el cartel «PUERTA 0» y tu asiento."""
+    q = e.get("cuando", 0.45)
+    img = Image.new("RGB", (W, H))
+    if k < q:
+        _terminal(img, t, asientos=False, avion=False); d = ImageDraw.Draw(img)
+        a = ease(k/q)
+        d.rectangle([300, 500, 780, 1400], fill=(60, 66, 76))
+        d.rectangle([320, 520, 760, 1400], fill=(250, 250, 240))
+        d.rectangle([320+440*a*0.9, 520, 760, 1400], fill=(200, 206, 216))
+        _cartel_ae(d, 540, 400, 460, 140, "SALIDA →", col=(40, 160, 80))
+        brillo(img, 540, 900, 300*a+60, (255, 255, 240), 0.5*a)
+        z = 1.0+0.5*ease(k/q)
+    else:
+        _terminal(img, t); d = ImageDraw.Draw(img)
+        _cartel_ae(d, 540, 250, 420, 130, "PUERTA 0")
+        cuerpo(img, 540, 820, 0.7, dict(prota(), chaqueta=None), mira=(math.sin(t*2)*0.8, 0.1), miedo=1.0, t=t)
+        z = 1.02+0.05*ease((k-q)/0.5)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, z, 0.5, 0.5, dx=math.sin(t*40)*10*golpe), e, k, q, 0.14)
+
+def esc_naranjas_ae(e, t, k):
+    """Giro de grupo: los asientos de la sala están llenos de gente con chaqueta naranja como la tuya; se levantan A LA VEZ con cara de malo. Todos menos uno, que sigue dormido en la fila de delante."""
+    q = e.get("cuando", 0.35)
+    img = Image.new("RGB", (W, H)); _terminal(img, t, asientos=False); d = ImageDraw.Draw(img)
+    _cartel_ae(d, 540, 250, 420, 130, "PUERTA 0")
+    arriba = ease((k-q)/0.08)
+    for fila, (yb, s) in enumerate(((1380, 0.5), (1560, 0.62))):
+        for i in range(-3, 4):
+            if fila == 1 and i == 0: continue
+            x = 540+i*150*(s/0.5)
+            sp = dict(gente(91+fila, i+3), chaqueta=(240, 130, 40))
+            if k > q: sp["malo"] = True
+            top = yb-1240*s+ (1-arriba)*260*s
+            cuerpo(img, x, top, s, sp, mira=(0, 0.1), sonrisa=0.85 if k > q else None, cierre=0.0 if k > q else 1.0, t=t)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([430, 1300, 650, 1480], radius=30, fill=AE_TURQ)
+    d.rounded_rectangle([420, 1460, 660, 1530], radius=20, fill=AE_TURQ_O)
+    sp = dict(prota()); sentado(img, 540, 1470, 0.62, sp, t, mira=(0, 0.3), cierre=1.0)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.02+0.08*ease(k)+0.04*golpe, 0.5, 0.55, dx=math.sin(t*40)*10*golpe), e, k, q, 0.16)
+
+def esc_dormido_ae(e, t, k):
+    """Te acercas al único que sigue dormido: tiene tu cara. En la mano, su tarjeta: ASIENTO 0."""
+    q = e.get("cuando", 0.4)
+    img = Image.new("RGB", (W, H)); _terminal(img, t, asientos=False)
+    img = img.filter(ImageFilter.GaussianBlur(5)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle([190, 1100, 890, 1500], radius=60, fill=AE_TURQ)
+    d.rounded_rectangle([160, 1440, 920, 1620], radius=40, fill=AE_TURQ_O)
+    sentado(img, 540, 1500, 1.15, prota(), t, mira=(0, 0.4), cierre=1.0 if k < 0.93 else 0.0)
+    if k > q:
+        a = ease((k-q)/0.2); _tarjeta(img, 540, 1750-120*a, 0.75, k, t, aviso=1.0)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.0+0.22*ease(k/0.8), 0.5, 0.4, dx=math.sin(t*40)*8*golpe), e, k, q, 0.16)
+
+ESC.update({"corre_cinta_ae": esc_corre_cinta_ae, "etiquetas_ae": esc_etiquetas_ae, "salida_ae": esc_salida_ae,
+            "naranjas_ae": esc_naranjas_ae, "dormido_ae": esc_dormido_ae})
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":
