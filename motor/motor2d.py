@@ -7590,6 +7590,101 @@ ESC.update({"corre_cinta_ae": esc_corre_cinta_ae, "etiquetas_ae": esc_etiquetas_
             "naranjas_ae": esc_naranjas_ae, "dormido_ae": esc_dormido_ae})
 
 
+# ---------- La boda P2 (2-ene) ----------
+MINI_Y.update({"lanza2_bd": 620, "joven_bd": 420, "aplauden_bd": 620, "manos_bd": 700, "novio2_bd": 420})
+BD_ANCIANA = {"piel": (232, 196, 170), "piel_s": (204, 166, 140), "pelo": (230, 230, 236), "peinado": "rizos", "camiseta": (150, 120, 190), "pantalon": (90, 70, 110)}
+
+def _mezcla(a, b, f): return tuple(int(x+(y-x)*f) for x, y in zip(a, b))
+
+def esc_lanza2_bd(e, t, k):
+    """Lanzas el ramo: vuela en arco por encima de las sillas hacia la última fila y lo coge la anciana de pelo blanco."""
+    q = e.get("cuando", 0.55)
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=900, arco=False)
+    a = ease(k/q)
+    sp = dict(BD_ANCIANA)
+    cuerpo(img, 540, 640, 0.55, sp, mira=(0, -0.6) if k < q else (0, 0.2), miedo=0.2, pose="prismaticos" if k > q else "de_pie", t=t, sonrisa=0.6 if k > q else None)
+    d = ImageDraw.Draw(img)
+    rx = 540+math.sin(t*3)*20*(1-a); ry = 1700-a*1000-math.sin(a*math.pi)*350
+    _ramo(d, rx, ry, 1.3-0.6*a, t)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.0+0.25*ease((k-q)/0.4)+0.04*golpe, 0.5, 0.45-0.1*ease((k-q)/0.4), dx=math.sin(t*40)*8*golpe), e, k, q, 0.1)
+
+def esc_joven_bd(e, t, k):
+    """La anciana, con el ramo, rejuvenece: el pelo blanco se vuelve castaño, se endereza y sonríe con cara de malo."""
+    q = e.get("cuando", 0.3)
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=1000, arco=False, sillas=False)
+    img = img.filter(ImageFilter.GaussianBlur(3))
+    f = ease((k-q*0.5)/0.5)
+    sp = dict(BD_ANCIANA); sp["pelo"] = _mezcla((230, 230, 236), (120, 70, 40), f); sp["peinado"] = "rizos" if f < 0.5 else "largo"
+    if f > 0.6: sp["malo"] = True
+    cuerpo(img, 540, 560-60*f, 1.15, sp, mira=(0, 0.2), miedo=0.2, sonrisa=0.9 if f > 0.6 else 0.2, cierre=0.0 if f > 0.6 else parpadeo(t, 2.0), t=t)
+    d = ImageDraw.Draw(img); _ramo(d, 700, 1250-60*f, 0.9, t)
+    for i in range(10):
+        if f <= 0 or f >= 1: break
+        an = i*0.63+t*2; brillo(img, 540+math.cos(an)*300, 800+math.sin(an)*300, 60, (255, 240, 200), 0.4*math.sin(f*math.pi))
+    return rojo(zoom(img, 1.0+0.1*ease(k), 0.5, 0.35), e, k, 0.5)
+
+def esc_aplauden_bd(e, t, k):
+    """Giro de grupo: los invitados de pie se giran A LA VEZ hacia ti y aplauden (cara de malo); el novio, en medio, tiembla de miedo."""
+    q = e.get("cuando", 0.3)
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=900, sillas=False)
+    giro = k > q
+    for fila, (xs, top0, s) in enumerate((((150, 390, 690, 930), 760, 0.6), ((120, 340, 740, 960), 980, 0.85))):
+        for i, x in enumerate(xs):
+            sp = dict(gente(63, fila*5+i))
+            if giro: sp["malo"] = True
+            cuerpo(img, x, top0, s, sp, mira=(0, 0.2) if giro else (-0.8, -0.2), sonrisa=0.85 if giro else None,
+                   pose="tapa" if (giro and math.sin(t*8) > 0) else "de_pie", cierre=0.0 if giro else parpadeo(t, 2.6+i*0.3), t=t)
+    m = dict(malo()); m["malo"] = False
+    cuerpo(img, 540+math.sin(t*30)*4*(1 if giro else 0), 1000, 0.95, m, mira=(math.sin(t*5)*0.6, 0.2), miedo=1.0, sonrisa=-0.5, t=t)
+    if giro and math.sin(t*8) > 0.9: brillo(img, 540, 900, 500, (255, 255, 255), 0.15)
+    golpe = max(0, 1-abs(k-q)/0.05)
+    return rojo(zoom(img, 1.04+0.1*ease(k)+0.05*golpe, 0.5, 0.6, dx=math.sin(t*40)*10*golpe), e, k, q, 0.14)
+
+def esc_manos_bd(e, t, k):
+    """Primer plano de tus manos: se llenan de arrugas y manchas; un mechón blanco cae por delante."""
+    q = e.get("cuando", 0.35)
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=1000, sillas=False)
+    img = img.filter(ImageFilter.GaussianBlur(8)); d = ImageDraw.Draw(img)
+    f = ease((k-q*0.6)/0.4)
+    pr = prota(); piel = _mezcla(T(pr["piel"]), (214, 190, 170), f*0.6)
+    for sx in (-1, 1):
+        x = 540+sx*230+math.sin(t*20)*4*f
+        d.rounded_rectangle([x-40, 1350, x+40, H+50], radius=30, fill=T(pr.get("camiseta", (150, 100, 200))))
+        d.rounded_rectangle([x-110, 980, x+110, 1380], radius=70, fill=piel)
+        for j, lg in enumerate((60, 10, 0, 40)):
+            jj = j if sx == 1 else 3-j
+            lg = (60, 10, 0, 40)[jj] if sx == 1 else (40, 0, 10, 60)[j]
+            d.rounded_rectangle([x-100+j*52, 770+lg, x-58+j*52, 1020], radius=21, fill=piel)
+        a1, a2 = x-sx*60, x-sx*150
+        d.polygon([(a1, 1060), (a1, 1160), (a2, 1010), (a2+sx*30, 980)], fill=piel)
+        d.ellipse([a2-30, 960, a2+30, 1030], fill=piel)
+        if f > 0:
+            col = _mezcla(piel, (150, 110, 90), f)
+            for j in range(6): d.arc([x-80, 1040+j*50, x+80, 1090+j*50], 200, 340, fill=col, width=4)
+            for j in range(4):
+                for r in range(3): d.line([(x-96+j*52, 830+r*60), (x-64+j*52, 835+r*60)], fill=col, width=4)
+            for j in range(5):
+                mx, my = x-60+((j*53) % 120), 1100+((j*71) % 200)
+                d.ellipse([mx-10, my-8, mx+10, my+8], fill=_mezcla(piel, (170, 120, 80), f*0.7))
+    g = ease((k-q-0.2)/0.3)
+    if g > 0:
+        for j in range(7):
+            xx = 380+j*14
+            pts = [(xx+math.sin(t*2+j+yy/200)*30, -20+yy*g) for yy in range(0, 901, 60)]
+            d.line(pts, fill=(236, 236, 240), width=16, joint="curve")
+    return rojo(zoom(img, 1.0+0.08*ease(k), 0.5, 0.5), e, k, q, 0.14)
+
+def esc_novio2_bd(e, t, k):
+    """Opción B: el novio, asustado, te tiende la mano."""
+    img = Image.new("RGB", (W, H)); _jardin(img, t, suelo=1000, sillas=False)
+    m = dict(malo()); m["malo"] = False
+    cuerpo(img, 540, 560, 1.15, m, mira=(0, 0.2), miedo=1.0, sonrisa=-0.4, pose="saluda", t=t)
+    return zoom(img, 1.02+0.06*k, 0.5, 0.4)
+
+ESC.update({"lanza2_bd": esc_lanza2_bd, "joven_bd": esc_joven_bd, "aplauden_bd": esc_aplauden_bd, "manos_bd": esc_manos_bd, "novio2_bd": esc_novio2_bd})
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--miniatura":

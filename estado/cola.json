@@ -1505,6 +1505,16 @@
    "guion": "guiones/aeropuerto_p2.json",
    "media_id": "18163826935518524",
    "publicado": "2027-01-02 12:12"
+  },
+  {
+   "slug": "boda_p2",
+   "serie": "La boda",
+   "parte": 2,
+   "publicar": "2027-01-02 15:00",
+   "estado": "pendiente",
+   "video": "videos/boda_p2.mp4",
+   "miniatura": "videos/boda_p2.jpg",
+   "guion": "guiones/boda_p2.json"
   }
  ]
 }

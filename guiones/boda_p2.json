@@ -1,0 +1,158 @@
+{
+ "serie": "La boda",
+ "parte": 2,
+ "salida": "boda_p2",
+ "estilo": "2d-dia",
+ "formato": "tu",
+ "luz": "dia",
+ "paleta": "boda-melocoton-oliva",
+ "protagonista": {
+  "sexo": "mujer",
+  "piel": [
+   206,
+   160,
+   120
+  ],
+  "piel_s": [
+   178,
+   132,
+   96
+  ],
+  "pelo": [
+   24,
+   20,
+   24
+  ],
+  "peinado": "largo",
+  "camiseta": [
+   150,
+   100,
+   200
+  ],
+  "pantalon": [
+   60,
+   50,
+   80
+  ]
+ },
+ "malo": {
+  "sexo": "hombre",
+  "piel": [
+   240,
+   210,
+   186
+  ],
+  "piel_s": [
+   212,
+   178,
+   154
+  ],
+  "pelo": [
+   220,
+   190,
+   110
+  ],
+  "peinado": "corto",
+  "camiseta": [
+   250,
+   250,
+   250
+  ],
+  "chaqueta": [
+   30,
+   30,
+   36
+  ],
+  "pantalon": [
+   30,
+   30,
+   36
+  ],
+  "malo": true
+ },
+ "escenas": [
+  {
+   "tipo": "lanza2_bd",
+   "cuando": 0.55,
+   "pills": [
+    [
+     "HABÉIS ESCOGIDO · B",
+     "azul"
+    ]
+   ],
+   "voz": "[excited] ¡Habéis escogido la B! [serious] Lanzas el ramo con todas tus fuerzas. Vuela por encima de las sillas… y lo coge la anciana de la última fila."
+  },
+  {
+   "tipo": "joven_bd",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "LA ANCIANA",
+     "rojo"
+    ]
+   ],
+   "voz": "Y empieza a cambiar. Las arrugas se le borran. El pelo blanco se vuelve castaño. Se pone de pie, recta, y sonríe."
+  },
+  {
+   "tipo": "movil",
+   "fondo": "boda",
+   "contacto": "Número desconocido",
+   "mensajes": [
+    "Cuarenta años en la última fila.",
+    "Gracias por soltarlo.",
+    "Ahora te toca a ti."
+   ],
+   "pills": [
+    [
+     "ERA ELLA",
+     "rojo"
+    ]
+   ],
+   "voz": "[nervous] Te vibra el móvil. El mismo número: «Cuarenta años en la última fila. Gracias por soltarlo. Ahora te toca a ti»."
+  },
+  {
+   "tipo": "aplauden_bd",
+   "cuando": 0.3,
+   "tension": true,
+   "pills": [
+    [
+     "TODOS A LA VEZ",
+     "rojo"
+    ]
+   ],
+   "voz": "[intense] Los invitados se giran a la vez y aplauden. Pero no la miran a ella. Te miran a ti. Todos menos el novio, que está temblando."
+  },
+  {
+   "tipo": "manos_bd",
+   "cuando": 0.35,
+   "tension": true,
+   "pills": [
+    [
+     "TUS AÑOS",
+     "rojo"
+    ]
+   ],
+   "voz": "Te miras las manos. Tienes arrugas. Un mechón blanco te cae sobre la cara. El ramo no le dio una boda. Le dio tus años."
+  },
+  {
+   "tipo": "eleccion",
+   "A": {
+    "titulo": "Le arrancas el ramo de las manos",
+    "imagen": "joven_bd"
+   },
+   "B": {
+    "titulo": "Le pides ayuda al novio",
+    "imagen": "novio2_bd"
+   },
+   "voz": "¿Qué haces? La A: corres y le arrancas el ramo antes de que acabe la música. O la B: le pides ayuda al novio, que tiembla tanto como tú. Vota con un me gusta en la A o en la B, y sígueme."
+  }
+ ],
+ "caption": "Lanzaste el ramo para librarte… y la anciana que lo cogió se llevó tus años. 💐\nLA BODA · Parte 2 (ganó la B: lanzas el ramo a otra invitada). ¿A o B? Vota con ❤️ en el comentario A o B. ¿A quién se lo habrías lanzado tú? Escríbelo. Envíaselo a esa amiga que siempre se pelea por el ramo.\n\n#historiasdeterror #terror #misterio #creepypasta #tueliges #historiasinteractivas #boda",
+ "comentario_A": "🅰️ La A · Corres y le arrancas el ramo antes de que acabe la música (dale ❤️ para votar)",
+ "comentario_B": "🅱️ La B · Le pides ayuda al novio, que tiembla tanto como tú (dale ❤️ para votar)",
+ "miniatura": {
+  "escena": 1,
+  "momento": 0.85
+ }
+}
