@@ -2719,15 +2719,20 @@
    "slug": "aeropuerto",
    "paleta": "aeropuerto-blanco-turquesa (terminal blanca, suelo gris, asientos turquesa, chaqueta naranja)",
    "estilo": "2d-dia",
-   "ultima_parte": 1,
+   "ultima_parte": 2,
    "estado": "activa",
    "media_ids": {
-    "1": "18650748403010888"
+    "1": "18650748403010888",
+    "2": "18163826935518524"
    },
    "comentarios": {
     "1": {
      "A": "18125970470103107",
      "B": "18021869177992318"
+    },
+    "2": {
+     "A": "18041838092912446",
+     "B": "17917962504656309"
     }
    },
    "protagonista": {
@@ -2800,17 +2805,21 @@
     "malo": true
    },
    "aliado": "Número desconocido por el móvil («No subas. No le des la tarjeta. Soy la del asiento uno»); la mujer de pelo blanco de la ventanilla 1 es la excepción del giro de grupo (dice que no con la mano).",
-   "trama": "Aeropuerto de día. Te despiertas en la puerta de embarque 0 (protagonista: chico de pelo negro, camiseta blanca, chaqueta naranja). Tarjeta: asiento 0, destino «Casa». Regla rota: «No se duerma en la puerta». El aeropuerto está vacío; en el panel todos los vuelos «Cancelado» menos el tuyo. La azafata (cara de malo, uniforme azul marino): «Los que se duermen embarcan primero». Giro de grupo: todos los pasajeros del avión giran la cabeza a la vez hacia ti, menos la de la ventanilla 1. Giro final: tu tarjeta ya dice «Tripulación» y la azafata lleva puesta tu chaqueta naranja (te cambia el sitio).",
+   "trama": "Aeropuerto de día. Te despiertas en la puerta de embarque 0 (protagonista: chico de pelo negro, camiseta blanca, chaqueta naranja). Tarjeta: asiento 0, destino «Casa». Regla rota: «No se duerma en la puerta». El aeropuerto está vacío; en el panel todos los vuelos «Cancelado» menos el tuyo. La azafata (cara de malo, uniforme azul marino): «Los que se duermen embarcan primero». Giro de grupo: todos los pasajeros del avión giran la cabeza a la vez hacia ti, menos la de la ventanilla 1. Giro final: tu tarjeta ya dice «Tripulación» y la azafata lleva puesta tu chaqueta naranja (te cambia el sitio). P2 (ganó la A, 9 ❤️ + 1 comentario frente a 0): corres por la cinta; todas las maletas llevan tu nombre y «asiento 0»; la salida te devuelve a la puerta 0; la del asiento 1 escribe «Nadie sale corriendo. Yo lo intenté cuarenta veces. Despiértalo»; la sala se llena de gente con tu chaqueta naranja que se levanta a la vez («Tú también corriste») menos uno dormido: tiene tu cara y su tarjeta dice asiento 0; abre los ojos. La P3 será el FINAL.",
    "final_P1": {
     "A": "Saltas a la cinta de las maletas y corres a la salida",
     "B": "Subes al avión y buscas a la del asiento uno"
    },
    "opciones_final": {
-    "A": "Saltas a la cinta de las maletas y corres a la salida",
-    "B": "Subes al avión y buscas a la del asiento uno"
+    "A": "Le quitas la tarjeta a tu doble antes de que se levante",
+    "B": "Corres al avión antes de que cierren la puerta"
    },
-   "nota": "Historia nueva elegida por Claude el 31-dic (El zoo P3 no cumplía 18 h para las 12:00 del 1-ene). Escenas en motor2d: tarjeta_ae, panel_ae, azafata_ae (+chaqueta), ventana_ae, tripulacion_ae, cinta_ae, avion_ae; fondo «aeropuerto».",
-   "ultima_publicacion": "2027-01-01 12:00"
+   "nota": "Historia nueva elegida por Claude el 31-dic (El zoo P3 no cumplía 18 h para las 12:00 del 1-ene). Escenas en motor2d: tarjeta_ae, panel_ae, azafata_ae (+chaqueta), ventana_ae, tripulacion_ae, cinta_ae, avion_ae; fondo «aeropuerto». P2: escenas corre_cinta_ae, etiquetas_ae, salida_ae, naranjas_ae, dormido_ae.",
+   "ultima_publicacion": "2027-01-02 12:12",
+   "final_P2": {
+    "A": "Le quitas la tarjeta a tu doble antes de que se levante",
+    "B": "Corres al avión antes de que cierren la puerta"
+   }
   },
   {
    "serie": "La boda",

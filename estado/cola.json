@@ -1499,10 +1499,12 @@
    "serie": "El aeropuerto",
    "parte": 2,
    "publicar": "2027-01-02 12:00",
-   "estado": "pendiente",
+   "estado": "publicado",
    "video": "videos/aeropuerto_p2.mp4",
    "miniatura": "videos/aeropuerto_p2.jpg",
-   "guion": "guiones/aeropuerto_p2.json"
+   "guion": "guiones/aeropuerto_p2.json",
+   "media_id": "18163826935518524",
+   "publicado": "2027-01-02 12:12"
   }
  ]
 }
